@@ -217,6 +217,10 @@
       border: 1px solid var(--border); border-radius: 6px; padding: 6px 12px; margin-bottom: 28px;
     }
     .proj-impact b { color: #86efac; }
+    .proj-history { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: baseline; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.5px; color: #8a8a8a; border-left: 2px solid #2a2a2a; padding: 2px 0 2px 12px; margin: -12px 0 26px; }
+    .proj-history .ph-k { letter-spacing: 2px; color: #5f5f5f; }
+    .proj-history .ph-d { color: #e8e4da; }
+    .proj-history .ph-f { display: block; color: #6f6f6f; font-size: 9.5px; overflow-wrap: anywhere; }
 
     .proj-meta { display: flex; align-items: center; justify-content: space-between; }
     .proj-stack { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 1px; line-height: 1.8; }
@@ -428,6 +432,7 @@
         <span data-en>A category bundling 5 projects into Import/Export Customs (the 10-module import/customs full-cycle pipeline plus the three export tracks — cross-border rebalance, HQ RMA returns, and FedEx booking) and Payment &amp; Operation (customs &amp; DHL payment-request automation, W&amp;D cost report tracking and procure-to-pay for finished goods and parts from a German supplier).</span>
       </p>
       <div class="proj-impact"><b>5</b> <span data-ko>프로젝트</span><span data-en>projects</span> · <b>100%</b> <span data-ko>무인 처리</span><span data-en>hands-off</span></div>
+      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k">FIRST</span><span><span class="ph-d">2026.02.11</span> <span class="ph-f">run_Excelupdater.bat</span></span><span class="ph-k">LATEST</span><span><span class="ph-d">2026.11.27</span> <span class="ph-f">rebalance_watcher_playwright.py</span></span></div>
       <div class="proj-meta">
         <div class="proj-stack">Python · Selenium · Playwright · win32com · openpyxl<br>pdfplumber · SharePoint · PyMuPDF · Oracle Fusion · Claude + MCP</div>
         <div class="proj-arrow">→</div>
@@ -452,6 +457,7 @@
         <span data-en>A category bundling 4 projects: Oracle Fusion-based outbound automation (Pick Release + Ship Confirm), Salesforce-based RMA/returns automation, inventory backorder (SCO) cancellation, and end-to-end order-to-ship automation for Salesforce/ServiceMax parts orders.</span>
       </p>
       <div class="proj-impact"><b>4</b> <span data-ko>프로젝트</span><span data-en>projects</span> · <span data-ko>출고 + 반품 + 백오더 + 파트오더</span><span data-en>outbound + returns + backorder + parts order</span></div>
+      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k">FIRST</span><span><span class="ph-d">2026.07.09</span> <span class="ph-f">pick_release_watcher</span></span><span class="ph-k">LATEST</span><span><span class="ph-d">2026.11.27</span> <span class="ph-f">po_finish.py</span></span></div>
       <div class="proj-meta">
         <div class="proj-stack">Python · Selenium · Playwright · Oracle Fusion<br>Salesforce · win32com · Tkinter</div>
         <div class="proj-arrow">→</div>
@@ -476,6 +482,7 @@
         <span data-en>Each job is first worked through with Claude in conversation until the rules settle; the role, allowed tools and hard rules then go into a definition file that becomes a dedicated agent. A parts-order agent takes shipment-request emails through Salesforce order creation, Oracle interface, release and the warehouse notice, and a Zimmer procurement agent runs German-supplier purchasing along a 16-step SOP. Job SOPs are also written in Markdown for Claude and bundled with CLAUDE.md, agents, MCP and scheduled tasks into a rebuild package. Approval requests, Submit and outgoing email stay a human decision.</span>
       </p>
       <div class="proj-impact"><b>4</b> <span data-ko>권한 단계</span><span data-en>permission levels</span> · <b>5</b> <span data-ko>건 동시 전송</span><span data-en>orders in parallel</span></div>
+      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k">FIRST</span><span><span class="ph-d">2026.10.12</span> <span class="ph-f">part-order.md</span></span><span class="ph-k">LATEST</span><span><span class="ph-d">2026.11.09</span> <span class="ph-f">part-order.md</span></span></div>
       <div class="proj-meta">
         <div class="proj-stack">Claude Code Subagents · MCP · M365 · Salesforce<br>Playwright · Outlook COM · Python</div>
         <div class="proj-arrow">→</div>
@@ -504,6 +511,7 @@
         <span data-en>Real-time quarterly target-vs-actual tracking plus a what-if scenario simulator, wired to automated Salesforce sync — a 3-module web platform. The half-year sales meeting deck now runs on live data, with a presentation mode and print layout.</span>
       </p>
       <div class="proj-impact"><span data-ko>실시간 동기화</span><span data-en>Real-time sync</span> · <b>3</b> <span data-ko>모듈</span><span data-en>modules</span> · RBAC</div>
+      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k">FIRST</span><span><span class="ph-d">2026.03.25</span> <span class="ph-f">sales-dashboard · first commit</span></span><span class="ph-k">LATEST</span><span><span class="ph-d">2026.11.24</span> <span class="ph-f">sales-dashboard · latest commit</span></span></div>
       <div class="proj-meta">
         <div class="proj-stack">React · Firebase Auth<br>Firestore · Chart.js · Tailwind</div>
         <div class="proj-arrow">→</div>
@@ -528,6 +536,7 @@
         <span data-en>An offline single-file HTML app that merges 5 monthly sources and auto-flags SKUs where HQ SOP forecast drifts from actual average sales.</span>
       </p>
       <div class="proj-impact"><b>5</b> <span data-ko>소스 통합</span><span data-en>sources merged</span> · <span data-ko>예측 편차 30% 자동 플래그</span><span data-en>30% forecast-drift auto-flag</span></div>
+      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k">FIRST</span><span><span class="ph-d">2026.09.08</span> <span class="ph-f">krp_dashboard_app.html</span></span><span class="ph-k">LATEST</span><span><span class="ph-d">2026.10.07</span> <span class="ph-f">krp_dashboard_app.html</span></span></div>
       <div class="proj-meta">
         <div class="proj-stack">SheetJS (xlsx) · IndexedDB<br>localStorage · Oracle ERP CSV</div>
         <div class="proj-arrow">→</div>
@@ -550,6 +559,7 @@
         <span data-en>An HTML tool with a 559-item price DB and code-alias system that auto-builds transaction statements from item codes alone.</span>
       </p>
       <div class="proj-impact"><b>559</b> <span data-ko>품목 단가 DB</span><span data-en>item price DB</span> · <span data-ko>대소문자·별칭 인식</span><span data-en>alias-aware lookup</span></div>
+      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k">FIRST</span><span><span class="ph-d">2026.06.04</span> <span class="ph-f">거래명세서_생성기.html</span></span><span class="ph-k">LATEST</span><span><span class="ph-d">2026.11.04</span> <span class="ph-f">make_preship_docs.py</span></span></div>
       <div class="proj-meta">
         <div class="proj-stack">HTML · JS · PRICE_DB (559)<br>Code Alias · Stamp Overlay</div>
         <div class="proj-arrow">→</div>
@@ -573,6 +583,7 @@
         <span data-en>A warehouse-wide Monthly Closing dashboard covering 11 inventory categories (FG, SP, MRB, RMA_NV, and more). Inside it, a dedicated module breaks out just the FSE location into per-engineer on-hand/consumption/receipt/turnover for 10 engineers — absorbing traps like the Oracle export's 5,000-row cutoff and physical-count blackout weeks as rules.</span>
       </p>
       <div class="proj-impact"><b>11</b> <span data-ko>재고 카테고리</span><span data-en>inventory categories</span> · <b>10</b> <span data-ko>명 FSE 개별 추적</span><span data-en>FSEs tracked individually</span></div>
+      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k">FIRST</span><span><span class="ph-d">2026.05.29</span> <span class="ph-f">KRP_Closing_Dashboard.html</span></span><span class="ph-k">LATEST</span><span><span class="ph-d">2026.11.02</span> <span class="ph-f">monthly_closing_dashboard.html</span></span></div>
       <div class="proj-meta">
         <div class="proj-stack">HTML/JS · localStorage · JSON Backup<br>Oracle Material Transactions · Playwright · Task Scheduler</div>
         <div class="proj-arrow">→</div>
@@ -594,6 +605,7 @@
         <span data-en>A Google Apps Script webapp that auto-computes PM visit schedules under two rules — warranty (install date +5/10 months) and contract (start date +3/7/10 months). Each FSE gets a Brick-specific link via URL parameter for personalized popup alerts and a Monday auto-email; uploading the raw ISB installed-base report (xlsx) auto-filters by Billing Type and bulk-registers units.</span>
       </p>
       <div class="proj-impact"><b>619</b> <span data-ko>설치 장비 자동등록</span><span data-en>installed units auto-registered</span> · <b>7</b> <span data-ko>개 Brick 개인화 알림</span><span data-en>Bricks with personalized alerts</span></div>
+      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k">FIRST</span><span><span class="ph-d">2026.09.07</span> <span class="ph-f">SeedData.gs</span></span><span class="ph-k">LATEST</span><span><span class="ph-d">2026.09.18</span> <span class="ph-f">Code.gs · Index.html</span></span></div>
       <div class="proj-meta">
         <div class="proj-stack">Google Apps Script · Google Sheets · SheetJS<br>MailApp · Installed Base(ISB) Import</div>
         <div class="proj-arrow">→</div>

@@ -73,6 +73,10 @@
 
     .proj-impact { display: inline-block; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.5px; color: var(--text); background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 6px; padding: 6px 12px; margin-bottom: 28px; }
     .proj-impact b { color: #86efac; }
+    .proj-history { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: baseline; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.5px; color: #8a8a8a; border-left: 2px solid #2a2a2a; padding: 2px 0 2px 12px; margin: -12px 0 26px; }
+    .proj-history .ph-k { letter-spacing: 2px; color: #5f5f5f; }
+    .proj-history .ph-d { color: #e8e4da; }
+    .proj-history .ph-f { display: block; color: #6f6f6f; font-size: 9.5px; overflow-wrap: anywhere; }
 
     .proj-meta { display: flex; align-items: center; justify-content: space-between; }
     .proj-stack { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 1px; line-height: 1.8; }
@@ -147,6 +151,7 @@
         <span data-en>Detects service-team stock-request emails — DCD/consumables, defect/promotion, and chatbot orders — for Pick Release, and equipment-delivery-transfer emails for Ship Confirm. Two modules sharing the same Oracle session.</span>
       </p>
       <div class="proj-impact"><b>2</b> <span data-ko>모듈</span><span data-en>modules</span> · <span data-ko>성공 건 회신 자동발송</span><span data-en>auto-sends reply on success</span></div>
+      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k">FIRST</span><span><span class="ph-d">2026.07.09</span> <span class="ph-f">pick_release_watcher</span></span><span class="ph-k">LATEST</span><span><span class="ph-d">2026.11.05</span> <span class="ph-f">pick_release_watcher_playwright.py</span></span></div>
       <div class="proj-meta">
         <div class="proj-stack">Python · Selenium · Oracle Fusion Cloud<br>win32com</div>
         <div class="proj-arrow">→</div>
@@ -169,6 +174,7 @@
         <span data-en>Detects new RMA emails, auto-classifies each by Order Number and Disposition (Unused/Defective), and auto-sends the reply on confirmed cases.</span>
       </p>
       <div class="proj-impact"><b>2/2</b> <span data-ko>라이브 검증</span><span data-en>live validations</span> · <span data-ko>정상 건 자동발송</span><span data-en>auto-sends on confirmed cases</span></div>
+      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k">FIRST</span><span><span class="ph-d">2026.07.16</span> <span class="ph-f">rma_auto_reply.py</span></span><span class="ph-k">LATEST</span><span><span class="ph-d">2026.11.11</span> <span class="ph-f">rma_auto_reply.py</span></span></div>
       <div class="proj-meta">
         <div class="proj-stack">Python · Selenium · Salesforce<br>win32com</div>
         <div class="proj-arrow">→</div>
@@ -191,6 +197,7 @@
         <span data-en>Filters the monthly Open Transfer Order report down to SCO lines open 30–90 days, then cancels or corrects them directly inside Oracle Fusion — only ambiguous cases are left as an alert for review.</span>
       </p>
       <div class="proj-impact"><b>95</b> <span data-ko>라인 누적 처리</span><span data-en>lines processed to date</span> · <b>0</b> <span data-ko>에러</span><span data-en>errors</span></div>
+      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k">FIRST</span><span><span class="ph-d">2026.08.01</span> <span class="ph-f">sco_cancel_watcher.py</span></span><span class="ph-k">LATEST</span><span><span class="ph-d">2026.10.30</span> <span class="ph-f">sco_cancel_watcher.py</span></span></div>
       <div class="proj-meta">
         <div class="proj-stack">Python · Selenium · Oracle Fusion<br>BI Publisher · win32com</div>
         <div class="proj-arrow">→</div>
@@ -214,6 +221,7 @@
         <span data-en>My original scope was one step: Oracle release. The pipeline absorbed the stages on either side, automating six of seven — request intake, deposit verification, Parts Order creation, Oracle interface, release, completion notice. One human checkpoint remains: the approval click. Consumables (Billable) and engineer-facing (Shipping Only) tracks share one app, and per-account path resolution handed it to a teammate's machine. Exceptions such as a missed notification arrive as engineers' Teams DMs; for the 8–10 a.m. gap before I'm at my desk, a headless Claude session reads only those DMs and checks whether each order was already handled — currently verified in log-only mode.</span>
       </p>
       <div class="proj-impact"><b>28</b> <span data-ko>건 PO 생성 + </span><span data-en>POs created + </span><b>17</b> <span data-ko>건 FSE TO 릴리즈 · 건당 20~30분 → 승인 클릭 1회</span><span data-en>FSE TOs released · 20~30 min/order → one approval click</span></div>
+      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k">FIRST</span><span><span class="ph-d">2026.08.27</span> <span class="ph-f">map_to_servicemax.py</span></span><span class="ph-k">LATEST</span><span><span class="ph-d">2026.11.27</span> <span class="ph-f">po_finish.py</span></span></div>
       <div class="proj-meta">
         <div class="proj-stack">Python · Playwright (CDP) · Tkinter<br>win32com · Salesforce/ServiceMax · Oracle Fusion<br>Claude Code (headless) · M365</div>
         <div class="proj-arrow">→</div>
