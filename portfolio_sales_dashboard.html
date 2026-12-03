@@ -292,8 +292,8 @@
     <div class="hero-tag">Sales Dashboard · 2025–2026</div>
     <h1 class="hero-title"><span data-ko>영업</span><span data-en>SALES</span><br><span class="accent2" data-ko>대시보드</span><span class="accent2" data-en>DASHBOARD</span></h1>
     <p class="hero-desc">
-        <span data-ko><span class="pbr"><b>문제</b>Salesforce는 출하 전에도 Closed Won으로 표시해 CRM 실적과 실제 매출 인식 시점이 어긋남</span><span class="pbr"><b>해결</b>Firebase 실시간 대시보드: Salesforce 주간 자동 동기화, Ship Confirm을 매출 집계 기준으로, 팀원별 분기 목표·대표 보고 리포트</span><span class="pbr"><b>성과</b>출하 기준 실적으로 보고 일원화, 시나리오 모드로 분기 목표 부족분을 실데이터 변경 없이 사전 계산</span></span>
-        <span data-en><span class="pbr"><b>Problem</b>Salesforce marks deals Closed Won before they ship, so CRM numbers and recognized revenue drift apart</span><span class="pbr"><b>Built</b>A real-time Firebase dashboard with a weekly Salesforce sync, Ship Confirm as the revenue gate, per-member quarterly targets and an executive report</span><span class="pbr"><b>Result</b>One shipment-based number for reporting; a what-if mode sizes a quarter's gap without touching real data</span></span>
+        <span data-ko><span class="pbr"><b>문제</b>Salesforce는 출하 전에도 Closed Won으로 표시해 CRM 실적과 실제 매출 인식 시점이 어긋남</span><span class="pbr"><b>해결</b>Firebase 실시간 대시보드: Salesforce 주간 자동 동기화, Ship Confirm을 매출 집계 기준으로, 팀원별 분기 목표·대표 보고 리포트</span><span class="pbr"><b>성과</b>출하 기준 실적으로 보고 일원화, 시나리오 모드로 분기 목표 부족분을 실데이터 변경 없이 사전 계산, Sales Admin과 협업해 주도적으로 구축하고 영업팀장과 합의한 1년 유예기간을 두고 도입</span></span>
+        <span data-en><span class="pbr"><b>Problem</b>Salesforce marks deals Closed Won before they ship, so CRM numbers and recognized revenue drift apart</span><span class="pbr"><b>Built</b>A real-time Firebase dashboard with a weekly Salesforce sync, Ship Confirm as the revenue gate, per-member quarterly targets and an executive report</span><span class="pbr"><b>Result</b>One shipment-based number for reporting; a what-if mode sizes a quarter's gap without touching real data; led the build with Sales Admin and rolled it out over a one-year grace period agreed with the sales team lead</span></span>
       </p>
     <div class="hero-stats">
       <div class="stat"><span class="stat-num">3</span><span class="stat-label" data-ko>핵심 모듈</span><span class="stat-label" data-en>Core Modules</span></div>
@@ -559,6 +559,56 @@
         <div class="sn-label" data-ko>그대로 인쇄되는 리포트</div><div class="sn-label" data-en>Prints the way it looks</div>
         <span data-ko>A4 가로, 섹션마다 새 페이지, 배경색 출력, 담당자 탭 전원 인쇄로 맞췄다. 인쇄 배치를 화면에 먼저 적용하고 그래프 크기를 다시 계산하게 해서, 인쇄할 때 차트가 찌그러지던 문제를 없앴다.</span>
         <span data-en>A4 landscape, a new page per section, background colours kept, every rep tab included. The print layout is applied on screen first and charts are resized against it, which ended the squashed charts on paper.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPLEMENTATION -->
+  <section class="section" id="implementation">
+    <div class="section-label">Implementation</div>
+    <h2 class="section-title reveal"><span data-ko>만드는 것에서 끝나지 않고</span><span data-en>Not just built,</span><br><em><span data-ko>영업팀이 쓰는 도구로</span><span data-en>adopted by the sales team</span></em></h2>
+
+    <div class="mods" style="margin-bottom:24px;">
+      <div class="mod reveal">
+        <div class="mod-n">LEAD · ME</div>
+        <div class="mod-t" data-ko>기획 · 구조 설계 · 도입 주도</div><div class="mod-t" data-en>Led design, build and rollout</div>
+        <div class="mod-d" data-ko>화면 구조와 데이터 흐름(뼈대)을 설계·구축하고, Salesforce 동기화와 Detail Report를 만들었다. 도입 일정과 방식도 직접 협의했다.</div>
+        <div class="mod-d" data-en>Designed and built the structure and data flow, the Salesforce sync and the Detail Report, and negotiated how and when it would be rolled out.</div>
+      </div>
+      <div class="mod reveal" style="transition-delay:0.05s">
+        <div class="mod-n">CO-BUILT · SALES ADMIN</div>
+        <div class="mod-t" data-ko>현업 규칙은 Sales Admin과 함께</div><div class="mod-t" data-en>Business rules with Sales Admin</div>
+        <div class="mod-d" data-ko>입력 항목, 상태 구분, 집계 기준 같은 세부 규칙은 Sales Admin의 실무 설명을 들으며 함께 채웠다.</div>
+        <div class="mod-d" data-en>Entry fields, status stages and counting rules were filled in together with Sales Admin, based on how the team actually works.</div>
+      </div>
+      <div class="mod reveal" style="transition-delay:0.1s">
+        <div class="mod-n">AGREED · SALES TEAM LEAD</div>
+        <div class="mod-t" data-ko>1년 유예기간 도입</div><div class="mod-t" data-en>A one-year grace period</div>
+        <div class="mod-d" data-ko>한 번에 바꾸지 않고, 영업팀장과 협의해 1년의 유예기간을 두고 단계적으로 도입했다.</div>
+        <div class="mod-d" data-en>Rather than switching overnight, the rollout ran on a one-year grace period agreed with the sales team lead.</div>
+      </div>
+    </div>
+
+    <div class="sync-notes">
+      <div class="sn-item reveal">
+        <div class="sn-label" data-ko>Salesforce에 없는 디테일</div><div class="sn-label" data-en>Detail Salesforce doesn't show</div>
+        <span data-ko>Salesforce 화면만으로는 보이지 않던 정보를 한곳에 모았다. 출하(Ship Confirm) 기준 매출, 담당자별 분기 목표와 달성률, 직판·간접판매·홀딩스 거래 구분과 딜러, 신규/기존 고객, 체인 여부, 외부 커미션 차감, 엑셀과 지난 덱에 흩어져 있던 과거 실적까지 같은 화면에서 본다.</span>
+        <span data-en>Information the Salesforce screens never showed now sits in one place: shipment-based (Ship Confirm) revenue, per-rep quarterly targets and attainment, direct / indirect / holdings channel and dealer, new vs existing customer, chain flag, external commission deductions, and history that used to be scattered across spreadsheets and old decks.</span>
+      </div>
+      <div class="sn-item reveal" style="transition-delay:0.05s">
+        <div class="sn-label" data-ko>발표회 자료가 나오는 리포트</div><div class="sn-label" data-en>A report the meeting runs on</div>
+        <span data-ko>영업팀 발표회 때 쓰는 그래프를 Detail Report에서 바로 띄우거나 인쇄해서 쓴다. 회의 때마다 엑셀을 정리해 슬라이드를 새로 그리던 작업이 리포트 화면으로 대체됐다.</span>
+        <span data-en>The charts used at sales team presentations come straight out of the Detail Report, shown on screen or printed. Rebuilding slides from spreadsheets before every meeting was replaced by the report itself.</span>
+      </div>
+      <div class="sn-item reveal" style="transition-delay:0.1s">
+        <div class="sn-label" data-ko>왜 유예기간을 뒀나</div><div class="sn-label" data-en>Why a grace period</div>
+        <span data-ko>실적 숫자는 영업팀 평가와 직결돼서, 새 도구를 하루아침에 기준으로 바꾸면 숫자가 다를 때 신뢰를 잃는다. 1년 동안 영업팀이 입력 방식에 익숙해지고 기존 자료와 숫자를 맞춰볼 시간을 확보했다.</span>
+        <span data-en>Sales numbers feed straight into how the team is evaluated, so making a new tool the reference overnight would cost trust the first time a number differed. The year gave the team time to learn the entry flow and to reconcile figures against existing material.</span>
+      </div>
+      <div class="sn-item reveal" style="transition-delay:0.15s">
+        <div class="sn-label" data-ko>쓰면서 고친 것</div><div class="sn-label" data-en>Fixed while in use</div>
+        <span data-ko>유예기간 동안 영업팀 요청을 받아 계속 반영했다. 요구사항 미팅에서 나온 수정은 당일 반영했고, 거래 구분별 딜러 목록 분리, 담당자·개인 목표 추가, 과거 건 거래 구분 일괄 정리 같은 요청도 처리했다.</span>
+        <span data-en>Requests from the sales team kept coming in during the grace period and were folded in: changes from the requirements meeting shipped the same day, followed by per-channel dealer lists, new reps and personal targets, and a bulk clean-up of channel tags on past deals.</span>
       </div>
     </div>
   </section>
