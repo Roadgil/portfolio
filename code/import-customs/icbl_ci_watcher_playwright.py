@@ -46,6 +46,7 @@ import sys
 import threading
 import time
 import traceback
+import zipfile
 from datetime import datetime
 
 import pandas as pd
@@ -254,6 +255,46 @@ EDGE_OWNER_CONFIGS = {
         "port": 9340,
         "profile_dir": EDGE_PROFILE_ROOT + r"\browser_profile_fin101110_manual",
     },
+    # 2026-10-01 실측 확인: 마스터 프로필의 쿠키가 전부 죽어도(완전히 새 프로필,
+    # 쿠키 0개) "Sign in with AzureAD" 버튼만 누르면 비밀번호/MFA 프롬프트 없이
+    # 8초 만에 오라클까지 로그인됐다 - 이 PC가 회사 Azure AD에 연결된 신뢰 기기라
+    # Windows 로그인 자체가 이미 조건부 액세스의 MFA 요건을 만족시켜주기 때문으로
+    # 보인다(Seamless SSO/Primary Refresh Token). 즉 마스터 쿠키가 완전히 죽는
+    # 최악의 상황에서도 쿠키 없이 통째로 새 프로필만 띄우면 복구될 가능성이 높다
+    # - recover_oracle_login()의 4단계(최후 수단) 전용 프로필/포트.
+    "emergency_fresh_profile": {
+        "port": 9341,
+        "profile_dir": EDGE_PROFILE_ROOT + r"\browser_profile_emergency_fresh",
+    },
+    # 2026-10-07: 4단계(최후 수단) 새 프로필 슬롯을 owner별로 분리. 위 emergency_fresh_profile
+    # (9341)은 icbl_ci_watcher 전용 + 알 수 없는 owner 폴백, 나머지는 owner마다 전용 슬롯.
+    "emergency_fresh_pick_release_watcher": {
+        "port": 9350,
+        "profile_dir": EDGE_PROFILE_ROOT + r"\browser_profile_emergency_fresh_pick_release_watcher",
+    },
+    "emergency_fresh_rebalance_watcher": {
+        "port": 9351,
+        "profile_dir": EDGE_PROFILE_ROOT + r"\browser_profile_emergency_fresh_rebalance_watcher",
+    },
+    "emergency_fresh_ship_confirm_watcher": {
+        "port": 9352,
+        "profile_dir": EDGE_PROFILE_ROOT + r"\browser_profile_emergency_fresh_ship_confirm_watcher",
+    },
+    "emergency_fresh_sco_cancel_watcher": {
+        "port": 9353,
+        "profile_dir": EDGE_PROFILE_ROOT + r"\browser_profile_emergency_fresh_sco_cancel_watcher",
+    },
+    "emergency_fresh_fse_po_release": {
+        "port": 9354,
+        "profile_dir": EDGE_PROFILE_ROOT + r"\browser_profile_emergency_fresh_fse_po_release",
+    },
+    # 2026-10-07: fse_po_oracle_release.py(FSE_PO_Scan, 10분 주기)가 rebalance_watcher를
+    # import하면서 owner가 rebalance_watcher(9335)로 잡혀 Rebalance_TO_*와 같은
+    # Edge를 같이 쓰던 문제 - 전용 슬롯으로 분리.
+    "fse_po_release": {
+        "port": 9342,
+        "profile_dir": EDGE_PROFILE_ROOT + r"\browser_profile_fse_po_release",
+    },
 }
 # 이 프로세스가 어느 스크립트로 실행 중인지 - 각 스크립트가 자기 import 직후
 # `set_edge_owner("자기이름")`을 한 번 불러서 바꾼다(icbl_ci_watcher 자신은 기본값
@@ -306,6 +347,37 @@ DHL_SUBJECT_CONTAINS = "통관 정보 제출 요청"
 FEDEX_KEY_RE = re.compile(r"AWB\s*#\s*-?\s*(\d+)")
 DHL_KEY_RE = re.compile(r"DHL\s+(\d+)")
 
+# 2026-10-06 사용자 요청: 말레이시아(KWE Penang)발 DAP 직접발송 건(SPOT_ICN_21893 /
+# HAWB K233899)은 인천관세법인이 "[FW]DAP // HAWB# K233899, ..." 제목으로 포워더
+# 서류(DGF_..._Commercial Invoice.pdf 등)를 그대로 전달해 온다. FedEx/DHL 요청 메일
+# 문구("통관 정보 제출 안내/요청")가 없어 지금까지 아예 감시 대상이 아니었다.
+# 첨부 C.I는 Candela AR 인보이스 고정 양식(텍스트 PDF)이라 Delivery Number/총액이
+# 그대로 들어 있어, 오라클 Print Commercial Invoice Report와 가격 대조 후 다른
+# 건과 똑같이 회신한다. Ship From은 CI상 말레이시아(KWE)지만 오라클 조직코드는 SHA.
+HAWB_KEY_RE = re.compile(r"HAWB\s*#\s*([A-Z]?\d{5,}[A-Z0-9]*)", re.IGNORECASE)
+HAWB_SHIP_FROM_ORG = "SHA"
+
+# 2026-11-03 사용자 요청("엑셀파일에서 delivery number 가져오면 돼 인천관세법인 CI 매칭"):
+# 벨기에 Brucargo발 DAP 건은 삼영익스프레스가 서류를 보내고 인천관세법인이
+# "[FW][삼영익스프레스] 벨기에 Brucargo - Candela 수입건 - DAP 조건" 제목으로 전달한다.
+# 제목에 번호가 없고, C.I가 PDF가 아니라 엑셀("CI 7985823.xlsx", 숫자=SO번호)이다.
+# 엑셀은 Candela AR 인보이스 양식 그대로라 'NUMBER / DELIVERY' 칸 아래 Delivery#,
+# 'TOTAL' 칸 아래 총액이 있다. 키는 첨부 파일명의 SO번호(제목이 매번 같아서).
+# Ship From(Brucargo)은 FBC/FBS 구분이 안 되므로 다른 건과 같이 실적 파일로 확정.
+SAMYOUNG_SUBJECT_CONTAINS = "삼영익스프레스"
+# 2026-11-24 사용자 지적: 첨부명이 "Invoice 7991621.xlsx"로 바뀌고 한 메일에 인보이스가
+# 2개(SO 2건) 온 경우가 생김(프랑스어 'Facture Commerciale' 양식) -> CI/Invoice/INV 모두
+# 인정하고, 매칭되는 엑셀을 전부 모아 Delivery별로 오라클 대조(org_delivery_pairs 다건).
+SAMYOUNG_CI_XLSX_RE = re.compile(r"^(?:CI|INVOICE|INV)\D*(\d{6,})\D*\.xlsx?$", re.IGNORECASE)
+# 2026-11-03 사용자: "어쩔땐 CI고 어쩔땐 엑셀파일" - C.I가 PDF로 올 때도 있다.
+# 엑셀이 있으면 엑셀 우선, 없으면 CI/INVOICE 이름의 PDF를 읽는다(PACKING/AWB/HAWB 제외).
+SAMYOUNG_CI_PDF_RE = re.compile(r"^(?:CI\b|CI\d|C\.I|.*COMMERCIAL\s*INVOICE|INV).*\.pdf$", re.IGNORECASE)
+# 이 날짜 이전 삼영 건은 이미 수동 처리됨(10/6, 10/19 필증 수령) - 다시 집지 않음
+SAMYOUNG_LOOKBACK_START = datetime(2026, 11, 1)
+# 이 건들은 TO/Intransit 플로우를 안 타서 실적 파일에 Delivery 행이 원래 없다 -
+# pdf_auto_updater의 DIRECT_ARRANGE_OVERRIDES가 필증 도착 시 행을 직접 추가하므로
+# 실적 파일 등재확인(DECL_REGISTER_GUARD)은 이 형식에는 적용하지 않는다.
+
 # 인천관세법인이 통관 완료 후 회신하는 메일은 수입신고필증(_IMP_*.pdf)을
 # 첨부해서 온다 — 이 첨부가 있으면 그 건은 이미 처리 완료된 것으로 간주(스킵).
 IMP_ATTACHMENT_PREFIX = "_imp_"
@@ -337,6 +409,20 @@ EXPORTER_LINE_RE = re.compile(r"수출업체\s*[:：][ \t]*([^\r\n]*)")
 # 허용에 포함한다. 반대로 COHERENT/ZIMMER 같은 외부 업체는 계속 차단된다.
 EXPORTER_ALLOW_KEYWORDS = ("SYNERON", "CANDELA", "CEVA LOGISTICS")
 
+# 2026-10-23 사용자 요청: Zimmer(독일 Cryo 등 직구매 공급사) 발송 건은 TO/Delivery가
+# 없어 오라클 인보이스 대조 대상이 아니다 - 첨부된 Zimmer invoice 그대로 통관
+# 진행해달라고만 회신하면 된다(그동안은 타사 건으로 스킵돼 사람이 수동 회신).
+# 오라클/OCR 없이 바로 회신 발송 + state 기록(초안 저장 안 함 - 사용자 지시).
+#
+# 2026-11-23 사용자 요청(AWB 528829144569): COHERENT(미국) 발송 건도 대조 없이
+# "이상 없다, 통관 진행" 회신을 바로 발송("자동화에 추가해줘"). 업체별 회신 문구는
+# DIRECT_PURCHASE_REPLY_BY_KEYWORD에서 고르고, 없으면 DIRECT_PURCHASE_REPLY_TEXT.
+DIRECT_PURCHASE_EXPORTER_KEYWORDS = ("ZIMMER", "COHERENT")
+DIRECT_PURCHASE_REPLY_TEXT = "해당 invoice로 진행 부탁드립니다."
+DIRECT_PURCHASE_REPLY_BY_KEYWORD = {
+    "COHERENT": "해당 건 확인 결과 이상 없습니다. 통관 진행 부탁드립니다.",
+}
+
 # 2026-09-17 사용자 요청: 이 품목번호가 포함된 CI는 표준통관을 위해 RA팀이 받은
 # 시료확인서(한국산업기술시험원 발급, 산기 26-10478호)를 인천관세법인 회신에
 # 같이 첨부해야 한다. 처음엔 "CI 올 때까지 회신 보류(홀딩)"로 짰다가, 실제로는
@@ -357,6 +443,17 @@ SAMPLE_CONFIRM_PDF_PATH = os.path.join(
 # 경로의 파일을 이 수정본으로 교체(구버전은 .bak_*_wrong_mexico_origin으로
 # 보관)하고 다시 켬.
 SAMPLE_CONFIRM_ENABLED = True
+
+# 2026-11-25 사용자 요청: 수입하면 안 되는 품목. 이 품목이 실린 Delivery의 C.I는
+# 인천관세법인에 회신(=통관 진행 승인)하지 않고 막는다. 판정 근거는 두 곳:
+#  1) 수입신고실적 파일에서 그 Delivery 행의 '자재코드'(Intransit append로 통관 전에
+#     미리 깔림) - screen_blocked_items, 오라클 켜기 전에 걸러짐
+#  2) 회신 직전 오라클 Commercial Invoice PDF의 PART NUMBER 텍스트 - 실적에 행이
+#     없는 HAWB 직접발송 건 등 대비 안전망(finalize_* 에서 확인)
+# 걸리면 회신 안 하고 알림 메일만 보내고 state에 blocked로 남겨 재처리하지 않는다.
+# 품목 추가/해제는 이 set만 고치면 된다.
+BLOCKED_IMPORT_PART_NUMBERS = {"8095-00-4095"}
+DECL_COL_ITEM = "자재코드"
 
 ALERT_MAIL_TO = "yoongil.chae@candelamedical.com"
 
@@ -450,9 +547,9 @@ def find_same_waybill_siblings(fbc_delivery_no: str) -> list[tuple[str, str]]:
     호출부가 find_same_ship_date_siblings로 폴백한다."""
     try:
         df = _load_declaration_df()
-    except PermissionError as e:
+    except (PermissionError, zipfile.BadZipFile, OSError) as e:  # 2026-11-09: 동기화 중 깨진 읽기도 보류
         raise DeclarationFileLocked(
-            f"실적 파일이 열려 있어 조회 실패(B/L번호 매칭용, FBC delivery {fbc_delivery_no}): {e}")
+            f"실적 파일을 읽지 못해 조회 실패(B/L번호 매칭용, FBC delivery {fbc_delivery_no}): {e}")
     except Exception as e:
         log(f"[경고] 실적 파일 조회 실패(B/L번호 매칭용, FBC delivery {fbc_delivery_no}): {e}")
         return []
@@ -502,10 +599,15 @@ def lookup_ship_from_by_delivery(delivery_no: str) -> str | None:
     데이터가 있는 건인데도 "Ship From 확정 불가"로 오판해 사람 확인 알림이
     나가버린다(DHL 1696566900 건에서 확인). 파일 잠김은 재시도하면 풀리는
     일시적 상황이므로 DeclarationFileLocked로 구분해서 위로 던진다."""
+    # 2026-11-09 사용자 지적(DHL 3454539093, FBC 정상 건): OneDrive 동기화 순간과
+    # 겹쳐 "File is not a zip file"/"Truncated file header"(BadZipFile)로 읽기에
+    # 실패했는데 이걸 '매칭 없음(None)'으로 삼켜서 FBC 확정 실패 -> WAY 재배치
+    # 후보로 오판, "[재배치 확인 대기]" 알림이 나갔다. 못 읽은 건 '없다'가 아니므로
+    # 잠김과 똑같이 DeclarationFileLocked로 올려 이번 회차만 조용히 보류한다.
     try:
         df = _load_declaration_df()
-    except PermissionError as e:
-        raise DeclarationFileLocked(f"실적 파일이 열려 있어 조회 실패(Delivery {delivery_no}): {e}")
+    except (PermissionError, zipfile.BadZipFile, OSError) as e:
+        raise DeclarationFileLocked(f"실적 파일을 읽지 못해 조회 실패(Delivery {delivery_no}): {e}")
     except Exception as e:
         log(f"[경고] 실적 파일 조회 실패(Delivery {delivery_no}): {e}")
         return None
@@ -518,6 +620,53 @@ def lookup_ship_from_by_delivery(delivery_no: str) -> str | None:
         return None
     val = matched.iloc[0][DECL_COL_SHIP_FROM]
     return str(val).strip() if pd.notna(val) else None
+
+
+def correct_delivery_numbers_by_waybill(dns: list[str], waybill: str | None, label: str,
+                                        ref_col: str = DECL_COL_BL, max_diff: int = 2) -> list[str]:
+    """2026-11-09 사용자 지적(DHL 5000484182): C.I 크롭 OCR이 Delivery 10084292를
+    10084202로 한 글자 잘못 읽어서 '실적 파일 미등재(Intransit 미반영)'로 계속
+    보류됐다 - 실제론 실적/Intransit에 B/L번호=5000484182로 이미 들어와 있었음.
+    OCR로 읽은 Delivery가 실적 파일에 없으면, 실적 파일에서 B/L번호(=운송장번호)가
+    같은 행들의 Delivery 중 자릿수가 같고 다른 글자가 2개 이하인 후보가 딱 1개일
+    때만 그 번호로 바로잡는다(애매하면 손대지 않고 기존 보류 흐름 유지).
+
+    2026-11-09 확장(사용자 요청 "FedEx랑 HAWB, 삼영 건에도 넣어줘"): 실적 B/L번호
+    컬럼 실측 - FedEx=AWB 번호, HAWB=HAWB# 그대로(K233899), DHL=운송장 번호라 셋은
+    기본값(B/L번호, 2글자)으로 쓴다. 삼영은 B/L에 BRU 하우스번호가 들어가 메일
+    키(SO)로는 못 찾으므로 ref_col="SO Number"로 대조하되, 한 SO에 Delivery가 여러
+    개 걸리는 경우가 흔해서 max_diff=1로 더 엄격하게 쓴다."""
+    if not dns or not waybill:
+        return dns
+    try:
+        df = _load_declaration_df()
+    except (PermissionError, zipfile.BadZipFile, OSError) as e:
+        raise DeclarationFileLocked(f"실적 파일을 읽지 못해 Delivery 보정 실패({label}): {e}")
+    except Exception as e:
+        log(f"[경고] Delivery 보정용 실적 파일 조회 실패({label}): {e}")
+        return dns
+    if not {DECL_COL_DELIVERY, ref_col} <= set(df.columns):
+        return dns
+    deliv = df[DECL_COL_DELIVERY].apply(_normalize_num_str)
+    known = set(deliv)
+    bl = df[ref_col].apply(_normalize_num_str)
+    cands = [d for d in dict.fromkeys(deliv[bl == _normalize_num_str(waybill)])
+             if d and d not in dns]
+    fixed = []
+    for d in dns:
+        if d in known:
+            fixed.append(d)
+            continue
+        close = [c for c in cands
+                 if len(c) == len(d) and sum(a != b for a, b in zip(c, d)) <= max_diff]
+        if len(close) == 1:
+            log(f"[Delivery 보정] {label}: OCR={d} 실적파일에 없음 -> {ref_col} {waybill} 행의 "
+                f"Delivery {close[0]}로 보정")
+            fixed.append(close[0])
+            cands.remove(close[0])
+        else:
+            fixed.append(d)
+    return fixed
 
 
 def find_same_ship_date_siblings(fbc_delivery_no: str) -> list[tuple[str, str]]:
@@ -541,9 +690,9 @@ def find_same_ship_date_siblings(fbc_delivery_no: str) -> list[tuple[str, str]]:
     찍힌 Ship From 값을 그대로 써서 오라클 조회 org_code로 넘긴다."""
     try:
         df = _load_declaration_df()
-    except PermissionError as e:
+    except (PermissionError, zipfile.BadZipFile, OSError) as e:  # 2026-11-09: 동기화 중 깨진 읽기도 보류
         raise DeclarationFileLocked(
-            f"실적 파일이 열려 있어 조회 실패(형제 delivery 매칭용, FBC delivery {fbc_delivery_no}): {e}")
+            f"실적 파일을 읽지 못해 조회 실패(형제 delivery 매칭용, FBC delivery {fbc_delivery_no}): {e}")
     except Exception as e:
         log(f"[경고] 실적 파일 조회 실패(형제 delivery 매칭용, FBC delivery {fbc_delivery_no}): {e}")
         return []
@@ -584,13 +733,22 @@ def find_unregistered_deliveries(delivery_nos) -> list[str]:
     (2026-07-23 lookup_ship_from_by_delivery와 같은 방침)."""
     try:
         df = _load_declaration_df()
-    except PermissionError as e:
-        raise DeclarationFileLocked(f"실적 파일이 열려 있어 등재 확인 실패: {e}")
+    except (PermissionError, zipfile.BadZipFile, OSError) as e:
+        # 2026-10-01 실측(AWB 877886486691, Receive Delivery# 9989058): OneDrive
+        # 동기화나 다른 자동화의 동시 쓰기와 겹치면 "File is not a zip file"
+        # (BadZipFile)로 읽기 자체가 실패하는 경우가 있었는데, 예전엔 이걸
+        # PermissionError와 다르게 취급해 "확인 불가 -> 그냥 진행"으로 흘려보냈다.
+        # 이 가드의 존재 이유가 "확인 안 되면 통관 회신을 막는 것"인데, 못 읽은
+        # 걸 '통과'로 처리하면 안전장치가 무의미해진다 - 실제로 아직 미등재인
+        # 건이 그대로 오라클 제출까지 진행돼버렸다. 못 읽는 원인이 뭐든
+        # PermissionError와 마찬가지로 재시도하면 풀릴 일시적 상황일 가능성이
+        # 높으므로 똑같이 DeclarationFileLocked로 올려 이번 회차만 보류한다.
+        raise DeclarationFileLocked(f"실적 파일을 읽지 못해 등재 확인 실패: {e}")
     except Exception as e:
-        # 파일을 아예 못 읽으면 등재 여부를 판정할 수 없다. 여기서 '미등재'로
-        # 단정하면 정상 건을 통째로 막게 되므로, 확인 불가로 보고 기존 동작
-        # (그냥 진행)을 유지한다.
-        log(f"[경고] 실적 파일 등재 확인 실패 - 이번 회차는 확인 없이 진행: {e}")
+        # 위 세 가지로 분류 안 되는 진짜 예상 밖 오류(예: 컬럼 스키마 문제)까지
+        # 보류시키면 안전장치가 반대로 정상 건을 계속 막을 수 있으니, 이 경우만
+        # 기존 동작(확인 없이 진행)을 유지한다.
+        log(f"[경고] 실적 파일 등재 확인 실패(예상 밖 오류) - 이번 회차는 확인 없이 진행: {e}")
         return []
     if DECL_COL_DELIVERY not in df.columns:
         log(f"[경고] 실적 파일에 '{DECL_COL_DELIVERY}' 컬럼이 없어 등재 확인 생략")
@@ -616,7 +774,12 @@ def screen_declaration_registered(cases: list) -> list:
     if not cases or not DECL_REGISTER_GUARD:
         return cases
 
-    all_nos = [d for c in cases for _, d in c["org_delivery_pairs"]]
+    # HAWB# 직접발송 건은 실적 파일에 Delivery 행이 원래 없다(HAWB_KEY_RE 설명 참고).
+    # 면제 건은 확인 대상 번호에서만 빼면 아래 로직이 자연히 통과시킨다.
+    guarded = [c for c in cases if not c.get("skip_declaration_guard")]
+    if not guarded:
+        return cases
+    all_nos = [d for c in guarded for _, d in c["org_delivery_pairs"]]
     try:
         missing = set(find_unregistered_deliveries(all_nos))
     except DeclarationFileLocked as e:
@@ -660,6 +823,118 @@ def screen_declaration_registered(cases: list) -> list:
         )
 
     return kept
+
+
+def _norm_pn(s) -> str:
+    return re.sub(r"[^A-Z0-9]", "", str(s).upper())
+
+
+def find_blocked_part_number(text: str) -> str | None:
+    """텍스트(오라클 C.I PDF 등)에 수입금지 품목번호가 있으면 그 번호를 반환.
+    find_sample_confirm_part_number와 같은 정규화(영숫자만) 부분일치."""
+    norm_text = _norm_pn(text or "")
+    for pn in BLOCKED_IMPORT_PART_NUMBERS:
+        if _norm_pn(pn) in norm_text:
+            return pn
+    return None
+
+
+def find_blocked_items_by_delivery(delivery_nos: list) -> dict:
+    """실적 파일에서 Delivery별로 '자재코드'가 수입금지 품목인 행을 찾는다.
+    반환: {delivery_no: 품목번호}. 파일을 못 읽으면 DeclarationFileLocked."""
+    if not BLOCKED_IMPORT_PART_NUMBERS or not delivery_nos:
+        return {}
+    try:
+        df = _load_declaration_df()
+    except (PermissionError, zipfile.BadZipFile, OSError) as e:
+        raise DeclarationFileLocked(f"실적 파일을 읽지 못해 수입금지 품목 확인 실패: {e}")
+    if DECL_COL_DELIVERY not in df.columns or DECL_COL_ITEM not in df.columns:
+        log(f"[경고] 실적 파일에 '{DECL_COL_DELIVERY}'/'{DECL_COL_ITEM}' 컬럼이 없어 "
+            f"수입금지 품목 확인(실적 기준) 생략 - 오라클 PDF 기준 확인은 그대로 함")
+        return {}
+    targets = {_normalize_num_str(d) for d in delivery_nos}
+    blocked_norm = {_norm_pn(p): p for p in BLOCKED_IMPORT_PART_NUMBERS}
+    deliv = df[DECL_COL_DELIVERY].apply(_normalize_num_str)
+    sub = df.loc[deliv.isin(targets), [DECL_COL_DELIVERY, DECL_COL_ITEM]]
+    hits = {}
+    for d, item in sub.itertuples(index=False):
+        pn = blocked_norm.get(_norm_pn(item)) if pd.notna(item) else None
+        if pn:
+            hits[_normalize_num_str(d)] = pn
+    return hits
+
+
+def block_case_for_item(case: dict, state: dict, pn: str, deliveries, source: str) -> None:
+    """수입금지 품목 포함 건: 회신하지 않고 알림 + state에 blocked로 남긴다."""
+    label = case["label"]
+    nos = ", ".join(str(d) for d in deliveries)
+    log(f"[수입금지 품목 차단] {label}: Delivery {nos}에 {pn} 포함({source}) "
+        f"-> 인천관세법인 C.I 회신 안 함")
+    send_alert(
+        f"[수입금지 품목 - 통관 회신 차단] {label}",
+        f"이 건(Delivery {nos})에 수입하면 안 되는 품목 {pn}이(가) 포함돼 있어\n"
+        f"인천관세법인에 C.I 회신(통관 진행 승인)을 보내지 않았습니다.\n"
+        f"확인 근거: {source}\n\n"
+        f"이 건은 자동화가 다시 처리하지 않습니다. 반송/제외 등 처리 방향을 정해서\n"
+        f"인천관세법인에 직접 회신해주세요.\n"
+        f"(품목 목록: icbl_ci_watcher_playwright.py 의 BLOCKED_IMPORT_PART_NUMBERS)",
+        dedup_key=f"{case['entry_id']}:blocked_item",
+    )
+    state[case["state_key"]] = {
+        "processed_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "blocked_item": pn,
+        "blocked_source": source,
+        "org_delivery_pairs": list(case.get("org_delivery_pairs", [])),
+    }
+    save_state(state)
+
+
+def screen_blocked_items(cases: list, state: dict) -> list:
+    """실적 파일 기준 수입금지 품목 확인. 걸린 건은 차단 처리하고 나머지만 반환.
+    오라클 제출 전에 호출해서 막을 건은 오라클 리포트도 안 뽑는다."""
+    if not cases or not BLOCKED_IMPORT_PART_NUMBERS:
+        return cases
+    all_nos = [d for c in cases for _, d in c["org_delivery_pairs"]]
+    try:
+        hits = find_blocked_items_by_delivery(all_nos)
+    except DeclarationFileLocked as e:
+        # 금지품 여부를 확정 못 한 채 통관을 승인하면 안 되므로 이번 회차 전체 보류
+        log(f"[스킵] {e} -> 이번 회차는 수입금지 품목 확인을 못 해 전체 보류(다음 스케줄에서 재시도)")
+        return []
+    if not hits:
+        return cases
+    kept = []
+    for case in cases:
+        case_hits = [d for _, d in case["org_delivery_pairs"] if _normalize_num_str(d) in hits]
+        if not case_hits:
+            kept.append(case)
+            continue
+        block_case_for_item(case, state, hits[_normalize_num_str(case_hits[0])], case_hits,
+                            "수입신고실적 파일 자재코드")
+    return kept
+
+
+def check_blocked_in_oracle_pdfs(case: dict, state: dict, pdf_paths) -> bool:
+    """회신 직전 안전망: 오라클 C.I PDF 텍스트에 수입금지 품목이 있으면 차단하고 True."""
+    if not BLOCKED_IMPORT_PART_NUMBERS:
+        return False
+    import pdfplumber
+    for p in pdf_paths:
+        if not p or not os.path.exists(p):
+            continue
+        try:
+            with pdfplumber.open(p) as pdf:
+                text = "\n".join((pg.extract_text() or "") for pg in pdf.pages)
+        except Exception as e:
+            log(f"[경고] 수입금지 품목 확인용 오라클 PDF 읽기 실패({os.path.basename(p)}): {e}")
+            continue
+        pn = find_blocked_part_number(text)
+        if pn:
+            block_case_for_item(case, state, pn,
+                                [d for _, d in case.get("org_delivery_pairs", [])],
+                                f"오라클 C.I PDF({os.path.basename(p)})")
+            return True
+    return False
 
 
 def resolve_ship_from_org(text_org: str | None, delivery_no: str | None) -> str | None:
@@ -1129,8 +1404,14 @@ def patch_ship_from_in_pdf(pdf_path: str, address_lines: list[str]) -> str:
     page = doc[0]
     ret = -1
     for fontsize in (9.0, 8.5, 8.0, 7.5, 7.0, 6.5, 6.0, 5.5, 5.0):
-        page.add_redact_annot(rect, fill=(1, 1, 1))
+        # 2026-10-14 선 번짐 수정: fill=(1,1,1)로 리댁션하면 PyMuPDF가 흰 채움을
+        # 1pt 흰 테두리(stroke)와 함께 그려서 rect 바깥으로 0.5pt씩 번진다 -> x1=378.5가
+        # 실제론 379.0까지 덮여 SHIP FROM|SHIP TO 세로선(x=378.8~379.3)이 얇아졌다
+        # (실측 어두움 213->129, 6개국 전부 동일). 리댁션은 fill=False(텍스트만 제거)로
+        # 하고 흰 사각형은 테두리 없이(color=None, width=0) 직접 그려서 rect 안쪽만 덮는다.
+        page.add_redact_annot(rect, fill=False)
         page.apply_redactions()
+        page.draw_rect(rect, color=None, fill=(1, 1, 1), width=0)
         ret = page.insert_textbox(rect, text, fontsize=fontsize, fontname="helv",
                                    color=(0, 0, 0), align=0)
         if ret >= 0:
@@ -1206,6 +1487,29 @@ pytesseract.pytesseract.tesseract_cmd = TESSERACT_PATH
 # ==============================================================
 # 유틸
 # ==============================================================
+# 2026-10-07: 공용 log()가 어떤 자동화에서 불려도 icbl_ci_watcher.log 한 파일에만 써서 로그가
+# 섞였다. 이 프로세스의 owner(set_edge_owner)에 맞는 자기 로그 파일로 보낸다.
+# 경로를 못 찾거나 쓸 수 없으면 기존 LOG_PATH로 폴백.
+_OWNER_LOG_RELPATHS = {
+    "pick_release_watcher": ("..", "DCD 소모품 Pick Release 자동화", "pick_release_watcher.log"),
+    "ship_confirm_watcher": ("..", "쉽컨펌 자동화", "ship_confirm_watcher.log"),
+    "sco_cancel_watcher": ("..", "SCO 취소 자동화", "sco_cancel_watcher.log"),
+    "rebalance_watcher": ("..", "..", "12. 수출", "Rebalance TO 자동화", "rebalance_watcher.log"),
+    "fedex_ship_watcher": ("..", "..", "12. 수출", "Rebalance TO 자동화", "fedex_ship_watcher.log"),
+    "dhl_export_arrange": ("..", "..", "12. 수출", "Rebalance TO 자동화", "dhl_export_arrange.log"),
+    "fse_po_release": ("..", "..", "14. 창작소", "FSE PO 앱", "fse_po_oracle_release.log"),
+}
+
+
+def _log_path() -> str:
+    rel = _OWNER_LOG_RELPATHS.get(_CURRENT_EDGE_OWNER["name"])
+    if rel:
+        p = os.path.normpath(os.path.join(ROOT, *rel))
+        if os.path.isdir(os.path.dirname(p)):
+            return p
+    return LOG_PATH
+
+
 def log(msg: str):
     line = f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] {msg}"
     try:
@@ -1217,7 +1521,7 @@ def log(msg: str):
         enc = sys.stdout.encoding or "utf-8"
         print(line.encode(enc, errors="replace").decode(enc, errors="replace"))
     try:
-        with open(LOG_PATH, "a", encoding="utf-8") as f:
+        with open(_log_path(), "a", encoding="utf-8") as f:
             f.write(line + "\n")
     except Exception:
         pass
@@ -1283,18 +1587,15 @@ def wait_or_sleep(driver, condition, seconds: float, *, poll: float = 0.25) -> b
 def text_visible(text: str):
     """wait_or_sleep용 조건 - 화면에 이 텍스트가 보이면 True.
     (화면 전환이 끝났는지 판정하는 가장 흔한 조건이라 헬퍼로 둔다.)"""
-    from selenium.webdriver.common.by import By
-
     def _cond(d):
-        return any(el.is_displayed() for el in d.find_elements(
-            By.XPATH, f"//*[contains(normalize-space(text()), '{text}')]"))
+        return visible(d.get_by_text(text, exact=False)).count() > 0
     return _cond
 
 
 def element_present(by, selector):
     """wait_or_sleep용 조건 - 이 요소가 화면에 보이면 True."""
     def _cond(d):
-        return any(el.is_displayed() for el in d.find_elements(by, selector))
+        return visible(_by_to_locator(d, by, selector)).count() > 0
     return _cond
 
 
@@ -1523,9 +1824,19 @@ def is_allowed_exporter(exporter: str) -> bool:
     return any(re.sub(r"[^A-Z0-9]+", "", k) in norm for k in EXPORTER_ALLOW_KEYWORDS)
 
 
+def is_direct_purchase_exporter(exporter: str) -> bool:
+    """Zimmer 등 직구매 공급사 발송 건인지(DIRECT_PURCHASE_EXPORTER_KEYWORDS 참고)."""
+    norm = re.sub(r"[^A-Z0-9]+", "", (exporter or "").upper())
+    return any(k in norm for k in DIRECT_PURCHASE_EXPORTER_KEYWORDS)
+
+
 def extract_shipment_key(subject: str):
     """제목에서 (포워더 형식, 고유번호)를 뽑는다. 첨부파일명 대신 제목을 쓰는 이유:
     답장([RE]) 메일은 첨부가 원본과 달라질 수 있지만 제목의 번호는 스레드 내내 유지됨."""
+    # HAWB# 는 FEDEX_KEY_RE(AWB#)에 부분일치로 먼저 걸릴 수 있어 가장 먼저 본다.
+    m = HAWB_KEY_RE.search(subject)
+    if m:
+        return "hawb", m.group(1).upper()
     m = FEDEX_KEY_RE.search(subject)
     if m:
         return "fedex", m.group(1)
@@ -1590,7 +1901,8 @@ def find_new_customs_mails(processed_state_keys: set) -> list[dict]:
         # 본문은 요청 메일(제목 매칭되는 것)에서만 읽는다 - 150통 전부 Body를
         # 건드리면 MAPI 왕복이 그만큼 늘어나는데, 수출업체 판정에 쓰는 건
         # 요청 메일뿐이라 낭비다.
-        if FEDEX_SUBJECT_CONTAINS in subject or DHL_SUBJECT_CONTAINS in subject:
+        if (FEDEX_SUBJECT_CONTAINS in subject or DHL_SUBJECT_CONTAINS in subject
+                or HAWB_KEY_RE.search(subject)):
             try:
                 body = str(mail.Body or "")
             except Exception as e:
@@ -1606,6 +1918,7 @@ def find_new_customs_mails(processed_state_keys: set) -> list[dict]:
             "subject": subject,
             "attachments": atts,
             "body": body,
+            "received": received_dt,
         })
 
     # 1차 패스: 인천관세법인이 통관 완료 회신(_IMP_ 첨부)한 건은 이미 종결된 것으로
@@ -1622,7 +1935,68 @@ def find_new_customs_mails(processed_state_keys: set) -> list[dict]:
     skipped_exporters = []  # 로그 한 줄로 모아 찍기(매 주기 반복되는 내용이라)
     for m in mails:
         subject = m["subject"]
-        if FEDEX_SUBJECT_CONTAINS not in subject and DHL_SUBJECT_CONTAINS not in subject:
+        # 삼영익스프레스(벨기에 Brucargo DAP) 건: 엑셀 C.I 첨부가 있는 요청 메일만.
+        # 필증 회신([RE], _IMP_ 첨부)에는 CI 엑셀이 없어서 자연히 빠진다.
+        if SAMYOUNG_SUBJECT_CONTAINS in subject:
+            if m.get("received") and m["received"] < SAMYOUNG_LOOKBACK_START:
+                continue
+            if any(a.lower().startswith(IMP_ATTACHMENT_PREFIX) for a in m["attachments"]):
+                continue
+            ci_atts = [a for a in m["attachments"] if SAMYOUNG_CI_XLSX_RE.match(a.strip())]
+            ci_att = ci_atts[0] if ci_atts else None
+            ci_kind = "xlsx"
+            if len(ci_atts) > 1:
+                # 인보이스 여러 장(SO 여러 건) -> 키 = SO번호들을 정렬해 '+'로 연결
+                sos = sorted({SAMYOUNG_CI_XLSX_RE.match(a.strip()).group(1) for a in ci_atts})
+                key = "+".join(sos)
+                state_key = _state_key("samyoung", key)
+                if state_key in processed_state_keys:
+                    continue
+                results.append({
+                    "format": "samyoung", "key": key, "state_key": state_key,
+                    "entry_id": m["entry_id"], "subject": subject,
+                    "ci_attachment": ci_atts[0], "ci_attachments": ci_atts, "ci_kind": "xlsx",
+                })
+                continue
+            if ci_att is None:
+                ci_att = next((a for a in m["attachments"] if SAMYOUNG_CI_PDF_RE.match(a.strip())
+                               and not re.search(r"PACKING|HAWB|AWB", a, re.IGNORECASE)), None)
+                ci_kind = "pdf"
+            if ci_att is None:
+                # 2026-11-24 사용자 지적("인천관세법인에서 온 메일인데 왜 못읽은거지?"):
+                # 첨부명이 예상 패턴(CI/Invoice)과 달라 조용히 스킵돼 아무도 몰랐다.
+                # FW 요청 메일인데 C.I로 볼 첨부를 못 찾으면 메일당 1회 알림을 남긴다.
+                docs = [a for a in m["attachments"]
+                        if re.search(r"\.(xlsx?|pdf)$", a, re.IGNORECASE)]
+                if "[FW]" in subject.upper() and docs:
+                    log(f"[삼영] C.I 첨부를 못 알아봄 -> 사람 확인 필요: {docs}")
+                    send_alert(
+                        "[삼영 Brucargo C.I 첨부 인식 실패] 첨부명 확인 필요",
+                        f"인천관세법인 FW 삼영 메일에서 C.I로 인식할 첨부를 못 찾았습니다.\n"
+                        f"제목: {subject}\n수신: {m.get('received')}\n첨부: {docs}\n\n"
+                        f"첨부명 패턴(SAMYOUNG_CI_XLSX_RE / SAMYOUNG_CI_PDF_RE) 확인이 필요합니다.",
+                        dedup_key=f"{m['entry_id']}:samyoung_no_ci",
+                        dedup_ttl_hours=float("inf"),
+                    )
+                continue
+            # 키 = 파일명의 SO번호. PDF 이름에 번호가 없으면 수신시각으로 대신한다
+            # (제목은 매 건 똑같아서 키로 못 씀).
+            num_m = re.search(r"(7\d{6})", ci_att) or re.search(r"(\d{6,})", ci_att)
+            key = num_m.group(1) if num_m else (
+                m["received"].strftime("%Y%m%d%H%M") if m.get("received") else None)
+            if not key:
+                continue
+            state_key = _state_key("samyoung", key)
+            if state_key in processed_state_keys:
+                continue
+            results.append({
+                "format": "samyoung", "key": key, "state_key": state_key,
+                "entry_id": m["entry_id"], "subject": subject,
+                "ci_attachment": ci_att, "ci_kind": ci_kind,
+            })
+            continue
+        if (FEDEX_SUBJECT_CONTAINS not in subject and DHL_SUBJECT_CONTAINS not in subject
+                and not HAWB_KEY_RE.search(subject)):
             continue
         if any(a.lower().startswith(IMP_ATTACHMENT_PREFIX) for a in m["attachments"]):
             continue  # 방어적으로 한 번 더 제외(이미 회신 온 메일 자체)
@@ -1631,6 +2005,16 @@ def find_new_customs_mails(processed_state_keys: set) -> list[dict]:
         # (첨부 저장·OCR·Edge 실행 전에 차단). 필드가 없으면 판정 불가로 보고
         # 통과 - EXPORTER_ALLOW_KEYWORDS 설명 참고.
         exporter = extract_exporter_from_body(m["body"])
+        if exporter and is_direct_purchase_exporter(exporter):
+            fmt, key = extract_shipment_key(subject)
+            if key and (fmt, key) not in closed_keys \
+                    and _state_key(fmt, key) not in processed_state_keys:
+                results.append({
+                    "format": "direct_purchase", "key": key,
+                    "state_key": _state_key(fmt, key), "entry_id": m["entry_id"],
+                    "subject": subject, "exporter": exporter,
+                })
+            continue
         if exporter and not is_allowed_exporter(exporter):
             _, _key = extract_shipment_key(subject)
             skipped_exporters.append(f"{_key or subject[:30]}({exporter})")
@@ -1649,14 +2033,32 @@ def find_new_customs_mails(processed_state_keys: set) -> list[dict]:
         if fmt == "fedex":
             awb_att = next((a for a in m["attachments"] if a.upper().startswith("AWB")), None)
             if awb_att is None:
+                # 2026-10-19: 인천관세법인이 첨부를 "878584690695.pdf"처럼 AWB 접두어 없이
+                # 보내는 경우가 있어 조용히 누락됐다. FedEx CI는 항상 PDF 한 장만 첨부되므로
+                # (사용자 확인) PDF 첨부가 정확히 1개면 그 파일을 CI로 본다(서명 PNG 등 무시).
+                _pdfs = [a for a in m["attachments"] if a.lower().endswith(".pdf")]
+                awb_att = _pdfs[0] if len(_pdfs) == 1 else None
+            if awb_att is None:
                 continue
             results.append({
                 "format": "fedex", "key": key, "state_key": state_key,
                 "entry_id": m["entry_id"], "subject": subject,
                 "attachment_name": awb_att,
             })
+        elif fmt == "hawb":
+            ci_att = next((a for a in m["attachments"]
+                           if "commercial invoice" in a.lower() and a.lower().endswith(".pdf")), None)
+            if ci_att is None:
+                continue
+            hawb_att = next((a for a in m["attachments"]
+                             if "hawb" in a.lower() and a.lower().endswith(".pdf")), None)
+            results.append({
+                "format": "hawb", "key": key, "state_key": state_key,
+                "entry_id": m["entry_id"], "subject": subject, "body": m["body"],
+                "ci_attachment": ci_att, "hawb_attachment": hawb_att,
+            })
         else:  # dhl
-            inv_atts = [a for a in m["attachments"] if "_INV_" in a.upper() or a.upper().startswith("INV")]
+            inv_atts =[a for a in m["attachments"] if "_INV_" in a.upper() or a.upper().startswith("INV")]
             if not inv_atts:
                 continue
             ewb_att = next((a for a in m["attachments"] if "_EWB_" in a.upper() or a.upper().startswith("EWB")), None)
@@ -1778,10 +2180,17 @@ def _extract_delivery_and_total(text: str, use_subtotal_as_total: bool = False):
         a.replace(",", "") for a in re.findall(r"\d{1,3}(?:,\d{3})+", text)
     }
 
-    m_delivery = re.search(r"DELIVERY[.\s]*[:\-]?\s*(\d{7})", text.upper())
-    delivery_no = m_delivery.group(1) if m_delivery else None
+    # 2026-10-12: "NUMBER / DELIVERY" 라벨 바로 아래 값을 1순위로(번호 모양 무관).
+    below = _numbers_below_delivery_label(text)
+    delivery_no = below[0] if below else None
     if not delivery_no:
-        for m in re.finditer(r"\b(9\d{6})\b", text):
+        # 7자리 고정이면 8자리 번호(예: 10007652)를 앞 7자리로 잘라 잡으므로 7~10자리 허용
+        m_delivery = re.search(r"DELIVERY[.\s]*[:\-]?\s*(\d{7,10})(?!\d)", text.upper())
+        delivery_no = m_delivery.group(1) if m_delivery else None
+        if delivery_no and not _plausible_delivery_numbers([delivery_no]):
+            delivery_no = None
+    if not delivery_no:
+        for m in re.finditer(r"\b(9\d{6}|10\d{6})\b", text):
             cand = m.group(1)
             if cand in money_digits:
                 log(f"[정보] Delivery Number 폴백 후보 {cand}는 이 문서에 금액으로도 "
@@ -1896,6 +2305,7 @@ def extract_ci_info(pdf_path: str) -> dict:
     # 보고 그 값을 채택하며, 불일치 자체를 로그로 남겨 나중에 원인 추적이
     # 바로 되게 한다.
     high_res_text = None
+    hr_delivery_no = None
     try:
         high_res_text = _ocr_page_high_res(pdf_path)
         hr_delivery_no, hr_total = _extract_delivery_and_total(high_res_text)
@@ -1936,12 +2346,23 @@ def extract_ci_info(pdf_path: str) -> dict:
     # 경로에서 이미 쓰는 "그 박스만 크롭해서 OCR"(extract_delivery_number_from_ci,
     # 회전 보정 포함)을 FedEx 경로에도 마지막 안전망으로 적용한다 - CI는 항상
     # 마지막 페이지(안내문+AWB+CI 구조) - 정확한 페이지는 위 ci_header_idx 참고.
-    if not delivery_no:
+    # 2026-10-13 실측(AWB 878389512135): 페이지가 90도 회전된 C.I는 전체 페이지 OCR에서
+    # "NUMBER / DELIVERY" 라벨 아래 줄이 옆 칸(Candela 사업자번호 04-2477008)과 한 줄로
+    # 섞여 엉뚱한 번호(2477008)를 잡았고, 고배율은 아무것도 못 읽어 '불일치'로도 안
+    # 잡혔다. 헤더 칸만 잘라(회전보정) 읽은 값은 9989416으로 정확했다. 그래서 전체
+    # OCR 번호를 고배율 판독이 확인해주지 못한 경우(고배율이 못 읽었거나 다른 값)에도
+    # 헤더 크롭을 돌려 교차확인하고, 다르면 크롭 값을 채택한다.
+    if not (delivery_no and hr_delivery_no == delivery_no):
         try:
             cropped = extract_delivery_number_from_ci(pdf_path, page_index=ci_header_idx)
             if cropped:
-                delivery_no = cropped[0]
-                log(f"[정보] 전체 페이지 OCR로 Delivery Number 실패 -> CI 헤더 크롭(회전보정)으로 찾음: {delivery_no}")
+                if not delivery_no:
+                    delivery_no = cropped[0]
+                    log(f"[정보] 전체 페이지 OCR로 Delivery Number 실패 -> CI 헤더 크롭(회전보정)으로 찾음: {delivery_no}")
+                elif cropped[0] != delivery_no:
+                    log(f"[경고] 전체 페이지 OCR Delivery Number({delivery_no!r})를 고배율이 확인해주지 "
+                        f"못했고 CI 헤더 크롭은 {cropped[0]!r}로 읽음 -> 크롭 값 채택")
+                    delivery_no = cropped[0]
         except Exception as e:
             log(f"[경고] CI 헤더 크롭 재시도 실패: {e}")
 
@@ -2064,6 +2485,26 @@ def extract_customs_value_from_waybill(pdf_path: str) -> float | None:
         return None
 
 
+def extract_customs_value_any_currency(pdf_path: str) -> tuple | None:
+    """2026-12-04 사용자 지적(DHL 8037126974): 운송장 Customs Value가 '803930.00 HKD'로
+    찍혔지만 C.I 원본은 ₩803.930 - DHL이 통화코드만 잘못 붙이고 숫자는 원화 그대로인
+    경우가 있다. KRW가 아닌 통화라도 (숫자, 통화)를 돌려주고, 호출부가 오라클 원화
+    총액과 일치할 때만 문서 금액으로 인정한다."""
+    import pdfplumber
+    try:
+        with pdfplumber.open(pdf_path) as pdf:
+            text = "\n".join((p.extract_text() or "") for p in pdf.pages)
+    except Exception:
+        return None
+    m = re.search(r"Customs\s*Value\s*[:\-]?\s*([\d,\.]+)\s*([A-Z]{3})", text, re.IGNORECASE)
+    if not m:
+        return None
+    try:
+        return float(m.group(1).replace(",", "")), m.group(2).upper()
+    except ValueError:
+        return None
+
+
 def identify_dhl_ci_pdf(inv_paths: list) -> tuple:
     """DHL 메일은 'INV'로 시작하는 첨부가 1개 이상 오는데, Commercial Invoice와
     Candela Delivery Note(패킹리스트)가 둘 다 이 이름 규칙을 쓴다. OCR 텍스트에
@@ -2100,7 +2541,36 @@ def extract_dhl_ci_fields(ci_text: str) -> dict:
         so_no = cands[0] if cands else None
 
     ship_from_org = match_ship_from_org(ci_text)
-    return {"so_no": so_no, "ship_from_org": ship_from_org}
+    # 2026-12-08: CEVA 자체 양식 C.I(Plainfield IN 창고 = 오라클 IDC)는 'CEVA - IDC'
+    # 문구가 없어 Ship From 매칭이 안 됐다(DHL 1374327172). 양식 감지 시 IDC로 확정.
+    ceva_form = is_ceva_form_ci(ci_text)
+    if ceva_form:
+        if ship_from_org is None:
+            ship_from_org = CEVA_FORM_SHIP_FROM_ORG
+        so_no = None  # CEVA 양식엔 TO(7xxxxxx)가 없음 - 우연히 걸린 숫자 오인 방지
+    return {"so_no": so_no, "ship_from_org": ship_from_org, "ceva_form": ceva_form}
+
+
+# 2026-12-08 사용자 요청: CEVA Logistics 자체 양식 C.I(로고 CEVA, 'WMS ORDER ID' /
+# 'ORDER REFERENCE' 칸, USD)에서도 오라클 Delivery 번호를 뽑아 자동 처리한다.
+# 실측(DHL 1374327172): WMS ORDER ID = ORDER REFERENCE = 10092660 = 오라클 Delivery,
+# Shipper = 'CEVA Logistics - Candela, 2301 Reeves rd Plainfield IN' = 오라클 IDC
+# (같이 온 Delivery Note의 Ship from: 'CEVA - IDC'로 확인).
+CEVA_FORM_SHIP_FROM_ORG = "IDC"
+_CEVA_ORDER_LABEL_RE = re.compile(
+    r"(?:WMS\s*ORDER\s*I[DO0]|ORDER\s*REFERENCE)\s*[:;]?\s*(\d{7,10})", re.IGNORECASE)
+
+
+def is_ceva_form_ci(text: str) -> bool:
+    up = re.sub(r"\s+", " ", (text or "").upper())
+    return bool(re.search(r"WMS\s*ORDER\s*I[DO0]", up)) or (
+        "ORDER REFERENCE" in up and "CEVA" in up)
+
+
+def extract_ceva_order_numbers(text: str) -> list[str]:
+    """CEVA 양식 'WMS ORDER ID:' / 'ORDER REFERENCE:' 옆 번호(=오라클 Delivery). 중복 제거."""
+    nums = [m.group(1) for m in _CEVA_ORDER_LABEL_RE.finditer(text or "")]
+    return _plausible_delivery_numbers(list(dict.fromkeys(nums)))
 
 
 # Candela AR 인보이스 고정 템플릿에서 우측 상단 "NUMBER / DELIVERY" 박스의 위치
@@ -2126,6 +2596,72 @@ CI_DELIVERY_BOX_FRAC = (0.68, 0.06, 1.0, 0.28)
 # y0을 0.13->0.08로 넓혀서 하나의 박스로 통일함(둘 다 다른 숫자 안 섞이는 걸로
 # 재검증 완료).
 CI_DELIVERY_BOX_FRAC_LANDSCAPE = (0.50, 0.08, 1.0, 0.28)
+
+
+# 2026-10-23: 프랑스어 템플릿(Brucargo/FBC, "Facture Commerciale")은 라벨이 "Livraison".
+_DELIVERY_LABEL_RE = re.compile(r"NUMBER\s*/\s*DELIVERY|LIVRAISON", re.IGNORECASE)
+# 2026-10-13: 앞에 '-'가 붙은 숫자는 제외("04-2477008" 같은 Candela 사업자번호/전화번호가
+# 라벨 옆 칸에서 같은 OCR 줄로 섞여 읽히면 2477008을 Delivery로 오인함 - AWB 878389512135).
+_DELIVERY_VALUE_RE = re.compile(r"(?<![\d\-])\d{7,10}(?!\d)")
+
+
+def _plausible_delivery_numbers(nums: list[str]) -> list[str]:
+    """Oracle Delivery 번호 모양 검증: 7자리는 9로 시작(9xxxxxx), 8자리 이상은 1xxxxxxx~
+    (9999999 초과분)만 인정. 라벨 옆 다른 칸 숫자(사업자번호·전화번호 등)가 우연히 7~10자리
+    숫자로 읽혀 들어오는 것을 걸러낸다."""
+    return [n for n in nums if not (len(n) == 7 and not n.startswith("9"))]
+
+
+def _numbers_below_delivery_label(text: str) -> list[str]:
+    """C.I의 'NUMBER / DELIVERY' 라벨 바로 아래(또는 같은 줄 뒤)에 적힌 번호를 반환.
+    2026-10-12 사용자 요청(DHL 8572523761): 오라클 Delivery 번호가 9999999를 넘어
+    10007652처럼 8자리/1로 시작하게 됐는데 '9로 시작 7자리' 패턴만 찾다 보니 OCR이
+    정확히 읽은 번호를 버렸다. 번호 모양은 보지 않고 라벨 위치로 판단한다.
+    결합 건("9912602+9911503")이면 여러 개를 반환. 라벨 다음 3줄 안에서 처음 숫자가
+    나오는 줄만 보고, 'DATE/PAGE' 등 다음 칸 라벨이 나오면 멈춘다."""
+    if not text:
+        return []
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        m = _DELIVERY_LABEL_RE.search(line)
+        if not m:
+            continue
+        for seg in [line[m.end():]] + lines[i + 1:i + 4]:
+            if not seg.strip():
+                continue
+            # 원문 우선, 못 찾으면 숫자 사이 공백만 제거("995031 3" 같은 OCR 쪼개짐 대응)
+            nums = _plausible_delivery_numbers(_DELIVERY_VALUE_RE.findall(seg))
+            if not nums:
+                nums = _plausible_delivery_numbers(_DELIVERY_VALUE_RE.findall(
+                    re.sub(r"(?<=\d)\s+(?=\d)", "", seg)))
+            if nums:
+                return nums
+            if re.search(r"DATE|PAGE|CUSTOMER", seg, re.IGNORECASE):
+                break
+        break
+    return []
+
+
+def _delivery_by_label_anchor(img, frac) -> list[str]:
+    """고정 박스(frac) 안을 작은 창(가로 0.26 x 세로 0.07)으로 훑으며 OCR해서,
+    'DELIVERY'/'LIVRAISON' 라벨 바로 아래 번호가 읽히는 창의 값을 쓴다. 넓은 박스는
+    옆 칸·표 테두리가 섞여 번호 줄을 통째로 놓치는데, 라벨+번호만 들어간 좁은 창은
+    정확히 읽힘(DHL 5107578626 실측). 라벨 기준(_numbers_below_delivery_label)으로만
+    인정하므로 다른 칸 숫자를 Delivery로 오인하지 않는다. 실패 경로에서만 호출됨."""
+    w, h = img.size
+    x0, y0, x1, y1 = frac
+    win_w, win_h, step = 0.26, 0.07, 0.02
+    xs = [x0 + i * 0.04 for i in range(int((x1 - x0 - win_w) / 0.04) + 1)] or [x0]
+    ys = [y0 + i * step for i in range(int((y1 - y0 - win_h) / step) + 1)] or [y0]
+    for ya in ys:
+        for xa in xs:
+            box = img.crop((int(w * xa), int(h * ya),
+                            int(w * min(1.0, xa + win_w)), int(h * min(1.0, ya + win_h))))
+            nums = _numbers_below_delivery_label(
+                pytesseract.image_to_string(box, config="--psm 6"))
+            if nums:
+                return nums
+    return []
 
 
 def extract_delivery_number_from_ci(ci_pdf_path: str, page_index: int = 0) -> list[str]:
@@ -2168,13 +2704,18 @@ def extract_delivery_number_from_ci(ci_pdf_path: str, page_index: int = 0) -> li
     # 바꾸면 이 값 텍스트까지 안정적으로 읽힌다 - 기존 11개 실측 건 전부 동일한
     # 결과로 재검증 완료, 회귀 없음.
     text = pytesseract.image_to_string(box, config="--psm 6")
+    # 2026-10-12: 라벨 바로 아래 값을 1순위로 쓴다(번호 모양 무관). 아래 9xxxxxx
+    # 패턴 매칭은 라벨을 못 찾았을 때의 예비 경로로만 남김.
+    numbers = _numbers_below_delivery_label(text)
+    if numbers:
+        return numbers
     # 2026-08-03 실측(AWB 875064614942): 정제 없이 원문 그대로에서 먼저 찾는다.
     # 아래 공백-제거 정제는 "9950313"이 "995031 3"처럼 한 번호 안에서 쪼개지는
     # 경우엔 도움이 되지만, 이 건처럼 번호 바로 앞에 무관한 숫자가 OCR로 붙어
     # 나온 경우("... 5 9961698")엔 오히려 그 무관한 숫자까지 붙여버려서
     # "59961698"이 되어 정규식이 못 찾게 만드는 역효과가 있었다(원문에는 이미
     # "9961698"이 온전한 단어로 존재해서 정제 없이도 바로 잡혔어야 했음).
-    numbers = re.findall(r"\b9\d{6}\b", text)
+    numbers = re.findall(r"\b(?:9\d{6}|10\d{6})\b", text)
     if not numbers:
         # 2026-07-10: DHL 3094922751 건에서 OCR이 "9950313"을 "995031 3"처럼
         # 숫자 사이에 엉뚱한 공백을 끼워 넣어 정규식이 못 잡는 경우가 실측됨 ->
@@ -2182,7 +2723,7 @@ def extract_delivery_number_from_ci(ci_pdf_path: str, page_index: int = 0) -> li
         # 다른 줄의 숫자가 잘못 합쳐지는 걸 방지) 매칭 - 원문에서 못 찾았을
         # 때만 이 정제를 시도한다(위 역효과 사례를 피하기 위해 순서를 바꿈).
         cleaned = re.sub(r"(?<=\d)\s+(?=\d)", "", text)
-        numbers = re.findall(r"\b9\d{6}\b", cleaned)
+        numbers = re.findall(r"\b(?:9\d{6}|10\d{6})\b", cleaned)
     # 2026-08-24 실측(AWB 875925471995): PSM 6이 이 박스의 값 칸을 "ABABA" 같은
     # 글자로 읽어버려서 번호를 통째로 놓치는 경우가 있음(라벨 "NUMBER /
     # DELIVERY"는 정상 인식). 같은 크롭을 PSM 4("가변 폭 컬럼 텍스트")로 다시
@@ -2192,13 +2733,24 @@ def extract_delivery_number_from_ci(ci_pdf_path: str, page_index: int = 0) -> li
     text_psm4 = None
     if not numbers:
         text_psm4 = pytesseract.image_to_string(box, config="--psm 4")
-        numbers = re.findall(r"\b9\d{6}\b", text_psm4)
+        numbers = _numbers_below_delivery_label(text_psm4)
+        if not numbers:
+            numbers = re.findall(r"\b(?:9\d{6}|10\d{6})\b", text_psm4)
         if not numbers:
             numbers = re.findall(
-                r"\b9\d{6}\b", re.sub(r"(?<=\d)\s+(?=\d)", "", text_psm4))
+                r"\b(?:9\d{6}|10\d{6})\b", re.sub(r"(?<=\d)\s+(?=\d)", "", text_psm4))
         if numbers:
             log(f"[정보] C.I 헤더 크롭 PSM 6으로 Delivery Number 실패 "
                 f"-> PSM 4 재시도로 찾음: {numbers}")
+    # 2026-10-23 실측(DHL 5107578626, 프랑스어 가로 템플릿): 고정 박스 안에 번호
+    # "10077672"가 선명하게 있는데도, 박스가 넓어 왼쪽 Remit-to 칸·표 테두리가 같이
+    # 잡히면서 레이아웃이 꼬여 라벨 "Livraison"만 읽히고 번호 줄은 통째로 빠졌다.
+    # 라벨+번호만 들어가게 좁게 다시 잘라 읽으면 PSM 4/6/11 전부 정확히 읽힘(실측)
+    # -> 고정 박스가 다 실패했을 때의 마지막 예비 경로.
+    if not numbers:
+        numbers = _delivery_by_label_anchor(img, frac)
+        if numbers:
+            log(f"[정보] C.I 고정 박스 OCR 실패 -> 라벨 위치 기준 재크롭으로 찾음: {numbers}")
     if not numbers:
         log(f"[경고] C.I 헤더 크롭 OCR로 Delivery Number 추출 실패. "
             f"크롭 OCR 원문(psm6): {text!r} / (psm4): {text_psm4!r}")
@@ -2238,16 +2790,19 @@ def _kill_automation_edge(owner: str = None):
     않고, 다른 owner의 분리된 프로필도 건드리지 않는다(2026-09-18 분리 후)."""
     import psutil
     # 2026-09-30 실측(Playwright 전환): 이 프로세스를 죽이는 순간 캐시된 CDP
-    # 연결(_PW_HOLDER)은 확실히 죽은 것이다 - 다음 _pw_browser() 호출이
+    # 연결(_PW_LOCAL, 스레드별)은 확실히 죽은 것이다 - 다음 _pw_browser() 호출이
     # 반드시 새로 접속하도록 여기서 바로 비운다(살아있는지 사후 확인하는
     # 방식은 Playwright의 로컬 상태가 즉시 안 바뀌는 경우가 실측돼 불확실했음).
+    # 이건 "이 함수를 호출한 스레드"의 연결만 정리한다 - 다른 스레드(워커)가
+    # 캐시해둔 연결은 각자 다음 _pw_browser() 호출에서 살아있는지 확인하다가
+    # (contexts[0].pages 프로브) 스스로 죽은 걸 발견하고 재접속한다.
     try:
-        if _PW_HOLDER["pw"] is not None:
-            _PW_HOLDER["pw"].stop()
+        if getattr(_PW_LOCAL, "pw", None) is not None:
+            _PW_LOCAL.pw.stop()
     except Exception:
         pass
-    _PW_HOLDER["browser"] = None
-    _PW_HOLDER["pw"] = None
+    _PW_LOCAL.browser = None
+    _PW_LOCAL.pw = None
 
     _, profile_dir = _resolve_edge_target(owner)
     killed = 0
@@ -2452,7 +3007,14 @@ SCRIPT_TIMEOUT_SEC = 60
 # 그래서 원본에 있던 _remember_my_tab/_ensure_my_tab(다른 자동화가 "현재 창"을
 # 가로채는 사고를 막기 위한 코드)은 구조적으로 필요 없어져 no-op로 남긴다
 # (호출부 수정을 피하기 위해 함수 자체는 유지).
-_PW_HOLDER = {"pw": None, "browser": None}
+# 2026-09-30 추가(pick_release_watcher 포팅 계기): Playwright의 동기(sync) API는
+# 공식적으로 스레드 세이프가 아니다 - 하나의 sync_playwright()/Browser 연결을
+# 여러 파이썬 스레드가 같이 건드리면 안 되고, 스레드마다 독립된 연결을 써야
+# 한다. pick_release_watcher는 주문마다 워커 스레드(최대 2개)를 띄워 각자
+# get_oracle_driver_isolated()로 자기 탭을 여는 구조라 전역 딕셔너리 하나를
+# 공유하면 이 규칙을 어긴다 - threading.local()로 스레드마다 따로 갖게 한다.
+# icbl_ci_watcher_playwright.py 자신은 단일 스레드라 동작에 차이가 없다.
+_PW_LOCAL = threading.local()
 
 
 def _pw_browser():
@@ -2462,7 +3024,7 @@ def _pw_browser():
     # has been closed"로 계속 실패한다 - 원본이 _debug_port_open()으로 매번
     # 살아있는지 확인했던 것과 같은 이유로, 여기서도 연결이 죽었으면 새로
     # 접속한다.
-    browser = _PW_HOLDER["browser"]
+    browser = getattr(_PW_LOCAL, "browser", None)
     if browser is not None:
         try:
             # 2026-09-30 실측: browser.is_connected()는 Edge 프로세스가 이미
@@ -2474,23 +3036,58 @@ def _pw_browser():
         except Exception:
             pass
         try:
-            _PW_HOLDER["pw"].stop()
+            _PW_LOCAL.pw.stop()
         except Exception:
             pass
-        _PW_HOLDER["browser"] = None
-        _PW_HOLDER["pw"] = None
+        _PW_LOCAL.browser = None
+        _PW_LOCAL.pw = None
 
     from playwright.sync_api import sync_playwright
-    _PW_HOLDER["pw"] = sync_playwright().start()
+    _PW_LOCAL.pw = sync_playwright().start()
     port, _ = _resolve_edge_target()
-    _PW_HOLDER["browser"] = _PW_HOLDER["pw"].chromium.connect_over_cdp(f"http://127.0.0.1:{port}")
-    return _PW_HOLDER["browser"]
+    _PW_LOCAL.browser = _PW_LOCAL.pw.chromium.connect_over_cdp(f"http://127.0.0.1:{port}")
+    return _PW_LOCAL.browser
 
 
 def visible(locator):
     """오라클 ADF가 같은 텍스트/버튼의 화면 밖 숨겨진 복제본을 같이 렌더링해두는
     경우가 실측으로 다수 확인됨 - 실제 뷰포트 안에 보이는 것만 걸러낸다."""
     return locator.and_(locator.page.locator("*:visible"))
+
+
+# 2026-09-30 Playwright 전환(pick_release_watcher 포팅용): 이 파일을 가져다 쓰는
+# 다른 스크립트(pick_release_watcher 등)가 `from selenium.webdriver.common.by
+# import By`로 By.XPATH/By.ID 등을 그대로 쓰는 호출부가 많아서, 그 코드를 거의
+# 안 건드리고 import만 여기로 바꿔도 되도록 같은 이름의 상수를 흉내낸 얕은
+# 호환 클래스를 둔다(실제 Selenium 의존은 없음 - 그냥 문자열 태그).
+class By:
+    XPATH = "xpath"
+    ID = "id"
+    CLASS_NAME = "class_name"
+    TAG_NAME = "tag_name"
+    CSS_SELECTOR = "css"
+
+
+def _by_to_locator(driver, by: str, selector: str):
+    if by == By.XPATH:
+        return driver.locator(f"xpath={selector}")
+    if by == By.ID:
+        return driver.locator(f"xpath=//*[@id={_xpath_quote(selector)}]")
+    if by == By.CLASS_NAME:
+        return driver.locator(f"xpath=//*[contains(concat(' ', normalize-space(@class), ' '), ' {selector} ')]")
+    if by == By.TAG_NAME:
+        return driver.locator(selector)
+    # By.CSS_SELECTOR 등은 셀렉터 문자열 그대로 CSS로 취급
+    return driver.locator(selector)
+
+
+def _xpath_quote(s: str) -> str:
+    """XPath 문자열 리터럴에 작은따옴표가 섞여 있어도 안전하게 감싼다(ADF id는
+    보통 안전하지만 방어적으로 처리)."""
+    if "'" not in s:
+        return f"'{s}'"
+    parts = s.split("'")
+    return "concat(" + ", \"'\", ".join(f"'{p}'" for p in parts) + ")"
 
 
 def _apply_driver_timeouts(driver):
@@ -2551,18 +3148,103 @@ def get_oracle_driver_isolated():
     Playwright는 새 탭(Page)을 그냥 새로 열면 되고, 애초에 Page 객체가 서로
     독립적이라 '충돌'이라는 개념 자체가 원본만큼 심각하지 않다. 호출부에서
     작업이 끝나면 close_driver(page)로 이 탭을 닫아야 함(안 닫으면 탭이 쌓임)."""
-    browser = _pw_browser()
-    context = browser.contexts[0]
     last_err = None
     for attempt in range(3):
+        page = None
         try:
+            # 2026-10-07: 매 시도마다 연결을 다시 확인해서 받는다. 같은 Edge(9334)에서
+            # 새 프로세스(셀레니움/신규 Playwright)는 0.5초 만에 열리는데, 일을 한 번
+            # 하고 난 실행 프로세스의 Playwright 연결은 새 탭이 about:blank에서 commit을
+            # 못 하고 30초 타임아웃을 반복했다(14:34~14:36 실측, 재시도도 전부 같은 연결을
+            # 재사용해서 100% 같은 결과). 실패 시 아래에서 연결을 버리고 새로 붙는다.
+            browser = _pw_browser()
+            context = browser.contexts[0]
             page = context.new_page()
-            page.goto(ORACLE_HOME_URL, wait_until="load")
+            # 2026-10-06: 셀레니움 원본은 driver.get() 후 2초만 쉬고 반환해서(로드
+            # 완료 대기 없음) 세션 만료/SSO 리다이렉트로 load 이벤트가 안 떠도
+            # 호출부의 recover_oracle_login()까지 도달했다. wait_until="load"는
+            # 그 이벤트가 안 오면 30초 후 예외로 죽어 복구 단계에 못 가고, 실패한
+            # 탭도 안 닫혀 계속 쌓였다(실측: 먹통 탭 16개). commit까지만 기다리고
+            # 로드 대기는 짧게 시도만 한다.
+            page.goto(ORACLE_HOME_URL, wait_until="commit", timeout=30000)
+            try:
+                page.wait_for_load_state("domcontentloaded", timeout=10000)
+            except Exception:
+                pass
             return _apply_driver_timeouts(page)
         except Exception as e:
             last_err = e
+            # 진단: 다음에 또 나면 원인을 가를 수 있게 상태를 남긴다(탭 가시성/URL/
+            # 연결된 탭 수/디버그 포트 응답).
+            try:
+                diag = []
+                if page is not None:
+                    diag.append(f"url={page.url!r}")
+                    try:
+                        diag.append("visibility=" + str(page.evaluate("document.visibilityState")))
+                    except Exception as e2:
+                        diag.append(f"visibility=조회실패({type(e2).__name__})")
+                try:
+                    diag.append(f"탭수={len(_pw_browser().contexts[0].pages)}")
+                except Exception as e3:
+                    diag.append(f"탭수=조회실패({type(e3).__name__})")
+                diag.append(f"포트응답={_debug_port_open()}")
+                log(f"[진단] 새 탭 goto 실패(시도 {attempt + 1}/3, {threading.current_thread().name}): "
+                    f"{type(e).__name__} / " + ", ".join(diag))
+            except Exception:
+                pass
+            if page is not None:
+                try:
+                    page.close()
+                except Exception:
+                    pass
+            # 연결 오염 가능성 - 이 스레드의 Playwright 연결을 버리고 다음 시도에서 새로
+            # 접속한다(_pw_browser가 None이면 새 sync_playwright + connect_over_cdp).
+            try:
+                if getattr(_PW_LOCAL, "pw", None) is not None:
+                    _PW_LOCAL.pw.stop()
+            except Exception:
+                pass
+            _PW_LOCAL.browser = None
+            _PW_LOCAL.pw = None
             time.sleep(3)
     raise last_err
+
+
+EMERGENCY_FRESH_OWNER = "emergency_fresh_profile"  # icbl_ci_watcher 전용 + 폴백
+
+
+def _emergency_owner() -> str:
+    """현재 프로세스 owner 전용 비상용 슬롯 이름(없으면 공용 폴백)."""
+    key = "emergency_fresh_" + _CURRENT_EDGE_OWNER["name"]
+    return key if key in EDGE_OWNER_CONFIGS else EMERGENCY_FRESH_OWNER
+
+
+def open_emergency_fresh_driver():
+    """recover_oracle_login()의 4단계(최후 수단) 전용 - 쿠키를 전혀 공유하지
+    않는 완전히 새 Edge 프로필을 띄워서 드라이버를 돌려준다.
+
+    2026-10-01 실측(사용자 지적으로 직접 검증): 마스터 프로필 쿠키가 전부 죽은
+    상태를 가정하고 쿠키 0개짜리 새 프로필로 테스트했더니, "Sign in with
+    AzureAD" 버튼 클릭 한 번만으로 비밀번호/MFA 프롬프트 없이 8초 만에 오라클
+    로그인이 끝났다. 이 PC가 회사 Azure AD 연결 기기라 Windows 로그인 자체가
+    이미 조건부 액세스의 MFA 요건을 만족시키는 것으로 보인다(Seamless SSO/
+    Primary Refresh Token) - 즉 마스터 쿠키가 아예 없어도 되는 복구 경로다.
+
+    이 함수는 `_CURRENT_EDGE_OWNER`를 건드리지 않는다(다른 owner 스레드가
+    이미 자기 포트에 연결해둔 `_PW_LOCAL.browser` 캐시를 깨면 안 되므로) -
+    `_seed_cookies_from_master`와 같은 방식으로, 이 스레드의 Playwright
+    인스턴스(`_pw_browser()`가 띄워둔 것)에 별도 CDP 연결만 추가한다."""
+    em_owner = _emergency_owner()
+    if not ensure_edge_running(em_owner):
+        raise RuntimeError("비상용 새 프로필 Edge를 띄우지 못함")
+    port, _ = _resolve_edge_target(em_owner)
+    _pw_browser()  # 이 스레드의 Playwright 인스턴스가 떠 있는지 보장
+    browser = _PW_LOCAL.pw.chromium.connect_over_cdp(f"http://127.0.0.1:{port}")
+    context = browser.contexts[0]
+    page = context.pages[0] if context.pages else context.new_page()
+    page.goto(ORACLE_HOME_URL, wait_until="load")
+    return _apply_driver_timeouts(page)
 
 
 # ==============================================================
@@ -2658,14 +3340,26 @@ def oracle_is_logged_in(driver) -> bool:
     - 복구 기회를 스스로 날리는 셈이라 자동 복구율을 깎아먹는다.
     그래서 '아닌 것을 배제'하는 기존 조건에 더해, **실제로 오라클 앱 도메인에
     있는지**라는 긍정 조건을 하나 추가한다(로그인 성공 시 URL은 항상 이
-    도메인이고, 세션이 끊기면 IDCS/마이크로소프트 도메인으로 넘어간다)."""
-    time.sleep(2)
-    url = driver.url.lower()
-    on_app = ORACLE_APP_HOST in url
-    return (on_app
-            and "sign in" not in driver.title().lower()
-            and "login" not in url
-            and "signin" not in url)
+    도메인이고, 세션이 끊기면 IDCS/마이크로소프트 도메인으로 넘어간다).
+
+    2026-10-01 실측(수동 로그인 경로 검증 중 재현): goto() 직후처럼 리다이렉트가
+    아직 끝나지 않은 순간에 이 함수를 부르면, 한 번의 순간 포착이 마침
+    오라클 앱 도메인을 벗어나기 '직전'이라 True로 오판하고, 바로 다음 줄에서
+    driver.url을 다시 찍어보면 이미 IDCS Sign In으로 넘어가 있는 경우가 실제로
+    나왔다(16:53:10 테스트 로그). 한 번 True가 나와도 리다이렉트 중간 상태를
+    잡은 것일 수 있으니, 짧게 재확인해서 두 번 다 True여야 최종 True로 본다."""
+    def _check_once() -> bool:
+        time.sleep(2)
+        url = driver.url.lower()
+        on_app = ORACLE_APP_HOST in url
+        return (on_app
+                and "sign in" not in driver.title().lower()
+                and "login" not in url
+                and "signin" not in url)
+
+    if not _check_once():
+        return False
+    return _check_once()
 
 
 def _select_saved_search(driver, text: str):
@@ -2684,6 +3378,15 @@ def _select_saved_search(driver, text: str):
 
 SSO_RELOGIN_TIMEOUT_SEC = 120  # 2026-08-06: MFA/추가인증 화면 대응 위해 늘림(아래 함수 설명 참고)
 SSO_RELOGIN_POLL_SEC = 2
+# 2026-10-19 / 10-26 실측(2회 재현): 계정 타일 클릭 후 MS 인증은 끝났는데 브라우저가
+# IDCS ".../oauth2/v1/consent" 중간 페이지에서 리다이렉트를 멈춘 채 서 있었다. 이
+# URL은 오라클 앱 도메인이 아니라 oracle_is_logged_in()이 120초 내내 False -> 타임아웃.
+# 이후 바깥 재시도에서 홈(FuseWelcome)으로 다시 goto 하면 세션이 이미 살아 있어 바로
+# 성공했다(두 번 다 3차에서 성공). 그래서 consent에 이 시간 이상 머물면 홈으로 재진입한다.
+SSO_CONSENT_KICK_SEC = 10
+# 2026-12-01: 타일 클릭 후 consent 외 화면에서 멈출 때 오라클 홈 재진입 간격/횟수(sso_relogin 참고)
+SSO_STALL_KICK_SEC = 40
+SSO_STALL_KICK_MAX = 2
 
 # 2026-08-06(2차) 실측: 'Sign in with AzureAD' 버튼은 로그인 페이지가 뜬 뒤
 # **1.0~8.4초 늦게** 렌더링된다(5회 측정: 1.0/1.2/1.2/1.3/1.5초, 이후 재측정에서
@@ -2756,13 +3459,21 @@ def _seed_cookies_from_master(driver, log_fn=None) -> bool:
             _log("[경고] 쿠키 시딩용 마스터 Edge를 띄우지 못함 - 시딩 생략")
             return False
 
-        from playwright.sync_api import sync_playwright
-        with sync_playwright() as p:
-            master_browser = p.chromium.connect_over_cdp(f"http://127.0.0.1:{master_port}")
+        # 2026-09-30 실측(pick_release_watcher 워커 스레드에서 발견): 여기서 새
+        # sync_playwright()를 또 열면 "Playwright Sync API를 asyncio 루프
+        # 안에서 쓰고 있다"는 에러가 난다 - 이 스레드는 이미 _pw_browser()가
+        # 띄워둔 Playwright 동기 루프 위에서 돌고 있어서, 스레드당 동기
+        # Playwright 인스턴스는 하나만 가능하다는 제약에 걸린다. 새로 열지 않고
+        # 이 스레드가 이미 갖고 있는 인스턴스로 마스터 포트에 별도 연결만 추가한다.
+        _pw_browser()  # 이 스레드의 Playwright 인스턴스가 떠 있는지 보장(_PW_LOCAL.pw)
+        master_browser = _PW_LOCAL.pw.chromium.connect_over_cdp(f"http://127.0.0.1:{master_port}")
+        try:
             # Playwright는 CDP Network.getAllCookies를 context.cookies()로 감싸서
             # 제공한다 - 원본의 raw execute_cdp_cmd보다 간단(같은 이유로 여기서
             # close해도 CDP로 '붙기만' 한 마스터의 실제 Edge는 안 죽는다).
             cookies = master_browser.contexts[0].cookies()
+        finally:
+            master_browser.close()
 
         seeded = 0
         payloads = []
@@ -2852,19 +3563,76 @@ def sso_relogin(driver, log_fn=None) -> bool:
         # --- (2) 로그인 완료까지 대기하며, 계정 선택 화면이 뜨면 타일을 눌러준다 ---
         deadline = time.time() + SSO_RELOGIN_TIMEOUT_SEC
         tile_clicked = False
+        tile_at = 0.0
+        stall_kicks = 0
+        consent_since = None
         while time.time() < deadline:
             if oracle_is_logged_in(driver):
                 return True
+            # consent 중간 페이지에서 멈춰 있으면 홈으로 재진입(SSO_CONSENT_KICK_SEC 설명 참고)
+            try:
+                on_consent = "/oauth2/v1/consent" in (driver.url or "")
+            except Exception:
+                on_consent = False
+            if on_consent:
+                if consent_since is None:
+                    consent_since = time.time()
+                elif time.time() - consent_since >= SSO_CONSENT_KICK_SEC:
+                    _log("[정보] SSO 재로그인: IDCS consent 화면에서 멈춤 -> 오라클 홈 재진입")
+                    try:
+                        driver.goto(ORACLE_HOME_URL, wait_until="load")
+                    except Exception as e:
+                        _log(f"[경고] consent 후 홈 재진입 중 오류(계속 대기): {exc_detail(e)}")
+                    consent_since = None
+                    continue
+            else:
+                consent_since = None
             if not tile_clicked:
                 hit = _click_account_tile()
                 if hit:
                     tile_clicked = True
+                    tile_at = time.time()
                     _log(f"[정보] SSO 재로그인: MS 계정 선택 타일 클릭({hit})")
+            # 2026-12-01 실측(FSE 8033891): 타일 클릭 뒤 consent가 아닌 다른 화면에서 멈춰 120초를
+            # 통째로 기다리고 실패했다(어느 화면인지도 안 남음). consent 킥과 같은 방식으로, 타일 클릭
+            # 후 SSO_STALL_KICK_SEC가 지나도 로그인이 안 되면 그때 주소를 남기고 오라클 홈을 다시 연다
+            # (MS 세션은 이미 있어 재진입만으로 SSO가 끝나는 경우가 많음). 최대 SSO_STALL_KICK_MAX회.
+            elif (stall_kicks < SSO_STALL_KICK_MAX
+                  and time.time() - tile_at >= SSO_STALL_KICK_SEC * (stall_kicks + 1)):
+                stall_kicks += 1
+                try:
+                    cur = driver.url or ""
+                except Exception:
+                    cur = "?"
+                _log(f"[정보] SSO 재로그인: 타일 클릭 후 {SSO_STALL_KICK_SEC * stall_kicks}초째 로그인 안 됨 "
+                     f"(화면: {cur[:120]}) -> 오라클 홈 재진입({stall_kicks}/{SSO_STALL_KICK_MAX})")
+                try:
+                    driver.goto(ORACLE_HOME_URL, wait_until="load")
+                except Exception as e:
+                    if "interrupted by another navigation" in str(e):
+                        try:
+                            driver.wait_for_load_state("load", timeout=30_000)
+                        except Exception:
+                            pass
+                    else:
+                        _log(f"[경고] 멈춤 킥 홈 재진입 중 오류(계속 대기): {exc_detail(e)}")
+                continue
             time.sleep(SSO_RELOGIN_POLL_SEC)
 
+        try:
+            last_url = driver.url or ""
+        except Exception:
+            last_url = "?"
+        diag = ""
+        try:
+            diag = os.path.join(ROOT, f"_diag_sso_timeout_{datetime.now().strftime('%Y%m%d_%H%M%S')}.png")
+            driver.screenshot(path=diag, timeout=15_000)
+        except Exception:
+            diag = ""
         _log(f"[경고] SSO 재로그인: 버튼은 눌렀지만 약 {SSO_RELOGIN_TIMEOUT_SEC}초 뒤에도 "
              f"로그인 확인 안 됨(MFA 등 추가 인증 대기 포함, 계정타일 클릭="
-             f"{tile_clicked})")
+             f"{tile_clicked}) / 마지막 화면: {last_url[:150]}"
+             + (f" / 캡처: {os.path.basename(diag)}" if diag else ""))
         return False
     except Exception as e:
         _log(f"[경고] SSO 자동 재로그인 시도 실패: {exc_detail(e)}")
@@ -2896,8 +3664,19 @@ def recover_oracle_login(driver, log_fn=None, open_driver=None, allow_restart=Tr
       1) SSO 재로그인 시도(버튼 최대 SSO_BUTTON_WAIT_SEC초 대기)
       2) 실패 시 -> 오라클 URL 재진입 후 다시 확인/SSO 재시도  ← 가볍고 효과적
       3) 그래도 실패 시 -> Edge 강제 재시작 후 SSO 재시도       ← 무거워서 3순위
-      4) 전부 실패 -> (False, driver) 반환. 사람 알림은 **호출부가** 기존 그대로
-         처리한다(이 함수는 알림을 보내지 않는다 - 자동화마다 문구/수신자가 달라서).
+      4) 그래도 실패 시(마스터 프로필 쿠키까지 완전히 죽은 경우) -> 쿠키를
+         아예 공유받지 않는 완전히 새 Edge 프로필로 Seamless SSO 재시도.
+         2026-10-01 실측: 쿠키 0개 상태에서도 "Sign in with AzureAD" 버튼만
+         누르면 비밀번호/MFA 없이 8초 만에 로그인됨(이 PC가 회사 Azure AD
+         신뢰 기기라 Windows 로그인 자체가 MFA 요건을 이미 만족시킴) - 과거엔
+         "여기서 막히면 사람이 직접 로그인해야 한다"고 가정했는데 그 가정이
+         틀렸음을 사용자 지적으로 확인하고 추가함. 성공하면 이후 driver는
+         이 새 프로필 탭으로 바뀐다.
+      5) 그래도 실패 -> (False, driver) 반환. 사람 알림은 **호출부가** 기존
+         그대로 처리한다(이 함수는 알림을 보내지 않는다 - 자동화마다 문구/
+         수신자가 달라서). 1~4단계가 전부 실패하는 건 Seamless SSO 자체가
+         안 먹히는 상황(네트워크 단절, 기기 신뢰 철회, Azure 자체 장애 등)
+         이라 실제로 사람이 필요한 진짜 마지막 단계다.
 
     open_driver: 3단계에서 Edge를 재시작한 뒤 새 드라이버를 만드는 콜백.
     호출부마다 쓰는 팩토리가 달라 주입받는다(기본값 get_oracle_driver_isolated).
@@ -2925,7 +3704,20 @@ def recover_oracle_login(driver, log_fn=None, open_driver=None, allow_restart=Tr
     _log("[복구] 1단계 SSO 실패 -> 2단계: 오라클 URL 재진입 후 재시도")
     try:
         _ensure_my_tab(driver)
-        driver.goto(ORACLE_HOME_URL, wait_until="load")
+        try:
+            driver.goto(ORACLE_HOME_URL, wait_until="load")
+        except Exception as nav_e:
+            # 2026-12-01 실측(FSE 8033891): 재진입 도중 오라클이 IDCS 로그인 페이지로 리다이렉트하면
+            # Playwright는 "interrupted by another navigation"으로 예외를 던진다(Selenium get()은 그냥
+            # 기다림). 그 때문에 2단계를 통째로 건너뛰고 Edge 재시작(3단계)까지 가서 1분+ 손해 -
+            # 리다이렉트는 정상 흐름이므로 로드만 기다리고 아래 판정/SSO를 이어서 한다.
+            if "interrupted by another navigation" not in str(nav_e):
+                raise
+            _log("[복구] 2단계: 재진입 중 로그인 페이지로 리다이렉트됨 - 이어서 진행")
+            try:
+                driver.wait_for_load_state("load", timeout=30_000)
+            except Exception:
+                pass
         if oracle_is_logged_in(driver):
             _log("[복구] 2단계: URL 재진입만으로 로그인 확인됨")
             time.sleep(5)
@@ -2955,7 +3747,24 @@ def recover_oracle_login(driver, log_fn=None, open_driver=None, allow_restart=Tr
     except Exception as e:
         _log(f"[복구] 3단계(Edge 재시작) 중 오류: {exc_detail(e)}")
 
-    _log("[복구] 1~3단계 자동 복구 모두 실패 -> 사람이 직접 로그인해야 함")
+    # --- 4) 완전히 새 프로필로 Seamless SSO 재시도(2026-10-01 실측 추가) ---
+    _log("[복구] 3단계 실패 -> 4단계: 쿠키 공유 없는 완전히 새 Edge 프로필로 재시도")
+    # 2026-10-07: 3단계에서 새로 연 탭이 로그인 실패로 남아 있으면 4단계로 넘어가며
+    # 닫히지 않고 쌓였다(about:blank/로그인 화면 탭 누적의 한 원인).
+    if driver is not None:
+        close_driver(driver)
+        driver = None
+    try:
+        fresh_driver = open_emergency_fresh_driver()
+        if oracle_is_logged_in(fresh_driver) or sso_relogin(fresh_driver, _log):
+            _log("[복구] 4단계: 새 프로필 Seamless SSO로 로그인 확인됨 (마스터 쿠키 없이도 복구)")
+            time.sleep(5)
+            return True, fresh_driver
+        close_driver(fresh_driver)
+    except Exception as e:
+        _log(f"[복구] 4단계(새 프로필) 중 오류: {exc_detail(e)}")
+
+    _log("[복구] 1~4단계 자동 복구 모두 실패 -> 사람이 직접 로그인해야 함")
     return False, driver
 
 
@@ -3041,6 +3850,19 @@ def _goto_scheduled_processes(driver, attempts: int = 3) -> None:
         except Exception as e:
             last_err = e
             log(f"[경고] Tools > Scheduled Processes 이동 실패({i + 1}/{attempts}차): {e} -> 재시도")
+            # 2026-10-01 실측(AWB 877886486691): 세션이 끊겨 IDCS Sign In 페이지로
+            # 리다이렉트된 상태에서도 이 루프는 그냥 Tools 클릭만 재시도했다 -
+            # 로그인 화면엔 "Tools"가 없으니 3번 다 똑같이 타임아웃나고 끝났다.
+            # 재시도 전에 로그인 상태를 확인해, 끊겨 있으면 SSO 재로그인을 먼저
+            # 시도한다(같은 driver를 그대로 쓰는 sso_relogin()만으로 충분 -
+            # Edge 재시작까지는 여기서 안 함, recover_oracle_login의 사다리는
+            # 더 위 호출부가 책임진다).
+            try:
+                if not oracle_is_logged_in(driver):
+                    log("[경고] Tools 이동 실패가 로그인 끊김 때문으로 보임 -> SSO 재로그인 시도")
+                    sso_relogin(driver, log)
+            except Exception as e2:
+                log(f"[경고] 재시도 전 로그인 상태 확인/재로그인 중 오류(무시하고 계속): {e2}")
             time.sleep(3)
     raise last_err
 
@@ -3558,26 +4380,15 @@ def extract_total_from_oracle_pdf(pdf_path: str) -> float | None:
 
 
 def _wait_find(driver, by, selector, timeout: float = 8.0):
-    """driver.find_element을 폴링으로 감싼 버전. ADF 다이얼로그가 로그인 직후
-    첫 렌더링 때 고정 sleep보다 늦게 뜨는 경우가 있어(2026-07-08 실측) 사용.
-    2026-07-10: DOM에 붙자마자(find_element 성공하자마자) 바로 반환하면 다이얼로그
-    페이드인 애니메이션이 아직 안 끝난 상태라 곧바로 이어지는 .click()이
-    ElementNotInteractableException을 내는 경우가 실측됨(DHL 4781407805 건,
-    Organization 입력창) -> is_displayed()/is_enabled()까지 확인되어야 반환한다."""
-    deadline = time.time() + timeout
-    last_err = None
-    while time.time() < deadline:
-        try:
-            el = driver.find_element(by, selector)
-            if el.is_displayed() and el.is_enabled():
-                return el
-            last_err = None  # 찾긴 했으나 아직 상호작용 불가 상태 -> 계속 재시도
-        except Exception as e:
-            last_err = e
-        time.sleep(0.3)
-    if last_err:
-        raise last_err
-    raise RuntimeError(f"요소를 찾았지만 끝까지 상호작용 가능한 상태가 되지 않음(timeout): {selector}")
+    """Playwright 버전: 요소가 보일 때까지 기다린 뒤 Locator를 돌려준다(원본은
+    Selenium WebElement를 돌려줬는데, 그건 한 번 찾으면 그 DOM 노드에 고정된
+    참조라 화면이 다시 그려지면 stale element reference로 죽었다 - Playwright의
+    Locator는 액션을 실행할 때마다 DOM을 다시 찾으므로 이 문제 자체가 구조적으로
+    없다. click()/fill() 등 이어지는 액션이 자체적으로 actionability(보이고+
+    활성화+안정될 때까지)를 기다려주므로 여기서 별도 enabled 체크는 안 한다."""
+    loc = visible(_by_to_locator(driver, by, selector)).first
+    loc.wait_for(state="visible", timeout=timeout * 1000)
+    return loc
 
 
 def _wait_find_all(driver, by, selector, filter_fn=None, timeout: float = 8.0):
@@ -3770,10 +4581,9 @@ def tasks_panel_open(driver) -> bool:
     같은 함수를 파일마다 복사하면 또 어긋나므로 여기 공용으로 둔다.
 
     호출부는 `if not tasks_panel_open(driver): <클릭>` 형태로 쓴다."""
-    from selenium.webdriver.common.by import By
     try:
-        return any(e.is_displayed() for e in driver.find_elements(
-            By.XPATH, "//select[option[normalize-space(text())='Inventory']]"))
+        return visible(driver.locator(
+            "xpath=//select[option[normalize-space(text())='Inventory']]")).count() > 0
     except Exception:
         return False
 
@@ -3806,23 +4616,19 @@ def _js_click_text(driver, text: str):
     disabled인데, disabled여도 is_displayed()는 True라 이 함수가 그걸 골라 눌렀고,
     비활성 버튼 클릭은 예외도 안 나고 아무 일도 안 일어났다(2026-08-06~07 DHL
     1186918773이 11번 헛돈 원인). 눌러도 아무 일이 없을 게 확실한 요소는 애초에
-    후보에서 빼고, 후보가 전부 비활성이면 조용히 넘어가지 말고 그 사실을 던진다."""
-    from selenium.webdriver.common.by import By
+    후보에서 빼고, 후보가 전부 비활성이면 조용히 넘어가지 말고 그 사실을 던진다.
 
-    def _pick(xpath):
-        shown = [el for el in driver.find_elements(By.XPATH, xpath) if el.is_displayed()]
-        return shown, [el for el in shown if el.is_enabled()]
-
-    shown, els = _pick(f"//*[normalize-space(text())='{text}']")
-    if not els:
-        shown2, els = _pick(f"//*[contains(normalize-space(text()), '{text}')]")
-        shown = shown or shown2
-    if not els:
-        if shown:
-            raise RuntimeError(f"'{text}' 요소는 있는데 전부 비활성 상태라 누를 수 없음")
+    2026-09-30 Playwright 전환: 위 문제(백그라운드 창 네이티브 클릭 씹힘)는
+    Playwright의 click()이 실제 CDP 입력 이벤트라 실측상 재현되지 않았다(icbl/
+    pick_release 양쪽 라이브 테스트 모두 재시도 없이 1차 성공) - 그래서 JS 클릭
+    우회 없이 기본 click()을 쓴다. 함수 이름/시그니처는 호출부 호환을 위해
+    그대로 둔다."""
+    target = visible(driver.get_by_text(text, exact=True))
+    if target.count() == 0:
+        target = visible(driver.get_by_text(text, exact=False))
+    if target.count() == 0:
         raise RuntimeError(f"클릭할 요소를 못 찾음: {text}")
-    driver.execute_script(
-        "arguments[0].scrollIntoView(true); arguments[0].click();", els[0])
+    target.first.click(timeout=15_000)
 
 
 def _click_text(driver, text: str, attempts: int = 5, delay: float = 0.4):
@@ -3884,7 +4690,8 @@ def mail_text_to_html(text: str) -> str:
     return f'<div style="{MAIL_FONT_CSS}">' + esc.replace("\n", "<br>") + "</div>"
 
 
-def create_reply_draft(entry_id: str, attachment_paths, mismatch: bool, send: bool = False):
+def create_reply_draft(entry_id: str, attachment_paths, mismatch: bool, send: bool = False,
+                       body_override: str | None = None, delivery_numbers=None):
     """attachment_paths: 단일 경로(str) / 경로 리스트(list) / None 모두 허용.
     2026-07-09: FBC+FBS 결합 건은 오라클 PDF가 2개(조직별 1개씩) 나와서 둘 다
     첨부해야 하므로 리스트를 지원하도록 확장.
@@ -3914,6 +4721,12 @@ def create_reply_draft(entry_id: str, attachment_paths, mismatch: bool, send: bo
     # 조용히 빈다(한 메일에 Delivery가 여러 개인 결합 건일수록 더 그렇다) -
     # 매 회신마다 명시적으로 기입을 요청해서 이 사각지대를 줄인다.
     delivery_note = "수입신고필증 신고인기재란에 Delivery number 기입 부탁드립니다."
+    # 2026-10-23 사용자 요청: 인보이스를 2건 이상 첨부할 때는(FBC+FBS 등) Delivery
+    # number를 전부 기입해달라고 번호까지 명시해서 요청한다(DHL 5107578626).
+    _dns = [str(d) for d in (delivery_numbers or []) if d]
+    if len(_dns) > 1:
+        delivery_note = (f"첨부된 invoice가 {len(_dns)}건이므로, 수입신고필증 신고인기재란에 "
+                         f"Delivery number {len(_dns)}개({', '.join(_dns)}) 모두 기입 부탁드립니다.")
     if mismatch:
         body = (f"{ICBL_GREETING}\n\n검토 결과 금액에 차이가 있어, 오라클 시스템 기준 Commercial Invoice를 "
                 f"첨부해드립니다. 첨부드린 인보이스로 진행 부탁드립니다.\n\n{delivery_note}\n\n감사합니다.\n\n")
@@ -3926,6 +4739,9 @@ def create_reply_draft(entry_id: str, attachment_paths, mismatch: bool, send: bo
         body = f"{ICBL_GREETING}\n\n첨부된 invoice로 진행 부탁드립니다.\n\n{delivery_note}\n\n감사합니다.\n\n"
     else:
         body = f"{ICBL_GREETING}\n\n확인 결과 문제 없습니다. 해당 invoice로 진행 부탁드립니다.\n\n{delivery_note}\n\n감사합니다.\n\n"
+    if body_override is not None:
+        # 2026-10-23: Zimmer 직구매 건 - Delivery가 없으니 기입 요청 문구도 뺀다.
+        body = f"{ICBL_GREETING}\n\n{body_override}\n\n감사합니다.\n\n"
 
     # 2026-08-03 사용자 요청: 인천관세법인 답장 서식이 깨짐 - 원본 메일이 HTML
     # 형식(BodyFormat != 1, 서명/폰트/표 등 포함)인데 reply.Body(순수 텍스트)를
@@ -3969,9 +4785,9 @@ def create_yongma_receive_notice_draft(case: dict):
     확인해 CI를 뽑는데, 이때 Receive TO#도 같이 확인해서 용마(창고)에 입고 안내
     메일 초안을 만든다. 인천관세법인 앞 답장(create_reply_draft)과 달리 이 메일은
     새 메일이며(용마가 보낸 원본 메일에 대한 답장이 아님), 오라클 Receive 처리
-    자체는 여기서 하지 않는다(창고/담당자가 직접 하는 액션) - 안내 메일만 초안
-    저장한다. 사용자 지시(2026-09-18)로 지금은 자동발송하지 않고 초안까지만
-    만든다. CI는 첨부하지 않는다(2026-09-18 사용자 지시). TO#/Receive TO#는
+    자체는 여기서 하지 않는다(창고/담당자가 직접 하는 액션) - 안내 메일만 만든다.
+    2026-10-16부터 TO#/Receive TO#가 둘 다 확인되면 자동발송, 아니면 초안만
+    저장한다(그 전엔 전부 초안, 2026-09-18 지시). CI는 첨부하지 않는다(2026-09-18 사용자 지시). TO#/Receive TO#는
     아직 라이브 검증 전이라 못 읽으면 "확인 필요"로 표기해서 사람이 채워 넣게
     한다."""
     import win32com.client
@@ -3996,9 +4812,17 @@ def create_yongma_receive_notice_draft(case: dict):
         f"감사합니다.\n"
     )
     mail.HTMLBody = mail_text_to_html(body)
-    mail.Save()  # 초안만 저장, 자동 발송 안 함(사용자 지시, 2026-09-18)
-    log(f"[용마 안내] {case['label']}: TO={to_no}, Receive TO={receive_to_no}, "
-        f"Receive Delivery={receive_delivery_no} 초안 저장")
+    # 2026-10-16 사용자 지시: Receive TO#가 확인되면 자동발송(TO 7893085/Receive TO
+    # 7893154 건 이후). TO#/Receive TO# 둘 중 하나라도 못 읽어 "확인 필요"가 들어간
+    # 경우엔 잘못된 정보가 용마로 나가지 않도록 기존처럼 초안만 저장해 사람이 채우게 한다.
+    if case.get("way_receive_to_no") and case.get("way_to_no"):
+        mail.Send()  # Send() 후엔 mail 객체에 접근하지 않는다(COM 참조 무효화)
+        log(f"[용마 안내] {case['label']}: TO={to_no}, Receive TO={receive_to_no}, "
+            f"Receive Delivery={receive_delivery_no} 자동발송")
+    else:
+        mail.Save()
+        log(f"[용마 안내] {case['label']}: TO={to_no}, Receive TO={receive_to_no}, "
+            f"Receive Delivery={receive_delivery_no} TO#/Receive TO# 미확인 - 초안 저장")
 
 
 def send_alert(subject: str, body: str, dedup_key: str | None = None,
@@ -4047,6 +4871,37 @@ def send_alert(subject: str, body: str, dedup_key: str | None = None,
         save_alerted_state(alerted)
 
 
+# 2026-11-09 사용자 요청: "통관건 intransit 미반영이나 재배치 확인 대기가 새로 파일
+# 떠서 완료되면 메일초안 지워줘". 보류 알림은 상황이 풀리면 의미가 없는데 임시보관함에
+# 계속 쌓여 있었다. 건이 완료(인천관세법인 회신 + state 저장)되는 시점에, 그 건 라벨
+# (예: "DHL 3454539093")로 만들어진 아래 제목의 '초안'만 지운다. 제목이 정확히
+# 일치하는 것만 대상이고, 임시보관함(Drafts) 안에 있는 미발송 항목만 건드린다
+# (삭제 = 지운편지함으로 이동, 복구 가능). 정리 실패는 핵심 흐름을 막지 않는다.
+HOLD_ALERT_SUBJECT_PREFIXES = ("[Intransit 미반영 - 통관 보류] ", "[재배치 확인 대기] ")
+
+
+def delete_hold_alert_drafts(label: str) -> None:
+    targets = {p + label for p in HOLD_ALERT_SUBJECT_PREFIXES}
+    try:
+        import win32com.client
+        outlook = win32com.client.Dispatch("Outlook.Application")
+        drafts = outlook.GetNamespace("MAPI").GetDefaultFolder(16)  # 임시보관함
+        to_delete = []
+        for item in drafts.Items:
+            try:
+                if (item.Class == 43 and not item.Sent
+                        and (item.Subject or "").strip() in targets):
+                    to_delete.append(item)
+            except Exception:
+                continue
+        for item in to_delete:
+            subj = item.Subject
+            item.Delete()
+            log(f"[보류알림 정리] {label}: 완료되어 초안 삭제 -> {subj}")
+    except Exception as e:
+        log(f"[경고] {label}: 보류 알림 초안 정리 실패(무시하고 진행): {e}")
+
+
 # ==============================================================
 # 5) 건별 처리 (FedEx / DHL)
 # ==============================================================
@@ -4079,6 +4934,9 @@ def finalize_way_case(case: dict, state: dict) -> None:
         )
         return
 
+    if check_blocked_in_oracle_pdfs(case, state, [result["pdf_path"]]):
+        return
+
     patched_path = patch_ship_from_in_pdf(result["pdf_path"], case["way_address_lines"])
     log(f"[WAY 재배치 자동처리] {label}: Delivery={case['way_orig_delivery_no']} -> "
         f"From={case['way_from_org']}, Receive Delivery#={pair[1]}, 패치된 PDF={patched_path}")
@@ -4098,6 +4956,7 @@ def finalize_way_case(case: dict, state: dict) -> None:
     }
     save_state(state)
     log(f"완료(WAY 재배치): {label}")
+    delete_hold_alert_drafts(label)
 
 
 def finalize_standard_case(driver, case: dict, state: dict) -> None:
@@ -4140,8 +4999,14 @@ def finalize_standard_case(driver, case: dict, state: dict) -> None:
     else:
         oracle_total = sum(r["total"] for r in oracle_results)
 
+    # 2026-12-04 사용자 요청: 문서 총액(Customs Value 등)을 못 읽었어도 Ship From과
+    # Delivery만 있으면 보류하지 말고 오라클 C.I를 첨부해 바로 회신한다.
+    # 대조할 문서 금액이 없으므로 가격 대조/FBC 형제 재확인은 건너뛴다.
+    no_doc_total = total is None
+
     price_match = (
-        oracle_total is not None
+        not no_doc_total
+        and oracle_total is not None
         and abs(oracle_total - total) <= max(1.0, total * 0.001)
     )
 
@@ -4156,17 +5021,23 @@ def finalize_standard_case(driver, case: dict, state: dict) -> None:
     # 후속 조회라 다른 건들과 미리 같이 제출해둘 수 없다 - 여기서만 예전처럼
     # 제출+블로킹 대기(_wait_for_oracle_report)로 처리한다(드문 경로라 전체
     # 처리 속도에 미치는 영향은 작음).
-    if not price_match and len(org_delivery_pairs) == 1 and org_delivery_pairs[0][0] == "FBC":
+    if (not no_doc_total and not price_match
+            and len(org_delivery_pairs) == 1 and org_delivery_pairs[0][0] == "FBC"):
         fbc_delivery_no = org_delivery_pairs[0][1]
         # 2026-09-15 사용자 확정 순서: 1) B/L번호(=WayBill/Tracking Number, 가장
         # 정확) 먼저 확인 -> 2) 없으면 같은 선적일 전체 대조(라벨 FBC/FBS 무관,
         # find_same_ship_date_siblings 설명 참고 - FBS만 찾다가 실제로는 FBC로
         # 찍힌 형제 delivery를 놓친 사고 발생).
         match_method = "B/L번호"
-        extra_pairs = find_same_waybill_siblings(fbc_delivery_no)
-        if not extra_pairs:
-            match_method = "선적일자"
-            extra_pairs = find_same_ship_date_siblings(fbc_delivery_no)
+        try:
+            extra_pairs = find_same_waybill_siblings(fbc_delivery_no)
+            if not extra_pairs:
+                match_method = "선적일자"
+                extra_pairs = find_same_ship_date_siblings(fbc_delivery_no)
+        except DeclarationFileLocked as e:
+            # 2026-11-09: 실적 파일 일시적 읽기 실패 -> 불일치로 확정하지 말고 다음 회차 재시도
+            log(f"[대기] {e} -> {label} FBC/FBS 재확인 이번 회차 보류(다음 주기에 재시도)")
+            return
         if extra_pairs:
             log(f"[FBC/FBS 재확인] {label}: 불일치 발생 -> {match_method} 기준 형제 후보 발견: "
                 f"{extra_pairs}, 추가 대조 시도")
@@ -4192,8 +5063,93 @@ def finalize_standard_case(driver, case: dict, state: dict) -> None:
                     oracle_total = widened_total
                     price_match = True
 
-    if price_match:
-        if len(org_delivery_pairs) > 1:
+    # 2026-12-04 사용자 요청: 총액이 없는(외화 Customs Value 등) 건도 FBC+FBS가 서로 다른
+    # Delivery로 같이 왔을 수 있다 -> 실적 파일 B/L번호(=AWB)가 같은 형제 Delivery를 찾아
+    # 오라클 C.I를 같이 뽑아 첨부한다. 금액 검증이 불가능하므로 선적일 기준 폴백은 안 쓴다
+    # (같은 날 무관한 건이 잘못 엮이는 것 방지) - AWB가 같은 것만 묶는다.
+    if no_doc_total:
+        have = {d for _, d in org_delivery_pairs}
+        extra_pairs = []
+        try:
+            for _, dn in list(org_delivery_pairs):
+                for o, d in find_same_waybill_siblings(dn):
+                    if d not in have and o:
+                        have.add(d)
+                        extra_pairs.append((o, d))
+        except DeclarationFileLocked as e:
+            log(f"[대기] {e} -> {label} AWB 형제 Delivery 확인 이번 회차 보류(다음 주기에 재시도)")
+            return
+        if extra_pairs:
+            log(f"[AWB 형제] {label}: 총액 없음 -> B/L번호 같은 Delivery 추가 발견 {extra_pairs}, 오라클 C.I 추가 조회")
+            extra_results = []
+            try:
+                for org_code, delivery_no in extra_pairs:
+                    pid = submit_oracle_ci_report(driver, org_code, delivery_no)
+                    r = _wait_for_oracle_report(driver, org_code, delivery_no, pid)
+                    log(f"오라클 조회 결과 ({label}, org={org_code}, delivery={delivery_no}) total={r['total']}")
+                    extra_results.append(r)
+            except OracleStillProcessing as e:
+                log(f"[대기] {label}: AWB 형제 조회 중 {e} -> 이번 회차 종료, 다음 스케줄에서 이어서 확인")
+                return
+            org_delivery_pairs = org_delivery_pairs + extra_pairs
+            oracle_results = oracle_results + extra_results
+            if oracle_total is not None and not any(r["total"] is None for r in extra_results):
+                oracle_total = oracle_total + sum(r["total"] for r in extra_results)
+            else:
+                oracle_total = None
+
+    # 2026-12-04: 운송장 Customs Value가 KRW가 아닌 통화코드로 찍혔어도 숫자가 오라클 원화
+    # 총액과 같으면 DHL의 통화코드 오기로 보고 가격 일치로 처리(DHL 8037126974: HKD로
+    # 찍혔지만 C.I 원본 ₩803.930 = 803930). 다르면 그대로 총액 없음 경로(오라클 C.I 첨부).
+    wf = case.get("waybill_foreign")
+    if no_doc_total and wf and oracle_total is not None:
+        fv, cur = wf
+        if abs(oracle_total - fv) <= max(1.0, fv * 0.001):
+            log(f"[통화코드 오기] {label}: 운송장 {fv} {cur} = 오라클 원화 {oracle_total} -> 가격 일치로 처리")
+            total = fv
+            no_doc_total = False
+            price_match = True
+        else:
+            log(f"[통화코드] {label}: 운송장 {fv} {cur} ≠ 오라클 {oracle_total} -> 총액 없음으로 진행")
+
+    # 2026-11-25: 회신 직전 안전망 - 오라클 C.I PDF에 수입금지 품목이 있으면 회신 안 함
+    if check_blocked_in_oracle_pdfs(case, state, [r.get("pdf_path") for r in oracle_results]):
+        return
+
+    if no_doc_total:
+        log(f"문서 총액 없음 ({label}, Oracle={oracle_total}) -> 가격 대조 생략, "
+            f"오라클 PDF 첨부({len(oracle_results)}건)해서 자동 발송")
+        pdf_paths = [r.get("pdf_path") for r in oracle_results if r.get("pdf_path")]
+        if not pdf_paths:
+            # 오라클 PDF조차 없으면 첨부할 근거가 없으니 사람 확인으로 넘긴다
+            send_alert(
+                f"[C.I 확인 필요] {label}",
+                f"{label} 건, 문서 총액을 못 읽었고 오라클 C.I PDF도 받지 못해 회신하지 못했습니다.\n"
+                f"({', '.join(f'{o}:{d}' for o, d in org_delivery_pairs)})",
+                dedup_key=f"{entry_id}:no_total_no_pdf",
+                dedup_ttl_hours=float("inf"),
+            )
+            return
+        if sample_confirm_pn:
+            log(f"[시료확인서] {label}: 품목 {sample_confirm_pn} -> 확인서 PDF 첨부")
+            pdf_paths.append(SAMPLE_CONFIRM_PDF_PATH)
+        create_reply_draft(entry_id, pdf_paths, mismatch=False, send=True,
+                           delivery_numbers=[d for _, d in org_delivery_pairs])
+        if sample_confirm_pn:
+            mark_sample_confirm_sent(sample_confirm_pn, label)
+        send_alert(
+            f"[총액 미추출·오라클 C.I 자동발송] {label}",
+            f"{label} 건, 원본 C.I/운송장에서 총액(Customs Value)을 못 읽어 가격 대조 없이 "
+            f"오라클 C.I(합산 {oracle_total})를 첨부해 인천관세법인으로 **자동 발송**했습니다.\n"
+            f"({', '.join(f'{o}:{d}' for o, d in org_delivery_pairs)})\n"
+            f"(사후 확인용 알림)"
+        )
+    elif price_match:
+        # 2026-12-08: 비캔델라 양식(CEVA) C.I는 가격이 맞아도 원본 말고 오라클 C.I 첨부
+        # (2026-11-20 사용자 지시 "켄델라 양식이 아니잖아" - DHL 1374327172)
+        if case.get("non_candela_ci"):
+            log(f"[CEVA 양식] {label}: 가격 일치지만 비캔델라 양식 -> 오라클 C.I 첨부 회신")
+        if len(org_delivery_pairs) > 1 or case.get("non_candela_ci"):
             # 2026-07-16 사용자 요청: 조직이 2개(FBC+FBS 등)면 가격이 맞아도
             # 원본 CI 하나만 회신하면 안 됨 - 각 조직의 Delivery Number가
             # 수입면장에 다 기재돼야 pdf_auto_updater가 나중에 파싱할 수
@@ -4208,7 +5164,8 @@ def finalize_standard_case(driver, case: dict, state: dict) -> None:
             if sample_confirm_pn:
                 log(f"[시료확인서] {label}: 품목 {sample_confirm_pn} -> 확인서 PDF 첨부")
                 pdf_paths.append(SAMPLE_CONFIRM_PDF_PATH)
-            create_reply_draft(entry_id, pdf_paths, mismatch=False, send=True)
+            create_reply_draft(entry_id, pdf_paths, mismatch=False, send=True,
+                               delivery_numbers=[d for _, d in org_delivery_pairs])
             if sample_confirm_pn:
                 mark_sample_confirm_sent(sample_confirm_pn, label)
         else:
@@ -4230,7 +5187,8 @@ def finalize_standard_case(driver, case: dict, state: dict) -> None:
         if sample_confirm_pn:
             log(f"[시료확인서] {label}: 품목 {sample_confirm_pn} -> 확인서 PDF 첨부")
             pdf_paths.append(SAMPLE_CONFIRM_PDF_PATH)
-        create_reply_draft(entry_id, pdf_paths, mismatch=True, send=True)
+        create_reply_draft(entry_id, pdf_paths, mismatch=True, send=True,
+                           delivery_numbers=[d for _, d in org_delivery_pairs])
         if sample_confirm_pn:
             mark_sample_confirm_sent(sample_confirm_pn, label)
         send_alert(
@@ -4243,14 +5201,20 @@ def finalize_standard_case(driver, case: dict, state: dict) -> None:
 
     state_entry = {
         "processed_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-        "price_match": price_match,
+        "price_match": None if no_doc_total else price_match,
     }
+    if no_doc_total:
+        state_entry["no_doc_total"] = True
+        state_entry["oracle_total"] = oracle_total
     state_entry.update(case["state_extra"])
-    if case["format"] == "dhl":
+    if state_entry.get("total") is None and total is not None:
+        state_entry["total"] = total  # 통화코드 오기로 확정된 운송장 금액
+    if case["format"] in ("dhl", "hawb", "samyoung"):
         state_entry["org_delivery_pairs"] = org_delivery_pairs
     state[case["state_key"]] = state_entry
     save_state(state)
     log(f"완료: {label}")
+    delete_hold_alert_drafts(label)
 
 
 def build_fedex_case(driver, m: dict, state: dict) -> dict | None:
@@ -4278,6 +5242,10 @@ def build_fedex_case(driver, m: dict, state: dict) -> dict | None:
 
     text_org = ci["ship_from_org"]
     try:
+        # 2026-11-09: OCR 오독 Delivery를 AWB 번호(실적 B/L번호) 기준으로 보정
+        if ci["delivery_no"]:
+            ci["delivery_no"] = correct_delivery_numbers_by_waybill(
+                [ci["delivery_no"]], awb_no, label)[0]
         ci["ship_from_org"] = resolve_ship_from_org(text_org, ci["delivery_no"])
     except DeclarationFileLocked as e:
         # 2026-07-23 실측(DHL 1696566900): 실적 파일이 Excel로 열려 있어 일시적으로
@@ -4313,7 +5281,11 @@ def build_fedex_case(driver, m: dict, state: dict) -> dict | None:
         # WAY_REBALANCE_COUNTRY_SHEETS 밖(지원 대상이 아닌 낯선 조직) -> WAY
         # 재배치 건이 아닌 것으로 보고 아래 기존 "정보 부족" 흐름(사람 확인 필요)으로 계속 진행
 
-    if not ci["delivery_no"] or not ci["ship_from_org"] or ci["total"] is None:
+    # 2026-12-04 사용자 요청: 총액(OCR)을 못 읽어도 Delivery/Ship From만 있으면 진행
+    # (finalize에서 오라클 C.I 첨부해 바로 회신)
+    if ci["total"] is None and ci["delivery_no"] and ci["ship_from_org"]:
+        log(f"[FedEx] {label}: C.I 총액 미추출 -> 오라클 C.I 첨부 회신으로 진행")
+    if not ci["delivery_no"] or not ci["ship_from_org"]:
         log(f"[경고] 필요한 정보를 다 못 뽑음 ({label}) -> 사람 확인 필요, 스킵")
         send_alert(
             f"[C.I 확인 필요] {label}",
@@ -4374,6 +5346,16 @@ def build_dhl_case(driver, m: dict, state: dict) -> dict | None:
             total = extract_customs_value_from_waybill(wb_path)
             if total is not None:
                 break
+    # 2026-12-04: KRW로 못 읽었으면 통화코드 무관하게 숫자만 확보(DHL 통화코드 오기 대응)
+    waybill_foreign = None
+    if total is None:
+        for wb_path in [saved.get("ewb"), saved.get("hwb")]:
+            if wb_path:
+                waybill_foreign = extract_customs_value_any_currency(wb_path)
+                if waybill_foreign:
+                    log(f"[DHL] {label}: 운송장 Customs Value가 {waybill_foreign[0]} {waybill_foreign[1]}"
+                        f" -> 오라클 원화 총액과 같으면 원화(통화코드 오기)로 간주")
+                    break
 
     ci_paths = []
     texts = {}
@@ -4400,6 +5382,16 @@ def build_dhl_case(driver, m: dict, state: dict) -> dict | None:
             entry["delivery_numbers"] = extract_delivery_number_from_ci(p)
         except Exception as e:
             log(f"[에러] DHL Delivery Number 크롭 OCR 실패 ({label}, {os.path.basename(p)}): {exc_detail(e)}")
+        # 2026-12-08: 같은 번호가 두 번 읽히면(CEVA 양식 WMS ORDER ID = ORDER REFERENCE)
+        # FBC+FBS 결합 건(번호 2개)으로 오인해 실적파일 조회 실패로 보류됐다 -> 중복 제거.
+        entry["delivery_numbers"] = list(dict.fromkeys(entry["delivery_numbers"] or []))
+        if entry["fields"].get("ceva_form"):
+            ceva_dns = extract_ceva_order_numbers(texts.get(p, ""))
+            if not entry["delivery_numbers"] and ceva_dns:
+                entry["delivery_numbers"] = ceva_dns
+            log(f"[CEVA 양식] {label}: {os.path.basename(p)} -> WMS ORDER ID/ORDER REFERENCE={ceva_dns}, "
+                f"Delivery={entry['delivery_numbers']}, Ship From={entry['fields']['ship_from_org']}"
+                f" (가격 무관 오라클 C.I 첨부 회신)")
         per_ci.append(entry)
 
     log(f"[DHL] 추출 결과 ({label}): CI파일 {len(ci_paths)}개={[os.path.basename(p) for p in ci_paths]} "
@@ -4412,8 +5404,10 @@ def build_dhl_case(driver, m: dict, state: dict) -> dict | None:
         missing.append("Commercial Invoice 판별 실패(INV 첨부 중 어느 것이 C.I인지 OCR로 못 찾음)")
     if ci_paths and not any(e["delivery_numbers"] for e in per_ci):
         missing.append("Delivery Number")
+    # 2026-12-04 사용자 요청: Customs Value(총액)를 못 읽어도 Delivery/Ship From만
+    # 있으면 보류하지 않음 -> finalize에서 오라클 C.I 첨부해 바로 회신
     if total is None:
-        missing.append("Customs Value(총액)")
+        log(f"[DHL] {label}: 운송장 Customs Value 미추출 -> 오라클 C.I 첨부 회신으로 진행")
 
     # 2026-07-09: 한 C.I 안에서 Delivery Number가 2개면 FBC+FBS 결합 건 — C.I
     # 자체엔 어느 번호가 FBC/FBS인지 안 나오므로 실적 파일의 Delivery Number
@@ -4424,6 +5418,9 @@ def build_dhl_case(driver, m: dict, state: dict) -> dict | None:
     org_delivery_pairs: list[tuple[str, str]] = []
     try:
         for idx, e in enumerate(per_ci):
+            # 2026-11-09: OCR 오독 Delivery를 운송장번호(B/L) 기준으로 보정
+            e["delivery_numbers"] = correct_delivery_numbers_by_waybill(
+                e["delivery_numbers"], key, label)
             dns = e["delivery_numbers"]
             text_org = e["fields"]["ship_from_org"]
             label_ci = f"CI#{idx + 1}({os.path.basename(e['path'])})" if len(per_ci) > 1 else label
@@ -4513,7 +5510,367 @@ def build_dhl_case(driver, m: dict, state: dict) -> dict | None:
         "state_key": m["state_key"],
         "org_delivery_pairs": org_delivery_pairs,
         "doc_total": total,
+        "waybill_foreign": waybill_foreign,
         "state_extra": {"so_no": so_nos[0] if len(so_nos) == 1 else so_nos, "total": total},
+        "sample_confirm_pn": sample_confirm_pn,
+        # 2026-12-08: 캔델라 양식이 아닌 C.I(CEVA)면 가격이 맞아도 오라클 C.I로 회신
+        "non_candela_ci": any(e["fields"].get("ceva_form") for e in per_ci),
+    }
+
+
+def build_hawb_case(driver, m: dict, state: dict) -> dict | None:
+    """HAWB# 형식(2026-10-06 지원 추가): 포워더(KWE 말레이시아 등)가 보낸 서류를 인천관세법인이
+    그대로 전달한 메일. 첨부 Commercial Invoice는 Candela AR 인보이스 고정 양식의
+    **텍스트 PDF**라 pdfplumber로 Delivery Number/SO/총액을 바로 읽는다(OCR 불필요, 단
+    Delivery 칸은 DHL과 같은 크롭 OCR을 먼저 시도해 기존 검증된 경로를 그대로 재사용).
+    Ship From은 CI에 말레이시아 KWE 주소로 찍혀 있지만 오라클 조직코드는 SHA
+    (HAWB_SHIP_FROM_ORG). 메일 본문(DHL 안내 메일)의 'Shipper Reference Number'가
+    Delivery Number와 같으면 교차검증이 된다."""
+    import pdfplumber
+
+    key = m["key"]
+    label = f"HAWB {key}"
+    log(f"[HAWB] 신규 건 발견: {label} / {m['subject']}")
+
+    try:
+        ci_path = save_attachment(m["entry_id"], m["ci_attachment"], f"HAWB{key}_{m['ci_attachment']}")
+    except Exception as e:
+        log(f"[에러] HAWB 첨부 저장 실패 ({label}): {exc_detail(e)}")
+        return None
+
+    ci_text = ""
+    try:
+        with pdfplumber.open(ci_path) as pdf:
+            ci_text = "\n".join((p.extract_text() or "") for p in pdf.pages)
+    except Exception as e:
+        log(f"[경고] HAWB C.I 텍스트 추출 실패({type(e).__name__}: {e}) - OCR로 대체")
+    if len(ci_text.strip()) < 200:  # 스캔본이면 텍스트가 거의 없다
+        try:
+            ci_text = "\n".join(ocr_pdf_pages(ci_path))
+        except Exception as e:
+            log(f"[에러] HAWB C.I OCR 실패 ({label}): {exc_detail(e)}")
+
+    # Delivery Number: 기존 크롭 OCR 우선, 실패하면 텍스트 전체에서 9로 시작하는 7자리
+    delivery_numbers = []
+    try:
+        delivery_numbers = extract_delivery_number_from_ci(ci_path)
+    except Exception as e:
+        log(f"[경고] HAWB Delivery 크롭 OCR 실패 ({label}): {exc_detail(e)}")
+    if not delivery_numbers:
+        delivery_numbers = _numbers_below_delivery_label(ci_text)
+    if not delivery_numbers:
+        delivery_numbers = sorted(set(re.findall(r"\b(?:9\d{6}|10\d{6})\b", ci_text)))
+    # 2026-11-09: OCR 오독 Delivery를 HAWB 번호(실적 B/L번호에 그대로 들어감) 기준으로 보정
+    try:
+        delivery_numbers = correct_delivery_numbers_by_waybill(delivery_numbers, key, label)
+    except DeclarationFileLocked as e:
+        log(f"[대기] {e} -> {label} 이번 회차 스킵(다음 주기에 재시도)")
+        return None
+
+    # 총액: 이 양식은 품목 라인들 뒤에 SUBTOTAL/SHIP·HANDLING/TOTAL 요약이 맨 뒤에 오므로
+    # 문서에 등장하는 마지막 원화(₩) 금액이 TOTAL이다(오라클 PDF 파싱과 같은 규칙).
+    amounts = re.findall(r"₩\s*([\d,]+)", ci_text)
+    total = None
+    if amounts:
+        try:
+            total = float(amounts[-1].replace(",", ""))
+        except ValueError:
+            total = None
+
+    so_nos = sorted(set(re.findall(r"\b(7\d{6})\b", ci_text)))
+
+    norm = re.sub(r"[^A-Z0-9]", "", ci_text.upper())
+    ship_from_org = HAWB_SHIP_FROM_ORG if (
+        "KINTETSUWORLDEXPRESSMALAYSIA" in norm or re.search(r"\bSHA\b", ci_text)) else None
+
+    # 교차검증: DHL 안내 메일 본문의 Shipper Reference Number = Delivery Number
+    ref_m = re.search(r"Shipper\s+Reference\s+Number\s*[\r\n\s]+(\d{7})", m.get("body") or "")
+    ref_no = ref_m.group(1) if ref_m else None
+
+    log(f"[HAWB] 추출 결과 ({label}): Delivery={delivery_numbers} SO={so_nos} "
+        f"ShipFrom={ship_from_org} Total={total} 본문ShipperRef={ref_no}")
+
+    missing = []
+    if len(delivery_numbers) != 1:
+        missing.append(f"Delivery Number(검출 {delivery_numbers})")
+    elif ref_no and ref_no != delivery_numbers[0]:
+        missing.append(f"Delivery Number가 메일 본문 Shipper Reference({ref_no})와 불일치: {delivery_numbers[0]}")
+    if ship_from_org is None:
+        missing.append("Ship From 조직코드")
+    if total is None:  # 2026-12-04: 총액 없어도 보류 안 함(오라클 C.I 첨부 회신)
+        log(f"[HAWB] {label}: C.I 총액 미추출 -> 오라클 C.I 첨부 회신으로 진행")
+    if missing:
+        log(f"[경고] 필요한 정보를 다 못 뽑음 ({label}) -> 사람 확인 필요, 스킵")
+        send_alert(
+            f"[HAWB C.I 확인 필요] {label}",
+            f"자동으로 정보 추출이 부족하여 확인이 필요합니다.\n"
+            f"Delivery: {delivery_numbers}\nSO: {so_nos}\nShip From: {ship_from_org}\nTotal: {total}\n"
+            f"C.I 파일: {os.path.basename(ci_path)}\n\n누락/실패 항목: " + ", ".join(missing),
+            dedup_key=f"{m['entry_id']}:ci_missing",
+            dedup_ttl_hours=float("inf"),
+        )
+        return None
+
+    sample_confirm_pn = find_sample_confirm_part_number(ci_text)
+    if sample_confirm_pn:
+        log(f"[시료확인서] {label}: 품목 {sample_confirm_pn} 포함 -> 회신에 시료확인서 첨부 예정")
+
+    return {
+        "kind": "standard", "format": "hawb",
+        "entry_id": m["entry_id"], "label": label,
+        "state_key": m["state_key"],
+        "org_delivery_pairs": [(ship_from_org, delivery_numbers[0])],
+        "doc_total": total,
+        "state_extra": {"so_no": so_nos[0] if len(so_nos) == 1 else so_nos, "total": total},
+        "sample_confirm_pn": sample_confirm_pn,
+        "skip_declaration_guard": True,
+    }
+
+
+def _xlsx_value_below(ws, label_pred, value_pred, max_down: int = 4):
+    """label_pred에 맞는 텍스트 셀을 찾아, 같은 열 아래로 max_down칸 안에서
+    value_pred를 만족하는 첫 값을 모아 돌려준다(라벨이 여러 번 나오면 전부)."""
+    found = []
+    for row in ws.iter_rows():
+        for c in row:
+            if isinstance(c.value, str) and label_pred(c.value):
+                for dr in range(1, max_down + 1):
+                    v = ws.cell(row=c.row + dr, column=c.column).value
+                    if v is not None and str(v).strip() != "" and value_pred(v):
+                        found.append(v)
+                        break
+    return found
+
+
+def extract_samyoung_xlsx_ci(xlsx_path: str) -> dict:
+    """삼영익스프레스(Brucargo DAP) 엑셀 C.I에서 Delivery#/SO#/총액/Ship From 텍스트 추출."""
+    import openpyxl
+    wb = openpyxl.load_workbook(xlsx_path, data_only=True, read_only=False)
+    deliveries, totals, so_nos, texts = [], [], [], []
+    is_dn = lambda v: bool(re.fullmatch(r"(?:9\d{6}|1\d{7})", str(v).strip().split(".")[0]))
+    is_num = lambda v: isinstance(v, (int, float)) or bool(re.fullmatch(r"[\d,]+(\.\d+)?", str(v).strip()))
+    for ws in wb.worksheets:
+        for row in ws.iter_rows():
+            for c in row:
+                if c.value is not None:
+                    texts.append(str(c.value))
+        # 2026-11-24: 프랑스어 양식(Facture Commerciale) - Delivery='Livraison',
+        # SO='Numéro de Commande', 총액='Total TTC'(품목표 헤더 'Total' 아래는 라인 금액이라
+        # 'Total TTC'가 있으면 그것만 쓴다).
+        deliveries += [str(v).strip().split(".")[0] for v in _xlsx_value_below(
+            ws, lambda s: "DELIVERY" in s.upper() or s.strip().upper() == "LIVRAISON", is_dn)]
+        ttc = [float(str(v).replace(",", "")) for v in _xlsx_value_below(
+            ws, lambda s: s.strip().upper() == "TOTAL TTC", is_num)]
+        totals += ttc or [float(str(v).replace(",", "")) for v in _xlsx_value_below(
+            ws, lambda s: s.strip().upper() == "TOTAL", is_num)]
+        so_nos += [str(v).strip().split(".")[0] for v in _xlsx_value_below(
+            ws, lambda s: s.strip().upper().startswith(("SO NO", "NUMÉRO DE COMMANDE",
+                                                         "NUMERO DE COMMANDE")),
+            lambda v: bool(re.fullmatch(r"7\d{6}", str(v).strip().split(".")[0])), max_down=6)]
+    return {
+        "delivery_numbers": sorted(set(deliveries)),
+        "totals": totals,
+        "so_nos": sorted(set(so_nos)),
+        "text": "\n".join(texts),
+    }
+
+
+def extract_samyoung_pdf_ci(pdf_path: str) -> dict:
+    """삼영 건 C.I가 PDF로 왔을 때(엑셀과 같은 Candela AR 인보이스 양식).
+    텍스트 PDF면 pdfplumber, 스캔본이면 OCR. Delivery는 HAWB 건과 같은 순서
+    (크롭 OCR -> 'DELIVERY' 라벨 아래 숫자 -> 문서 전체 9/10으로 시작하는 번호)."""
+    import pdfplumber
+    text = ""
+    try:
+        with pdfplumber.open(pdf_path) as pdf:
+            text = "\n".join((p.extract_text() or "") for p in pdf.pages)
+    except Exception as e:
+        log(f"[경고] 삼영 C.I PDF 텍스트 추출 실패({type(e).__name__}: {e}) - OCR로 대체")
+    if len(text.strip()) < 200:
+        text = "\n".join(ocr_pdf_pages(pdf_path))
+
+    deliveries = []
+    try:
+        deliveries = extract_delivery_number_from_ci(pdf_path)
+    except Exception as e:
+        log(f"[경고] 삼영 C.I Delivery 크롭 OCR 실패: {exc_detail(e)}")
+    if not deliveries:
+        deliveries = _numbers_below_delivery_label(text)
+    if not deliveries:
+        deliveries = sorted(set(re.findall(r"\b(?:9\d{6}|10\d{6})\b", text)))
+
+    # 총액: 마지막 'TOTAL' 뒤에 나오는 마지막 금액(SUBTOTAL과 TOTAL이 같은 줄에 나오는
+    # 양식이라 TOTAL 이후 금액 중 마지막 값). 없으면 문서의 마지막 ₩ 금액.
+    totals = []
+    idx = [mm.end() for mm in re.finditer(r"(?<!SUB)TOTAL", text, re.IGNORECASE)]
+    if idx:
+        tail = text[idx[-1]:]
+        amts = re.findall(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d{4,}\.\d{2}", tail)
+        if amts:
+            totals.append(float(amts[-1].replace(",", "")))
+    if not totals:
+        amts = re.findall(r"₩\s*([\d,]+(?:\.\d+)?)", text)
+        if amts:
+            totals.append(float(amts[-1].replace(",", "")))
+
+    return {
+        "delivery_numbers": sorted(set(deliveries)),
+        "totals": totals,
+        "so_nos": sorted(set(re.findall(r"\b(7\d{6})\b", text))),
+        "text": text,
+    }
+
+
+def build_samyoung_multi_case(driver, m: dict, state: dict) -> dict | None:
+    """2026-11-24: 삼영 메일 하나에 엑셀 인보이스가 여러 장(SO별) 온 경우.
+    인보이스마다 Delivery 1개/총액 1개를 읽어 (org, delivery) 쌍을 모으고, 문서 총액은
+    합산해서 finalize_standard_case의 다건 대조(조직/Delivery별 오라클 CI 합산)를 탄다.
+    가격이 맞으면 오라클 인보이스를 Delivery 수만큼 첨부해 회신(기존 다건 규칙)."""
+    key = m["key"]
+    label = f"삼영 Brucargo SO {key}"
+    log(f"[삼영] 신규 건 발견(인보이스 {len(m['ci_attachments'])}장): {label} / {m['subject']}")
+    pairs, doc_total, missing, rows, texts = [], 0.0, [], [], []
+    for att in m["ci_attachments"]:
+        att_so = SAMYOUNG_CI_XLSX_RE.match(att.strip()).group(1)
+        try:
+            ci_path = save_attachment(m["entry_id"], att,
+                                      f"SAMYOUNG{key.replace('+', '_')}_{safe_filename(att)}")
+            info = extract_samyoung_xlsx_ci(ci_path)
+        except Exception as e:
+            log(f"[에러] 삼영 C.I 엑셀 저장/읽기 실패 ({label}, {att}): {exc_detail(e)}")
+            missing.append(f"{att} 읽기 실패")
+            continue
+        texts.append(info["text"])
+        dns = info["delivery_numbers"]
+        total = info["totals"][-1] if info["totals"] else None
+        text_org = match_ship_from_org(info["text"])
+        org = None
+        if len(dns) == 1:
+            try:
+                if re.fullmatch(r"7\d{6}", att_so):
+                    dns = correct_delivery_numbers_by_waybill(
+                        dns, att_so, f"{label}/{att_so}", ref_col="SO Number", max_diff=1)
+                org = resolve_ship_from_org(text_org, dns[0])
+            except DeclarationFileLocked as e:
+                log(f"[대기] {e} -> {label} 이번 회차 스킵(다음 주기에 재시도)")
+                return None
+        log(f"[삼영] 추출 결과 ({label} / {att}): Delivery={dns} SO={info['so_nos']} "
+            f"ShipFrom(텍스트)={text_org} -> 확정={org} Total={total}")
+        rows.append(f"{att}: Delivery={dns} SO={info['so_nos']} Ship From={org} Total={total}")
+        if len(dns) != 1:
+            missing.append(f"{att} Delivery Number(검출 {dns})")
+        elif org is None:
+            missing.append(f"{att} Ship From 조직코드(실적 파일에 Delivery {dns[0]} 없음 또는 매칭 실패)")
+        if info["so_nos"] and att_so not in info["so_nos"]:
+            missing.append(f"{att} 파일명 SO({att_so})와 C.I SO({info['so_nos']}) 불일치")
+        if total is None:
+            missing.append(f"{att} C.I 총액")
+        if len(dns) == 1 and org and total is not None:
+            pairs.append((org, dns[0]))
+            doc_total += total
+    if len(set(pairs)) != len(pairs):
+        missing.append(f"Delivery 중복({pairs})")
+    if missing:
+        log(f"[경고] 필요한 정보를 다 못 뽑음 ({label}) -> 사람 확인 필요, 스킵")
+        send_alert(
+            f"[삼영 Brucargo C.I 확인 필요] {label}",
+            "자동으로 정보 추출이 부족하여 확인이 필요합니다.\n" + "\n".join(rows)
+            + "\n\n누락/실패 항목: " + ", ".join(missing),
+            dedup_key=f"{m['entry_id']}:ci_missing",
+            dedup_ttl_hours=float("inf"),
+        )
+        return None
+    doc_total = round(doc_total, 2)
+    log(f"[삼영] {label}: 인보이스 {len(pairs)}장 합산 총액={doc_total} pairs={pairs}")
+    sample_confirm_pn = find_sample_confirm_part_number("\n".join(texts))
+    if sample_confirm_pn:
+        log(f"[시료확인서] {label}: 품목 {sample_confirm_pn} 포함 -> 회신에 시료확인서 첨부 예정")
+    return {
+        "kind": "standard", "format": "samyoung",
+        "entry_id": m["entry_id"], "label": label,
+        "state_key": m["state_key"],
+        "org_delivery_pairs": pairs,
+        "doc_total": doc_total,
+        "state_extra": {"so_no": key.split("+"), "total": doc_total},
+        "sample_confirm_pn": sample_confirm_pn,
+    }
+
+
+def build_samyoung_case(driver, m: dict, state: dict) -> dict | None:
+    """삼영익스프레스 벨기에 Brucargo DAP 건(2026-11-03 추가, SAMYOUNG_SUBJECT_CONTAINS 참고).
+    엑셀 C.I에서 Delivery#를 읽어 오라클 CI와 총액 대조 -> 다른 건과 같은 회신 흐름."""
+    if len(m.get("ci_attachments") or []) > 1:
+        return build_samyoung_multi_case(driver, m, state)
+    key = m["key"]
+    label = f"삼영 Brucargo SO {key}"
+    log(f"[삼영] 신규 건 발견: {label} / {m['subject']}")
+    try:
+        ci_path = save_attachment(m["entry_id"], m["ci_attachment"],
+                                  f"SAMYOUNG{key}_{safe_filename(m['ci_attachment'])}")
+    except Exception as e:
+        log(f"[에러] 삼영 C.I 엑셀 저장 실패 ({label}): {exc_detail(e)}")
+        return None
+
+    missing = []
+    ci_kind = m.get("ci_kind", "xlsx")
+    try:
+        info = (extract_samyoung_pdf_ci(ci_path) if ci_kind == "pdf"
+                else extract_samyoung_xlsx_ci(ci_path))
+    except Exception as e:
+        log(f"[에러] 삼영 C.I {ci_kind} 읽기 실패 ({label}): {exc_detail(e)}")
+        info = {"delivery_numbers": [], "totals": [], "so_nos": [], "text": ""}
+        missing.append(f"C.I {ci_kind} 읽기 실패")
+    log(f"[삼영] C.I 형식={ci_kind} 파일={m['ci_attachment']}")
+
+    dns = info["delivery_numbers"]
+    total = info["totals"][-1] if info["totals"] else None
+    so_nos = info["so_nos"]
+    text_org = match_ship_from_org(info["text"])
+    org = None
+    if len(dns) == 1:
+        try:
+            # 2026-11-09: 삼영은 B/L에 BRU 하우스번호라 SO 번호 기준, 1글자 차이까지만 보정
+            if re.fullmatch(r"7\d{6}", key):
+                dns = correct_delivery_numbers_by_waybill(
+                    dns, key, label, ref_col="SO Number", max_diff=1)
+            org = resolve_ship_from_org(text_org, dns[0])
+        except DeclarationFileLocked as e:
+            log(f"[대기] {e} -> {label} 이번 회차 스킵(다음 주기에 재시도)")
+            return None
+    log(f"[삼영] 추출 결과 ({label}): Delivery={dns} SO={so_nos} ShipFrom(텍스트)={text_org} "
+        f"-> 확정={org} Total={total}")
+
+    if len(dns) != 1:
+        missing.append(f"Delivery Number(검출 {dns})")
+    if re.fullmatch(r"7\d{6}", key) and so_nos and key not in so_nos:
+        missing.append(f"파일명 SO({key})와 C.I SO({so_nos}) 불일치")
+    if org is None and len(dns) == 1:
+        missing.append("Ship From 조직코드(실적 파일에 Delivery 없음 또는 매칭 실패)")
+    if total is None:  # 2026-12-04: 총액 없어도 보류 안 함(오라클 C.I 첨부 회신)
+        log(f"[삼영] {label}: C.I 총액 미추출 -> 오라클 C.I 첨부 회신으로 진행")
+    if missing:
+        log(f"[경고] 필요한 정보를 다 못 뽑음 ({label}) -> 사람 확인 필요, 스킵")
+        send_alert(
+            f"[삼영 Brucargo C.I 확인 필요] {label}",
+            f"자동으로 정보 추출이 부족하여 확인이 필요합니다.\n"
+            f"Delivery: {dns}\nSO: {so_nos}\nShip From: {org}(텍스트 {text_org})\nTotal: {total}\n"
+            f"C.I 파일: {os.path.basename(ci_path)}\n\n누락/실패 항목: " + ", ".join(missing),
+            dedup_key=f"{m['entry_id']}:ci_missing",
+            dedup_ttl_hours=float("inf"),
+        )
+        return None
+
+    sample_confirm_pn = find_sample_confirm_part_number(info["text"])
+    if sample_confirm_pn:
+        log(f"[시료확인서] {label}: 품목 {sample_confirm_pn} 포함 -> 회신에 시료확인서 첨부 예정")
+
+    return {
+        "kind": "standard", "format": "samyoung",
+        "entry_id": m["entry_id"], "label": label,
+        "state_key": m["state_key"],
+        "org_delivery_pairs": [(org, dns[0])],
+        "doc_total": total,
+        "state_extra": {"so_no": so_nos[0] if len(so_nos) == 1 else (so_nos or key), "total": total},
         "sample_confirm_pn": sample_confirm_pn,
     }
 
@@ -4521,6 +5878,51 @@ def build_dhl_case(driver, m: dict, state: dict) -> dict | None:
 # ==============================================================
 # main
 # ==============================================================
+def handle_direct_purchase(m: dict, state: dict):
+    """Zimmer 등 직구매 공급사 건: 인보이스 대조 없이 '해당 invoice로 진행' 회신을
+    바로 발송한다(2026-10-23 사용자 지시: "zimmer는 바로 그냥 보내줘 초안 저장하지말고").
+    발송 후 state에 기록해 중복 발송을 막는다. DIRECT_PURCHASE_EXPORTER_KEYWORDS 참고.
+    2026-11-23: 업체별 문구(DIRECT_PURCHASE_REPLY_BY_KEYWORD) + 사람이 이미 수동
+    회신한 건(보낸편지함에 같은 AWB 제목 RE 메일)은 발송 없이 state만 기록."""
+    norm = (m.get("exporter") or "").upper()
+    reply_text = next((t for k, t in DIRECT_PURCHASE_REPLY_BY_KEYWORD.items() if k in norm),
+                      DIRECT_PURCHASE_REPLY_TEXT)
+    if _already_replied_in_sent(m["key"]):
+        log(f"[직구매] {m['key']}({m['exporter']}): 보낸편지함에 이미 회신 있음 - 발송 생략")
+        reply_status = "already_replied_manually"
+    else:
+        create_reply_draft(m["entry_id"], None, mismatch=False, send=True,
+                           body_override=reply_text)
+        log(f"[직구매] {m['key']}({m['exporter']}): 인보이스 대조 없이 "
+            f"'{reply_text}' 회신 발송")
+        reply_status = "sent"
+    state[m["state_key"]] = {
+        "processed_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "format": "direct_purchase",
+        "exporter": m["exporter"],
+        "reply": reply_status,
+    }
+    save_state(state)
+
+
+def _already_replied_in_sent(key: str) -> bool:
+    """보낸편지함 최근 200통 중 제목에 key가 들어간 RE 메일이 있으면 True.
+    읽기 실패 시 False(=기존대로 발송)."""
+    try:
+        import win32com.client
+        sent = win32com.client.Dispatch("Outlook.Application") \
+            .GetNamespace("MAPI").GetDefaultFolder(5)  # 보낸편지함
+        items = sent.Items
+        items.Sort("[SentOn]", True)
+        for i in range(1, min(items.Count, 200) + 1):
+            subj = str(getattr(items.Item(i), "Subject", "") or "")
+            if key in subj and subj.upper().startswith("RE"):
+                return True
+    except Exception as e:
+        log(f"[경고] 보낸편지함 회신 확인 실패({type(e).__name__}: {e}) - 발송 진행")
+    return False
+
+
 def main():
     """2026-08-03 사용자 요청: 메일을 하나씩 "추출 -> 오라클 제출 -> 완료대기 ->
     다음 메일" 순서로 처리하면, 앞선 건이 Blocked로 오래 걸릴 때(2시간~8시간까지도
@@ -4553,6 +5955,15 @@ def main():
         log(f"[에러] 메일 검색 실패: {exc_detail(e)}")
         return
 
+    # 2026-10-23: Zimmer 직구매 건은 오라클/OCR 없이 여기서 회신 초안만 만들고 끝낸다.
+    direct = [m for m in new_mails if m["format"] == "direct_purchase"]
+    new_mails = [m for m in new_mails if m["format"] != "direct_purchase"]
+    for m in direct:
+        try:
+            handle_direct_purchase(m, state)
+        except Exception as e:
+            log(f"[에러] 직구매 건 회신 초안 실패({m['key']}): {exc_detail(e)}")
+
     if not new_mails:
         log("신규 통관 메일 없음. 종료.")
         return
@@ -4565,9 +5976,32 @@ def main():
     # 재시도됨). 재발송은 어차피 다른 entry_id로 오므로, 이미 알림 보낸 entry_id는
     # 재발송 전까지 Phase A 자체를 건너뛰어 불필요한 Edge 실행을 막는다.
     alerted = load_alerted_state()
-    already_alerted_entry_ids = {
-        k[: -len(":ci_missing")] for k in alerted if k.endswith(":ci_missing")
-    }
+    # 2026-10-23 사용자 지적("왜 재시도를 막는거야"): 같은 코드로 같은 첨부를 다시 OCR하면
+    # 결과도 같으니 막는 게 맞지만, 추출 로직을 고친 뒤에도 계속 막아서 고친 코드가
+    # 그 건에 적용되지 않았다(DHL 5107578626). 알림 이후 스크립트가 수정됐으면 재시도한다.
+    _mtime = datetime.fromtimestamp(os.path.getmtime(os.path.abspath(__file__)))
+    # 재시도할 건은 옛 알림 기록을 지워서, 또 실패하면 새 알림 시각으로 다시 막히게 한다
+    # (안 지우면 알림 dedup 때문에 시각이 안 갱신돼 매 주기 무한 재시도됨).
+    already_alerted_entry_ids = set()
+    stale_keys = []
+    for k, v in alerted.items():
+        if not k.endswith(":ci_missing"):
+            continue
+        try:
+            stale = datetime.strptime(v.get("alerted_at", ""), "%Y-%m-%d %H:%M:%S") < _mtime
+        except ValueError:
+            stale = False
+        if stale:
+            stale_keys.append(k)
+        else:
+            already_alerted_entry_ids.add(k[: -len(":ci_missing")])
+    live_entry_ids = {m["entry_id"] for m in new_mails}
+    stale_keys = [k for k in stale_keys if k[: -len(":ci_missing")] in live_entry_ids]
+    if stale_keys:
+        for k in stale_keys:
+            alerted.pop(k, None)
+        save_alerted_state(alerted)
+        log(f"[정보] 스크립트 수정 이후라 '정보 부족' 건 {len(stale_keys)}개 재시도")
     if already_alerted_entry_ids:
         before = len(new_mails)
         new_mails = [m for m in new_mails if m["entry_id"] not in already_alerted_entry_ids]
@@ -4615,7 +6049,9 @@ def main():
                 log(f"[캐시] {case['label']}: {cached['cached_at']}에 추출한 결과 재사용 "
                     f"(OCR 생략) - {', '.join(f'{o}:{d}' for o, d in case['org_delivery_pairs'])}")
             else:
-                builder = build_fedex_case if m["format"] == "fedex" else build_dhl_case
+                builder = {"fedex": build_fedex_case, "hawb": build_hawb_case,
+                           "samyoung": build_samyoung_case}.get(
+                    m["format"], build_dhl_case)
                 case = builder(driver, m, state)
                 if case:
                     extract_cache[m["state_key"]] = case_to_cache(case)
@@ -4635,6 +6071,12 @@ def main():
         cases = screen_declaration_registered(cases)
         if not cases:
             log("===== icbl_ci_watcher 종료 (실적 파일 미등재로 전부 보류, 오라클 안 켬) =====\n")
+            return
+
+        # ---- Phase A-3: 수입금지 품목 확인 (2026-11-25, BLOCKED_IMPORT_PART_NUMBERS) ----
+        cases = screen_blocked_items(cases, state)
+        if not cases:
+            log("===== icbl_ci_watcher 종료 (수입금지 품목 차단/보류로 남은 건 없음, 오라클 안 켬) =====\n")
             return
 
         # ---- 오라클 로그인 확인/복구 (제출할 case가 있을 때만) ----
@@ -4948,6 +6390,41 @@ def _republish_and_export_pdf(driver) -> str:
         unique_name = f"{base}_{datetime.now().strftime('%Y%m%dT%H%M%S%f')[:-3]}{ext}"
         dst = os.path.join(PDF_SAVE_DIR, "Oracle_" + unique_name)
         download.save_as(dst)
+
+        # 2026-10-06 실측(HAWB K233899): save_as가 0바이트 파일을 만들고 예외 없이
+        # 끝났다(같은 시각 Edge가 직접 받은 Downloads 폴더의 사본은 44KB로 정상).
+        # 그대로 넘기면 총액 추출에서 "No /Root object"로 죽어 가격대조·회신이 막힌다.
+        # 결과 파일을 검증하고, 비정상이면 Downloads 폴더의 방금 받은 정상 사본으로 대체한다.
+        def _valid_pdf(p: str) -> bool:
+            try:
+                if os.path.getsize(p) < 1000:
+                    return False
+                with open(p, "rb") as f:
+                    return f.read(5) == b"%PDF-"
+            except OSError:
+                return False
+
+        for _ in range(10):  # 복사가 늦게 끝나는 경우 최대 5초 기다림
+            if _valid_pdf(dst):
+                break
+            time.sleep(0.5)
+        else:
+            fallback = None
+            dl_dir = os.path.join(os.path.expanduser("~"), "Downloads")
+            try:
+                cands = [os.path.join(dl_dir, n) for n in os.listdir(dl_dir)
+                         if n.lower().endswith(".pdf") and "CommercialInvoice" in n]
+                cands = [p for p in cands
+                         if time.time() - os.path.getmtime(p) < 180 and _valid_pdf(p)]
+                if cands:
+                    fallback = max(cands, key=os.path.getmtime)
+            except OSError:
+                pass
+            if fallback is None:
+                raise RuntimeError(
+                    f"다운로드한 PDF가 비정상(0바이트/PDF 아님)이고 Downloads에서도 대체본을 못 찾음: {dst}")
+            log(f"  [Export] save_as 결과가 비정상이라 Downloads 사본으로 대체: {os.path.basename(fallback)}")
+            shutil.copy2(fallback, dst)
         return dst
     finally:
         # 성공/실패 관계없이 팝업을 닫는다(원본과 동일 이유 - 팝업이 쌓이면
@@ -4960,3 +6437,56 @@ def _republish_and_export_pdf(driver) -> str:
 
 if __name__ == "__main__":
     main()
+
+
+# ==============================================================
+# 2026-12-02: Inventory Management(Classic) 딥링크 - 공용
+# ==============================================================
+# 홈 -> Supply Chain Execution(고정 3초) -> Inventory Management 클릭(약 6.8초) 대신 이 주소 하나로
+# 2~3초에 Tasks 아이콘까지 뜬다(조직 KRP, FSE PO에서 실측). 노드 ID = 스프링보드 아이콘 id에서 '_0' 뗀 것.
+# FuseWelcome?fndGlobalItemNodeId= 나 화면 URL(_afrLoop) 재사용은 홈만 떠서 안 된다.
+INV_MGMT_DEEPLINK_URL = (ORACLE_HOME_URL.rsplit("/", 1)[0]
+                         + "/FndOverview?fndGlobalItemNodeId=itemNode_warehouse_operations_InventoryManagement1")
+
+
+def goto_inventory_management_direct(driver, log_fn=None, wait_sec: float = 20):
+    """딥링크로 Inventory Management에 바로 들어간다. 성공하면 Tasks 아이콘 locator, 실패하면 None
+    (호출부는 None이면 기존 메뉴 클릭 경로로 진행). 세션이 끊겨 로그인(SSO) 페이지로 넘어가면
+    다 기다리지 않고 recover_oracle_login(SSO 자동 재로그인) 후 딥링크를 한 번 더 연다."""
+    _log = log_fn or log
+    tasks_xpath = "xpath=//img[@title='Tasks']"
+
+    def _on_signin():
+        try:
+            u = (driver.url or "").lower()
+        except Exception:
+            return False
+        return ("signin" in u or "login" in u or "microsoftonline" in u
+                or (u.startswith("http") and ORACLE_APP_HOST not in u))
+
+    try:
+        for round_ in range(2):
+            try:
+                driver.goto(INV_MGMT_DEEPLINK_URL, wait_until="load")
+            except Exception as nav_e:
+                if "interrupted by another navigation" not in str(nav_e):
+                    raise
+            started = time.time()
+            signin = False
+            while time.time() - started < wait_sec:
+                if visible(driver.locator(tasks_xpath)).count() > 0:
+                    return visible(driver.locator(tasks_xpath)).first
+                if time.time() - started > 2 and _on_signin():
+                    signin = True
+                    break
+                time.sleep(0.3)
+            if not signin or round_ == 1:
+                break
+            _log("  Inventory Management 딥링크가 로그인 페이지로 넘어감 - SSO 자동 재로그인 후 다시 진입")
+            ok, _ = recover_oracle_login(driver, _log, allow_restart=False)
+            if not ok:
+                break
+        _log("  Inventory Management 딥링크 진입 실패 - 기존 메뉴 경로로 진행")
+    except Exception as e:
+        _log(f"  Inventory Management 딥링크 진입 실패 - 기존 메뉴 경로로 진행: {exc_detail(e)}")
+    return None
