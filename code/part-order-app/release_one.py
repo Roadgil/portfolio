@@ -27,7 +27,7 @@ os.chdir(PICK_DIR)
 
 out = {"order_no": order_no, "kind": kind}
 try:
-    import pick_release_watcher as w
+    import pick_release_watcher_playwright as w  # 2026-12-01 Selenium판 은퇴 -> Playwright판(함수 이름·상태파일·락 동일)
 
     if kind not in w.RELEASE_RULES:
         raise SystemExit(f"알 수 없는 kind: {kind}")

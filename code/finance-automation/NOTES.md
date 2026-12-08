@@ -6,3 +6,4 @@
 - **2026-09-29 추가(`finance_calendar_to_outlook.py`)**: OCR 결과를 그대로 캐시하지 않고, Claude Code CLI(`claude -p ... --allowedTools Read`)가 OCR값을 안 보여준 채 같은 캘린더 이미지를 독립적으로 재판독해 대조하는 검증 레이어(`claude_verify_dates`)를 추가. 계기는 10월분에서 OCR이 '2차 vendor 지급'(28일)을 30일로 오독했는데 sanity-check 허용오차 안이라 그냥 통과돼 잘못된 Outlook 일정·업체 안내 메일 초안이 만들어진 사고. claude CLI가 PATH에 없거나 호출 자체가 실패하면 검증만 생략하고 OCR 결과를 그대로 신뢰(fail-open).
 - **필요 환경변수/시크릿**: 이 폴더 코드에서는 하드코딩된 비밀번호가 발견되지 않음(Outlook은 로그인된 데스크톱 세션을 그대로 사용).
 - **재사용 시 반드시 고쳐야 할 것**: 각 스크립트 상단의 실적 파일/고지서 PDF 폴더 경로(OneDrive 절대경로)를 새 환경 경로로 교체. state 파일(`customs_email_state.json`, `_dhl_forwarder_state.json`, `_fin_cal_cache.json` 등)과 로그는 이 저장소에 없고 최초 실행 시 자동 생성됨.
+- **2026-12-08 최신화**: 운영 중인 최신본으로 동기화.

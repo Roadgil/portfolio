@@ -9,3 +9,4 @@
   - `rebalance_watcher.py`는 같은 저장소의 `../import-customs/icbl_ci_watcher.py`, `../outbound-rpa/pick_release_watcher.py`를 import한다 — 폴더 하나만 떼어서 실행하면 `ModuleNotFoundError`가 나므로, 실제로 돌리려면 세 폴더의 파일들을 한 디렉토리에 모아야 함.
   - `ci_invoice_html.py`는 `import ci_invoice_excel`을 하는데, **`ci_invoice_excel.py` 원본은 로컬에서도 이미 사라지고 컴파일 캐시(.pyc)만 남아있어서 이 저장소에도 포함하지 못함** — 재사용 시 이 모듈을 새로 작성해야 함.
   - state/cache json, 로그 파일은 포함하지 않았고 최초 실행 시 자동 생성됨.
+- **2026-12-08 최신화**: 현재 운영 파일은 Playwright판 `rebalance_watcher_playwright.py`(진입점, 스케줄러 Rebalance_TO_Trigger/Yongma), `dhl_export_arrange_playwright.py`, `fedex_ship_watcher_playwright.py`, `oracle_shipment_tracking_playwright.py`와 2026-12-01에 분리한 공용 부품 `dhl_common.py`·`fedex_common.py`. 같은 폴더의 이름에 `_playwright`가 없는 파일(Selenium판)은 은퇴했고 이력 보존용으로만 남겨둠. `../import-customs/icbl_ci_watcher_playwright.py`, `../outbound-rpa/pick_release_watcher_playwright.py`를 import한다.

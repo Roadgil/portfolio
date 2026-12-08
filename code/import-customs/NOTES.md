@@ -10,3 +10,4 @@
   - 수입신고실적 엑셀(`10. 수입/수입신고실적(20260211)자동화.xlsx`), IR/Intransit 통합 파일(`IR 신청목록 & Instransit(20260303~).xlsx`), 필증 PDF 폴더 등 다수의 OneDrive 절대경로를 새 환경 경로로 교체해야 함.
   - state/cache json, 로그, `.bak` 백업 파일은 포함하지 않음(최초 실행 시 자동 생성).
   - `icbl_ci_watcher.py`는 `../export-rebalance/`, `../outbound-rpa/`, `../sco-cancellation/`의 스크립트에서도 import해서 쓰므로, 다른 폴더 자동화와 같이 실행하려면 경로를 맞춰 한 디렉토리에 모아야 함.
+- **2026-12-08 최신화**: 운영 중인 최신본으로 동기화(필증 반영·Intransit 공유·Urgent freezer·OTBI·외부링크 보정 등). `icbl_ci_watcher.py`(Selenium판)는 은퇴, 이력 보존용.

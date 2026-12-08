@@ -71,7 +71,8 @@ MAIL_OFFSET    = -2      # 메일에 안내할 cutoff = 2차 마감 기준 D-2(�
 VENDORS = [
     {"name": "서울퀵",        "to": "hih2284@naver.com",          "cc": []},
     {"name": "제이메디로지스", "to": "heejeong.jeong@jmedilogis.com",
-     "cc": ["bohyunk@candelamedical.com", "kates@candelamedical.com", "eunpyeongc@candelamedical.com"]},
+     # 2026-11-26 사용자 요청: Bohyun 제외, Yuna Park 추가
+     "cc": ["yunap@candelamedical.com", "kates@candelamedical.com", "eunpyeongc@candelamedical.com"]},
     {"name": "인천로지스틱스", "to": "iclforwar@icbl.kr",
      "cc": ["eunpyeongc@candelamedical.com", "kates@candelamedical.com"]},
     {"name": "용마로지스",     "to": "y7221063@yongmalogis.co.kr", "cc": []},

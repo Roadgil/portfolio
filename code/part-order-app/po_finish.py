@@ -55,6 +55,18 @@ def read_fields(page, names):
 
 def approval_status(page):
     """Approval History 관련목록 텍스트에서 승인 여부를 판단한다."""
+    # 2026-11-27: SF가 Approval History를 화면에 보일 때만 불러와서(lazy) 'Loading...'인 채로 읽으면
+    # 'None'으로 오판 -> trigger가 not_approved로 끝났다(셀린 명동 00614983). 스크롤해서 로딩 끝날 때까지 기다린다.
+    try:
+        ah = page.locator("div.bRelatedList", has_text="Approval History").first
+        if ah.count():
+            ah.scroll_into_view_if_needed(timeout=5000)
+            for _ in range(15):
+                if "Loading" not in ah.inner_text():
+                    break
+                page.wait_for_timeout(1000)
+    except Exception:
+        pass
     lists = page.locator("div.bRelatedList")
     for i in range(lists.count()):
         try:

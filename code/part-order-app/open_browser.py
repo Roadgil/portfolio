@@ -1,6 +1,6 @@
 """ServiceMax 자동화용 브라우저를 띄운다 (회사 SSO 세션이 살아있으면 자동 로그인).
 
-이 프로세스는 백그라운드에서 계속 떠 있어야 한다 (닫으면 브라우저도 닫힘).
+2026-12-08~: Edge는 독립 프로세스로 뜬다 - 이 스크립트는 자동 로그인 후 바로 끝나고, 브라우저는 그대로 남는다.
 
 로그인 정보(비밀번호 등)는 이 스크립트가 절대 입력/열람하지 않는다 - 회사 SSO(Azure AD)가
 Windows 로그인 세션으로 이미 인증돼 있어서, 계정 선택 화면에 뜨는 계정 타일을 클릭하는 것만으로
@@ -12,6 +12,7 @@ remote-debugging-port로 접속해 현재 화면을 스크린샷으로 확인한
 """
 
 import os
+import time
 
 from playwright.sync_api import sync_playwright
 
@@ -60,24 +61,74 @@ def try_auto_login(page):
     return False
 
 
+# 2026-12-08 (FSE PO 00616519): 예전엔 launch_persistent_context로 띄워서 브라우저가 이 스크립트(Playwright
+# 드라이버)에 "소유"됐다. 그래서 (1) 이 스크립트의 탭이 다른 자동화의 탭 정리로 닫히거나 (2) 6시간 대기가 끝나거나
+# (3) 이 프로세스/드라이버가 죽으면 SF 브라우저 전체가 같이 꺼졌고, 붙어 있던 FSE PO 스캔 등이 TargetClosed로 실패했다
+# (12/8 10:05, 11:00 두 번). 이제 Edge를 독립 프로세스로 띄우고, 자동 로그인할 때만 CDP로 잠깐 붙었다 떨어진다.
+# 플래그는 예전 Playwright 기동 때와 같게(쿠키 저장 방식 password-store=basic 등) 유지해 기존 세션을 그대로 쓴다.
+EDGE_CANDIDATES = [
+    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+    r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+]
+EDGE_ARGS = [
+    "--no-first-run", "--no-default-browser-check", "--disable-default-apps",
+    "--disable-background-timer-throttling", "--disable-backgrounding-occluded-windows",
+    "--disable-renderer-backgrounding", "--disable-back-forward-cache", "--disable-hang-monitor",
+    "--disable-popup-blocking", "--disable-prompt-on-repost", "--disable-extensions",
+    "--disable-sync", "--disable-search-engine-choice-screen", "--disable-infobars",
+    "--password-store=basic", "--use-mock-keychain", "--hide-crash-restore-bubble",
+    "--disable-features=Translate,msForceBrowserSignIn,DestroyProfileOnBrowserClose,LensOverlay",
+]
+
+
+def _cdp_alive():
+    import urllib.request
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{DEBUG_PORT}/json/version", timeout=3):
+            return True
+    except Exception:
+        return False
+
+
+def _launch_edge_detached():
+    import subprocess
+    edge = next((e for e in EDGE_CANDIDATES if os.path.exists(e)), None)
+    if not edge:
+        raise RuntimeError("msedge.exe를 못 찾음")
+    cmd = [edge, f"--remote-debugging-port={DEBUG_PORT}", f"--user-data-dir={PROFILE_DIR}",
+           "--window-position=0,0", "--start-maximized", *EDGE_ARGS, START_URL]
+    subprocess.Popen(cmd, creationflags=0x00000008 | 0x00000200,   # DETACHED | NEW_PROCESS_GROUP
+                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                     close_fds=True)
+    for _ in range(60):
+        time.sleep(1)
+        if _cdp_alive():
+            return True
+    return False
+
+
 def main():
+    if not _cdp_alive():
+        if not _launch_edge_detached():
+            print(f"브라우저가 60초 안에 안 열림 (디버그 포트: {DEBUG_PORT})", flush=True)
+            return
+        time.sleep(2)
+    print(f"브라우저 열림. (디버그 포트: {DEBUG_PORT})", flush=True)
+    # 자동 로그인만 하고 연결을 끊는다(p.stop()은 연결만 끊고 브라우저는 그대로 둔다)
     with sync_playwright() as p:
-        context = p.chromium.launch_persistent_context(
-            PROFILE_DIR,
-            headless=False,
-            channel="msedge",
-            args=[f"--remote-debugging-port={DEBUG_PORT}"],
-        )
-        page = context.new_page()
-        page.goto(START_URL)
-        print(f"브라우저 열림. (디버그 포트: {DEBUG_PORT})", flush=True)
-
+        browser = p.chromium.connect_over_cdp(f"http://127.0.0.1:{DEBUG_PORT}", timeout=30000)
+        ctx = browser.contexts[0] if browser.contexts else browser.new_context()
+        page = None
+        for pg in ctx.pages:
+            if "salesforce.com" in pg.url or "microsoftonline" in pg.url or pg.url == "about:blank":
+                page = pg
+                break
+        if page is None:
+            page = ctx.pages[0] if ctx.pages else ctx.new_page()
+        if page.url == "about:blank":
+            page.goto(START_URL)
         try_auto_login(page)
-
-        print("이 창은 계속 떠 있습니다.", flush=True)
-
-        # 프로세스를 계속 살려서 브라우저가 닫히지 않도록 함
-        page.wait_for_timeout(3600 * 1000 * 6)  # 최대 6시간
+    print("브라우저는 이 창과 무관하게 계속 떠 있습니다(이 창은 닫혀도 됨).", flush=True)
 
 
 if __name__ == "__main__":

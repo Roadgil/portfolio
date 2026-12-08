@@ -2,7 +2,7 @@
 """
 rma_auto_reply.py
 
-받은편지함 > "CK service team" 폴더(Inbox 바로 아래 하위 폴더)로 오는
+받은편지함 > "RMA_KR" 폴더(Inbox 바로 아래 하위 폴더)로 오는
     [External] New RMA#  00000000 Is Returned From The Field
 형식의 FSE(현장 서비스 엔지니어) 알림 메일만 감시해서(2026-08-10 범위 축소:
 번호만 바뀌는 이 고정 문구 하나만 매칭, RE:/FW: 회신은 제외):
@@ -27,8 +27,9 @@ rma_auto_reply.py
     이건 1회 관측이라 배포 후에도 계속 그런지 계속 확인이 필요하므로, 매 실행
     마다 is_salesforce_login_page()로 방어적으로 체크하고, 로그인 페이지로
     보이면 절대 아이디/비번을 입력하지 않고 사람에게 알림 메일만 보낸다.
-  - "Unused RMA는 Disposition=Unused, 나머지는 Defective RMA" 규칙과
-    "Unused RMA는 Oracle Order Number가 항상 7로 시작" 규칙 모두 실측 10건
+  - "Unused RMA는 Disposition=Unused, 나머지는 Defective RMA" 규칙으로만 판정.
+    (예전 "Unused는 Order Number 7로 시작" 검증은 2026-11-11 사용자 지시로 폐지 -
+    번호 체계가 바뀜) 원래 규칙은 실측 10건
     (직접 확인 6건 + 교차검증 4건) 전수 일치 확인됨 - 그대로 검증 규칙으로
     사용한다(어긋나면 이상 케이스로 사람에게 넘김).
 
@@ -110,7 +111,7 @@ LOG_PATH = os.path.join(ROOT, "rma_auto_reply.log")
 STATE_PATH = os.path.join(ROOT, "_processed_rma.json")
 LOCK_FILE_PATH = os.path.join(ROOT, "_watcher.lock")
 
-OUTLOOK_SUBFOLDER = "CK service team"  # 받은편지함(Inbox) 바로 아래 하위 폴더
+OUTLOOK_SUBFOLDER = "RMA_KR"  # 받은편지함(Inbox) 바로 아래 하위 폴더 (2026-10-26: CK service team -> RMA_KR로 변경)
 
 ALERT_MAIL_TO = "yoongil.chae@candelamedical.com"
 
@@ -121,6 +122,12 @@ ALERT_MAIL_TO = "yoongil.chae@candelamedical.com"
 # 기준으로 바꿔달라고 요청함). pick_release_watcher.py의 LOOKBACK_START_DATE와
 # 취지는 동일 - 과거분(사람이 이미 처리한 것)에 중복으로 답장 초안을 만들면 안 됨.
 CUTOFF_RMA_NO = 593366
+
+# 2026-10-28 사용자 지시: 수동 보류할 RMA 번호(8자리). 여기 있는 건은 답장/알림 없이
+# 조용히 건너뛰고 state에도 안 남긴다 -> 목록에서 빼면 다음 회차에 정상 처리된다.
+HOLD_RMA_NOS = {
+    # "00609991",  # 2026-10-28 보류 -> 같은 날 7122-00-3803 라인만 수동 답장 완료, 해제
+}
 
 # 제목에서 RMA 번호 추출(처리 완료 여부 판단 키, 8자리).
 # 2026-08-10 사용자 요청으로 범위를 좁힘. 예전엔 제목 아무 데나 "RMA#숫자"가
@@ -161,7 +168,7 @@ SF_LINK_RE = re.compile(
 # ==============================================================
 EDGE_PATH = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 RMA_EDGE_PROFILE_DIR = r"C:\Users\yoongil.chae\.rma_auto_reply_automation\browser_profile"
-RMA_EDGE_DEBUG_PORT = 9334  # 9333(Oracle 자동화 전용)과 절대 겹치지 않는 별도 포트
+RMA_EDGE_DEBUG_PORT = 9343  # 9333~9342(Oracle 자동화 owner들)와 절대 겹치지 않는 별도 포트 (2026-10-07: 9334는 pick_release_watcher와 충돌해 변경)
 
 
 def ensure_rma_edge_running(initial_url: str = "about:blank"):
@@ -210,63 +217,69 @@ def ensure_rma_edge_running(initial_url: str = "about:blank"):
 # 실측 사례는 icbl_ci_watcher.py의 같은 상수 주석 참고
 # (2026-08-10 SharePoint 조회에서 read timeout=120으로 실패).
 # 두 값 모두 120초보다 작게 두어 드라이버가 먼저 스스로 중단하게 만든다.
+# 2026-12-03 Playwright 이관 후: goto 타임아웃 / 기본 동작 타임아웃으로 그대로 사용.
 PAGE_LOAD_TIMEOUT_SEC = 90
 SCRIPT_TIMEOUT_SEC = 60
 
 
-def get_rma_driver():
-    """RMA 전용 디버그 포트(9334)에 attach하는 selenium driver를 반환."""
-    from selenium import webdriver
-    from selenium.webdriver.edge.options import Options
+class _RmaPwSession:
+    """2026-12-03 Selenium -> Playwright 이관. 예전 selenium driver 자리에 들어가는
+    얇은 래퍼다. RMA 전용 Edge(포트 9343)에 CDP로 '붙기만' 하고, 끝날 때는 우리가
+    연 탭만 닫고 Playwright 연결을 끊는다(pw.stop()) - Edge 프로세스/로그인 세션은
+    그대로 살아있다(pick_release_watcher_playwright의 SF 조회와 같은 방식).
+    msedgedriver가 없어져서 예전의 고아 msedgedriver.exe / HTTP read timeout(120초)
+    엇갈림 문제도 같이 사라진다."""
 
-    options = Options()
-    options.add_experimental_option("debuggerAddress", f"127.0.0.1:{RMA_EDGE_DEBUG_PORT}")
-    driver = webdriver.Edge(options=options)
-    try:
-        driver.set_page_load_timeout(PAGE_LOAD_TIMEOUT_SEC)
-    except Exception as e:
-        log(f"[경고] 페이지 로드 타임아웃 설정 실패(무시하고 계속): {e}")
-    try:
-        driver.set_script_timeout(SCRIPT_TIMEOUT_SEC)
-    except Exception as e:
-        log(f"[경고] 스크립트 타임아웃 설정 실패(무시하고 계속): {e}")
-    return driver
+    def __init__(self):
+        from playwright.sync_api import sync_playwright
+        self.pw = sync_playwright().start()
+        try:
+            self.browser = self.pw.chromium.connect_over_cdp(
+                f"http://127.0.0.1:{RMA_EDGE_DEBUG_PORT}", timeout=30000)
+            self.context = (self.browser.contexts[0] if self.browser.contexts
+                            else self.browser.new_context())
+        except Exception:
+            self.pw.stop()
+            raise
+        self.page = None
+
+
+def get_rma_driver():
+    """RMA 전용 디버그 포트(9343)에 Playwright로 attach한 세션을 반환."""
+    return _RmaPwSession()
 
 
 def close_rma_driver(driver) -> None:
-    """이 실행이 쓰던 드라이버를 끝낼 때 부른다 - 탭을 닫고(close) 드라이버
-    프로세스까지 정리한다(quit).
-
-    2026-08-06 추가. close()는 '탭'만 닫을 뿐 msedgedriver.exe 프로세스는
-    그대로 남는다(webdriver.Edge()를 부를 때마다 하나씩 새로 뜬다). 실측:
-    부모 파이썬이 끝난 지 3시간 지난 고아 msedgedriver.exe가 살아있었다.
-
-    quit()이 공유 Edge까지 죽이는지 별도 프로필/포트로 실측 검증함(2026-08-06):
-    debuggerAddress로 '붙은' 드라이버는 브라우저를 자기가 띄운 게 아니라서
-    quit()을 해도 msedgedriver만 정리되고 Edge 프로세스와 디버그 포트는 그대로
-    살아있다(검증 후 재접속해 탭 조회까지 정상 확인)."""
+    """이 실행이 연 탭만 닫고 Playwright 연결을 끊는다(브라우저는 안 닫음)."""
     if driver is None:
         return
     try:
-        driver.close()
+        if driver.page is not None:
+            driver.page.close()
     except Exception:
         pass
     try:
-        driver.quit()
+        driver.pw.stop()
     except Exception:
         pass
 
 
 def open_salesforce_tab(driver, url: str):
-    """같은 디버그포트 인스턴스에 새 탭을 열어 url로 이동. 작업이 끝나면
-    호출부가 close_rma_driver()로 정리한다.
-    2026-08-06 정정: 원래 이 주석에 "driver.quit()은 전체 브라우저를 닫으므로
-    쓰지 말 것"이라고 적혀 있었는데, 실측해보니 debuggerAddress로 붙은
-    드라이버의 quit()은 브라우저를 닫지 않는다(위 close_rma_driver 설명 참고).
-    그 오해 때문에 msedgedriver.exe가 계속 쌓이고 있었다."""
-    driver.switch_to.new_window("tab")
-    driver.get(url)
-    time.sleep(3)
+    """같은 Edge 인스턴스에 새 탭을 열어 url로 이동. 탭을 앞으로 가져와(bring_to_front)
+    백그라운드 탭 절전으로 렌더링이 멈춰 필드가 전부 None으로 읽히던 문제를 막는다."""
+    page = driver.context.new_page()
+    driver.page = page
+    page.set_default_timeout(SCRIPT_TIMEOUT_SEC * 1000)
+    try:
+        page.bring_to_front()
+    except Exception:
+        pass
+    page.goto(url, wait_until="domcontentloaded", timeout=PAGE_LOAD_TIMEOUT_SEC * 1000)
+    try:
+        page.wait_for_load_state("networkidle", timeout=15000)
+    except Exception:
+        pass
+    page.wait_for_timeout(3000)
     return driver
 
 
@@ -274,17 +287,20 @@ def is_salesforce_login_page(driver) -> bool:
     """로그인 페이지로 리다이렉트됐는지 확인. URL에 login.salesforce.com이
     포함되거나, 화면에 로그인 폼(Username/Password input)이 보이면 True.
     True면 절대 아이디/비번을 입력하지 말고 사람에게 알림만 보낼 것."""
-    from selenium.webdriver.common.by import By
-
-    url = driver.current_url or ""
+    page = driver.page
+    url = page.url or ""
     if "login.salesforce.com" in url:
         return True
     try:
-        if driver.find_elements(By.ID, "username") and driver.find_elements(By.ID, "password"):
+        if page.locator("#username").count() and page.locator("#password").count():
             return True
     except Exception:
         pass
-    if "Log In" in (driver.title or "") or "Login" in (driver.title or ""):
+    try:
+        title = page.title() or ""
+    except Exception:
+        title = ""
+    if "Log In" in title or "Login" in title:
         return True
     return False
 
@@ -338,7 +354,8 @@ return result.join('\n');
 
 
 def get_full_shadow_text(driver) -> str:
-    return driver.execute_script(SHADOW_DOM_TEXT_JS)
+    # SHADOW_DOM_TEXT_JS는 selenium execute_script용(최상위 return)이라 함수로 감싸 evaluate한다.
+    return driver.page.evaluate("() => {" + SHADOW_DOM_TEXT_JS + "}")
 
 
 # 2026-07-16 사용자 확인: RMA 레코드가 생성된 직후 너무 빨리 조회하면 Salesforce가
@@ -433,7 +450,9 @@ LN_ROW_RE = re.compile(
     r"([^\n]+)\s*\n"                    # product name
     r"([^\n]+)\s*\n"                    # product code and serial
     r"((?:[^\n]+\n)*?)"                 # Expected/Fulfillment Qty + (있다면) Work Order - 가변 줄수
-    r"(Unused|Defective|Failed During Testing \(DOA\))\s*\n"  # disposition (실측 리터럴 값 앵커)
+    # 2026-10-29: RMA#00610143에서 "Failed Upon Install (DOA)" 실측 확인 - DOA 계열이라 같은 방식으로 추가
+    # 2026-11-04: RMA#00611064에서 "Used And Returned Original" 실측 확인(Order Type=Defective RMA) - 답장은 "Defective RMA"로 보냄(classify_rma_type 참고)
+    r"(Unused|Defective|Failed During Testing \(DOA\)|Failed Upon Install \(DOA\)|Used And Returned Original)\s*\n"  # disposition (실측 리터럴 값 앵커)
     r"([^\n]+)"                         # line status
 )
 _NUMERIC_RE = re.compile(r"^[\d.,]+$")
@@ -513,6 +532,10 @@ def classify_rma_type(fields: dict) -> str:
     if lines and all(l["disposition"] == "Unused" for l in lines):
         return "Unused RMA"
     if lines:
+        # 2026-11-04: "Used And Returned Original"은 SF Order Type이 Defective RMA라
+        # 문구를 그대로 쓰면 어색해서 "Defective RMA"로 답장한다.
+        if lines[0]['disposition'] == "Used And Returned Original":
+            return "Defective RMA"
         return f"{lines[0]['disposition']} RMA"
     return "Defective RMA"
 
@@ -665,7 +688,7 @@ def _release_singleton_lock(f):
 # 1) Outlook에서 신규 RMA 메일 찾기
 # ==============================================================
 def find_new_rma_mails(processed_rma: set) -> list:
-    """받은편지함(Inbox) 바로 아래 'CK service team' 폴더에서 제목에 RMA#이
+    """받은편지함(Inbox) 바로 아래 'RMA_KR' 폴더에서 제목에 RMA#이
     있고 아직 처리하지 않은 RMA 번호를 가진 메일을 찾는다. pick_release_watcher
     와 달리 이 폴더는 Inbox 직속 하위 폴더라 부모 폴더를 한 번 더 순회하지
     않는다."""
@@ -733,6 +756,10 @@ def find_new_rma_mails(processed_rma: set) -> list:
             pass
 
         if rma_no in processed_rma:
+            continue
+
+        if rma_no in HOLD_RMA_NOS:
+            log(f"보류 목록(HOLD_RMA_NOS)에 있어 건너뜀: RMA#{rma_no}")
             continue
 
         results.append({
@@ -831,8 +858,8 @@ RMA_REPLY_CC = (
 )
 
 # *** AUTO_SEND = True (2026-07-16 사용자 요청으로 전환) ***
-# 확실한 정상 케이스(로그인 OK, 파싱 성공, 발신자 매핑됨, Disposition/7-prefix
-# 규칙 일치)는 reply.Send()로 바로 발송한다. 애매한 케이스(로그인 필요/파싱
+# 확실한 정상 케이스(로그인 OK, 파싱 성공, 발신자 매핑됨, Disposition
+# 판정 가능)는 reply.Send()로 바로 발송한다. 애매한 케이스(로그인 필요/파싱
 # 실패/미매핑 발신자/판정 이상/Oracle 처리 중)는 여전히 send_alert만 보내고
 # 자동 발송하지 않는다.
 # 2026-08-13 추가: Oracle 연동 실패(Interface To Oracle = Error)도 "확실한 케이스"에
@@ -1094,22 +1121,9 @@ def process_rma_mails(new_mails: list, state: dict) -> None:
 
             rma_type = classify_rma_type(fields)
 
-            # 검증 규칙(Feasibility 10건 전수 일치): Unused RMA는 Oracle Order
-            # Number가 항상 7로 시작. 어긋나면 이상 케이스이므로 자동 답장을
-            # 만들지 않고 사람에게 넘긴다.
-            if rma_type == "Unused RMA" and not oracle_order_number.startswith("7"):
-                log(
-                    f"[경고] RMA#{rma_no}: Unused RMA인데 Oracle Order Number가 "
-                    f"7로 시작하지 않음({oracle_order_number})"
-                )
-                send_alert(
-                    f"[RMA 확인 필요] Unused RMA인데 Order Number가 7로 시작하지 않음 - RMA#{rma_no}",
-                    f"Oracle Order Number: {oracle_order_number}\n메일 제목: {subject}\n"
-                    f"링크: {sf_link}\n"
-                    "실측 검증 규칙(Unused RMA는 항상 7로 시작)과 어긋나는 이상 케이스이므로 "
-                    "자동 답장을 만들지 않았습니다. 수동으로 확인해주세요.",
-                )
-                continue
+            # 2026-11-11 사용자 지시: Oracle Order Number 앞자리(7)로 검증하지 않는다.
+            # 번호 체계가 계속 바뀌므로(예: 00612304 Unused인데 8004564) Disposition만으로
+            # 판별 - Unused면 Unused RMA, 나머지는 Defective 계열.
 
             sender_name_raw = str(getattr(mail, "SenderName", "") or "")
             sender_key = _normalize_name(sender_name_raw)

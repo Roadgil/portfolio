@@ -24,6 +24,11 @@ W&D Cost_Korea_{year}.xlsx (Summary 시트) 월별 벤더 비용 자동 기입.
 
 파일이 Excel에서 열려 있으면 저장이 막히므로, 실패 시 경고만 남기고 상태를
 "완료"로 기록하지 않는다 -> 다음날 실행에서 캐치업 재시도.
+
+캐치업(2026-09-29 추가): 매달 D-1 영업일 트리거 자체가(PC 절전 등으로) 통째로
+안 걸리면, 그 달이 지나가버린 뒤엔 기존 로직으로는 영구 스킵됐다(2026-08-31 실제
+발생). 이제 매 실행 시 "지난달"이 처리 이력(history)에 없으면 이번 달 가드보다
+먼저 지난달분을 조회해 캐치업 처리한다.
 """
 
 import os
@@ -145,6 +150,19 @@ def last_working_day_minus1_of_month(year, month):
         cur -= __import__("datetime").timedelta(days=1)
     # working_days_found[0] = 마지막 영업일, [1] = 그 전 영업일(D-1)
     return working_days_found[1]
+
+
+def prev_month(year, month):
+    if month == 1:
+        return year - 1, 12
+    return year, month - 1
+
+
+def month_already_processed(state, month_key):
+    """last_run_month 또는 history 어느 쪽에라도 기록돼 있으면 처리 완료로 본다."""
+    if state.get("last_run_month") == month_key:
+        return True
+    return any(h.get("month") == month_key for h in state.get("history", []))
 
 
 # ── 상태 파일 ────────────────────────────────────────────────────
@@ -309,6 +327,42 @@ def update_workbook(year, month, totals, detail):
     return True
 
 
+def process_month(year, month, label=""):
+    """해당 연/월 비용을 조회해 엑셀에 반영하고, 성공 시 state에 기록한다.
+    반환값: True(완료 또는 변경 없음), False(재시도 필요)."""
+    month_key = f"{year}-{month:02d}"
+    try:
+        mails = fetch_invoice_mails(year, month)
+    except ImportError:
+        log("[오류] pywin32가 필요합니다: pip install pywin32")
+        return False
+    except Exception as e:
+        log(f"{label}[오류] Outlook 조회 실패: {e}")
+        return False
+
+    totals, detail = dedupe_and_sum_by_row(mails)
+    if not totals:
+        extra = " (Finance 폴더에서 메일이 이미 삭제/이동됐을 수 있음 — 확인 필요)" if label else ""
+        log(f"{label}[알림] {month_key}: 매칭되는 벤더 인보이스 메일이 없습니다.{extra}")
+
+    ok = update_workbook(year, month, totals, detail)
+    if ok:
+        state = load_state()
+        state["last_run_month"] = month_key
+        state.setdefault("history", []).append({
+            "month": month_key,
+            "run_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "totals": {str(k): v for k, v in totals.items()},
+        })
+        state["history"] = state["history"][-24:]
+        save_state(state)
+        log(f"{label}[완료] {month_key} 처리 완료.")
+        return True
+    else:
+        log(f"{label}[미완료] {month_key} — 다음 실행에서 재시도 예정(상태 미기록).")
+        return False
+
+
 def main():
     import argparse
     parser = argparse.ArgumentParser()
@@ -329,47 +383,29 @@ def main():
         return
 
     today = date.today()
-    guard_day = last_working_day_minus1_of_month(today.year, today.month)
-
     state = load_state()
-    this_month_key = f"{today.year}-{today.month:02d}"
 
-    if state.get("last_run_month") == this_month_key:
+    # ── 캐치업: 지난달 트리거가 통째로 안 걸렸으면 이번 달 가드보다 먼저 복구 ──
+    py, pm = prev_month(today.year, today.month)
+    prev_key = f"{py}-{pm:02d}"
+    if not month_already_processed(state, prev_key):
+        log(f"[캐치업] 지난달({prev_key}) 처리 기록 없음 — 놓친 트리거로 판단, 캐치업 실행.")
+        process_month(py, pm, label="[캐치업]")
+        state = load_state()
+
+    # ── 이번 달 정규 처리 ──
+    this_month_key = f"{today.year}-{today.month:02d}"
+    if month_already_processed(state, this_month_key):
         log(f"[스킵] 이번 달({this_month_key})은 이미 처리 완료.")
         return
 
+    guard_day = last_working_day_minus1_of_month(today.year, today.month)
     if today < guard_day:
         log(f"[대기] 오늘({today})은 이번 달 D-1 영업일({guard_day}) 이전 — 대기.")
         return
 
     log(f"[실행] 오늘({today}) >= 이번 달 D-1 영업일({guard_day}) — {this_month_key} 비용 집계 시작.")
-
-    try:
-        mails = fetch_invoice_mails(today.year, today.month)
-    except ImportError:
-        log("[오류] pywin32가 필요합니다: pip install pywin32")
-        return
-    except Exception as e:
-        log(f"[오류] Outlook 조회 실패: {e}")
-        return
-
-    totals, detail = dedupe_and_sum_by_row(mails)
-    if not totals:
-        log(f"[알림] {this_month_key}: 매칭되는 벤더 인보이스 메일이 없습니다.")
-
-    ok = update_workbook(today.year, today.month, totals, detail)
-    if ok:
-        state["last_run_month"] = this_month_key
-        state.setdefault("history", []).append({
-            "month": this_month_key,
-            "run_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-            "totals": {str(k): v for k, v in totals.items()},
-        })
-        state["history"] = state["history"][-24:]
-        save_state(state)
-        log(f"[완료] {this_month_key} 처리 완료.")
-    else:
-        log(f"[미완료] {this_month_key} — 다음 실행에서 재시도 예정(상태 미기록).")
+    process_month(today.year, today.month)
 
 
 if __name__ == "__main__":

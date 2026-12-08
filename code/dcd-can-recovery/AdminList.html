@@ -34,6 +34,30 @@
     th, td{border-bottom:1px solid var(--line); padding:9px 8px; text-align:left; vertical-align:top}
     th{background:var(--brand-light); font-size:12.5px}
     select{font:inherit; padding:6px 8px; border-radius:7px; border:1px solid #ccc}
+    table{display:block; overflow-x:auto}
+    .tabs{flex-wrap:wrap}
+    /* ---- 사진 검증 탭 ---- */
+    .upBtn{display:block; width:100%; padding:22px 10px; border:2px dashed var(--brand); border-radius:14px;
+      background:var(--brand-light); color:var(--brand); font-size:16px; font-weight:700; text-align:center; cursor:pointer}
+    .upBtn.drag{background:#d3e6e1}
+    .bar{height:8px; background:#e5e5e5; border-radius:6px; overflow:hidden; margin:10px 0 4px}
+    .bar>div{height:100%; width:0; background:var(--brand); transition:width .2s}
+    .stat{display:flex; gap:8px; flex-wrap:wrap; margin:0 0 14px}
+    .chip{background:#fff; border:1px solid var(--line); border-radius:20px; padding:5px 12px; font-size:13px}
+    .chip b{color:var(--brand)}
+    .hosp{border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:12px; background:#fff}
+    .hosp h3{margin:0 0 6px; font-size:15px; display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+    .badge{font-size:12px; font-weight:700; padding:3px 9px; border-radius:12px; color:#fff}
+    .b-일치{background:var(--ok)} .b-부족,.b-초과,.b-예약없음{background:var(--danger)} .b-사진없음{background:#999}
+    .thumbs{display:flex; gap:8px; overflow-x:auto; padding:6px 0}
+    .th{flex:0 0 auto; width:96px; font-size:11.5px; color:#555; text-align:center}
+    .th img{width:96px; height:96px; object-fit:cover; border-radius:8px; border:1px solid var(--line); background:#eee; cursor:pointer}
+    .chk{display:flex; gap:12px; border:1px solid #f0d9a8; background:#fffaf0; border-radius:12px; padding:10px; margin-bottom:10px}
+    .chk img{width:110px; height:110px; object-fit:cover; border-radius:8px; cursor:pointer; background:#eee}
+    .chk input{font:inherit; padding:7px 8px; border:1px solid #ccc; border-radius:7px; margin:2px 4px 2px 0; max-width:100%}
+    .note{font-size:12px; color:#8a6d1d; margin:4px 0}
+    #lightbox{display:none; position:fixed; inset:0; background:rgba(0,0,0,.85); z-index:9; align-items:center; justify-content:center}
+    #lightbox img{max-width:96vw; max-height:92vh}
   </style>
 </head>
 <body>
@@ -45,22 +69,38 @@
     <button class="tabBtn active" data-tab="recover" onclick="showTab('recover')">빈캔 회수</button>
     <button class="tabBtn" data-tab="defective" onclick="showTab('defective')">불량캔 신고</button>
     <button class="tabBtn" data-tab="order" onclick="showTab('order')">DCD 구매 주문</button>
+    <button class="tabBtn" data-tab="photo" onclick="showTab('photo')">📷 사진 검증</button>
   </div>
 
   <div class="panel active" id="panel-recover"><div class="card"><div id="list-recover">불러오는 중…</div></div></div>
   <div class="panel" id="panel-defective"><div class="card"><div id="list-defective">불러오는 중…</div></div></div>
   <div class="panel" id="panel-order"><div class="card"><div id="list-order">불러오는 중…</div></div></div>
+
+  <div class="panel" id="panel-photo">
+    <div class="card">
+      <label class="upBtn" id="dropZone">
+        📷 사진 올리기 (여러 장 한 번에 선택 / 촬영)
+        <input type="file" id="fileInp" accept="image/*" multiple style="display:none">
+      </label>
+      <div class="bar" id="upBar" style="display:none"><div></div></div>
+      <div class="sub" id="upMsg" style="margin:6px 0 0"></div>
+    </div>
+    <div class="stat" id="photoStat"></div>
+    <div id="photoGroups">불러오는 중…</div>
+  </div>
 </div>
+
+<div id="lightbox" onclick="this.style.display='none'"><img id="lbImg"></div>
 
 <script>
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
   let TYPE_CFG = {};
-  const loaded = { recover:false, defective:false, order:false };
+  const loaded = { recover:false, defective:false, order:false, photo:false };
 
   function showTab(tab){
     document.querySelectorAll('.tabBtn').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
     document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active', p.id==='panel-'+tab));
-    if(!loaded[tab]) load(tab);
+    if(!loaded[tab]) (tab==='photo' ? loadPhoto() : load(tab));
   }
 
   function load(type){
@@ -117,6 +157,118 @@
         }).updateEntry(type, Number(row), status, memo);
       });
     });
+  }
+
+  /* ================= 사진 검증 탭 ================= */
+  const MAX_PX = 2800;   // LOT 번호 같은 작은 글씨가 읽히도록 크게 유지
+
+  async function shrink(file){
+    try{
+      const bmp = await createImageBitmap(file, {imageOrientation:'from-image'});
+      const sc = Math.min(1, MAX_PX/Math.max(bmp.width, bmp.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(bmp.width*sc); c.height = Math.round(bmp.height*sc);
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      const blob = await new Promise(r=>c.toBlob(r, 'image/jpeg', 0.9));
+      return { blob, name: file.name.replace(/\.[^.]+$/, '') + '.jpg' };
+    }catch(e){ return { blob:file, name:file.name }; }   // 변환 실패 시 원본 그대로
+  }
+  function toB64(blob){
+    return new Promise((res, rej)=>{
+      const fr = new FileReader();
+      fr.onload = ()=>res(String(fr.result).split(',')[1]);
+      fr.onerror = rej; fr.readAsDataURL(blob);
+    });
+  }
+  function gsRun(fn, ...args){
+    return new Promise((res, rej)=>google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...args));
+  }
+
+  async function uploadFiles(files){
+    files = Array.from(files).filter(f=>f.type.startsWith('image/') || /\.(heic|heif)$/i.test(f.name));
+    if(!files.length) return;
+    const bar = document.getElementById('upBar'), fill = bar.firstElementChild, msg = document.getElementById('upMsg');
+    bar.style.display = 'block'; fill.style.width = '0';
+    let done = 0, dup = 0, fail = 0, idx = 0;
+    const worker = async ()=>{
+      while(idx < files.length){
+        const f = files[idx++];
+        try{
+          const s = await shrink(f);
+          const key = [f.name, f.size, f.lastModified].join('|');
+          const r = await gsRun('uploadPhoto', key, s.name, s.blob.type || 'image/jpeg', await toB64(s.blob));
+          if(r.duplicate) dup++;
+        }catch(e){ fail++; }
+        done++;
+        fill.style.width = Math.round(done/files.length*100)+'%';
+        msg.textContent = `업로드 중 ${done}/${files.length}`;
+      }
+    };
+    await Promise.all([worker(), worker(), worker()]);
+    msg.textContent = `완료: ${files.length-dup-fail}장 올림` + (dup?` · 이미 있던 ${dup}장 건너뜀`:'') + (fail?` · 실패 ${fail}장(다시 올려주세요)`:'')
+      + ' — PC에서 빈캔 앱(bincan.bat)을 켜면 자동으로 가져가 Claude가 이름을 붙여줘요.';
+    loadPhoto();
+  }
+
+  const fileInp = document.getElementById('fileInp'), dz = document.getElementById('dropZone');
+  fileInp.addEventListener('change', ()=>{ uploadFiles(fileInp.files); fileInp.value=''; });
+  ['dragover','dragenter'].forEach(ev=>dz.addEventListener(ev, e=>{ e.preventDefault(); dz.classList.add('drag'); }));
+  ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev, e=>{ e.preventDefault(); dz.classList.remove('drag'); }));
+  dz.addEventListener('drop', e=>uploadFiles(e.dataTransfer.files));
+
+  function loadPhoto(){
+    gsRun('getPhotoDashboard').then(d=>{ loaded.photo = true; renderPhoto(d); })
+      .catch(err=>{ document.getElementById('photoGroups').innerHTML = '<div class="msg-err">불러오기 실패: '+esc(err.message||err)+'</div>'; });
+  }
+
+  function renderPhoto(d){
+    document.getElementById('photoStat').innerHTML =
+      `<span class="chip">PC 가져가기 대기 <b>${d.waiting}</b>장</span>` +
+      `<span class="chip">가져간 사진 <b>${d.synced}</b>장</span>` +
+      `<span class="chip">확정내역 <b>${d.ledgerCount}</b>건${d.ledgerAt?' · '+esc(d.ledgerAt)+' 반영':' · 아직 PC에서 안 올라옴'}</span>` +
+      (d.folderUrl ? `<a class="chip" href="${esc(d.folderUrl)}" target="_blank">📁 업로드 사진 Drive 폴더</a>` : '');
+
+    document.getElementById('photoGroups').innerHTML = d.sections.map(sec=>{
+      const body = sec.groups.length ? sec.groups.map(g=>`
+        <div class="hosp">
+          <h3>${esc(g.name)} <span class="badge b-${g.verdict}">${g.verdict}</span>
+            <span style="font-weight:400;color:#555;font-size:13px">접수 ${g.reserved}${sec.unit} / 사진 확정 ${g.counted}${sec.unit}</span></h3>
+          <div class="thumbs">${g.photos.map(p=>`
+            <div class="th">${p.fid ? `<img data-id="${esc(p.fid)}" onclick="openBig('${esc(p.fid)}')" alt="">` : '<div style="width:96px;height:96px;border-radius:8px;background:#eee;display:flex;align-items:center;justify-content:center;font-size:11px;color:#999">사진 업로드 대기</div>'}
+              ${esc(p.date.slice(4,6)+'/'+p.date.slice(6))} · ${p.n}${sec.unit}${p.branch!==g.name?'<br>('+esc(p.branch)+')':''}</div>`).join('')}</div>
+          ${g.photos.length ? `<button class="btn secondary" style="padding:7px 12px;font-size:13px;margin-top:6px" data-type="${sec.type}" data-name="${esc(g.name)}" onclick="closeHosp(this)">검증완료 처리</button>` : ''}
+        </div>`).join('') : '<p class="sub">열려 있는 접수가 없습니다.</p>';
+      const orphan = sec.orphan.length ? `<details class="note" style="margin:6px 0 14px"><summary>접수 없이 사진만 확정된 ${sec.orphan.length}건 (전화 접수분이거나 병원명 표기가 달라 매칭 안 된 건)</summary>` +
+        sec.orphan.map(o=>`<div>${esc(o.date)} · ${esc(o.branch)} · ${o.n}${sec.unit}</div>`).join('') + '</details>' : '';
+      return `<h3 style="font-size:16px;margin:16px 0 8px">${sec.label} — 접수 vs 사진</h3>` + body + orphan;
+    }).join('');
+    document.querySelectorAll('#panel-photo img[data-id]').forEach(queueThumb);
+  }
+
+  // 사진은 비공개 Drive 파일이라 서버에서 받아와야 한다. 썸네일은 2개씩 순서대로.
+  const thumbQueue = []; let thumbBusy = 0;
+  function queueThumb(img){ thumbQueue.push(img); pumpThumbs(); }
+  function pumpThumbs(){
+    while(thumbBusy < 2 && thumbQueue.length){
+      const img = thumbQueue.shift(); thumbBusy++;
+      gsRun('getPhotoImage', img.dataset.id, false)
+        .then(r=>{ img.src = 'data:'+r.mime+';base64,'+r.b64; })
+        .catch(()=>{ img.alt = '불러오기 실패'; })
+        .finally(()=>{ thumbBusy--; pumpThumbs(); });
+    }
+  }
+  function openBig(id){
+    gsRun('getPhotoImage', id, true).then(r=>{
+      document.getElementById('lbImg').src = 'data:'+r.mime+';base64,'+r.b64;
+      document.getElementById('lightbox').style.display = 'flex';
+    });
+  }
+
+  function closeHosp(btn){
+    const name = btn.dataset.name, type = btn.dataset.type;
+    if(!confirm(name+' 검증완료 처리할까요? (접수 상태가 검증완료로 바뀌고 이 목록에서 사라져요)')) return;
+    btn.textContent = '처리중…';
+    gsRun('closeHospital', type, name).then(loadPhoto).catch(e=>alert('실패: '+(e.message||e)));
   }
 
   google.script.run.withSuccessHandler(cfg=>{ TYPE_CFG = cfg; load('recover'); }).getTypeConfig();

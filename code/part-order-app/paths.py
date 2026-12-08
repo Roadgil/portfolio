@@ -19,19 +19,32 @@ import os
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 OVERRIDE_PATH = os.path.join(SCRIPT_DIR, "paths_override.json")
 
+# 2026-11-10: 이 폴더는 OneDrive로 여러 PC가 공유하므로 PC(윈도우 계정)마다 다른 경로는
+# local_config 와 같은 방식으로 `paths_override.<윈도우계정>.json` 에 둔다
+# (예: paths_override.yunap.json). 공용 paths_override.json 은 모든 PC 공통값만.
+# 공용 -> 계정별 순으로 읽어서 계정별 값이 이긴다.
+USER_OVERRIDE_PATH = os.path.join(
+    SCRIPT_DIR, f"paths_override.{os.environ.get('USERNAME', '')}.json")
+
 _override = {}
-if os.path.exists(OVERRIDE_PATH):
-    try:
-        with open(OVERRIDE_PATH, encoding="utf-8") as f:
-            _override = json.load(f)
-    except Exception as e:                       # 설정이 깨져도 앱은 떠야 한다
-        print(f"[paths] paths_override.json 을 읽지 못했습니다(무시): {e}")
+for _p in (OVERRIDE_PATH, USER_OVERRIDE_PATH):
+    if os.path.exists(_p):
+        try:
+            with open(_p, encoding="utf-8") as f:
+                _override.update(json.load(f))
+        except Exception as e:                   # 설정이 깨져도 앱은 떠야 한다
+            print(f"[paths] {os.path.basename(_p)} 을 읽지 못했습니다(무시): {e}")
 
 
 def _pick(key, candidates, must_exist=True):
     """override -> 후보 순으로 실제 존재하는 첫 경로를 고른다."""
+    # 2026-11-10: 이 폴더는 OneDrive로 여러 PC가 공유한다. 다른 PC(예: yunap)에서 만든
+    # override가 동기화돼 넘어오면 여기선 없는 경로라 FSE PO 릴리즈가 FileNotFoundError로
+    # 죽었다. 그래서 이 PC에 실제로 존재하는 override만 쓰고, 없으면 자동 탐색으로 넘어간다.
     if key in _override:
-        return _override[key]
+        v = _override[key]
+        if not must_exist or (v and os.path.exists(v)):
+            return v
     for c in candidates:
         if c and (not must_exist or os.path.exists(c)):
             return c
@@ -93,9 +106,9 @@ _HOME_PROFILE_ROOT = os.path.join(USER_HOME, ".part_order_automation")
 def browser_profile(name="browser_profile"):
     """이 PC의 Edge 자동화 프로필 폴더. 기존 프로필이 있으면 그대로 쓴다."""
     key = "BROWSER_PROFILE" if name == "browser_profile" else "BROWSER_PROFILE2"
-    if key in _override:
+    if key in _override and os.path.exists(os.path.dirname(_override[key]) or "."):
         return _override[key]
-    home = os.path.join(_HOME_PROFILE_ROOT, name)
+    home =os.path.join(_HOME_PROFILE_ROOT, name)
     if os.path.exists(home):
         return home
     legacy = os.path.join(_LEGACY_PROFILE_ROOT, name)

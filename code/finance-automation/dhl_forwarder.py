@@ -97,9 +97,9 @@ EXCLUDE_SUBJECT_KEYWORDS = [
     "독촉",
 ]
 
-# 메일 '발견' 검색 기간(일). 1 = 최근 24시간. 작업 누락 방지를 위해 2~3 권장.
+# 메일 '발견' 검색 기간(일). 추석/개천절 등 연휴로 스케줄러가 며칠 쉬어도 놓치지 않도록 14일(2026-10-06 변경; 3일일 때 D02691705 등 3건 누락). processed/pending 으로 중복 방지됨.
 # (발견된 청구서는 pending 에 적재되어 발송일까지 보관되므로, 이 값은 '발견 시점' 한정.)
-LOOKBACK_DAYS = 3
+LOOKBACK_DAYS = 14
 
 # True 로 두면 실제 초안 저장/발송 없이 로그만 남깁니다(테스트용).
 # 상태 파일도 갱신하지 않으므로 반복 테스트 가능.
@@ -265,11 +265,45 @@ def setup_logging() -> None:
     )
 
 
+_INV_NO_RE = re.compile(r'^((?:D|SELR)\d{5,})', re.I)
+
+
+def invoice_no(filename: str):
+    """'D02697826.pdf' / 'D02697826_1730000000.pdf' → 'D02697826' (대문자)."""
+    m = _INV_NO_RE.match(Path(filename or "").name)
+    return m.group(1).upper() if m else None
+
+
+def _seed_invoices_from_log() -> set:
+    """기존 로그에서 이미 초안에 담겼던 청구서 번호를 수집(최초 1회 시드용)."""
+    seen = set()
+    try:
+        if LOG_FILE.exists():
+            for line in LOG_FILE.read_text(encoding="utf-8", errors="ignore").splitlines():
+                m = re.search(r'· 첨부:\s*(\S+)', line)
+                if m:
+                    no = invoice_no(m.group(1))
+                    if no:
+                        seen.add(no)
+    except Exception as e:
+        logging.warning(f"청구서 번호 시드 실패: {e}")
+    return seen
+
+
+# build_batch_draft 가 이미 처리된 청구서를 건너뛰도록 process_mails 가 채워준다.
+PROCESSED_INVOICES: set = set()
+
+
 def load_state() -> dict:
     if STATE_FILE.exists():
         try:
             st = json.loads(STATE_FILE.read_text(encoding="utf-8"))
             st.setdefault("processed_entry_ids", [])
+            # 2026-11-06: 청구서 번호 기준 중복 방지. DHL이 같은 청구서(D02697826 등)를
+            #   새 메일로 재발송하면 EntryID 가 달라 2차·1차에 이중 청구된 사고 대응.
+            #   키가 없으면 로그의 '· 첨부: XXX.pdf' 이력으로 1회 시드.
+            if not st.get("processed_invoices"):
+                st["processed_invoices"] = sorted(_seed_invoices_from_log())
             # pending 키: "{EntryID}::{kind}" (kind: "D"|"SELR"), 값: {"entry_id","kind","received","subject"}
             st.setdefault("pending", {})
             st.setdefault("last_run", None)
@@ -612,6 +646,23 @@ def extract_invoice_amount(pdf_path: Path):
     return _dunning_total(text)
 
 
+def extract_invoice_date(pdf_path: Path):
+    """D*.pdf 의 청구일('Date : DD/MM/YYYY')을 'YYYY-MM-DD' 로 반환. 못 찾으면 None.
+    Payment Due Date / Arrival Date 는 제외한다. (2026-10-06 사용자 요청: 첨부파일명 옆에 표기)"""
+    from collections import Counter
+    _, text = _read_pdf_text(pdf_path)
+    if not text:
+        return None
+    found = re.findall(r'(?<!Due )(?<!Arrival )Date\s*:\s*(\d{2})/(\d{2})/(\d{4})', text)
+    if not found:
+        return None
+    dd, mm, yyyy = Counter(found).most_common(1)[0][0]
+    try:
+        return date(int(yyyy), int(mm), int(dd)).isoformat()
+    except ValueError:
+        return None
+
+
 def extract_selr_giro_amount(text: str):
     """SELR(아웃바운드) 인보이스 하단 PAYMENT INSTRUCTION(지로고지서)의 '금액'을 추출.
     인보이스 자체 합계(Total Amount)와 다를 수 있음 — 지로 결제는 10원 단위로
@@ -664,21 +715,29 @@ def extract_selr_amount(pdf_path: Path):
     return None
 
 
-def build_body(invoice_amounts: list, pay_date: date, pay_round: str, purpose: str = PURPOSE_D) -> str:
+def build_body(invoice_amounts: list, pay_date: date, pay_round: str, purpose: str = PURPOSE_D,
+               invoice_dates: dict = None) -> str:
     """
     invoice_amounts: [(invoice_name, amount|None), ...]
     여러 건이면 총액 + 건별 내역, 못 읽으면 '확인 필요' 표기.
     """
+    invoice_dates = invoice_dates or {}
+
+    def _label(n):  # 첨부파일명 옆에 PDF 청구일 표기
+        return f"{n} ({invoice_dates[n]})" if invoice_dates.get(n) else n
+
     known = [(n, a) for n, a in invoice_amounts if a is not None]
 
     if not known:
         amount_line = "(PDF에서 금액을 읽지 못했습니다 — 확인 필요)"
     elif len(invoice_amounts) == 1:
         amount_line = f"{known[0][1]:,}원 (부가세포함)"
+        if invoice_dates.get(invoice_amounts[0][0]):
+            amount_line += "\n   - " + _label(invoice_amounts[0][0])
     else:
         total = sum(a for _, a in known)
         parts = [
-            (f"   - {n} : {a:,}원" if a is not None else f"   - {n} : 금액 확인 필요")
+            (f"   - {_label(n)} : {a:,}원" if a is not None else f"   - {_label(n)} : 금액 확인 필요")
             for n, a in invoice_amounts
         ]
         amount_line = f"{total:,}원 (부가세포함)\n" + "\n".join(parts)
@@ -719,7 +778,9 @@ def build_batch_draft(outlook, namespace, rnd: Round, entries: list, kind: str =
     TEMP_DIR.mkdir(exist_ok=True)
     saved_paths = []
     invoice_amounts = []  # [(invoice_name, amount|None), ...]
+    invoice_dates = {}    # {invoice_name: 'YYYY-MM-DD'} (D*.pdf 만)
     missing = []
+    batch_nos = set()     # 이 배치에 담은 청구서 번호
 
     for entry in entries:
         eid = entry["entry_id"]
@@ -731,6 +792,15 @@ def build_batch_draft(outlook, namespace, rnd: Round, entries: list, kind: str =
             continue
 
         for att in find_target_attachments(mail, pattern):
+            no = invoice_no(att.FileName)
+            if no and no in PROCESSED_INVOICES:
+                logging.info(f"  · 이미 지급요청한 청구서 → 제외: {att.FileName}")
+                continue
+            if no and no in batch_nos:
+                logging.info(f"  · 같은 배치 내 중복 청구서 → 제외: {att.FileName}")
+                continue
+            if no:
+                batch_nos.add(no)
             try:
                 safe_name = sanitize_filename(att.FileName)
                 pdf_path = TEMP_DIR / safe_name
@@ -742,6 +812,14 @@ def build_batch_draft(outlook, namespace, rnd: Round, entries: list, kind: str =
                 inv_name = Path(att.FileName).stem
                 amount = extract_fn(pdf_path)
                 invoice_amounts.append((inv_name, amount))
+                if kind == "D":
+                    try:
+                        inv_date = extract_invoice_date(pdf_path)
+                    except Exception as e:
+                        logging.warning(f"  · 청구일 추출 실패({att.FileName}): {e}")
+                        inv_date = None
+                    if inv_date:
+                        invoice_dates[inv_name] = inv_date
                 logging.info(
                     f"  · 첨부: {pdf_path.name} | 금액: "
                     f"{format(amount, ',') + '원' if amount is not None else '추출 실패(확인 필요)'}"
@@ -770,7 +848,8 @@ def build_batch_draft(outlook, namespace, rnd: Round, entries: list, kind: str =
     new_mail.CC      = CC_ADDRESS
     new_mail.Subject = subject
     new_mail.HTMLBody = mail_text_to_html(
-        build_body(invoice_amounts, rnd.pay_date, rnd.label, purpose=purpose))
+        build_body(invoice_amounts, rnd.pay_date, rnd.label, purpose=purpose,
+                   invoice_dates=invoice_dates))
     for p in saved_paths:
         new_mail.Attachments.Add(str(p))
 
@@ -787,6 +866,9 @@ def build_batch_draft(outlook, namespace, rnd: Round, entries: list, kind: str =
         new_mail.Save()  # 자동 발송하지 않고 Drafts 에 한 통으로 저장
         logging.info(f"초안 저장 완료(검토 후 직접 발송) → Subject={subject}")
         result = True
+
+    if result:
+        PROCESSED_INVOICES.update(batch_nos)
 
     if missing:
         logging.warning(f"  · 재오픈 실패 {len(missing)}건은 본 배치에서 누락됨.")
@@ -813,6 +895,8 @@ def process_mails() -> int:
         dhl_folder = inbox.Folders["DHL"]
 
         state = load_state()
+        PROCESSED_INVOICES.clear()
+        PROCESSED_INVOICES.update(state.get("processed_invoices", []))
         processed = set(state.get("processed_entry_ids", []))
         pending = dict(state.get("pending", {}))  # "{eid}::{kind}" -> {"entry_id","kind","received","subject"}
         pending_entry_ids = {meta["entry_id"] for meta in pending.values()}
@@ -847,6 +931,17 @@ def process_mails() -> int:
 
             d_atts = find_target_attachments(mail, ATTACHMENT_PATTERN)
             selr_atts = find_target_attachments(mail, ATTACHMENT_PATTERN_SELR)
+
+            # 청구서 번호 기준 중복 제거: 이미 지급요청에 담긴 번호만 있는 메일은 스킵.
+            dup_d = [a for a in d_atts if invoice_no(a.FileName) in PROCESSED_INVOICES]
+            dup_s = [a for a in selr_atts if invoice_no(a.FileName) in PROCESSED_INVOICES]
+            if (d_atts or selr_atts) and len(dup_d) == len(d_atts) and len(dup_s) == len(selr_atts):
+                nos = ", ".join(invoice_no(a.FileName) for a in dup_d + dup_s)
+                logging.info(f"이미 지급요청한 청구서 재발송 → 스킵: {nos} | {subject!r}")
+                processed.add(entry_id)
+                continue
+            d_atts = [a for a in d_atts if invoice_no(a.FileName) not in PROCESSED_INVOICES]
+            selr_atts = [a for a in selr_atts if invoice_no(a.FileName) not in PROCESSED_INVOICES]
 
             if not d_atts and not selr_atts:
                 logging.info(f"발신자 일치, 'D*/SELR*.pdf' 첨부 없음 → 스킵: {subject!r}")
@@ -957,6 +1052,7 @@ def process_mails() -> int:
 
         if not DRY_RUN:
             state["processed_entry_ids"] = sorted(processed)
+            state["processed_invoices"] = sorted(PROCESSED_INVOICES)
             state["pending"] = pending
             save_state(state)
 

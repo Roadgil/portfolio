@@ -25,9 +25,26 @@ from datetime import date, datetime, timedelta
 
 import paths
 
-DEPOSIT_XLSX = os.path.join(
-    paths.ONEDRIVE or "", "Syneron-Candela Korea - Finance", "AR",
-    "★입금 내역 Mapping.xlsx")
+def _find_deposit_xlsx():
+    """PC마다 OneDrive 폴더명이 다르다(예: 윤아 PC는 'Syneron-Candela Korea - AR'가
+    'Finance\\AR'를 대신하고, 그 아래 'AR' 하위폴더 없이 바로 파일이 있다).
+    후보 경로를 다 시도해서 실제 있는 쪽을 쓴다."""
+    candidates = [
+        os.path.join(paths.ONEDRIVE or "", "Syneron-Candela Korea - Finance", "AR",
+                     "★입금 내역 Mapping.xlsx"),
+        os.path.join(paths.ONEDRIVE or "", "Syneron-Candela Korea - AR",
+                     "★입금 내역 Mapping.xlsx"),
+        os.path.join(paths.ONEDRIVE or "", "Syneron-Candela Korea - AR", "AR",
+                     "★입금 내역 Mapping.xlsx"),
+    ]
+    for p in candidates:
+        if os.path.exists(p):
+            return p
+    # 다 없으면 기존 기본값을 반환해 에러 메시지로 경로를 보여준다
+    return candidates[0]
+
+
+DEPOSIT_XLSX = _find_deposit_xlsx()
 SHEET = "입금내역"
 HEADER_ROW = 4
 COL_DATE, COL_REMITTER, COL_AMOUNT = 1, 4, 10     # 0-based
@@ -57,6 +74,12 @@ def load_deposits(force=False):
     mt = os.path.getmtime(DEPOSIT_XLSX)
     if not force and _cache["mtime"] == mt and _cache["rows"] is not None:
         return _cache["rows"]
+    try:
+        open(DEPOSIT_XLSX, "rb").close()
+    except OSError:
+        # 사용자가 Excel(SharePoint 공동편집)에서 열어 두면 디스크로는 못 읽는다 -> 열린 Excel에서 값을 읽는다
+        # (2026-10-21: 파일을 열어 둔 상태에서 PermissionError로 입금 확인이 실패했다).
+        return _load_from_open_excel()
 
     import openpyxl
     wb = openpyxl.load_workbook(DEPOSIT_XLSX, read_only=True, data_only=True)
@@ -80,6 +103,31 @@ def load_deposits(force=False):
     return out
 
 
+def _load_from_open_excel():
+    """열려 있는 Excel 창의 '입금내역' 시트에서 같은 형식으로 읽는다(읽기만, 캐시 안 씀)."""
+    import win32com.client
+    try:
+        xl = win32com.client.GetActiveObject("Excel.Application")
+        wb = next(w for w in xl.Workbooks if "입금 내역 Mapping" in w.Name)
+    except Exception as e:
+        raise PermissionError("입금내역 파일이 다른 프로그램에서 사용 중이고 Excel 창에서도 못 찾았습니다") from e
+    ws = wb.Worksheets(SHEET)
+    last = ws.Cells(ws.Rows.Count, COL_AMOUNT + 1).End(-4162).Row     # xlUp
+    first = HEADER_ROW + 1
+    vals = ws.Range(ws.Cells(first, 1), ws.Cells(last, COL_AMOUNT + 1)).Value
+    out = []
+    for i, r in enumerate(vals, first):
+        amt = r[COL_AMOUNT]
+        if r[COL_DATE] is None or not isinstance(amt, (int, float)):
+            continue
+        d = _parse_date(r[COL_DATE])
+        if d is None:
+            continue
+        out.append({"date": d, "remitter": str(r[COL_REMITTER] or "").strip(),
+                    "amount": int(round(amt)), "row": i})
+    return out
+
+
 def _tokens(hospital):
     """'밴스의원 구월' -> ['밴스', '구월'] (2글자 이상만)."""
     s = str(hospital or "")
@@ -100,7 +148,13 @@ def _name_hit(remitter, hospital):
     if not toks:
         return False
     if toks[0] in rem:
-        return True
+        # 지점이 있는 병원(밴스·케이톡스처럼 체인)은 브랜드만 맞으면 다른 지점 입금을 잡는다.
+        # 2026-10-29 케이톡스 구월 → 부평 입금, 2026-11-02 밴스 천호 → 아산 입금 오매칭.
+        # 지점 토큰이 있으면 지점명(또는 끝 2글자, 예: 인천구월→구월)도 적요에 있어야 인정한다.
+        branches = [t for t in toks[1:] if len(t) >= 2]
+        if not branches:
+            return True
+        return any(t in rem or t[-2:] in rem for t in branches)
     return any(len(t) >= 3 and t in rem for t in toks[1:])
 
 
@@ -124,6 +178,16 @@ def find_deposit(amount, hospital=None, pay_date=None, back_days=5, fwd_days=3):
     hits = [r for r in rows if r["amount"] == amount
             and (lo is None or r["date"] >= lo)
             and (hi is None or r["date"] <= hi)]
+    named = [r for r in hits if hospital and _name_hit(r["remitter"], hospital)]
+    if named:
+        return {"status": "found", "matches": named}
+    # 이름이 맞는 입금을 2~3번에 나눠 보낸 경우(공급가+부가세, DCD+소모품 따로 등) 합이 입금액과 같으면 확인.
+    # 단일 금액 일치(이름불일치)나 '입금없음'보다 우선한다.
+    # 2026-10-21 실측: 이비뇨기과 3,000,000+300,000=3,300,000 / 밴스구월 3,300,000+1,320,000=4,620,000.
+    split = _find_split(rows, amount, hospital, lo, hi) if hospital else None
+    if split:
+        return {"status": "found", "split": True, "matches": split,
+                "reason": f"{len(split)}번에 나눠 입금(합계 {amount:,}원)"}
     if not hits:
         # 날짜를 무시하면 있는지도 알려준다(입금일이 어긋난 경우 판단용)
         any_amt = [r for r in rows if r["amount"] == amount]
@@ -131,12 +195,21 @@ def find_deposit(amount, hospital=None, pay_date=None, back_days=5, fwd_days=3):
                 "reason": (f"같은 금액 입금이 날짜 밖에 {len(any_amt)}건 있음"
                            if any_amt else "같은 금액 입금 없음"),
                 "other_dates": [str(r["date"]) for r in any_amt[-3:]]}
-
-    named = [r for r in hits if hospital and _name_hit(r["remitter"], hospital)]
-    if named:
-        return {"status": "found", "matches": named}
     return {"status": "amount_only", "matches": hits,
             "reason": "금액·날짜는 맞는데 입금자명이 병원명과 안 맞음"}
+
+
+def _find_split(rows, amount, hospital, lo, hi):
+    """입금자명이 병원명과 맞는 입금 2~3건의 합이 amount인 조합을 찾는다(날짜 창 안)."""
+    from itertools import combinations
+    cand = [r for r in rows if r["amount"] < amount
+            and (lo is None or r["date"] >= lo) and (hi is None or r["date"] <= hi)
+            and _name_hit(r["remitter"], hospital)]
+    for n in (2, 3):
+        for combo in combinations(cand, n):
+            if sum(r["amount"] for r in combo) == amount:
+                return list(combo)
+    return None
 
 
 def check_mail(parsed, hospital=None):

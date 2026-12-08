@@ -1,5 +1,6 @@
 import os
 import re
+import sys
 import json
 from datetime import datetime, timedelta
 import win32com.client
@@ -73,6 +74,89 @@ def _is_target_attachment(filename: str) -> bool:
     if not fn.lower().endswith(FILENAME_EXT):
         return False
     return True
+
+# ==============================
+# SJ관세사무소(sjc@sjcus.co.kr) 필증 (2026-10-19 추가)
+# ==============================
+# SJ 메일은 제목으로 거를 수 없고(제목이 매번 다름), 첨부 파일명도 IMP_...가 아닌 경우가 있다(스캔본 S28BW-... 등).
+# → 받은편지함 바로 아래에서 "발신 도메인 sjcus.co.kr + 본문에 '수입신고필증' + PDF 첨부" 메일의 PDF를
+#   전부 `_SJ_<수신일시>_<원본파일명>.pdf` 로 저장한다. 슬립지/통관자금내역서 메일은 본문에 '수입신고필증'이 없어 제외된다.
+# 저장된 `_SJ_*.pdf`는 pdf_auto_updater.py가 SJ 전용 경로로 읽어 실적 파일에 신고일자 순서로 넣는다.
+SJ_SENDER_DOMAIN = "sjcus.co.kr"
+SJ_BODY_KEYWORD = "수입신고필증"
+SJ_FILE_PREFIX = "_SJ_"
+SJ_SKIP_NAME_WORDS = ("슬립",)          # 같은 메일에 같이 오는 슬립지(필증 아님)
+STATE_KEY_SJ_LAST_RUN = "sj_last_run_iso"
+SJ_LOOKBACK_DAYS = 30
+
+
+def _sender_smtp(mail) -> str:
+    try:
+        addr = str(mail.SenderEmailAddress or "")
+        if addr.startswith("/") or "@" not in addr:
+            try:
+                addr = mail.Sender.GetExchangeUser().PrimarySmtpAddress
+            except Exception:
+                pass
+        return str(addr).lower()
+    except Exception:
+        return ""
+
+
+def save_sj_mails(outlook_ns, state: dict, since: datetime = None) -> int:
+    """SJ 필증 메일의 PDF 저장. since가 있으면 그 시각 이후 전부(과거분 일괄 반영용), 없으면 이전 실행 이후만."""
+    now = datetime.now()
+    if since is not None:
+        cutoff = since
+    else:
+        cutoff = now - timedelta(days=SJ_LOOKBACK_DAYS)
+        last = state.get(STATE_KEY_SJ_LAST_RUN)
+        if last:
+            try:
+                cutoff = max(datetime.fromisoformat(last), cutoff)
+            except Exception:
+                pass
+    print(f"[SJ] 기준시간(이 이후 메일만): {cutoff}")
+
+    items = outlook_ns.GetDefaultFolder(6).Items      # 받은편지함 바로 아래만 (하위폴더 제외)
+    items.Sort("[ReceivedTime]", True)
+
+    saved = 0
+    latest_seen = None
+    for mail in items:
+        try:
+            if getattr(mail, "Class", None) != 43:
+                continue
+            received = outlook_dt_to_py(mail.ReceivedTime)
+            if received < cutoff:
+                break
+            if latest_seen is None or received > latest_seen:
+                latest_seen = received
+            if mail.Attachments.Count == 0 or SJ_SENDER_DOMAIN not in _sender_smtp(mail):
+                continue
+            if SJ_BODY_KEYWORD not in (mail.Body or ""):
+                continue
+            stamp = received.strftime("%Y%m%d_%H%M%S")
+            for i in range(1, mail.Attachments.Count + 1):
+                att = mail.Attachments.Item(i)
+                fn = (att.FileName or "").strip()
+                if not fn.lower().endswith(FILENAME_EXT) or any(w in fn for w in SJ_SKIP_NAME_WORDS):
+                    continue
+                save_name = safe_filename(f"{SJ_FILE_PREFIX}{stamp}_{fn}")
+                save_path = os.path.join(SAVE_DIR, save_name)
+                if os.path.exists(save_path):
+                    continue                           # 같은 메일 재스캔 시 중복 저장 방지(파일 지문 유지)
+                att.SaveAsFile(save_path)
+                print(f"  - [SJ] 저장 완료: {save_name} | {mail.Subject}")
+                saved += 1
+        except Exception as e:
+            print("[SJ] 오류:", e)
+
+    if since is None and latest_seen is not None:
+        state[STATE_KEY_SJ_LAST_RUN] = (latest_seen - timedelta(seconds=1)).isoformat(timespec="seconds")
+    print(f"[SJ] 총 저장된 파일: {saved}")
+    return saved
+
 
 def main():
     print(f"Outlook PDF 저장 시작 | Inbox\\{TARGET_SUBFOLDER_PATH}")
@@ -178,6 +262,19 @@ def main():
 
     print(f"총 저장된 파일: {saved} | 스캔한 메일: {scanned_mails}")
 
+    # SJ관세사무소 필증 - 실패해도 위 인천관세법인 처리에는 영향이 없도록 분리
+    try:
+        save_sj_mails(outlook, state)
+        save_state(state)
+    except Exception as e:
+        print("[SJ] 처리 실패:", e)
+
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) >= 3 and sys.argv[1] == "--sj-since":
+        # 과거분 일괄 저장: python outlook_imp_pdf_saver.py --sj-since 2026-01-01
+        os.makedirs(SAVE_DIR, exist_ok=True)
+        _ns = win32com.client.Dispatch("Outlook.Application").GetNamespace("MAPI")
+        save_sj_mails(_ns, {}, since=datetime.fromisoformat(sys.argv[2]))
+    else:
+        main()

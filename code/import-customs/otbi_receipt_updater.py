@@ -66,6 +66,16 @@ LOOKBACK_HOURS = 30  # 이 시간 이내 메일만 확인 (하루 조금 넘게,
 # pdf_auto_updater.py에서 PROTECTED_COLS로 막아둠). 이미 존재하는 컬럼이므로
 # 새로 만들지 않고 헤더명으로 찾기만 한다.
 PERF_COL_NAME = "용마 실제 입고"
+
+# 2026-10-06: 목록통관 자동 기입. 신고일자/신고번호가 비어있는데 OTBI에 (TO,자재코드)
+# 입고가 잡히면 목록통관(200달러 미만, 신고 없이 통관) 건으로 보고 아래 컬럼들에
+# "목록통관"을 채운다(이미 값 있는 칸은 유지). 필증 PDF가 늦게 처리돼 신고일자만
+# 아직 비어있는 일반 건을 오판하지 않도록, 입고일로부터 N일이 지나도록 신고가 안
+# 들어온 건만 대상으로 한다.
+MOKROK_TEXT = "목록통관"
+MOKROK_GRACE_DAYS = 2
+MOKROK_FILL_COLS = ("B/L번호", "신고번호", "Hs code", "단가", "금액",
+                    "무역거래처상호", "적출국코드", "관세율종가", "원산지코드", "REMARK")
 # IR통합파일 Urgent Item 시트는 기존 컬럼 건드리지 않고 새 컬럼만 추가.
 IR_NEW_COL_NAME = "실제입고일"
 FREEZE_VALUE = "입고됨"  # urgent_item_freezer.py 와 동일한 값 (Urgent Item K열)
@@ -476,7 +486,22 @@ def update_perf_file(receipt_map: dict, report_time: datetime | None = None) -> 
         if c_decl_date is None:
             raise ValueError(f"실적파일에서 '신고일자' 컬럼을 못 찾음: {list(col_map.keys())}")
 
+        c_ship = get_col(col_map, "본사선적일자")
+        # 2026-10-19: 목록통관 오판 방지. 같은 (TO,자재코드)로 정상 신고된 다른 행(신고일자가
+        # 실제 날짜)이 있으면 그 입고는 그 신고건 몫일 수 있다(TO가 여러 Delivery로 쪼개져
+        # 재사용됨. 사례: Delivery 9993065 미신고분이 9989482의 10/15 입고를 가져가 목록통관
+        # 처리됨). (TO,자재)별 [(신고일자, 실제입고일 or None)] 목록을 미리 모아둔다.
+        declared_claims = {}
+        for rr in range(2, ws.max_row + 1):
+            t_ = norm_str(ws.cell(rr, c_to).value)
+            i_ = norm_str(ws.cell(rr, c_item).value).upper()
+            d_ = norm_date(ws.cell(rr, c_decl_date).value)
+            if t_ and i_ and d_ is not None:
+                declared_claims.setdefault((t_, i_), []).append(
+                    (d_, norm_date(ws.cell(rr, c_new).value)))
         updated = 0
+        mokrok_filled = 0
+        skipped_mokrok_claimed = 0
         skipped_no_decl = 0
         skipped_before_decl = 0
         alert_items = []
@@ -494,6 +519,45 @@ def update_perf_file(receipt_map: dict, report_time: datetime | None = None) -> 
             # 오매칭이다.
             decl_date_val = norm_date(ws.cell(r, c_decl_date).value)
             if decl_date_val is None:
+                # 2026-10-06: 신고 없이 입고된 건 = 목록통관. 신고일자가 완전히
+                # 비었거나 이미 "목록통관"이고, 신고번호/REMARK에 다른 값이 없고,
+                # 용마 실제 입고가 비어있을 때만. 입고일 하한은 본사선적일자.
+                decl_raw = norm_str(ws.cell(r, c_decl_date).value)
+                decl_no = norm_str(ws.cell(r, c_decl).value) if c_decl else ""
+                remark_col = get_col(col_map, "REMARK")
+                remark = norm_str(ws.cell(r, remark_col).value) if remark_col else ""
+                ship_date = norm_date(ws.cell(r, c_ship).value) if c_ship else None
+                if (decl_raw in ("", MOKROK_TEXT)
+                        and decl_no in ("", MOKROK_TEXT)
+                        and remark in ("", MOKROK_TEXT)
+                        and ws.cell(r, c_new).value is None):
+                    floor_d = ship_date or date.min
+                    cand = [d for d in receipt_map[key]
+                            if d >= floor_d and (date.today() - d).days >= MOKROK_GRACE_DAYS]
+                    # 같은 키로 정상 신고된 행이 이 입고를 가졌거나(실제입고일==d), 아직
+                    # 못 가졌지만 가질 수 있으면(신고일<=d, 실제입고 비어있음) 그 건 몫이므로 제외.
+                    claims = declared_claims.get(key, [])
+                    n_before = len(cand)
+                    cand = [d for d in cand
+                            if not any((ad == d) or (ad is None and decl_d <= d)
+                                       for decl_d, ad in claims)]
+                    if n_before and not cand:
+                        skipped_mokrok_claimed += 1
+                        continue
+                    if cand:
+                        new_date = min(cand)
+                        for name in MOKROK_FILL_COLS:
+                            cc = get_col(col_map, name)
+                            if cc and ws.cell(r, cc).value is None:
+                                ws.cell(r, cc).value = MOKROK_TEXT
+                        ws.cell(r, c_decl_date).value = MOKROK_TEXT
+                        dcell = ws.cell(r, c_new)
+                        dcell.value = (datetime.combine(new_date, report_time.time())
+                                       if report_time is not None else datetime.combine(new_date, datetime.min.time()))
+                        dcell.number_format = "yyyy-mm-dd hh:mm" if report_time is not None else "yyyy-mm-dd"
+                        mokrok_filled += 1
+                        log(f"목록통관 자동기입: 행{r} TO {to_val} / {item_val} / 입고 {new_date}")
+                        continue
                 skipped_no_decl += 1
                 continue
             # 2026-07-20: 같은 키에 날짜가 여러 개 있을 수 있으므로, 이 신고일자
@@ -541,6 +605,7 @@ def update_perf_file(receipt_map: dict, report_time: datetime | None = None) -> 
         if skipped_before_decl > 0:
             log(f"실제입고일이 신고일자보다 빨라서 스킵(TO 재사용 오매칭 방지): {skipped_before_decl}건")
 
+        updated += mokrok_filled
         if updated > 0:
             backup_file(PERF_FILE_PATH, PERF_BACKUP_DIR)
             wb.save(PERF_FILE_PATH)
@@ -600,7 +665,7 @@ def send_customs_arrival_draft(items: list) -> None:
         mail.Subject = "[통관 완료] 입고 안내"
         mail.HTMLBody = mail_text_to_html(
             f"Dear all,\n\n"
-            f"아래 제품이 용마에 실제 입고된 것이 확인되었습니다(Fusion OTBI 확인).\n"
+            f"아래 제품이 용마에 실제 입고된 것이 확인되었습니다.\n"
             f"업무에 참고 부탁드립니다.\n\n"
             f"{divider}\n"
             f"{item_block}\n"
@@ -608,8 +673,8 @@ def send_customs_arrival_draft(items: list) -> None:
             f"감사합니다.\n"
             f"채윤길 드림"
         )
-        mail.Save()  # 초안(임시보관함)만 저장 — 자동 발송 안 함
-        log(f"✉️ 통관완료 알림 메일 초안 저장: {grouped_codes} | AWB {list(by_awb.keys())} | 신고번호 {decl}")
+        mail.Send()  # 2026-11-25 사용자 요청: 초안 말고 바로 발송
+        log(f"✉️ 통관완료 알림 메일 발송: {grouped_codes} | AWB {list(by_awb.keys())} | 신고번호 {decl}")
 
 
 # ==============================================================
@@ -847,8 +912,8 @@ def send_urgent_arrival_draft(items: list) -> None:
     mail.CC = URGENT_MAIL_CC
     mail.Subject = f"[Urgent part] {today_str} 용마 실제 입고 확인"
     mail.HTMLBody = body_html
-    mail.Save()  # 초안(임시보관함)만 저장 — 자동 발송 안 함
-    log(f"입고 알림 메일 초안 저장: {len(items)}건 → To:{URGENT_MAIL_TO} / CC:{URGENT_MAIL_CC}")
+    mail.Send()  # 2026-11-25 사용자 요청: 초안 말고 바로 발송
+    log(f"입고 알림 메일 발송: {len(items)}건 → To:{URGENT_MAIL_TO} / CC:{URGENT_MAIL_CC}")
 
 
 # ==============================================================

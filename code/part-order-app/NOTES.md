@@ -10,3 +10,4 @@
   - `paths.py`가 "PC마다 다른 경로를 이 PC 기준으로 자동 해석"하는 구조라, 새 PC에서 쓰려면 `env_check.py`를 먼저 실행해서 이 PC에서 어떤 경로가 잡히는지 점검할 것(코드 주석에 이 절차가 명시돼 있음).
   - `sf_form_helpers.py` 모듈이 빠져 있어 `import` 단계에서 에러가 날 수 있음 — 원본 폴더에서 추가로 가져와야 함.
   - `local_config.<사용자명>.json` 같은 PC별 개인 설정 파일은 최초 실행 시 새로 만들어야 함(이 저장소에는 없음).
+- **2026-12-08 최신화**: Oracle 릴리즈는 `fse_po_oracle_release_playwright.py`가 운영본(`fse_po_oracle_release.py` Selenium판은 은퇴, 이력 보존용). Urgent Item 시트 기입 도우미 `urgent_item_writer.py` 추가. 마스킹 대상에 이 두 파일도 포함(같은 규칙 + 로그인 타일 표시 이름 → `<display name>`).
