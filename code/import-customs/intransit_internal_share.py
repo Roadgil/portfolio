@@ -37,8 +37,6 @@ TO_RECIPIENTS: List[str] = [
     "ckserviceteam@candelamedical.com",
     "CKSalesTeam@candelamedical.com",
     "CK_clinical@syneron.onmicrosoft.com",
-    "hyeinp@candelamedical.com",
-    "bohyunk@candelamedical.com",
 ]
 
 CC_RECIPIENTS: List[str] = [
@@ -542,8 +540,28 @@ def main():
 
     # 통합 시트(intransit_to_ir_append_only_...)가 거친 키로 append하다 보니
     # 같은 배송건이 물리적으로 두 줄 중복 저장되는 경우가 있다. 메일 표에 넣기
-    # 직전, 같은 배송건(선적일+Delivery+TO+품목코드+수량)이면 한 줄만 남긴다.
-    _seen_row_keys = set()
+    # 직전, 같은 배송건(선적일+Delivery+TO+품목코드+수량)은 최신 리포트에 있는
+    # 줄 수만큼만 남긴다. 2026-09-29: 예전엔 무조건 1줄로 합쳐서, 시리얼만 다른
+    # 장비가 한 TO에 여러 대 실리면(Delivery 9985174 / TO 7876962 Vbeam 4대)
+    # 메일에 1대만 나갔다. 리포트를 못 읽거나 키가 리포트에 없으면 1줄(종전 동작).
+    _report_counts: Dict[tuple, int] = {}
+    try:
+        _rpt = updater.get_latest_intransit_file(updater.INTRANSIT_DIR)
+        if _rpt:
+            for _rr in updater.read_intransit_report(_rpt, None, None):
+                _ship = _rr.get("Ship Date")
+                _k = (
+                    _ship.strftime("%Y-%m-%d") if isinstance(_ship, date) else "",
+                    updater.norm_str(_rr.get("Delivery")),
+                    updater.norm_str(_rr.get("Transfer order Number")),
+                    updater.norm_str(_rr.get("Item Code")).upper(),
+                    updater.norm_str(_rr.get("Qty In Transit")),
+                )
+                _report_counts[_k] = _report_counts.get(_k, 0) + 1
+    except Exception as e:
+        updater.log(f"[WARN] 중복제거용 리포트 읽기 실패, 같은 키는 1줄로 처리: {e}")
+
+    _seen_counts: Dict[tuple, int] = {}
     _deduped_rows = []
     for _d in rows_dicts:
         _ship = _d.get("Ship Date")
@@ -553,15 +571,18 @@ def main():
             _ship = normalize_date(_ship)
         _key = (
             _ship.strftime("%Y-%m-%d") if isinstance(_ship, date) else "",
-            _safe_str(_d.get("Delivery")),
-            _safe_str(_d.get("Transfer order Number")),
-            _safe_str(_d.get("Item Code")),
-            _safe_str(_d.get("Qty In Transit")),
+            updater.norm_str(_d.get("Delivery")),
+            updater.norm_str(_d.get("Transfer order Number")),
+            updater.norm_str(_d.get("Item Code")).upper(),
+            updater.norm_str(_d.get("Qty In Transit")),
         )
-        if _key in _seen_row_keys:
+        _limit = max(1, _report_counts.get(_key, 1))
+        if _seen_counts.get(_key, 0) >= _limit:
             continue
-        _seen_row_keys.add(_key)
+        _seen_counts[_key] = _seen_counts.get(_key, 0) + 1
         _deduped_rows.append(_d)
+    if len(_deduped_rows) != len(rows_dicts):
+        updater.log(f"메일 표 중복제거: {len(rows_dicts)}줄 → {len(_deduped_rows)}줄")
     rows_dicts = _deduped_rows
 
     def _sort_key(d):

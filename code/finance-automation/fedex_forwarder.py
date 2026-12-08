@@ -27,6 +27,9 @@ FedEx Invoice Auto-Forwarder
     pip install pywin32 pdfplumber
     (pdfplumber 가 없으면 pypdf 로 자동 대체 — pip install pypdf)
 
+2026-10-26: 사용자 요청으로 FedEx 발송일을 D-2 → 지급일 기준 working day D-4로 변경
+(DHL 은 D-2 유지). 이 파일의 assign_round() 참고.
+
 작성: Candela Medical 자동화
 """
 
@@ -50,7 +53,8 @@ sys.path.insert(0, str(SCRIPT_DIR))
 # dhl_forwarder.py 를 수정하지 않고 그대로 import 해서 재사용
 # (지급 차수 계산 로직/본문 템플릿/공통 유틸 — 두 곳에 복붙하면 드리프트 위험).
 from dhl_forwarder import (  # noqa: E402
-    assign_round,
+    iter_rounds,
+    working_days_before,
     mail_text_to_html,
     sanitize_filename,
     restrict_recent,
@@ -61,6 +65,31 @@ from dhl_forwarder import (  # noqa: E402
     CC_ADDRESS,
     PURPOSE_SELR,
 )
+
+
+
+# FedEx 는 지급일 기준 working day D-4 에 지급요청 초안 생성 (2026-10-26 사용자 요청,
+# 기존 D-2). DHL(dhl_forwarder.py)은 D-2 그대로 두고, 앵커/공휴일/차수 계산은 그대로
+# 재사용한 뒤 FedEx 쪽 발송일·윈도우 끝만 다시 계산한다.
+SEND_OFFSET_WD       = 4   # 발송일 = 앵커 - N working days (D-4)
+WINDOW_END_OFFSET_WD = 5   # 윈도우 끝 = 앵커 - N working days (D-5, 발송일 전날까지 수신분)
+
+
+def assign_round(received_date):
+    """dhl_forwarder.assign_round 와 같은 규칙(window_end >= 수신일인 가장 이른 차수)을
+    FedEx 오프셋(D-4/D-5)으로 적용."""
+    rounds = [
+        r._replace(
+            send_date=working_days_before(r.pay_date, SEND_OFFSET_WD),
+            window_end=working_days_before(r.pay_date, WINDOW_END_OFFSET_WD),
+        )
+        for r in iter_rounds(received_date.year, received_date.month, 2)
+    ]
+    rounds.sort(key=lambda r: r.window_end)
+    for r in rounds:
+        if r.window_end >= received_date:
+            return r
+    return rounds[-1]  # 방어 코드
 
 
 # ============================================================
@@ -87,8 +116,8 @@ DRY_RUN = False
 # 한동안 초안만 확인한 뒤 전환 권장 (DHL 과 동일 정책).
 SEND_MODE = False
 
-# 발송일(D-2) 당일 몇 시 이후부터 배치를 만들지 (DHL SEND_AT_HOUR 와 동일 개념).
-# None = 시각 무시, D-2 당일 어느 실행에서든 즉시 생성.
+# 발송일(D-4) 당일 몇 시 이후부터 배치를 만들지 (DHL SEND_AT_HOUR 와 동일 개념).
+# None = 시각 무시, D-4 당일 어느 실행에서든 즉시 생성.
 SEND_AT_HOUR = None
 
 # 해당 '월'의 Finance Calendar 가 캐시에 들어오기 전엔 그 달 배치를 보류(DHL 과 동일 정책).
@@ -101,6 +130,9 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 STATE_FILE = SCRIPT_DIR / "_fedex_forwarder_state.json"
 LOG_FILE   = SCRIPT_DIR / "fedex_forwarder.log"
 TEMP_DIR   = SCRIPT_DIR / "_temp_attachments"
+# 메일로 안 들어온 청구서(FBO에서 직접 다운로드 등)를 --add-manual 로 등록하면 여기에
+# 사본을 보관하고, state["manual_pending"] 에 올려 해당 차수 배치 초안에 같이 묶는다(2026-12-01~).
+MANUAL_DIR = SCRIPT_DIR / "_fedex_manual_invoices"
 
 SUBJECT_TEMPLATE_SINGLE = "[FedEx 비용청구] 미결제 청구서 전달 ({invoice})"
 SUBJECT_TEMPLATE_BATCH  = "[FedEx 비용청구] 미결제 청구서 {count}건 일괄 전달 ({pay_round} 지급)"
@@ -165,12 +197,13 @@ def load_state() -> dict:
         try:
             st = json.loads(STATE_FILE.read_text(encoding="utf-8"))
             st.setdefault("processed_entry_ids", [])
+            st.setdefault("manual_pending", {})  # key -> {"path","invoice","amount","round_date","added"}
             st.setdefault("pending", {})   # entry_id -> {"received": iso, "subject": str}
             st.setdefault("last_run", None)
             return st
         except Exception as e:
             logging.warning(f"상태 파일 파싱 실패: {e} → 새로 시작합니다.")
-    return {"processed_entry_ids": [], "pending": {}, "last_run": None}
+    return {"processed_entry_ids": [], "pending": {}, "manual_pending": {}, "last_run": None}
 
 
 def save_state(state: dict) -> None:
@@ -232,16 +265,16 @@ def extract_fedex_invoice(pdf_path: Path):
 
 
 # ============================================================
-#                     배치 초안 생성 (D-2 발송일 기준)
+#                     배치 초안 생성 (D-4 발송일 기준)
 # ============================================================
 def find_fedex_folder(namespace):
     inbox = namespace.GetDefaultFolder(6)  # 6 = olFolderInbox
     return inbox.Folders["FedEx"]
 
 
-def build_fedex_batch_draft(outlook, namespace, rnd, entry_ids: list) -> bool:
+def build_fedex_batch_draft(outlook, namespace, rnd, entry_ids: list, manual_items: list = None) -> bool:
     """rnd 차수에 배정된 entry_ids 들을 한 통의 초안으로 묶어 생성(DHL D*.pdf 배치와
-    동일한 발송일(D-2) 기준). 각 메일을 EntryID 로 다시 열어 첨부 저장 + 금액 추출."""
+    동일한 발송일(D-4) 기준). 각 메일을 EntryID 로 다시 열어 첨부 저장 + 금액 추출."""
     TEMP_DIR.mkdir(exist_ok=True)
     saved_paths = []
     invoice_amounts = []  # [(invoice_name, amount|None), ...]
@@ -283,6 +316,24 @@ def build_fedex_batch_draft(outlook, namespace, rnd, entry_ids: list) -> bool:
             except Exception as e:
                 logging.warning(f"  · FedEx 첨부 저장 실패({fname}): {e}")
 
+    # 수동 등록 청구서(메일 없이 다운로드한 PDF) — 보관본을 TEMP 로 복사해 같은 배치에 첨부.
+    import shutil
+    for item in (manual_items or []):
+        src = Path(item["path"])
+        if not src.exists():
+            logging.warning(f"  · 수동 청구서 파일 없음 → 누락: {src}")
+            continue
+        dst = TEMP_DIR / src.name
+        if dst.exists():
+            dst = TEMP_DIR / f"{src.stem}_{int(datetime.now().timestamp())}{src.suffix}"
+        shutil.copyfile(src, dst)
+        saved_paths.append(dst)
+        # 한 PDF에 청구서가 여러 장 묶여 있을 수 있음(FBO 다운로드) → "lines"=[[번호, 금액], ...]
+        lines = item.get("lines") or [[item.get("invoice") or src.stem, item.get("amount")]]
+        for inv_name, amt in lines:
+            invoice_amounts.append((inv_name, amt))
+            logging.info(f"  · FedEx 수동 청구서: {src.name} | 청구서번호: {inv_name} | 금액: {amt}")
+
     if not invoice_amounts:
         logging.error("  · FedEx PDF 첨부를 하나도 확보하지 못해 초안을 만들지 않습니다.")
         for p in saved_paths:
@@ -302,8 +353,11 @@ def build_fedex_batch_draft(outlook, namespace, rnd, entry_ids: list) -> bool:
     new_mail.To      = RECIPIENT_ADDRESS
     new_mail.CC      = CC_ADDRESS
     new_mail.Subject = subject
-    new_mail.HTMLBody = mail_text_to_html(
-        build_body(invoice_amounts, rnd.pay_date, rnd.label, purpose=PURPOSE_SELR))
+    body = build_body(invoice_amounts, rnd.pay_date, rnd.label, purpose=PURPOSE_SELR)
+    notes = [it["note"] for it in (manual_items or []) if it.get("note")]  # 수동 등록 건 안내 멘트
+    if notes:
+        body = body.replace("5. 첨부파일 : 정산서", "5. 첨부파일 : 정산서" + "".join(chr(10) + n for n in notes), 1)
+    new_mail.HTMLBody = mail_text_to_html(body)
     for p in saved_paths:
         new_mail.Attachments.Add(str(p))
 
@@ -335,7 +389,7 @@ def build_fedex_batch_draft(outlook, namespace, rnd, entry_ids: list) -> bool:
 #                        메인 로직
 # ============================================================
 def process_mails() -> int:
-    """발견 → pending 적재 → 발송일(D-2) 도래분 일괄 초안. 생성한 초안(배치) 수 반환."""
+    """발견 → pending 적재 → 발송일(D-4) 도래분 일괄 초안. 생성한 초안(배치) 수 반환."""
     pythoncom.CoInitialize()
     try:
         outlook   = win32com.client.Dispatch("Outlook.Application")
@@ -396,7 +450,7 @@ def process_mails() -> int:
                 f"→ {rnd.label} 배치 (발송예정 {rnd.send_date:%Y-%m-%d} / 앵커 {rnd.pay_date:%Y-%m-%d})"
             )
 
-        # ── Phase 2: pending 을 차수별로 묶고, 발송일(D-2) 도래분 일괄 처리 ──
+        # ── Phase 2: pending 을 차수별로 묶고, 발송일(D-4) 도래분 일괄 처리 ──
         now = datetime.now()
         today = now.date()
         groups: dict = {}  # key -> {"round": Round, "ids": [...]}
@@ -407,13 +461,23 @@ def process_mails() -> int:
                 r_date = today
             rnd = assign_round(r_date)
             key = (rnd.pay_date.isoformat(), rnd.label)
-            groups.setdefault(key, {"round": rnd, "ids": []})["ids"].append(eid)
+            groups.setdefault(key, {"round": rnd, "ids": [], "manual": []})["ids"].append(eid)
+
+        manual_pending = dict(state.get("manual_pending", {}))
+        for mkey, item in manual_pending.items():
+            try:
+                m_date = datetime.fromisoformat(item["round_date"]).date()
+            except Exception:
+                m_date = today
+            rnd = assign_round(m_date)
+            key = (rnd.pay_date.isoformat(), rnd.label)
+            groups.setdefault(key, {"round": rnd, "ids": [], "manual": []})["manual"].append(mkey)
 
         drafts_created = 0
         for _, g in sorted(groups.items(), key=lambda kv: kv[1]["round"].send_date):
-            rnd, ids = g["round"], g["ids"]
+            rnd, ids, mkeys = g["round"], g["ids"], g["manual"]
 
-            # 발송 조건: 발송일(D-2)을 이미 지났으면 즉시(catch-up);
+            # 발송 조건: 발송일(D-4)을 이미 지났으면 즉시(catch-up);
             #           당일이면 SEND_AT_HOUR 가드(미설정 시 즉시).
             due = False
             if rnd.send_date < today:
@@ -424,13 +488,13 @@ def process_mails() -> int:
             if not due:
                 if rnd.send_date == today:
                     logging.info(
-                        f"대기(시각): {rnd.label} 배치 {len(ids)}건 — 오늘이 발송일(D-2)이나 "
+                        f"대기(시각): {rnd.label} 배치 {len(ids)}건 — 오늘이 발송일(D-4)이나 "
                         f"{SEND_AT_HOUR}시 이전(현재 {now:%H:%M}). 그 이후 실행에서 처리."
                     )
                 else:
                     logging.info(
                         f"대기 유지: {rnd.label} 배치 {len(ids)}건 "
-                        f"— 발송 예정 {rnd.send_date:%Y-%m-%d}(D-2), 윈도우 끝 {rnd.window_end:%Y-%m-%d}(D-3)"
+                        f"— 발송 예정 {rnd.send_date:%Y-%m-%d}(D-4), 윈도우 끝 {rnd.window_end:%Y-%m-%d}(D-5)"
                     )
                 continue
 
@@ -460,16 +524,21 @@ def process_mails() -> int:
                 f"발송일 도래: {rnd.label} 배치 {len(ids)}건 "
                 f"(발송일 {rnd.send_date:%Y-%m-%d} ≤ 오늘 {today:%Y-%m-%d}) → 일괄 {action}"
             )
-            created = build_fedex_batch_draft(outlook, namespace, rnd, ids)
+            created = build_fedex_batch_draft(
+                outlook, namespace, rnd, ids, [manual_pending[k] for k in mkeys])
             if created and not DRY_RUN:
                 for eid in ids:
                     pending.pop(eid, None)
                     processed.add(eid)
+                for k in mkeys:
+                    manual_pending.pop(k, None)
+                    state.setdefault("manual_done", []).append(k)
                 drafts_created += 1
 
         if not DRY_RUN:
             state["processed_entry_ids"] = sorted(processed)
             state["pending"] = pending
+            state["manual_pending"] = manual_pending
             save_state(state)
 
         return drafts_created
@@ -478,8 +547,47 @@ def process_mails() -> int:
         pythoncom.CoUninitialize()
 
 
+def add_manual(pdf: str, round_date: str = None) -> int:
+    """메일로 안 온 FedEx 청구서 PDF를 다음 배치에 끼워 넣는다.
+    사용: python fedex_forwarder.py --add-manual <pdf> [--round-date YYYY-MM-DD]
+    round_date: 이 날짜에 '수신'된 것으로 보고 차수를 배정(기본 = 오늘)."""
+    import shutil
+    src = Path(pdf)
+    if not src.exists():
+        print(f"파일 없음: {src}")
+        return 1
+    MANUAL_DIR.mkdir(exist_ok=True)
+    inv_no, amount = extract_fedex_invoice(src)
+    if not inv_no:
+        text = _read_pdf_text(src) or ""
+        m = re.search(r"\b(\d-\d{3}-\d{5})\b", text)  # 예: 9-557-87823
+        inv_no = m.group(1) if m else src.stem
+    key = f"manual:{inv_no}"
+    state = load_state()
+    if key in state.get("manual_pending", {}) or key in state.get("manual_done", []):
+        print(f"이미 등록된 청구서: {inv_no} → 스킵")
+        return 0
+    dst = MANUAL_DIR / f"{datetime.now():%Y%m%d}_{inv_no}{src.suffix.lower()}"
+    shutil.copyfile(src, dst)
+    rdate = round_date or datetime.now().date().isoformat()
+    rnd = assign_round(datetime.fromisoformat(rdate).date())
+    state["manual_pending"][key] = {
+        "path": str(dst), "invoice": inv_no, "amount": amount,
+        "round_date": rdate, "added": datetime.now().isoformat(timespec="seconds"),
+    }
+    save_state(state)
+    msg = (f"수동 등록: {inv_no} {amount:,}원 → {rnd.year}-{rnd.month:02d} {rnd.label} 배치 "
+           f"(초안 생성 {rnd.send_date:%Y-%m-%d} / 지급 {rnd.pay_date:%Y-%m-%d})")
+    logging.info(msg)
+    print(msg)
+    return 0
+
+
 def main() -> int:
     setup_logging()
+    if len(sys.argv) >= 3 and sys.argv[1] == "--add-manual":
+        rd = sys.argv[sys.argv.index("--round-date") + 1] if "--round-date" in sys.argv else None
+        return add_manual(sys.argv[2], rd)
     logging.info("=" * 60)
     logging.info(f"FedEx Forwarder 시작 (LOOKBACK_DAYS={LOOKBACK_DAYS}, DRY_RUN={DRY_RUN})")
     try:

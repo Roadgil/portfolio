@@ -29,8 +29,8 @@ const KAKAO_KEY = PropertiesService.getScriptProperties().getProperty('KAKAO_KEY
 const HEADERS = ['타임스탬프', '병원명', '주소', '우편번호', '수량', '비고', '상태', '메일발송여부', '처리메모'];
 
 const TYPES = {
-  recover:   { sheetName: '예약',     label: '빈캔 회수 예약',  qtyLabel: '박스 개수',      noteLabel: '특이사항',  statuses: ['접수됨', '주소확인필요', '택배발송완료'] },
-  defective: { sheetName: '불량접수', label: '불량캔 신고',     qtyLabel: '불량 캔 개수',   noteLabel: '불량 내용', statuses: ['접수됨', '확인중', '교환완료'] },
+  recover:   { sheetName: '예약',     label: '빈캔 회수 예약',  qtyLabel: '박스 개수',      noteLabel: '특이사항',  statuses: ['접수됨', '주소확인필요', '택배발송완료', '검증완료', '파트오더완료'] },
+  defective: { sheetName: '불량접수', label: '불량캔 신고',     qtyLabel: '불량 캔 개수',   noteLabel: '불량 내용', statuses: ['접수됨', '확인중', '검증완료', '교환완료'] },
   order:     { sheetName: '구매요청', label: 'DCD 구매 주문',   qtyLabel: '주문 박스 개수', noteLabel: '요청사항',  statuses: ['접수됨', '주소확인필요', '배송완료'] }
 };
 
@@ -48,11 +48,16 @@ function getSheet_(type) {
 }
 
 function doGet(e) {
+  if (e.parameter.api) return handleApi_(e); // PC 사진 분류 스크립트용 (Photos.gs)
   const page = (e.parameter.admin === ADMIN_TOKEN) ? 'AdminList' : 'RequestForm';
   const tpl = HtmlService.createTemplateFromFile(page);
   return tpl.evaluate()
     .setTitle('Vbeam/Gentlemax 냉매가스(DCD)')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+function doPost(e) {
+  return handleApi_(e);
 }
 
 function include(filename) {

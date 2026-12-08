@@ -58,7 +58,51 @@ def to_datetime(v):
     return None
 
 # ── 재계산 방법 1: Excel COM (Windows 전용, 가장 정확) ────────────────────────
+# 2026-10-19: Excel이 Open/CalculateFull에서 멈추면(10/15 35분, 10/19 19분+) 무한정
+# 기다리며 Group A 전체가 밀려서, COM 작업에 시간 제한을 둠. 초과 시 이 실행에서
+# 새로 뜬 Excel 프로세스만 강제 종료하고 캐시 fallback으로 넘어간다.
+EXCEL_COM_TIMEOUT_SEC = 300
+
+def _excel_pids():
+    try:
+        out = subprocess.run(['tasklist', '/FI', 'IMAGENAME eq EXCEL.EXE', '/FO', 'CSV', '/NH'],
+                             capture_output=True, text=True, errors='replace').stdout
+        return {int(line.split('","')[1]) for line in out.splitlines() if line.startswith('"EXCEL.EXE"')}
+    except Exception:
+        return set()
+
 def recalc_via_excel_com(path):
+    """Excel COM 재계산을 시간 제한(EXCEL_COM_TIMEOUT_SEC) 안에서 실행. 초과 시 None."""
+    import threading
+    before = _excel_pids()
+    result = {}
+
+    def worker():
+        import pythoncom
+        pythoncom.CoInitialize()
+        try:
+            result['path'] = _recalc_via_excel_com(path)
+        finally:
+            pythoncom.CoUninitialize()
+
+    t = threading.Thread(target=worker, daemon=True)
+    t.start()
+    t.join(EXCEL_COM_TIMEOUT_SEC)
+    if t.is_alive():
+        log(f'  Excel COM {EXCEL_COM_TIMEOUT_SEC}초 초과(멈춤 추정) — 이번에 뜬 Excel 강제 종료 후 fallback으로 전환')
+        for pid in _excel_pids() - before:
+            subprocess.run(['taskkill', '/F', '/PID', str(pid)], capture_output=True)
+        t.join(30)
+        tmp_src = path + '.recalc_src_tmp.xlsx'
+        if os.path.exists(tmp_src):
+            try:
+                os.remove(tmp_src)
+            except Exception:
+                pass
+        return None
+    return result.get('path')
+
+def _recalc_via_excel_com(path):
     """
     Excel COM으로 파일을 열어 강제 재계산 후 저장.
     재계산된 파일을 임시 경로에 복사 후 반환.

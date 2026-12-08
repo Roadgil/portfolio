@@ -43,3 +43,4 @@ Monthly Closing 대시보드(../warehouse-monthly-closing)에 들어가는 월�
 - 자식 스크립트가 예외를 잡고 `return`만 하면 프로세스 종료코드가 0(성공)으로 남아
   오케스트레이터가 실패를 놓친다 — 실제로 입고 수집이 화면 진입도 못했는데
   "완료"로 잘못 기록된 사고가 있었다. 모든 실패 경로를 `sys.exit(1)`로 바꿔 해결.
+- **2026-12-08 최신화**: 원본 폴더가 `10. 수입/Monthly Closing/automation` → `19. Monthly Closing/automation`으로 이동(2026-10-07). 그 위치의 운영본으로 동기화.

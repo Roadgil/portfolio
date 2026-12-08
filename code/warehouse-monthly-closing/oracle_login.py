@@ -13,8 +13,10 @@ Applications")이고, 그 사이 OAuth consent(자동, 사용자 입력 없음) 
 """
 import time
 
-ORACLE_HOME_URL = "https://<your-instance>.fa.<region>.oraclecloud.com/fscmUI/faces/FuseWelcome"
-_SSO_BUTTON_TEXT = "Sign in with AzureAD"
+ORACLE_HOME_URL = "https://ekkw.fa.us6.oraclecloud.com/fscmUI/faces/FuseWelcome"
+# 2026-10-23: 로그인 화면 버튼 문구가 "Sign in with AzureAD" -> "AzureAD"로 바뀜.
+# get_by_text(exact=False) 부분일치라 옛 문구가 다시 나와도 같이 잡힌다.
+_SSO_BUTTON_TEXT = "AzureAD"
 
 
 def open_oracle(playwright, profile_dir, log=print, redirect_wait_rounds=8, redirect_wait_sec=3):

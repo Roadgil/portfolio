@@ -160,7 +160,14 @@ def make_preship_request(page, spec, out_pdf):
         page.fill("#addressDetail", spec["address_detail"])
 
     ship = spec.get("ship", "택배")
-    page.check("#ship-quick" if ship == "퀵" else "#ship-taekbae")
+    # 2026-11-04: 퀵 라디오가 화면상 숨김(커스텀 스타일)이라 일반 check가 무한 재시도 -> force
+    _sid = "#ship-quick" if ship == "퀵" else "#ship-taekbae"
+    try:
+        page.check(_sid, timeout=3000)
+    except Exception:
+        # 화면상 숨김 라디오 - JS로 직접 체크하고 change/click 이벤트를 보낸다
+        page.evaluate("""(sel) => { const e = document.querySelector(sel); e.checked = true;
+            e.dispatchEvent(new Event('input', {bubbles:true})); e.dispatchEvent(new Event('change', {bubbles:true})); }""", _sid)
 
     if spec.get("contact"):
         page.fill("#contact", spec["contact"])

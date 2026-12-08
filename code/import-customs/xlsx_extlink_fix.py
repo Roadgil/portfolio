@@ -11,6 +11,7 @@ IR/Intransit 통합파일 외부 링크(실적파일 참조) 복구 도우미
 
 import os
 import re
+import shutil
 import tempfile
 import urllib.parse
 import zipfile
@@ -86,7 +87,16 @@ def fix_external_links(path):
             os.remove(tmp)
             raise
 
-    os.replace(tmp, path)
+    # 2026-11-26: os.replace(tmp, path)로 바꿔치기하면 OneDrive/SharePoint가 '삭제+새 파일'로
+    # 받아들여 파일 ID가 바뀌고, 예전에 보낸 공유 링크가 전부 끊긴다(10/25부터 IR 파일 링크 끊김).
+    # 같은 파일에 내용만 덮어써서 SharePoint 항목(=공유 링크)을 유지한다.
+    try:
+        shutil.copyfile(tmp, path)
+    finally:
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
     return fixes
 
 

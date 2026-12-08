@@ -149,7 +149,7 @@ def mark_processed(entry_id, subject="", received=""):
 def fetch_latest_notice_pdf(save_dir, processed):
     """
     Outlook 받은 편지함에서 아직 처리하지 않은 '월별 납부 고지서' 메일을 최신순으로
-    찾아 NT*.pdf 첨부를 저장. (pdf_path, entry_id, subject, received) 반환.
+    찾아 NT*.pdf 첨부를 전부 저장. (pdf_paths[list], entry_id, subject, received) 반환.
     신규 메일이 없으면 None.
     """
     import win32com.client  # pywin32
@@ -192,11 +192,12 @@ def fetch_latest_notice_pdf(save_dir, processed):
         if entry_id and entry_id in processed:
             continue
 
-        pdf_path = _save_nt_pdf(item, save_dir)
-        if pdf_path:
+        pdf_paths = _save_nt_pdf(item, save_dir)
+        if pdf_paths:
             recv = str(getattr(item, "ReceivedTime", ""))
-            log(f"신규 고지서 발견: '{subject}' (수신 {recv}) -> {os.path.basename(pdf_path)}")
-            return pdf_path, entry_id, subject, recv
+            log(f"신규 고지서 발견: '{subject}' (수신 {recv}) -> "
+                f"{', '.join(os.path.basename(p) for p in pdf_paths)} ({len(pdf_paths)}건)")
+            return pdf_paths, entry_id, subject, recv
 
     return None
 
@@ -310,12 +311,15 @@ def _find_inbox_under(store_folder):
 
 
 def _save_nt_pdf(mail_item, save_dir):
-    """메일 첨부 중 NT 로 시작하는 PDF를 저장하고 경로 반환. (없으면 일반 PDF 폴백)"""
+    """메일 첨부 중 NT 로 시작하는 PDF를 '전부' 저장하고 경로 리스트 반환.
+    (세관별로 고지서가 여러 장 올 수 있음 — 2026-10-19 인천+부산 2건 사례.
+     NT PDF가 하나도 없으면 일반 PDF 첫 번째로 폴백, 그것도 없으면 빈 리스트)"""
     fallback = None
+    saved = []
     try:
         attachments = mail_item.Attachments
     except Exception:
-        return None
+        return []
 
     for att in attachments:
         fn = os.path.basename(getattr(att, "FileName", "") or "")
@@ -324,15 +328,18 @@ def _save_nt_pdf(mail_item, save_dir):
         dest = os.path.join(save_dir, fn)
         if fn.upper().startswith(ATTACH_PREFIX.upper()):
             att.SaveAsFile(dest)
-            return dest
+            saved.append(dest)
+            continue
         if fallback is None:
             fallback = (att, dest)
 
+    if saved:
+        return sorted(saved)  # 파일명(시각) 순으로 고정
     if fallback is not None:
         att, dest = fallback
         att.SaveAsFile(dest)
-        return dest
-    return None
+        return [dest]
+    return []
 
 
 # ── 금액 추출 ────────────────────────────────────────────────────
@@ -543,10 +550,19 @@ def update_wd_cost_duty_tax(year, month, customs, vat):
 
 
 # ── 메일 본문 생성 ───────────────────────────────────────────────
-def build_email_body(amounts, due_date=None):
+def build_email_body(amounts, due_date=None, parts=None):
+    """parts: 고지서가 2장 이상일 때 장별 금액 리스트([{'customs','vat','total'}...]).
+    amounts 는 합산 금액이며, parts 가 있으면 합산 아래에 장별 내역을 덧붙인다."""
     customs = amounts["customs"]
     vat     = amounts["vat"]
     due_str = due_date_str(due_date)
+
+    part_lines = ""
+    if parts and len(parts) > 1:
+        part_lines = f"※ 고지서 {len(parts)}건 합산 금액입니다.\n"
+        for i, p in enumerate(parts, 1):
+            part_lines += (f"  - 고지서 {i}: 관세 {p['customs']:,} / 부가세 {p['vat']:,} "
+                           f"(계 {p['total']:,})\n")
 
     return (
         f"안녕하세요 {TO_NAME}님.\n"
@@ -557,6 +573,7 @@ def build_email_body(amounts, due_date=None):
         f"2. 지급금액 :\n"
         f"관세 : {customs:,}\n"
         f"부가세 : {vat:,}\n"
+        f"{part_lines}"
         f"3. 지급날짜 : {due_str}\n"
         f"4. 지급방법 : {PAY_METHOD}\n"
         f"5. 첨부파일 : {ATTACHMENT}\n"
@@ -567,6 +584,7 @@ def build_email_body(amounts, due_date=None):
 
 # ── Outlook 메일 작성 ────────────────────────────────────────────
 def create_outlook_mail(subject, body, attachment_path=None, to_email="", cc_email="", action="save"):
+    # attachment_path: 경로 문자열 또는 경로 리스트(고지서 여러 장)
     """
     action: 'save'=초안(Drafts) 저장(검토 후 직접 발송) / 'display'=작성 창을 띄움
     ※ 자동 발송은 비활성화됨. 'send'가 들어와도 초안 저장으로 처리한다.
@@ -581,8 +599,10 @@ def create_outlook_mail(subject, body, attachment_path=None, to_email="", cc_ema
         mail.CC = cc_email
     mail.Subject = subject
     mail.HTMLBody = mail_text_to_html(body)
-    if attachment_path and os.path.exists(attachment_path):
-        mail.Attachments.Add(os.path.abspath(attachment_path))
+    att_list = [attachment_path] if isinstance(attachment_path, str) else list(attachment_path or [])
+    for ap in att_list:
+        if ap and os.path.exists(ap):
+            mail.Attachments.Add(os.path.abspath(ap))
 
     if action == "send":
         # 자동 발송 차단: 발송 대신 초안으로 저장한다.
@@ -704,9 +724,9 @@ def main():
 
     # 1) PDF 확보: 직접 지정 or Outlook 수집
     if args.pdf:
-        pdf_path = args.pdf
-        if not os.path.exists(pdf_path):
-            log(f"[오류] 파일 없음: {pdf_path}")
+        pdf_paths = [args.pdf]
+        if not os.path.exists(args.pdf):
+            log(f"[오류] 파일 없음: {args.pdf}")
             sys.exit(1)
     else:
         processed = load_processed()
@@ -722,7 +742,9 @@ def main():
             log("[알림] 처리할 신규 '월별 납부 고지서' 메일이 없습니다. "
                 "(이미 처리했거나 미수신) 종료.")
             sys.exit(0)
-        pdf_path, entry_id, subj, recv = result
+        pdf_paths, entry_id, subj, recv = result
+
+    pdf_path = pdf_paths[0]  # 발행일 판정 등 대표값 용도 (같은 메일의 고지서는 발행일이 같다)
 
     # 1.5) 발행월 검사 (Outlook 자동 수집 건만)
     #      발행월이 지났으면(다음 달 이후) 메일을 만들지 않고 건너뛴다. 고지서는 해당 월에만 발송.
@@ -750,17 +772,35 @@ def main():
             log("[알림] 발행일·수신일을 모두 확인하지 못해 발행월 검사를 건너뜁니다. (그대로 진행)")
 
     # 2) 파싱
-    try:
-        amounts = extract_amounts(pdf_path)
-    except Exception as e:
-        log(f"[오류] 금액 추출 실패: {e}")
-        sys.exit(1)
+    #    고지서가 여러 장(세관별)이면 장마다 추출해 합산한다. 한 장이라도 실패하면
+    #    일부만 반영된 채 '처리완료'가 되는 것을 막기 위해 전체를 중단한다.
+    parts, due_dates = [], []
+    for pp in pdf_paths:
+        try:
+            a = extract_amounts(pp)
+        except Exception as e:
+            log(f"[오류] 금액 추출 실패 ({os.path.basename(pp)}): {e}")
+            sys.exit(1)
+        chk = a["customs"] + a["vat"] + sum(a["others"])
+        if chk != a["total"]:
+            log(f"[경고] 합계 검증 불일치 ({os.path.basename(pp)}): "
+                f"관세+부가세+기타={chk:,} / 계={a['total']:,}")
+        log(f"  - {os.path.basename(pp)}: 관세={a['customs']:,} / 부가세={a['vat']:,} / "
+            f"기타={sum(a['others']):,} / 계={a['total']:,}")
+        parts.append(a)
+        dd = extract_due_date(pp)
+        if dd:
+            due_dates.append(dd)
 
-    due_date = extract_due_date(pdf_path)
-
-    chk = amounts["customs"] + amounts["vat"] + sum(amounts["others"])
-    if chk != amounts["total"]:
-        log(f"[경고] 합계 검증 불일치: 관세+부가세+기타={chk:,} / 계={amounts['total']:,}")
+    amounts = {
+        "customs": sum(p["customs"] for p in parts),
+        "vat":     sum(p["vat"] for p in parts),
+        "total":   sum(p["total"] for p in parts),
+        "others":  [sum(sum(p["others"]) for p in parts)] if any(p["others"] for p in parts) else [],
+    }
+    due_date = min(due_dates) if due_dates else None
+    if len(set(due_dates)) > 1:
+        log(f"[경고] 고지서 간 납부기한이 다릅니다: {sorted(set(due_dates))} -> 가장 빠른 날짜 사용")
 
     # 2.5) W&D Cost 파일에 관세/부가세 자동 반영 (2026-08-31 사용자 요청)
     #      고지서 '발행월' 컬럼에 채운다. 6월/7월 실측 확인: 발행(수신)월 = 그 달 컬럼.
@@ -772,15 +812,15 @@ def main():
     except Exception as e:
         log(f"[W&D] [오류] 관세/부가세 반영 중 예외: {e}")
 
-    body = build_email_body(amounts, due_date=due_date)
+    body = build_email_body(amounts, due_date=due_date, parts=parts)
 
-    log(f"관세={amounts['customs']:,} / 부가세={amounts['vat']:,} / 계={amounts['total']:,} "
+    log(f"[합산 {len(parts)}건] 관세={amounts['customs']:,} / 부가세={amounts['vat']:,} / 계={amounts['total']:,} "
         f"/ 납부기한={deadline_phrase(due_date)}"
         f"{'' if due_date else ' (PDF 미검출, 이번달 말일 대체)'}")
 
     # 3) Outlook 메일 작성
     try:
-        done = create_outlook_mail(SUBJECT, body, attachment_path=pdf_path,
+        done = create_outlook_mail(SUBJECT, body, attachment_path=pdf_paths,
                                    to_email=TO_EMAIL, cc_email=CC_EMAIL, action=action)
         msg = {"save": "초안(Drafts)으로 저장", "display": "작성 창을 띄움",
                "send": "초안(Drafts)으로 저장"}[done]
