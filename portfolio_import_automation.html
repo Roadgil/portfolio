@@ -103,7 +103,7 @@
     .stack-name { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--text); font-weight: 500; }
     .stack-role { font-size: 11px; color: var(--muted); line-height: 1.5; }
 
-    .stats-bar { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 2px solid var(--text); border-bottom: 2px solid var(--text); }
+    .stats-bar { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 2px solid var(--text); border-bottom: 2px solid var(--text); }
     .stat-block { padding: 44px 36px; border-right: 1px solid var(--border); position: relative; overflow: hidden; }
     .stat-block:last-child { border-right: none; }
     .stat-big { font-family: 'Bebas Neue', sans-serif; font-size: 60px; line-height: 1; margin-bottom: 8px; }
@@ -268,8 +268,8 @@
         </h1>
       </div>
       <p class="hero-desc">
-        <span data-ko><span class="pbr"><b>문제</b>Intransit 리포트, 관세사 C.I 대조, 수입신고필증 반영, 재무 월 대사가 매일 반복되는 수작업</span><span class="pbr"><b>해결</b>Outlook 수신부터 Oracle 기준 C.I 대조, 필증 파싱, 재무 월 대사까지 Python 모듈 10개 + 지원 도구 2개</span><span class="pbr"><b>성과</b>하루 2시간 → 2분, 통관 정정신고 월 5~10건 → 1건 이하, C.I 자동 대조 91건</span></span>
-        <span data-en><span class="pbr"><b>Problem</b>Intransit reports, broker C.I. checks, declaration entry and the monthly finance reconciliation, all repeated by hand every day</span><span class="pbr"><b>Built</b>Ten Python modules plus two tools, from Outlook intake through Oracle-based C.I. reconciliation and declaration parsing to the monthly finance close</span><span class="pbr"><b>Result</b>2 hours a day down to 2 minutes; correction filings from 5-10 a month to under 1; 91 C.I.s checked automatically</span></span>
+        <span data-ko><span class="pbr"><b>문제</b>Intransit 리포트, 관세사 C.I 대조, 수입신고필증 반영, 재무 월 대사가 매일 반복되는 수작업</span><span class="pbr"><b>해결</b>Outlook 수신부터 Oracle 기준 C.I 대조, 필증 파싱, 재무 월 대사까지 Python 모듈 10개 + 지원 도구 2개</span><span class="pbr"><b>성과</b>하루 2시간 → 2분, 통관 정정신고 월 5~10건 → 1건 이하, C.I 자동 대조 91건. 사내 AI 과제 인테이크(IT 포트폴리오) 산정 연간 효율화 가치 $122,880 (수작업 연 840시간 + 정정신고 비용 회피 $22,080)</span></span>
+        <span data-en><span class="pbr"><b>Problem</b>Intransit reports, broker C.I. checks, declaration entry and the monthly finance reconciliation, all repeated by hand every day</span><span class="pbr"><b>Built</b>Ten Python modules plus two tools, from Outlook intake through Oracle-based C.I. reconciliation and declaration parsing to the monthly finance close</span><span class="pbr"><b>Result</b>2 hours a day down to 2 minutes; correction filings from 5-10 a month to under 1; 91 C.I.s checked automatically. Valued at $122,880 a year in the company's AI project intake (IT portfolio): 840 hours of manual work a year plus $22,080 in avoided correction-filing costs</span></span>
       </p>
     </div>
 
@@ -319,6 +319,11 @@
       <div class="stat-big" style="color:var(--gold);">0</div>
       <div class="stat-label" data-ko>수동 단계</div><div class="stat-label" data-en>Manual Steps</div>
       <div class="stat-sub" data-ko>완전 자동화 파이프라인</div><div class="stat-sub" data-en>fully automated pipeline</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-big" style="color:var(--accent2);">$123<span style="font-size:28px;">K</span></div>
+      <div class="stat-label" data-ko>연간 효율화 가치</div><div class="stat-label" data-en>Annual Value</div>
+      <div class="stat-sub" data-ko>사내 AI 과제 인테이크 산정 · 연 840시간 + 정정신고 비용 $22K</div><div class="stat-sub" data-en>company AI intake estimate · 840 hrs/yr + $22K correction costs</div>
     </div>
   </div>
 
