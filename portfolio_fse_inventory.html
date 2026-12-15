@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Warehouse Monthly Closing Dashboard · Portfolio</title>
+  <title>Inventory &amp; Service Monthly Closing Dashboard · Portfolio</title>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
   <style>
     :root{
@@ -116,17 +116,17 @@
 
   <section class="hero">
     <div class="hero-bg-glow"></div>
-    <div class="hero-tag">Monthly Closing · Warehouse Inventory · Single-file App</div>
-    <h1 class="hero-title"><span class="a1" data-ko>Warehouse</span><span class="a1" data-en>WAREHOUSE</span><br><span class="a2" data-ko>월마감 대시보드</span><span class="a2" data-en>CLOSING DASHBOARD</span></h1>
+    <div class="hero-tag">Monthly Closing · Inventory &amp; Service Analytics · Single-file App</div>
+    <h1 class="hero-title"><span class="a1" data-ko>Inventory &amp; Service</span><span class="a1" data-en>INVENTORY &amp; SERVICE</span><br><span class="a2" data-ko>월마감 대시보드</span><span class="a2" data-en>MONTHLY CLOSING DASHBOARD</span></h1>
     <p class="hero-desc">
-        <span data-ko><span class="pbr"><b>문제</b>필드 엔지니어(FSE) 재고가 다른 재고에 섞여 엔지니어별 소비·회전율을 볼 수 없었음</span><span class="pbr"><b>해결</b>11개 재고 카테고리 월마감 대시보드 + 엔지니어 10명별 온핸드·소비·입고·회전율 모듈, 월마감 수집은 Playwright로 자동화</span><span class="pbr"><b>성과</b>월마감 수집 4분 → 2분 21초(병렬), Oracle export 함정(5,000행 무경고 절삭 등)을 규칙으로 차단</span></span>
-        <span data-en><span class="pbr"><b>Problem</b>Field engineer (FSE) stock was mixed into everything else, so per-engineer consumption and turnover were invisible</span><span class="pbr"><b>Built</b>A month-end dashboard across 11 inventory categories plus a per-engineer module (on-hand, consumption, receipts, turnover for 10 engineers); month-end collection automated with Playwright</span><span class="pbr"><b>Result</b>Collection cut from 4 min to 2 min 21 s in parallel; Oracle export traps such as a silent 5,000-row cut are blocked by rule</span></span>
+        <span data-ko><span class="pbr"><b>문제</b>필드 엔지니어(FSE) 재고가 다른 재고에 섞여 엔지니어별 소비·회전율을 볼 수 없었고, 부품 출고가 늘어도 서비스 매출로 이어지는지, 엔지니어별 업무량·성과는 어떤지 볼 수 있는 숫자가 없었음</span><span class="pbr"><b>해결</b>11개 재고 카테고리 월마감 대시보드 + 엔지니어별 재고 모듈에 Salesforce WO 2,990건·서비스 오더 라인 9,102건 기반 서비스 분석(매출 구조·업무량·재방문율)과 장비 1,262대 샷 사용량 탭을 더함</span><span class="pbr"><b>성과</b>FSE 출고 부품원가 중 유상 청구분이 약 17%뿐임을 수치로 확인, 레이버 표준요율 부재로 유상 WO 레이버 533건 중 24건만 청구되던 구조 발견, 월마감 수집 4분 → 2분 21초(병렬)</span></span>
+        <span data-en><span class="pbr"><b>Problem</b>Field engineer (FSE) stock was mixed into everything else, and there was no number showing whether rising part issues turned into service revenue, or how workload and quality differed by engineer</span><span class="pbr"><b>Built</b>A month-end dashboard across 11 inventory categories and a per-engineer stock module, extended with service analytics on 2,990 Salesforce work orders and 9,102 service-order lines (revenue mix, workload, repeat-visit rate) and a shot-usage tab for 1,262 installed lasers</span><span class="pbr"><b>Result</b>Showed only ~17% of FSE part cost is billed; found that with no standard labor rate only 24 of 533 billable-WO labor lines were charged; month-end collection cut from 4 min to 2 min 21 s</span></span>
       </p>
     <div class="hero-stats">
       <div class="stat"><span class="stat-num" style="color:var(--accent2);">11</span><span class="stat-label" data-ko>재고 카테고리 · 11개월 데이터</span><span class="stat-label" data-en>inventory categories · 11 months</span></div>
       <div class="stat"><span class="stat-num" style="color:var(--accent);">10</span><span class="stat-label" data-ko>FSE 모듈 - 엔지니어별 추적</span><span class="stat-label" data-en>FSE module - engineers tracked</span></div>
-      <div class="stat"><span class="stat-num" style="color:var(--accent3);">261</span><span class="stat-label" data-ko>품목 USD 단가 Lookup</span><span class="stat-label" data-en>item USD-price lookup</span></div>
-      <div class="stat"><span class="stat-num" style="color:var(--accent4);">1</span><span class="stat-label" data-ko>단일 HTML · 오프라인 · 백업/복원</span><span class="stat-label" data-en>single HTML · offline · backup/restore</span></div>
+      <div class="stat"><span class="stat-num" style="color:var(--accent3);">2,990</span><span class="stat-label" data-ko>WO · 9,102 라인 엔지니어별 서비스 분석</span><span class="stat-label" data-en>WOs · 9,102 lines analyzed per engineer</span></div>
+      <div class="stat"><span class="stat-num" style="color:var(--accent4);">1,262</span><span class="stat-label" data-ko>장비 샷 사용량 추적(WO 첨부 로그)</span><span class="stat-label" data-en>lasers with shot usage tracked (WO log files)</span></div>
       <div class="stat"><span class="stat-num" style="color:#a78bfa;">3</span><span class="stat-label" data-ko>소스 자동수집(SF+Oracle×2) · 월마감일 11시 스케줄</span><span class="stat-label" data-en>sources automated (SF + Oracle×2) · scheduled month-end 11:00</span></div>
     </div>
   </section>
@@ -186,6 +186,82 @@
   </section>
 
   <section class="section" style="padding-top:0;">
+    <div class="section-label">Service Analytics</div>
+    <h2 class="section-title reveal"><span data-ko>재고에서 멈추지 않고</span><span data-en>Beyond inventory:</span><br><em><span data-ko>엔지니어의 매출·업무량·성과까지</span><span data-en>revenue, workload and quality per engineer</span></em></h2>
+    <div class="trap-grid">
+      <div class="trap-card reveal">
+        <div class="trap-icon">💰</div>
+        <div class="trap-title" data-ko>엔지니어별 서비스 매출 구조</div>
+        <div class="trap-title" data-en>Service revenue mix per engineer</div>
+        <div class="trap-desc" data-ko>2026년 1~11월 Salesforce 서비스 오더 라인 9,102건을 라인 단위로 받아 유상 파트 매출·원가·마진, 무상 부품원가(계약·보증·영업지원 등), 계약 매출을 엔지니어별로 나눴다. 수량은 SOQL로 묶어 합칠 수 없어 PC에서 직접 계산했다. 결과는 FSE 출고 부품원가 중 유상 청구분이 약 17%라는 것. 출고가 늘어도 서비스 매출이 같이 늘지 않는다는 걸 숫자로 보여줬다.</div>
+        <div class="trap-desc" data-en>All 9,102 Salesforce service-order lines for Jan–Nov 2026 were pulled line by line and split per engineer into billed-parts revenue, cost and margin, free-of-charge part cost (contract, warranty, sales support) and contract revenue. Quantities can't be summed in a SOQL group-by, so the math runs locally. Finding: only about 17% of FSE part cost is ever billed, so more part issues do not mean more service revenue.</div>
+      </div>
+      <div class="trap-card reveal">
+        <div class="trap-icon">🧭</div>
+        <div class="trap-title" data-ko>계약 매출을 누구 몫으로 볼까</div>
+        <div class="trap-title" data-en>Whose contract revenue is it?</div>
+        <div class="trap-desc" data-ko>계약의 담당 엔지니어 칸은 70%만 채워져 있었다. 대신 그 병원 WO를 가장 많이 처리한 엔지니어에게 배분하고, 없을 때만 담당 엔지니어 칸을 썼다. 두 기준이 82% 일치하는 것을 확인하고 정했다.</div>
+        <div class="trap-desc" data-en>The contract's primary-technician field was only 70% filled. Revenue goes instead to the engineer with the most WOs at that clinic, falling back to the field only when there are none. The two rules agree 82% of the time, which was checked before adopting it.</div>
+      </div>
+      <div class="trap-card reveal">
+        <div class="trap-icon">🔁</div>
+        <div class="trap-title" data-ko>성과 지표: 30일 재방문율 (One-time fix)</div>
+        <div class="trap-title" data-en>Quality metric: 30-day repeat visits (one-time fix)</div>
+        <div class="trap-desc" data-ko>같은 장비를 30일 안에 다시 찾은 비율을 엔지니어별로 계산한다. 처음엔 긴급수리(Emergency) WO만 봤는데, WO의 90%를 Emergency로 여는 엔지니어가 있어 순위가 왜곡됐다. 유형과 상관없이 계산하도록 바꾸자 13~30% 분포로 정리됐다. 계획된 후속방문이 섞여 있어 참고치로 표시한다.</div>
+        <div class="trap-desc" data-en>Share of visits that return to the same unit within 30 days, per engineer. Counting only Emergency WOs skewed the ranking, because one engineer opens 90% of WOs as Emergency; counting all WO types gives a cleaner 13–30% spread. Planned follow-ups are mixed in, so it is labeled as a reference figure.</div>
+      </div>
+      <div class="trap-card reveal">
+        <div class="trap-icon">⏳</div>
+        <div class="trap-title" data-ko>업무량: 늦게 몰아 입력되는 WO</div>
+        <div class="trap-title" data-en>Workload: WOs entered late in batches</div>
+        <div class="trap-desc" data-ko>엔지니어별 WO 건수·유형을 보다가 입력 시점을 실측했다. 한 엔지니어는 92%를 사후 입력하고 있었다. 월말 당일엔 88~96%, 7일 뒤 95~99%, 14일 뒤 97~100%가 입력된다는 걸 확인해, 월말+7일이 안 지난 달은 '⏳ 입력 진행 중'으로 표시하고 다음 갱신 때 보정되게 했다.</div>
+        <div class="trap-desc" data-en>While building per-engineer WO counts by type, entry lag was measured: one engineer logged 92% of WOs after the fact. 88–96% of a month's WOs are in by month-end, 95–99% after 7 days and 97–100% after 14, so any month less than 7 days past close is flagged "⏳ still being entered" and self-corrects on the next refresh.</div>
+      </div>
+      <div class="trap-card reveal">
+        <div class="trap-icon">🕒</div>
+        <div class="trap-title" data-ko>레이버(T&amp;M) 미청구 추정</div>
+        <div class="trap-title" data-en>Unbilled labor (T&amp;M) estimate</div>
+        <div class="trap-desc" data-ko>레이버는 작업시간 구간 품목(1시간 미만 / 1~3시간 / 3시간 초과)과 실제 시간으로 남는데, 가격표에 표준요율이 없어 청구 금액을 엔지니어가 직접 입력하고 있었다. 유상 WO 레이버 533건·825시간 중 청구는 24건. 이를 미청구 추정 KPI로 대시보드에 올렸다.</div>
+        <div class="trap-desc" data-en>Labor is logged as duration-band items (&lt;1h / 1–3h / &gt;3h) plus actual hours, but no standard rate exists in any price book, so engineers type the charge by hand. Of 533 labor lines (825 h) on billable WOs, 24 were charged; the gap is now an unbilled-labor KPI on the dashboard.</div>
+      </div>
+      <div class="trap-card reveal">
+        <div class="trap-icon">🧳</div>
+        <div class="trap-title" data-ko>원가 빈 608라인의 정체</div>
+        <div class="trap-title" data-en>608 lines with no cost</div>
+        <div class="trap-desc" data-ko>원가가 빈 라인을 Oracle 재고 원가로 채우려다 보니, 607건은 부품이 아니라 부품 라인으로 입력된 출장 항목이었다. 실물이 아니라서 무상 부품원가와 17% 비율이 그대로 맞다는 걸 확인하고 넘어갔다.</div>
+        <div class="trap-desc" data-en>Trying to back-fill blank costs from Oracle on-hand cost showed 607 of them were travel charges entered as part lines, not physical parts, confirming the free-part cost and the 17% ratio stand as computed.</div>
+      </div>
+    </div>
+    <div class="note-box reveal">
+      <div class="note-label" data-ko>매달 자동 재계산</div>
+      <div class="note-label" data-en>Recomputed every month</div>
+      <div class="note-text" data-ko>서비스 분석은 월마감 러너가 재고 수집 다음에 호출해 Salesforce에서 1월부터 전 기간을 다시 계산하고 대시보드 데이터 블록을 교체한다. 늦게 입력된 WO가 지난달 숫자에 자동 반영되는 이유다. 실패하면 완료로 기록하지 않아 다음 날 다시 돈다.</div>
+      <div class="note-text" data-en>The month-end runner calls the service build right after inventory collection; it recomputes the whole period from January out of Salesforce and swaps the dashboard's data block, which is how late-entered WOs flow back into prior months. A failed run is not marked complete, so it retries the next day.</div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="section-label">Equipment Shot Usage</div>
+    <h2 class="section-title reveal"><span data-ko>WO에 붙은 장비 로그에서</span><span data-en>From the log files on each WO</span><br><em><span data-ko>장비별 연간 샷 사용량을</span><span data-en>to annual shots per laser</span></em></h2>
+    <div class="trap-grid">
+      <div class="trap-card reveal">
+        <div class="trap-icon">🔦</div>
+        <div class="trap-title" data-ko>필드에 없는 숫자는 첨부파일에서</div>
+        <div class="trap-title" data-en>When the field doesn't exist, read the attachment</div>
+        <div class="trap-desc" data-ko>Salesforce 장비 필드엔 레이저별 시스템 펄스 카운터가 없었다. 대신 엔지니어가 WO에 붙이는 장비 로그(LVM) 파일의 PULSE COUNTERS를 읽어 GentleMax·PicoWay·Vbeam 1,262대의 카운터 이력을 만들었다. 파일명 끝 숫자로 바로 읽히는 모델은 다운로드하지 않고, 나머지는 앞부분만 받아 끊는다. 구형·신형 로그 포맷을 둘 다 처리한다.</div>
+        <div class="trap-desc" data-en>Salesforce equipment fields carry no per-laser system pulse counter, so the history comes from the PULSE COUNTERS block in the LVM log files engineers attach to WOs — 1,262 GentleMax, PicoWay and Vbeam units. Where the counter is in the file name nothing is downloaded; otherwise only the head of the file is streamed. Both old and new log formats are parsed.</div>
+      </div>
+      <div class="trap-card reveal">
+        <div class="trap-icon">📐</div>
+        <div class="trap-title" data-ko>카운터를 연간 사용량으로</div>
+        <div class="trap-title" data-en>Turning counters into annual usage</div>
+        <div class="trap-desc" data-ko>설치일을 0으로 두고, 두 로그 사이 증가분을 날짜 비율로 연도에 나눈다. 줄었다 회복하면 이상치로 빼고, 계속 낮으면 카운터 리셋으로 본다. 설치부터 첫 로그까지의 속도가 이후보다 3배 이상 빠르면 중고·이전 장비로 경고하고 중앙값에서 제외한다. 화면 필터 그대로 엑셀로 내보낼 수 있다.</div>
+        <div class="trap-desc" data-en>Install date is the zero point and each increase between two logs is split across years by day share. A dip that recovers is dropped as an outlier; a dip that stays is treated as a counter reset. If install-to-first-log pace runs 3× faster than later, the unit is flagged as used or relocated and left out of the median. The filtered view exports to Excel as is.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
     <div class="section-label">Monthly Automation</div>
     <h2 class="section-title reveal"><span data-ko>수기 업로드에서</span><span data-en>From manual paste</span><br><em><span data-ko>Playwright 자동 수집으로</span><span data-en>to Playwright-driven collection</span></em></h2>
     <div class="trap-grid">
@@ -239,13 +315,14 @@
       <div class="stack-item"><div class="stack-emoji">🏭</div><div class="stack-name">Oracle Material Transactions</div><div class="stack-role" data-ko>소스 데이터(다중 export 병합)</div><div class="stack-role" data-en>Source data (multi-export merge)</div></div>
       <div class="stack-item"><div class="stack-emoji">💲</div><div class="stack-name">ITEM_COST_LOOKUP</div><div class="stack-role" data-ko>261개 품목 USD 단가표</div><div class="stack-role" data-en>261-item USD price table</div></div>
       <div class="stack-item"><div class="stack-emoji">🎭</div><div class="stack-name">Playwright</div><div class="stack-role" data-ko>Salesforce·Oracle 자동 수집 + 대시보드 업로드</div><div class="stack-role" data-en>Salesforce/Oracle collection + dashboard upload</div></div>
+      <div class="stack-item"><div class="stack-emoji">☁️</div><div class="stack-name">Salesforce SOQL / REST</div><div class="stack-role" data-ko>WO·서비스 오더 라인·계약·장비 로그</div><div class="stack-role" data-en>WOs, service-order lines, contracts, equipment logs</div></div>
       <div class="stack-item"><div class="stack-emoji">⏰</div><div class="stack-name">Windows Task Scheduler</div><div class="stack-role" data-ko>월마감일 11시 자동 실행 + 캐치업</div><div class="stack-role" data-en>Month-end 11:00 run + catch-up</div></div>
     </div>
   </div>
 
   <footer>
-    <div class="footer-brand">WAREHOUSE CLOSING</div>
-    <div class="footer-note">HTML/JS · LOCALSTORAGE · ORACLE MATERIAL TRANSACTIONS · JSON BACKUP</div>
+    <div class="footer-brand">INVENTORY &amp; SERVICE CLOSING</div>
+    <div class="footer-note">HTML/JS · ORACLE MATERIAL TRANSACTIONS · SALESFORCE · JSON BACKUP</div>
   </footer>
 
   <script>
