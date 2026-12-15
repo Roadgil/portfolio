@@ -490,8 +490,8 @@
     </a>
 
     <div class="group-label alt">
-      <span data-ko>OTHER PROJECTS · 독립 툴</span>
-      <span data-en>OTHER PROJECTS · Standalone Tools</span>
+      <span data-ko>DATA ANALYTICS · 데이터 분석</span>
+      <span data-en>DATA ANALYTICS</span>
     </div>
 
     <!-- 05 Sales Dashboard -->
@@ -543,10 +543,40 @@
       </div>
     </a>
 
-    <!-- 05 거래명세서 생성기 -->
-    <a class="proj-card p4" href="portfolio_invoice_generator.html" style="animation-delay:0.70s;">
+    <!-- 06 Inventory & Service Monthly Closing Dashboard -->
+    <a class="proj-card p5" href="portfolio_fse_inventory.html" style="animation-delay:0.70s;">
       <div class="proj-bg-num">06</div>
       <div class="proj-num">PROJECT · 06</div>
+      <div class="proj-team"><b>TEAM</b>Logistics · Service · Operation</div>
+      <div class="proj-tags">
+        <span class="tag tag-green">HTML/JS</span>
+        <span class="tag tag-blue">Oracle Material Txns</span>
+        <span class="tag tag-teal">Salesforce SOQL</span>
+        <span class="tag tag-gold">Service Analytics</span>
+        <span class="tag tag-purple">Playwright</span>
+      </div>
+      <h2 class="proj-title"><span data-ko>Inventory &amp; Service</span><span data-en>Inventory &amp; Service</span><br><em><span data-ko>월마감 대시보드</span><span data-en>Monthly Closing Dashboard</span></em></h2>
+      <p class="proj-desc">
+        <span data-ko>11개 재고 카테고리 월마감과 엔지니어별 재고 모듈에 서비스 분석을 더한 대시보드. Salesforce WO 2,990건·서비스 오더 라인 9,102건으로 엔지니어별 매출 구조, 업무량, 30일 재방문율을 보고, WO에 첨부된 장비 로그로 레이저 1,262대의 연간 샷 사용량을 뽑는다.</span>
+        <span data-en>Month-end close across 11 inventory categories and a per-engineer stock module, extended with service analytics: revenue mix, workload and 30-day repeat-visit rate per engineer from 2,990 Salesforce work orders and 9,102 service-order lines, plus annual shot usage for 1,262 lasers read from log files attached to WOs.</span>
+      </p>
+      <div class="proj-impact"><b>11</b> <span data-ko>재고 카테고리</span><span data-en>inventory categories</span> · <b>2,990</b> <span data-ko>WO 엔지니어별 분석</span><span data-en>WOs analyzed per engineer</span> · <b>1,262</b> <span data-ko>장비 샷 추적</span><span data-en>lasers tracked</span></div>
+      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k">FIRST</span><span><span class="ph-d">2026.05.29</span> <span class="ph-f">KRP_Closing_Dashboard.html</span></span><span class="ph-k">LATEST</span><span><span class="ph-d">2026.12.15</span> <span class="ph-f">monthly_closing_dashboard.html</span></span></div>
+      <div class="proj-meta">
+        <div class="proj-stack">HTML/JS · localStorage · JSON Backup<br>Oracle Material Transactions · Salesforce SOQL · Playwright · Task Scheduler</div>
+        <div class="proj-arrow">→</div>
+      </div>
+    </a>
+
+    <div class="group-label alt">
+      <span data-ko>OTHER PROJECTS · 독립 툴</span>
+      <span data-en>OTHER PROJECTS · Standalone Tools</span>
+    </div>
+
+    <!-- 07 거래명세서 생성기 -->
+    <a class="proj-card p4" href="portfolio_invoice_generator.html" style="animation-delay:0.78s;">
+      <div class="proj-bg-num">07</div>
+      <div class="proj-num">PROJECT · 07</div>
       <div class="proj-team"><b>TEAM</b>Finance</div>
       <div class="proj-tags">
         <span class="tag tag-gold">559 SKU DB</span>
@@ -562,30 +592,6 @@
       <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k">FIRST</span><span><span class="ph-d">2026.06.04</span> <span class="ph-f">거래명세서_생성기.html</span></span><span class="ph-k">LATEST</span><span><span class="ph-d">2026.11.04</span> <span class="ph-f">make_preship_docs.py</span></span></div>
       <div class="proj-meta">
         <div class="proj-stack">HTML · JS · PRICE_DB (559)<br>Code Alias · Stamp Overlay</div>
-        <div class="proj-arrow">→</div>
-      </div>
-    </a>
-
-    <!-- 08 FSE Inventory / Monthly Closing Dashboard -->
-    <a class="proj-card p5" href="portfolio_fse_inventory.html" style="animation-delay:0.78s;">
-      <div class="proj-bg-num">07</div>
-      <div class="proj-num">PROJECT · 07</div>
-      <div class="proj-team"><b>TEAM</b>Logistics · Operation</div>
-      <div class="proj-tags">
-        <span class="tag tag-green">HTML/JS</span>
-        <span class="tag tag-blue">Oracle Material Txns</span>
-        <span class="tag tag-gold">261 SKU Cost DB</span>
-        <span class="tag tag-purple">Playwright</span>
-      </div>
-      <h2 class="proj-title"><span data-ko>Warehouse</span><span data-en>Warehouse</span><br><em><span data-ko>월마감 대시보드</span><span data-en>Closing Dashboard</span></em></h2>
-      <p class="proj-desc">
-        <span data-ko>FG·SP·MRB·RMA_NV 등 11개 재고 카테고리를 다루는 창고 월마감 대시보드. 그 안에 FSE 로케이션만 떼어내 엔지니어 10명별 온핸드·소비·입고·회전율을 보는 트래킹 모듈을 얹었다. Oracle export의 5000행 제한·재고실사 공백 등 함정을 규칙으로 흡수.</span>
-        <span data-en>A warehouse-wide Monthly Closing dashboard covering 11 inventory categories (FG, SP, MRB, RMA_NV, and more). Inside it, a dedicated module breaks out just the FSE location into per-engineer on-hand/consumption/receipt/turnover for 10 engineers — absorbing traps like the Oracle export's 5,000-row cutoff and physical-count blackout weeks as rules.</span>
-      </p>
-      <div class="proj-impact"><b>11</b> <span data-ko>재고 카테고리</span><span data-en>inventory categories</span> · <b>10</b> <span data-ko>명 FSE 개별 추적</span><span data-en>FSEs tracked individually</span></div>
-      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k">FIRST</span><span><span class="ph-d">2026.05.29</span> <span class="ph-f">KRP_Closing_Dashboard.html</span></span><span class="ph-k">LATEST</span><span><span class="ph-d">2026.11.02</span> <span class="ph-f">monthly_closing_dashboard.html</span></span></div>
-      <div class="proj-meta">
-        <div class="proj-stack">HTML/JS · localStorage · JSON Backup<br>Oracle Material Transactions · Playwright · Task Scheduler</div>
         <div class="proj-arrow">→</div>
       </div>
     </a>
