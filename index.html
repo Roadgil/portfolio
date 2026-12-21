@@ -12,7 +12,7 @@
       --surf: #161616;
       --border: #2a2a2a;
       --text: #f0ede6;
-      --muted: #666;
+      --muted: #8a8a8a;
       --c1: #5b4fcf;
       --c2: #c4621a;
     }
@@ -99,7 +99,7 @@
     /* ── overview ── */
     .overview { margin: 64px 60px 0; animation: fadeUp 0.8s ease 0.2s both; }
     .ov-grid { display: grid; grid-template-columns: 1.15fr 1fr; border: 1px solid var(--border); }
-    .ov-intro { padding: 48px; border-right: 1px solid var(--border); }
+    .ov-intro { padding: 48px; border-right: 1px solid var(--border); align-self: start; position: sticky; top: 0; }
     .ov-label {
       font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 3px;
       text-transform: uppercase; color: var(--muted); margin-bottom: 18px;
@@ -266,7 +266,8 @@
       .divider { margin: 36px 24px 0; }
       .overview { margin: 44px 24px 0; }
       .ov-grid { grid-template-columns: 1fr; }
-      .ov-intro { padding: 36px 28px; border-right: none; border-bottom: 1px solid var(--border); }
+      .ov-intro { padding: 36px 28px; border-right: none; border-bottom: 1px solid var(--border); position: static; }
+      .header-meta, .header-nav { display: none; }
       .ov-card { padding: 28px; }
       .projects { grid-template-columns: 1fr; margin: 0 24px; }
       .proj-card { padding: 36px 28px; border-right: none; }
@@ -292,7 +293,7 @@
         <a href="#overview">Overview</a>
         <a href="#projects">Projects</a>
       </nav>
-      <div class="header-meta">OPERATIONS<br>SUPPLY CHAIN</div>
+      <div class="header-meta">SUPPLY CHAIN<br>× AI</div>
       <div class="lang-toggle">
         <button id="btn-ko" class="active" onclick="setLang('ko')">KO</button>
         <button id="btn-en" onclick="setLang('en')">EN</button>
@@ -308,9 +309,9 @@
     </h1>
     <div class="hero-tagline">OPERATIONS, RUN BY AI</div>
     <p class="hero-sub">
-      <span class="role"><span data-ko>수입/수출 통관 운영 · AI 에이전트·MCP 기반 업무 자동화 · 관세 감사 리스크 관리</span><span data-en>Import/Export &amp; Customs Operations · AI Agents &amp; MCP-based Automation · Customs Audit Risk Management</span></span><br>
-      <span data-ko>열다섯 개의 프로젝트, 두 갈래 — Supply Chain·Customer &amp; Order Management로 묶은 핵심 운영, 그리고 각자 다른 문제를 푸는 독립 툴들.</span>
-      <span data-en>Fifteen projects, two tracks — core operations grouped into Supply Chain and Customer &amp; Order Management, and standalone tools solving separate problems.</span>
+      <span class="role"><span data-ko>공급망 운영 × AI 자동화 · 문제 정의부터 설계·구현·운영까지 끌고 가는 프로세스 오너</span><span data-en>Supply Chain Operations × AI Automation · Process owner from problem definition to daily operation</span></span><br>
+      <span data-ko>프로젝트 15개: 핵심 운영 자동화 10개(수입·수출, 주문·출고, AI 에이전트), 데이터 분석 3개, 독립 툴 2개.</span>
+      <span data-en>15 projects: 10 core operations automations (import &amp; export, order to ship, AI agents), 3 data analytics projects and 2 standalone tools.</span>
     </p>
   </div>
 
@@ -323,23 +324,23 @@
       <div class="ov-intro">
         <div class="ov-label">Overview</div>
         <h2 class="ov-lead">
-          <span data-ko>매일 반복되던 통관 업무를 코드로, 그리고 <em>AI 에이전트</em>로</span>
-          <span data-en>Moved the repeating parts of customs work into code, and then to an <em>AI agent</em>.</span>
+          <span data-ko>공급망 운영의 반복 업무를 찾아 코드와 <em>AI 에이전트</em>로 옮기고, 직접 운영한다</span>
+          <span data-en>I find the repetitive work in supply chain operations, move it into code and <em>AI agents</em>, and run it day to day.</span>
         </h2>
 
         <p class="ov-bio ov-rows">
-          <span data-ko><span class="pbr"><b>역할</b>수입 통관 · Rebalance 수출 · 출고 운영 (Operation Specialist)</span><span class="pbr"><b>자동화</b>수입 통관 전 구간을 Python 모듈 10개로 자동화, 하루 2시간 → 2분 · 사내 AI 과제 인테이크 산정 연간 효율화 가치 $122,880</span><span class="pbr"><b>리스크</b>매 건 Oracle 실거래 금액과 C.I 대조, 통관 정정신고 월 5~10건 → 1건 이하</span><span class="pbr"><b>AI</b>업무 조회 MCP 서버(도구 16개)와 파트오더·구매 전용 에이전트 운영, 실행은 규칙 기반 스크립트와 사람 승인 뒤. 사내 AI 담당(IT)과 사용량을 점검해 판단 없는 단계를 스크립트로 옮기고 파트오더 Claude 토큰 일평균 −45%(전체 −30%)</span><span class="pbr"><b>방식</b>모든 자동화 자체 발의, 문제 정의부터 설계·구현·운영까지 직접 수행</span><span class="pbr"><b>운영</b>1주 휴가 동안 백업 인력 없이 FSE 부품 출고 32건, 통관 C.I 가격 검증 7건, 수입신고 6건 실적 반영, Rebalance 수출 1건(운송장 Tracking 오라클·실적 기입 포함)이 자동 처리됨. 반복 업무는 시스템이, 소통과 예외 판단은 사람이 맡는 구조</span><span class="pbr"><b>소통</b>APAC·미국·유럽 SCM, 3PL 창고, 포워더·관세사, 재무·서비스팀과 영어로 조율, 요청마다 근거 수치·수량·기한·선택지를 붙이고 답이 올 때까지 챙김</span><span class="pbr"><b>이전 경력</b>로레알 코리아 아시아 공급망: 중국 서비스 레벨 80.5% → 95.4%, ODM 리드타임 91일 → 74일 · 전공 AI·빅데이터</span></span>
-          <span data-en><span class="pbr"><b>Role</b>Import clearance, cross-border rebalance exports and outbound operations (Operation Specialist)</span><span class="pbr"><b>Automation</b>The full import-clearance cycle runs as 10 Python modules: 2 hours a day down to 2 minutes, valued at $122,880 a year in the company's AI project intake</span><span class="pbr"><b>Risk</b>Every invoice checked against the Oracle amount before filing: correction filings from 5-10 a month to under 1</span><span class="pbr"><b>AI</b>A 16-tool MCP server for lookups plus dedicated agents for parts orders and purchasing; execution stays with rule-based scripts and human approval. A usage review with the company's AI lead in IT moved no-judgment steps into scripts, cutting part-order Claude tokens per working day by 45% (all usage by 30%)</span><span class="pbr"><b>Ownership</b>Every automation self-initiated and carried from problem definition to daily operation</span><span class="pbr"><b>Continuity</b>A full week of PTO with no backup: 32 field-engineer part releases, 7 customs invoice price checks, 6 import declarations posted to the records and 1 cross-border rebalance export, tracking number written back to Oracle, ran on schedule. Repetitive steps sit with the system; communication and exception calls stay with a person</span><span class="pbr"><b>Comms</b>Coordinates in English with APAC, U.S. and EMEA supply chain teams, a 3PL, forwarders, a customs broker, Finance and Service; each request goes out with the numbers, quantity, need-by date and options, and is followed up until closed</span><span class="pbr"><b>Before</b>L'Or&eacute;al Korea, Asia supply chain: China service level 80.5% to 95.4%, ODM lead time 91 to 74 days · B.S. AI &amp; Big Data</span></span>
+          <span data-ko><span class="pbr"><b>역할</b>Operation Specialist: 수입 통관, 국가간 재고 재배치(Rebalance) 수출, 출고 운영. 업무 자동화는 전부 직접 발의해 설계·구현·운영까지 맡음</span><span class="pbr"><b>자동화</b>수입 통관 전 구간을 Python 모듈 10개로 옮겨 하루 2시간 → 2분. 사내 AI 과제 심사에서 연간 효율화 가치 $122,880로 산정</span><span class="pbr"><b>리스크</b>수입 송장(C.I) 금액을 매 건 Oracle 실거래가와 대조해 통관 정정신고 월 5~10건 → 1건 이하</span><span class="pbr"><b>AI</b>업무 조회용 MCP 서버(도구 16개)와 파트오더·구매 전용 에이전트 운영. 실행은 규칙 기반 스크립트와 사람 승인 뒤에 둠. 사내 AI 담당(IT)과 사용량을 점검해 판단이 필요 없는 단계를 스크립트로 옮겨, 같은 파트오더 업무에 드는 AI 사용량 45% 감소(전체 30%)</span><span class="pbr"><b>운영</b>1주 휴가 동안 백업 인력 없이 엔지니어 부품 출고 32건, 송장 가격 검증 7건, 수입신고 6건, 수출 1건이 자동 처리됨</span><span class="pbr"><b>소통</b>9개국 SCM, 3PL 창고, 포워더·관세사, 재무·서비스팀과 영어로 조율. 요청마다 근거 수치·기한·선택지를 붙이고 끝날 때까지 챙김</span><span class="pbr"><b>이전 경력</b>로레알 코리아 아시아 공급망: 중국 서비스 레벨 80.5% → 95.4%, ODM 리드타임 91일 → 74일 · 전공 AI·빅데이터</span></span>
+          <span data-en><span class="pbr"><b>Role</b>Operation Specialist: import clearance, cross-border stock rebalance exports and outbound operations. Every automation self-initiated and carried from design to daily operation</span><span class="pbr"><b>Automation</b>The full import-clearance cycle moved into 10 Python modules: 2 hours a day down to 2 minutes, valued at $122,880 a year in the company's AI project review</span><span class="pbr"><b>Risk</b>Every import invoice checked against the Oracle transaction price before filing: correction filings from 5-10 a month to under 1</span><span class="pbr"><b>AI</b>A 16-tool MCP server for lookups plus dedicated agents for parts orders and purchasing; execution stays with rule-based scripts and human approval. A usage review with the company's AI lead in IT moved no-judgment steps into scripts, cutting the AI usage the same part-order work needs by 45% (30% overall)</span><span class="pbr"><b>Continuity</b>A full week of PTO with no backup: 32 engineer part releases, 7 invoice price checks, 6 import declarations and 1 export ran on schedule</span><span class="pbr"><b>Comms</b>Coordinates in English with supply chain teams in 9 countries, a 3PL, forwarders, a customs broker, Finance and Service; every request carries the numbers, need-by date and options, and is followed through to closure</span><span class="pbr"><b>Before</b>L'Or&eacute;al Korea, Asia supply chain: China service level 80.5% to 95.4%, ODM lead time 91 to 74 days · B.S. AI &amp; Big Data</span></span>
         </p>
 
         <div class="ov-tags">
-          <span class="tag tag-orange"><span data-ko>수입/수출 통관</span><span data-en>Import/Export Customs</span></span>
-          <span class="tag tag-gold"><span data-ko>관세 감사 리스크</span><span data-en>Customs Audit Risk</span></span>
-          <span class="tag tag-green"><span data-ko>프로세스 자동화</span><span data-en>Process Automation</span></span>
-          <span class="tag tag-blue">Oracle Fusion RPA</span>
-          <span class="tag tag-teal"><span data-ko>Finance 대사</span><span data-en>Finance Reconciliation</span></span>
-          <span class="tag tag-purple">Claude + MCP</span>
+          <span class="tag tag-orange"><span data-ko>공급망 운영(SCM)</span><span data-en>Supply Chain Operations</span></span>
+          <span class="tag tag-green"><span data-ko>프로세스 PM</span><span data-en>Process PM</span></span>
           <span class="tag tag-purple"><span data-ko>AI 에이전트</span><span data-en>AI Agents</span></span>
+          <span class="tag tag-purple">Claude + MCP</span>
+          <span class="tag tag-blue">Oracle Fusion · Salesforce</span>
+          <span class="tag tag-teal"><span data-ko>데이터 분석</span><span data-en>Data Analytics</span></span>
+          <span class="tag tag-gold"><span data-ko>통관 리스크 관리</span><span data-en>Customs Risk Control</span></span>
         </div>
 
         <div class="ov-cta">
@@ -366,16 +367,11 @@
         <div class="ov-card">
           <div class="ov-card-label"><span data-ko>이해관계자 소통</span><span data-en>Stakeholder Communication</span></div>
           <div class="ov-metric"><span class="ov-mk" data-ko>함께 일하는 해외 SCM (일본·중국·홍콩·호주·이스라엘·영국·스페인·벨기에·미국)</span><span class="ov-mk" data-en>Overseas supply chain teams (Japan, China, Hong Kong, Australia, Israel, UK, Spain, Belgium, U.S.)</span><span class="ov-mv"><b>9</b> <span data-ko>개 국가·지역</span><span data-en>countries</span></span></div>
-          <div class="ov-metric"><span class="ov-mk" data-ko>Hot part 부족분, 주간 소모량 근거로 글로벌 할당 회의 상정</span><span class="ov-mk" data-en>Hot-part shortage taken to the global allocation meeting, based on weekly burn</span><span class="ov-mv"><span data-ko>주 <b>30–40</b>개</span><span data-en><b>30–40</b>/week</span></span></div>
-          <div class="ov-metric"><span class="ov-mk" data-ko>Hot part 할당 요청 → 오더 번호 회신</span><span class="ov-mk" data-en>Hot-part allocation request to order numbers returned</span><span class="ov-mv"><span data-ko>약 <b>1시간</b></span><span data-en>~<b>1h</b></span></span></div>
-          <div class="ov-metric"><span class="ov-mk" data-ko>장비 정지 고객 Customer Down 작업지시로 할당 근거 제공</span><span class="ov-mk" data-en>Customer Down work orders opened to back the allocation</span><span class="ov-mv"><b>3</b> <span data-ko>건</span><span data-en>orders</span></span></div>
+          <div class="ov-metric"><span class="ov-mk" data-ko>부족 부품(Hot part)을 주간 소모량 근거로 글로벌 할당 회의에 상정</span><span class="ov-mk" data-en>Hot-part shortage taken to the global allocation meeting, based on weekly burn</span><span class="ov-mv"><span data-ko>주 <b>30–40</b>개</span><span data-en><b>30–40</b>/week</span></span></div>
           <div class="ov-metric"><span class="ov-mk" data-ko>미국 RMA 재고 처분 승인 (본사 RMA 수출 62 · 현지 폐기 26)</span><span class="ov-mk" data-en>U.S. RMA stock disposition approved (62 returned · 26 scrapped locally)</span><span class="ov-mv"><b>88</b> EA</span></div>
-          <div class="ov-metric"><span class="ov-mk" data-ko>미국 세관 반송 화물 재수출 서류 조율 (운송사 · 미국 물류팀)</span><span class="ov-mk" data-en>Shipment rejected by U.S. Customs: re-export papers arranged with the carrier and U.S. logistics</span><span class="ov-mv"><b>2</b> <span data-ko>곳</span><span data-en>parties</span></span></div>
-          <div class="ov-metric"><span class="ov-mk" data-ko>RA와 Regulatory Hold 원인 찾아 출하 홀드 해제</span><span class="ov-mk" data-en>Regulatory holds on outbound shipments traced and released with RA</span><span class="ov-mv"><b>2</b> <span data-ko>건</span><span data-en>shipments</span></span></div>
+          <div class="ov-metric"><span class="ov-mk" data-ko>인허가(RA)팀과 규제 보류(Regulatory Hold) 원인을 찾아 출하 재개</span><span class="ov-mk" data-en>Regulatory holds on outbound shipments traced and released with the regulatory team</span><span class="ov-mv"><b>2</b> <span data-ko>건</span><span data-en>shipments</span></span></div>
           <div class="ov-metric"><span class="ov-mk" data-ko>영업팀 매출 관리 시스템 요구사항 당일 반영·배포 (사용자 15명)</span><span class="ov-mk" data-en>Sales system change requests shipped the same day (15 users)</span><span class="ov-mv"><span data-ko><b>당일</b></span><span data-en><b>same day</b></span></span></div>
           <div class="ov-metric"><span class="ov-mk" data-ko>유상 파트오더 승인 단계 축소 제안, 대표님·재무팀 설득해 적용 (승인권자 3명 상호 백업)</span><span class="ov-mk" data-en>Billable parts-order approval steps cut; proposal sold to the managing director and Finance (three approvers back each other up)</span><span class="ov-mv"><b>2 → 1</b> <span data-ko>단계</span><span data-en>steps</span></span></div>
-          <div class="ov-metric"><span class="ov-mk" data-ko>물류·폐기 업체 월 지급요청 양식 통일</span><span class="ov-mk" data-en>Vendors moved to one monthly payment-request format</span><span class="ov-mv"><b>5</b> <span data-ko>개 업체</span><span data-en>vendors</span></span></div>
-          <div class="ov-metric"><span class="ov-mk" data-ko>월마감 보고 수치 오류, 원인과 함께 먼저 정정</span><span class="ov-mk" data-en>Month-end reporting error corrected proactively, with the cause</span><span class="ov-mv"><span data-ko>다음 <b>영업일</b></span><span data-en>next <b>business day</b></span></span></div>
           <div class="ov-foot">
             <span data-ko>사례별 맥락과 진행 방식은 <a href="portfolio_stakeholder_communication.html" style="color:var(--text);">소통 사례 페이지 →</a></span>
             <span data-en>Context and approach for each case: <a href="portfolio_stakeholder_communication.html" style="color:var(--text);">communication cases →</a></span>
@@ -386,20 +382,14 @@
           <div class="ov-card-label"><span data-ko>자동화 성과</span><span data-en>Automation Impact</span></div>
           <div class="ov-metric"><span class="ov-mk" data-ko>수입 통관 일일 작업<i class="ov-since">2026.04~</i></span><span class="ov-mk" data-en>Daily import clearance task<i class="ov-since">since 2026.04</i></span><span class="ov-mv">2h → <b>2min</b> <span data-ko>(−98%)</span><span data-en>(−98%)</span></span></div>
           <div class="ov-metric"><span class="ov-mk" data-ko>통관 정정신고<i class="ov-since">2026.07~</i></span><span class="ov-mk" data-en>Correction filings<i class="ov-since">since 2026.07</i></span><span class="ov-mv"><span data-ko>월 5–10건 → <b>1건 이하</b></span><span data-en>5–10/mo → <b>under 1</b></span></span></div>
-          <div class="ov-metric"><span class="ov-mk" data-ko>구가격 신고 사전 적발<i class="ov-since">2026.07~</i></span><span class="ov-mk" data-en>Stale-price filings caught<i class="ov-since">since 2026.07</i></span><span class="ov-mv"><span data-ko>45건 중 <b>4건</b></span><span data-en><b>4</b> of 45 shipments</span></span></div>
-          <div class="ov-metric"><span class="ov-mk" data-ko>Pick Release 건당 처리 (택배·엔지니어 출고)<i class="ov-since">2026.07~</i></span><span class="ov-mk" data-en>Pick Release per order (parcel &amp; engineer shipments)<i class="ov-since">since 2026.07</i></span><span class="ov-mv">30min → <b>3min</b> <span data-ko>(−90%)</span><span data-en>(−90%)</span></span></div>
-          <div class="ov-metric"><span class="ov-mk" data-ko>Pick Release 누적 처리<i class="ov-since">2026.07~</i></span><span class="ov-mk" data-en>Pick Release orders run<i class="ov-since">since 2026.07</i></span><span class="ov-mv"><b>694</b> <span data-ko>건 · 오류 0</span><span data-en>orders · zero errors</span></span></div>
-          <div class="ov-metric"><span class="ov-mk" data-ko>RMA 자동답장<i class="ov-since">2026.07~</i></span><span class="ov-mk" data-en>RMA cases replied<i class="ov-since">since 2026.07</i></span><span class="ov-mv"><b>115</b> <span data-ko>건 처리</span><span data-en>processed</span></span></div>
-          <div class="ov-metric"><span class="ov-mk" data-ko>C.I 자동 대조 누적<i class="ov-since">2026.07~</i></span><span class="ov-mk" data-en>C.I. invoices auto-checked<i class="ov-since">since 2026.07</i></span><span class="ov-mv"><b>91</b> <span data-ko>건 · 불일치 8건 적발</span><span data-en>· 8 mismatches caught</span></span></div>
-          <div class="ov-metric"><span class="ov-mk" data-ko>파트오더 승인 → 릴리즈·창고 메일<i class="ov-since">2026.11~</i></span><span class="ov-mk" data-en>Parts order, approval → release &amp; warehouse mail<i class="ov-since">since 2026.11</i></span><span class="ov-mv"><b>5min</b></span></div>
-          <div class="ov-metric"><span class="ov-mk" data-ko>Non-billable 파트오더 일괄 생성<i class="ov-since">2026.10</i></span><span class="ov-mk" data-en>Non-billable parts orders batched<i class="ov-since">2026.10</i></span><span class="ov-mv"><b>46</b> <span data-ko>건 · 5건씩 병렬</span><span data-en>orders · five at a time</span></span></div>
-          <div class="ov-metric"><span class="ov-mk" data-ko>Rebalance 수출 SOP<i class="ov-since">2026.08~</i></span><span class="ov-mk" data-en>Rebalance export SOP<i class="ov-since">since 2026.08</i></span><span class="ov-mv"><b>14/14</b> <span data-ko>단계 코드화</span><span data-en>steps coded</span></span></div>
-          <div class="ov-metric"><span class="ov-mk" data-ko>수출신고실적 컬럼<i class="ov-since">2026.08~</i></span><span class="ov-mk" data-en>Export ledger columns<i class="ov-since">since 2026.08</i></span><span class="ov-mv"><b>13/13</b> <span data-ko>자동 기입</span><span data-en>filled automatically</span></span></div>
-          <div class="ov-metric"><span class="ov-mk" data-ko>W&amp;D 비용 관리<i class="ov-since">수기 2025.12~ · 자동화 2026.07~</i></span><span class="ov-mk" data-en>W&amp;D cost held at<i class="ov-since">manual 2025.12 · automated 2026.07</i></span><span class="ov-mv"><span data-ko>매출 대비 <b>2.5% 이내</b></span><span data-en><b>≤2.5%</b> of revenue</span></span></div>
-          <div class="ov-metric"><span class="ov-mk" data-ko>수입/통관 파이썬 모듈<i class="ov-since">2026.04~</i></span><span class="ov-mk" data-en>Python modules, import cycle<i class="ov-since">since 2026.04</i></span><span class="ov-mv"><b>10</b> <span data-ko>개 무인 실행</span><span data-en>running unattended</span></span></div>
+          <div class="ov-metric"><span class="ov-mk" data-ko>출고 지시(Pick Release) 건당 처리 (택배·엔지니어 출고)<i class="ov-since">2026.07~</i></span><span class="ov-mk" data-en>Warehouse pick release, per order (parcel &amp; engineer shipments)<i class="ov-since">since 2026.07</i></span><span class="ov-mv">30min → <b>3min</b> <span data-ko>(−90%)</span><span data-en>(−90%)</span></span></div>
+          <div class="ov-metric"><span class="ov-mk" data-ko>출고 지시 누적 처리<i class="ov-since">2026.07~</i></span><span class="ov-mk" data-en>Pick releases run<i class="ov-since">since 2026.07</i></span><span class="ov-mv"><b>694</b> <span data-ko>건 · 오류 0</span><span data-en>orders · zero errors</span></span></div>
+          <div class="ov-metric"><span class="ov-mk" data-ko>수입 송장(C.I) 가격 자동 대조<i class="ov-since">2026.07~</i></span><span class="ov-mk" data-en>Import invoices price-checked<i class="ov-since">since 2026.07</i></span><span class="ov-mv"><b>91</b> <span data-ko>건 · 불일치 8건 적발</span><span data-en>· 8 mismatches caught</span></span></div>
+          <div class="ov-metric"><span class="ov-mk" data-ko>부품 주문 승인 → 출고·창고 통보<i class="ov-since">2026.11~</i></span><span class="ov-mk" data-en>Parts order, approval → release &amp; warehouse notice<i class="ov-since">since 2026.11</i></span><span class="ov-mv"><b>5min</b></span></div>
+          <div class="ov-metric"><span class="ov-mk" data-ko>창고·배송비(W&amp;D) 관리<i class="ov-since">수기 2025.12~ · 자동화 2026.07~</i></span><span class="ov-mk" data-en>Warehouse &amp; distribution cost held at<i class="ov-since">manual 2025.12 · automated 2026.07</i></span><span class="ov-mv"><span data-ko>매출 대비 <b>2.5% 이내</b></span><span data-en><b>≤2.5%</b> of revenue</span></span></div>
           <div class="ov-foot">
-            <span data-ko>각 수치의 근거는 아래 프로젝트 페이지에 정리. 날짜는 운영 시작 시점(처리 이력 첫 기록 기준).</span>
-            <span data-en>Each number is backed by the project pages below. Dates mark when each automation went live, per its first processing record.</span>
+            <span data-ko>대표 수치만 추림. 전체 수치와 근거는 아래 프로젝트 페이지에 정리. 날짜는 운영 시작 시점(처리 이력 첫 기록 기준).</span>
+            <span data-en>Headline numbers only; the full set and its evidence are on the project pages below. Dates mark when each automation went live, per its first processing record.</span>
           </div>
         </div>
 
@@ -428,8 +418,8 @@
       </div>
       <h2 class="proj-title"><span data-ko>Supply Chain</span><span data-en>Supply Chain</span><br><em><span data-ko>수입/수출 통관 + 지급요청 자동화</span><span data-en>Import/Export Customs + Payment-Request Automation</span></em></h2>
       <p class="proj-desc">
-        <span data-ko>Import/Export Customs(수입/통관 풀사이클 10개 모듈 + 수출 오퍼레이션 3트랙 — Rebalance 수출·본사 RMA 수출·FedEx 발송)와 Payment &amp; Operation(관세·DHL 지급요청 자동화 + W&amp;D 비용 리포트 트래킹 + 독일 공급사 완제품·부품 구매 P2P)으로 묶은 5개 프로젝트 카테고리.</span>
-        <span data-en>A category bundling 5 projects into Import/Export Customs (the 10-module import/customs full-cycle pipeline plus the three export tracks — cross-border rebalance, HQ RMA returns, and FedEx booking) and Payment &amp; Operation (customs &amp; DHL payment-request automation, W&amp;D cost report tracking and procure-to-pay for finished goods and parts from a German supplier).</span>
+        <span data-ko>Import/Export Customs(수입/통관 풀사이클 10개 모듈 + 수출 오퍼레이션 3트랙: 국가간 재고 재배치 수출·본사 반품 수출·FedEx 발송)와 Payment &amp; Operation(관세·DHL 지급요청 자동화 + 창고·배송비(W&amp;D) 리포트 트래킹 + 독일 공급사 완제품·부품 구매 P2P)으로 묶은 5개 프로젝트 카테고리.</span>
+        <span data-en>A category bundling 5 projects into Import/Export Customs (the 10-module import/customs full-cycle pipeline plus the three export tracks: cross-border stock rebalance, returns to HQ and FedEx booking) and Payment &amp; Operation (customs &amp; DHL payment-request automation, warehouse &amp; distribution (W&amp;D) cost tracking and procure-to-pay for finished goods and parts from a German supplier).</span>
       </p>
       <div class="proj-impact"><b>5</b> <span data-ko>프로젝트</span><span data-en>projects</span> · <b>100%</b> <span data-ko>무인 처리</span><span data-en>hands-off</span></div>
       <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k">FIRST</span><span><span class="ph-d">2026.02.11</span> <span class="ph-f">run_Excelupdater.bat</span></span><span class="ph-k">LATEST</span><span><span class="ph-d">2026.11.27</span> <span class="ph-f">rebalance_watcher_playwright.py</span></span></div>
@@ -530,7 +520,7 @@
         <span class="tag tag-purple">5 Sources</span>
         <span class="tag tag-orange">KO/EN</span>
       </div>
-      <h2 class="proj-title"><span data-ko>KRP</span><span data-en>KRP</span><br><em><span data-ko>재고 대시보드</span><span data-en>Inventory Dashboard</span></em></h2>
+      <h2 class="proj-title"><span data-ko>한국 창고(KRP)</span><span data-en>Korea Warehouse</span><br><em><span data-ko>재고 대시보드</span><span data-en>Inventory Dashboard</span></em></h2>
       <p class="proj-desc">
         <span data-ko>5종 월간 데이터를 통합하고, 본사 SOP 예측과 실제 평균 판매를 대조해 어긋난 SKU를 자동 플래그하는 오프라인 단일 HTML 앱.</span>
         <span data-en>An offline single-file HTML app that merges 5 monthly sources and auto-flags SKUs where HQ SOP forecast drifts from actual average sales.</span>
@@ -621,7 +611,7 @@
   </div>
 
   <footer>
-    <div class="footer-note">16 PROJECTS · 2 CATEGORIES · ALL RIGHTS RESERVED</div>
+    <div class="footer-note">15 PROJECTS · 3 GROUPS · ALL RIGHTS RESERVED</div>
     <div class="footer-dots">
       <div class="footer-dot" style="background:var(--c1);"></div>
       <div class="footer-dot" style="background:var(--c2);"></div>

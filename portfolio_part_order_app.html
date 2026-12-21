@@ -10,7 +10,7 @@
     :root{
       --bg:#0b0c10; --surf:#13151c; --surf2:#1a1d27; --border:#252836;
       --accent:#60a5fa; --accent2:#fbbf24; --accent3:#4ade80; --accent4:#f472b6;
-      --text:#eef0f8; --muted:#6b6f84;
+      --text:#eef0f8; --muted:#8b90a6;
     }
     *{margin:0;padding:0;box-sizing:border-box;}
     html{scroll-behavior:smooth;}
@@ -153,8 +153,8 @@
       <div class="hero-stats">
         <div class="stat"><span class="stat-num" style="color:var(--accent);">6/7</span><span class="stat-label" data-ko>공정 자동화 단계 - 승인만 사람</span><span class="stat-label" data-en>stages automated - approval stays human</span></div>
         <div class="stat"><span class="stat-num" style="color:var(--accent3);">694</span><span class="stat-label" data-ko>Pick Release 누적 - 확장의 출발점</span><span class="stat-label" data-en>orders released to date - the starting point</span></div>
-        <div class="stat"><span class="stat-num" style="color:var(--accent2);">20~30분</span><span class="stat-label" data-ko>건당 수작업 → 승인 클릭 1회</span><span class="stat-label" data-en>manual minutes per order → one approval click</span></div>
-        <div class="stat"><span class="stat-num" style="color:var(--accent4);">2건</span><span class="stat-label" data-ko>실전 오발송 사고 - 당일 원인수정·회수</span><span class="stat-label" data-en>live mis-send incidents - same-day root-caused &amp; recalled</span></div>
+        <div class="stat"><span class="stat-num" style="color:var(--accent2);"><span data-ko>20~30분</span><span data-en>20–30 min</span></span><span class="stat-label" data-ko>건당 수작업 → 승인 클릭 1회</span><span class="stat-label" data-en>manual minutes per order → one approval click</span></div>
+        <div class="stat"><span class="stat-num" style="color:var(--accent4);"><span data-ko>5분</span><span data-en>5 min</span></span><span class="stat-label" data-ko>승인 → 출고·창고 통보·입금원장 기입</span><span class="stat-label" data-en>approval → release, warehouse notice &amp; ledger</span></div>
       </div>
     </div>
 
@@ -219,6 +219,7 @@
         <div class="mod-desc" data-en>After approval, clicks Trigger Interface To Oracle in the Service Flow Wizards frame and waits for the Oracle Order Number to populate, then chains into release and the completion mail.</div>
         <div class="mod-points">
           <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>발송 전 발신함에서 같은 제목 이력을 조회해 중복 완료메일을 막는다(already_replied)</span><span data-en>Checks Sent Items for the same subject before sending, blocking duplicate completion mails (already_replied)</span></div>
+          <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>운영 중 오발송 2건은 당일 원인을 찾아 수정하고 메일을 회수</span><span data-en>Two live mis-sends were root-caused, fixed and recalled the same day</span></div>
         </div>
       </div>
       <div class="mod-card c1 reveal">
@@ -309,12 +310,12 @@
       <div class="mod-card c2 reveal">
         <div class="mod-head">
           <div class="mod-file">AI Cost · 2026.12</div>
-          <div class="mod-title" data-ko>IT와 함께한 AI 토큰 최적화</div>
-          <div class="mod-title" data-en>Token Optimization with IT</div>
+          <div class="mod-title" data-ko>IT와 함께한 AI 사용량 최적화</div>
+          <div class="mod-title" data-en>AI Usage Optimization with IT</div>
         </div>
         <div class="mod-desc"><span data-ko>사내 AI 담당(IT)이 Claude 사용 현황을 요청해, 로컬 세션 로그로 월간 토큰 사용량을 업무별로 분류해 보고했다. 11월 고객 파트오더 수작업이 전체의 37%로 가장 컸고, Claude가 주문마다 처리 목록 작성과 병원 Location 매칭을 직접 하고 있었다. IT 감사 의견(판단이 필요 없는 단계는 스크립트로, Claude는 예외만)에 맞춰 세 단계를 스크립트로 옮기고, 12월에 같은 방법으로 다시 측정했다.</span><span data-en>The company's AI lead in IT asked how I was using Claude, so I classified a month of local session logs by type of work. In November, hands-on customer part orders were the largest share at 37%: Claude was building each order's work list and matching clinic Locations by hand. Following IT's audit advice (move steps that need no judgment into scripts and leave Claude the exceptions), I moved three steps into scripts and measured again in December with the same method.</span></div>
         <div class="mod-points">
-        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>근무일 평균 파트오더 수작업 토큰 35M → 19M(−45%), 전체 Claude 사용량 90M → 63M(−30%) · 11월 대비 12/10~18 실측, 변경 전인 12/1~9는 32M·89M으로 11월과 비슷</span><span data-en>Hands-on part-order tokens per working day 35M → 19M (−45%), all Claude usage 90M → 63M (−30%), measured Dec 10–18 against November; Dec 1–9, before the change, stayed close to November at 32M and 89M</span></div></div>
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>같은 파트오더 업무에 드는 AI 사용량 45% 감소(근무일 평균 토큰 35M → 19M), 전체 사용량 30% 감소(90M → 63M) · 11월 대비 12/10~18 실측, 변경 전인 12/1~9는 32M·89M으로 11월과 비슷</span><span data-en>AI usage for the same part-order work down 45% (tokens per working day 35M → 19M), total usage down 30% (90M → 63M), measured Dec 10–18 against November; Dec 1–9, before the change, stayed close to November at 32M and 89M</span></div></div>
         <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>승인 후 처리 목록을 Salesforce 조회(SOQL)와 입금 원장으로 자동 생성 - 2주 53건 검증에서 36건은 Claude 없이 진행, 사람 확인으로 넘긴 16건은 모두 선출고·백오더 등 실제 판단이 필요한 건</span><span data-en>The post-approval work list is now built from a Salesforce query (SOQL) and the deposit ledger; in a two-week check of 53 orders, 36 ran without Claude and the 16 held for review were all genuine judgment cases such as pre-shipments and backorders</span></div></div>
         <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>병원 Location 매칭은 브라우저 검색 대신 SOQL 조회 + 별칭 파일 학습, 4개월 이력 116곳을 미리 채워 반복 병원은 Claude를 거치지 않음</span><span data-en>Location matching moved from browser search to a SOQL lookup plus a learned alias file, back-filled with four months of history (116 locations) so repeat clinics skip Claude</span></div></div>
         <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>접수 조건(발신자·수량 한도·회당 건수)을 설정 파일로 빼고 단가는 Location별 과거 단가로 검증해 예외로 떨어지는 주문을 줄임</span><span data-en>Intake rules (senders, quantity limit, orders per run) moved to a config file, and prices are checked against each Location's price history, so fewer orders fall back to Claude</span></div></div>
