@@ -296,6 +296,24 @@
   </style>
 <style>
 .career{padding:40px 60px 0;}
+.tabbar{position:sticky;top:0;z-index:60;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:36px 60px 0;padding:12px 0;background:linear-gradient(var(--bg) 82%,rgba(14,14,14,0));}
+.tab-btn{display:flex;flex-direction:column;gap:4px;padding:16px 22px;border:1px solid var(--border);border-radius:14px;background:var(--surf);color:var(--muted);text-decoration:none;transition:border-color .2s,color .2s,background .2s;}
+.tab-btn b{font-size:20px;font-weight:500;color:inherit;}
+.tab-btn i{font-style:normal;font-size:12px;color:var(--muted);}
+.tab-btn:hover{border-color:#444;color:var(--text);}
+.tab-btn.on{border-color:var(--c1);background:#1b1830;color:var(--text);box-shadow:inset 0 -3px 0 var(--c1);}
+.js-tabs .tab-panel{display:none;} .js-tabs .tab-panel.on{display:block;}
+.cr-row{grid-template-columns:150px 260px 1fr;}
+.cr-sub{font-size:12px;color:#6f6f6f;}
+ul.cr-what{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;}
+ul.cr-what li{position:relative;padding-left:14px;}
+ul.cr-what li::before{content:'';position:absolute;left:0;top:.75em;width:5px;height:5px;border-radius:50%;background:var(--c1);}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:40px 60px 0;border:1px solid var(--border);}
+.exp-grid .ov-card{border-bottom:none;}
+.exp-grid .ov-card+.ov-card{border-left:1px solid var(--border);}
+.ov-intro{top:96px;}
+@media (max-width:760px){.tabbar{margin:24px 24px 0;gap:8px;}.tab-btn{padding:12px 14px;}.tab-btn b{font-size:17px;}.tab-btn i{font-size:11px;}.exp-grid{grid-template-columns:1fr;margin:30px 24px 0;}.exp-grid .ov-card+.ov-card{border-left:none;border-top:1px solid var(--border);}}
+
 .cr-list{border-top:1px solid var(--border);}
 .cr-row{display:grid;grid-template-columns:150px 260px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--border);align-items:baseline;}
 .cr-when{font-family:'DM Mono','Noto Sans KR',monospace;font-size:12px;color:var(--muted);}
@@ -331,6 +349,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
 </style>
 </head>
 <body>
+<script>document.body.classList.add('js-tabs')</script>
 
   <header>
     <div class="logo">PORTFOLIO</div>
@@ -338,6 +357,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
       <nav class="header-nav">
         <a href="#overview">Overview</a>
         <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
       </nav>
       <div class="header-meta">SUPPLY CHAIN<br>× AI</div>
       <div class="lang-toggle">
@@ -361,13 +381,11 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
     </p>
   </div>
 
-<section class="career" id="career">
-  <div class="feat-label"><span data-ko>경력</span><span data-en>Experience</span></div>
-  <div class="cr-list">
-    <div class="cr-row"><div class="cr-when"><span data-ko>2025.11 – 현재</span><span data-en>Nov 2025 – now</span></div><div class="cr-who"><b><span data-ko>시네론 캔델라 코리아</span><span data-en>Syneron Candela Korea</span></b><span>Operation Specialist</span></div><div class="cr-what"><span data-ko>수입 통관 · 해외 법인 재고 재배치(Rebalance) 수출 · 출고 운영. 이 페이지의 15개 프로젝트를 설계·구축하고 직접 운영</span><span data-en>Import clearance, cross-border stock rebalance exports and outbound operations. Designed, built and runs the 15 projects on this page</span></div></div>
-    <div class="cr-row"><div class="cr-when"><span data-ko>2024.08 – 2025.10</span><span data-en>Aug 2024 – Oct 2025</span></div><div class="cr-who"><b><span data-ko>로레알 코리아</span><span data-en>L'Oréal Korea</span></b><span><span data-ko>Supply Chain &amp; Operations Coordinator · 계약직</span><span data-en>Supply Chain &amp; Operations Coordinator · contract</span></span></div><div class="cr-what"><span data-ko>중국 서비스레벨 80.5% → 95.4% · ODM 공급 리드타임 91일 → 74일 · 디렉터 어시스턴트 겸 한·영 통역 · SAP MM</span><span data-en>China service level 80.5% → 95.4% · ODM supply lead time 91 → 74 days · Director's assistant and Korean-English interpreter · SAP MM</span></div></div>
-  </div>
-</section>
+<nav class="tabbar" id="tabbar" aria-label="Sections">
+  <a class="tab-btn on" href="#work" data-tab="work"><b><span data-ko>포트폴리오</span><span data-en>Portfolio</span></b><i><span data-ko>대표 프로젝트 3 · 전체 15개</span><span data-en>3 featured · 15 projects</span></i></a>
+  <a class="tab-btn" href="#experience" data-tab="experience"><b><span data-ko>이력</span><span data-en>Experience</span></b><i><span data-ko>경력 · 학력 · 역량 · 연락</span><span data-en>Career · education · skills · contact</span></i></a>
+</nav>
+<div class="tab-panel on" id="work" data-tab="work">
 <section class="feat" id="featured">
   <div class="feat-label"><span data-ko>대표 프로젝트 3</span><span data-en>Featured · 3 projects</span></div>
   <div class="feat-grid">
@@ -414,32 +432,6 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
       </div>
 
       <div class="ov-side">
-
-        <div class="ov-card">
-          <div class="ov-card-label">Profile</div>
-          <div class="ov-row"><div class="ov-k">Location</div><div class="ov-v">Seoul, KR (GMT+9)</div></div>
-          <div class="ov-row"><div class="ov-k">Current</div><div class="ov-v"><b>Operation Specialist</b><br><span data-ko>시네론 캔델라 코리아 · 2025.11–</span><span data-en>Syneron Candela Korea · Nov 2025–</span></div></div>
-          <div class="ov-row"><div class="ov-k">Previous</div><div class="ov-v"><b>Supply Chain &amp; Operations Coordinator</b><br><span data-ko>로레알 코리아 · 2024.08–2025.10 (계약직)</span><span data-en>L'Oréal Korea · Aug 2024–Oct 2025 (contract)</span></div></div>
-          <div class="ov-row"><div class="ov-k">Systems</div><div class="ov-v">Oracle Fusion (SCM · BI Publisher · OTBI) · SAP · Salesforce · SharePoint</div></div>
-          <div class="ov-row"><div class="ov-k">Stack</div><div class="ov-v">Python (Selenium · Playwright · openpyxl · pdfplumber · win32com) · R · Power Automate · Claude + MCP</div></div>
-          <div class="ov-row"><div class="ov-k">Education</div><div class="ov-v"><span data-ko>순천향대학교 AI·빅데이터 학사</span><span data-en>B.S. AI Bigdata, Soonchunhyang University</span></div></div>
-          <div class="ov-row"><div class="ov-k">Language</div><div class="ov-v"><span data-ko>한국어(모국어) · 영어(업무 능숙 — 해외 법인·본사 커뮤니케이션) · ADSP</span><span data-en>Korean (native) · English (professional working, near-fluent) · ADSP</span></div></div>
-          <div class="ov-row"><div class="ov-k">Ownership</div><div class="ov-v"><span data-ko>업무 자동화는 전부 자체 발의 · 영업 대시보드·PM 알림 앱은 대표 요청 · 모두 제로베이스에서 E2E 설계·구축·운영</span><span data-en>Every automation self-initiated · sales dashboard and PM alert app at the managing director's request · all designed, built, and operated end to end, from zero</span></div></div>
-        </div>
-
-        <div class="ov-card">
-          <div class="ov-card-label"><span data-ko>이해관계자 소통</span><span data-en>Stakeholder Communication</span></div>
-          <div class="ov-metric"><span class="ov-mk" data-ko>함께 일하는 해외 SCM (일본·중국·홍콩·호주·이스라엘·영국·스페인·벨기에·미국)</span><span class="ov-mk" data-en>Overseas supply chain teams (Japan, China, Hong Kong, Australia, Israel, UK, Spain, Belgium, U.S.)</span><span class="ov-mv"><b>9</b> <span data-ko>개 국가·지역</span><span data-en>countries</span></span></div>
-          <div class="ov-metric"><span class="ov-mk" data-ko>부족 부품(Hot part)을 주간 소모량 근거로 글로벌 할당 회의에 상정</span><span class="ov-mk" data-en>Hot-part shortage taken to the global allocation meeting, based on weekly burn</span><span class="ov-mv"><span data-ko>주 <b>30–40</b>개</span><span data-en><b>30–40</b>/week</span></span></div>
-          <div class="ov-metric"><span class="ov-mk" data-ko>미국 RMA 재고 처분 승인 (본사 RMA 수출 62 · 현지 폐기 26)</span><span class="ov-mk" data-en>U.S. RMA stock disposition approved (62 returned · 26 scrapped locally)</span><span class="ov-mv"><b>88</b> EA</span></div>
-          <div class="ov-metric"><span class="ov-mk" data-ko>인허가(RA)팀과 규제 보류(Regulatory Hold) 원인을 찾아 출하 재개</span><span class="ov-mk" data-en>Regulatory holds on outbound shipments traced and released with the regulatory team</span><span class="ov-mv"><b>2</b> <span data-ko>건</span><span data-en>shipments</span></span></div>
-          <div class="ov-metric"><span class="ov-mk" data-ko>영업팀 매출 관리 시스템 요구사항 당일 반영·배포 (사용자 15명)</span><span class="ov-mk" data-en>Sales system change requests shipped the same day (15 users)</span><span class="ov-mv"><span data-ko><b>당일</b></span><span data-en><b>same day</b></span></span></div>
-          <div class="ov-metric"><span class="ov-mk" data-ko>유상 파트오더 승인 단계 축소 제안, 대표님·재무팀 설득해 적용 (승인권자 3명 상호 백업)</span><span class="ov-mk" data-en>Billable parts-order approval steps cut; proposal sold to the managing director and Finance (three approvers back each other up)</span><span class="ov-mv"><b>2 → 1</b> <span data-ko>단계</span><span data-en>steps</span></span></div>
-          <div class="ov-foot">
-            <span data-ko>사례별 맥락과 진행 방식은 <a href="portfolio_stakeholder_communication.html" style="color:var(--text);">소통 사례 페이지 →</a></span>
-            <span data-en>Context and approach for each case: <a href="portfolio_stakeholder_communication.html" style="color:var(--text);">communication cases →</a></span>
-          </div>
-        </div>
 
         <div class="ov-card">
           <div class="ov-card-label"><span data-ko>자동화 성과</span><span data-en>Automation Impact</span></div>
@@ -674,6 +666,41 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
 
   </div>
 
+
+</div>
+<div class="tab-panel" id="experience" data-tab="experience">
+<section class="career">
+  <div class="feat-label"><span data-ko>경력</span><span data-en>Experience</span></div>
+  <div class="cr-list">
+    <div class="cr-row"><div class="cr-when"><span data-ko>2025.11 – 현재</span><span data-en>Nov 2025 – now</span></div><div class="cr-who"><b><span data-ko>시네론 캔델라 코리아</span><span data-en>Syneron Candela Korea</span></b><span>Operation Specialist</span><span class="cr-sub"><span data-ko>의료기기 · 수입 통관·수출·출고 운영</span><span data-en>Medical devices · import, export and outbound operations</span></span></div><ul class="cr-what"><li><span data-ko>수입 통관 운영: 수입 송장(C.I) 가격 자동 대조로 통관 정정신고 월 5~10건 → 1건 이하</span><span data-en>Import clearance: automated invoice price checks cut correction filings from 5-10 a month to under 1</span></li><li><span data-ko>해외 법인 재고 재배치(Rebalance) 수출·본사 RMA 수출 서류와 발송까지 전 구간 운영</span><span data-en>Cross-border stock rebalance and HQ RMA exports, from paperwork to shipment</span></li><li><span data-ko>출고 운영: 출고 지시 건당 30분 → 1분 30초, 누적 694건</span><span data-en>Outbound: pick release 30 min → 90 s per order, 694 runs</span></li><li><span data-ko>APAC S&amp;OP 주간 미팅 참석·자료 준비 · 한국환경공단·플라스틱부담금 보고</span><span data-en>Weekly APAC S&amp;OP meeting (attendance and prep) · Korea Environment Corporation and plastic levy reporting</span></li><li><span data-ko>포트폴리오 탭의 프로젝트 15개를 설계·구축하고 직접 운영</span><span data-en>Designed, built and runs the 15 projects in the Portfolio tab</span></li></ul></div>
+    <div class="cr-row"><div class="cr-when"><span data-ko>2024.08 – 2025.10</span><span data-en>Aug 2024 – Oct 2025</span></div><div class="cr-who"><b><span data-ko>로레알 코리아</span><span data-en>L'Oréal Korea</span></b><span>Supply Chain &amp; Operations Coordinator</span><span class="cr-sub"><span data-ko>계약직 · 화장품 공급망</span><span data-en>Contract · cosmetics supply chain</span></span></div><ul class="cr-what"><li><span data-ko>북아시아·SAPMENA 국가팀과 매주 원인 분석 → 중국 서비스레벨 80.5% → 95.4% (목표 97.5%)</span><span data-en>Weekly root-cause reviews with North Asia and SAPMENA country teams: China service level 80.5% → 95.4% (target 97.5%)</span></li><li><span data-ko>ODM 벤더와 직접 협의해 공급 리드타임 91일 → 74일, 품질팀과 출고 전 검수 5일 → 3.4일</span><span data-en>Worked with ODM vendors to cut supply lead time from 91 to 74 days, and with Quality to cut pre-delivery release from 5 days to 3.4</span></li><li><span data-ko>AutoML로 M+3 수요 예측, 주력 7개 SKU 안전재고 축소</span><span data-en>M+3 demand forecast with AutoML; safety stock reduced on the top 7 hero SKUs</span></li><li><span data-ko>법인 합병 후 말레이시아·싱가포르·태국 수출 절차 표준화 · SAP MM</span><span data-en>Standardized export procedures across Malaysia, Singapore and Thailand after an entity merger · SAP MM</span></li><li><span data-ko>디렉터 어시스턴트 겸 한·영 통역 · 4개 부서 월간 회의 주관</span><span data-en>Director's assistant and Korean-English interpreter · ran a monthly four-department meeting</span></li></ul></div>
+  </div>
+</section>
+<section class="exp-grid">
+        <div class="ov-card">
+          <div class="ov-card-label">Profile</div>
+          <div class="ov-row"><div class="ov-k">Location</div><div class="ov-v">Seoul, KR (GMT+9)</div></div>
+
+          <div class="ov-row"><div class="ov-k">Systems</div><div class="ov-v">Oracle Fusion (SCM · BI Publisher · OTBI) · SAP · Salesforce · SharePoint</div></div>
+          <div class="ov-row"><div class="ov-k">Stack</div><div class="ov-v">Python (Selenium · Playwright · openpyxl · pdfplumber · win32com) · R · Power Automate · Claude + MCP</div></div>
+          <div class="ov-row"><div class="ov-k">Education</div><div class="ov-v"><span data-ko>순천향대학교 AI·빅데이터 학사</span><span data-en>B.S. AI Bigdata, Soonchunhyang University</span></div></div>
+          <div class="ov-row"><div class="ov-k">Language</div><div class="ov-v"><span data-ko>한국어(모국어) · 영어(업무 능숙 — 해외 법인·본사 커뮤니케이션) · ADSP</span><span data-en>Korean (native) · English (professional working, near-fluent) · ADSP</span></div></div>
+          <div class="ov-row"><div class="ov-k">Ownership</div><div class="ov-v"><span data-ko>업무 자동화는 전부 자체 발의 · 영업 대시보드·PM 알림 앱은 대표 요청 · 모두 제로베이스에서 E2E 설계·구축·운영</span><span data-en>Every automation self-initiated · sales dashboard and PM alert app at the managing director's request · all designed, built, and operated end to end, from zero</span></div></div>
+        </div>
+        <div class="ov-card">
+          <div class="ov-card-label"><span data-ko>이해관계자 소통</span><span data-en>Stakeholder Communication</span></div>
+          <div class="ov-metric"><span class="ov-mk" data-ko>함께 일하는 해외 SCM (일본·중국·홍콩·호주·이스라엘·영국·스페인·벨기에·미국)</span><span class="ov-mk" data-en>Overseas supply chain teams (Japan, China, Hong Kong, Australia, Israel, UK, Spain, Belgium, U.S.)</span><span class="ov-mv"><b>9</b> <span data-ko>개 국가·지역</span><span data-en>countries</span></span></div>
+          <div class="ov-metric"><span class="ov-mk" data-ko>부족 부품(Hot part)을 주간 소모량 근거로 글로벌 할당 회의에 상정</span><span class="ov-mk" data-en>Hot-part shortage taken to the global allocation meeting, based on weekly burn</span><span class="ov-mv"><span data-ko>주 <b>30–40</b>개</span><span data-en><b>30–40</b>/week</span></span></div>
+          <div class="ov-metric"><span class="ov-mk" data-ko>미국 RMA 재고 처분 승인 (본사 RMA 수출 62 · 현지 폐기 26)</span><span class="ov-mk" data-en>U.S. RMA stock disposition approved (62 returned · 26 scrapped locally)</span><span class="ov-mv"><b>88</b> EA</span></div>
+          <div class="ov-metric"><span class="ov-mk" data-ko>인허가(RA)팀과 규제 보류(Regulatory Hold) 원인을 찾아 출하 재개</span><span class="ov-mk" data-en>Regulatory holds on outbound shipments traced and released with the regulatory team</span><span class="ov-mv"><b>2</b> <span data-ko>건</span><span data-en>shipments</span></span></div>
+          <div class="ov-metric"><span class="ov-mk" data-ko>영업팀 매출 관리 시스템 요구사항 당일 반영·배포 (사용자 15명)</span><span class="ov-mk" data-en>Sales system change requests shipped the same day (15 users)</span><span class="ov-mv"><span data-ko><b>당일</b></span><span data-en><b>same day</b></span></span></div>
+          <div class="ov-metric"><span class="ov-mk" data-ko>유상 파트오더 승인 단계 축소 제안, 대표님·재무팀 설득해 적용 (승인권자 3명 상호 백업)</span><span class="ov-mk" data-en>Billable parts-order approval steps cut; proposal sold to the managing director and Finance (three approvers back each other up)</span><span class="ov-mv"><b>2 → 1</b> <span data-ko>단계</span><span data-en>steps</span></span></div>
+          <div class="ov-foot">
+            <span data-ko>사례별 맥락과 진행 방식은 <a href="portfolio_stakeholder_communication.html" style="color:var(--text);">소통 사례 페이지 →</a></span>
+            <span data-en>Context and approach for each case: <a href="portfolio_stakeholder_communication.html" style="color:var(--text);">communication cases →</a></span>
+          </div>
+        </div>
+</section>
   <section class="contact" id="contact">
     <div class="feat-label"><span data-ko>연락</span><span data-en>Contact</span></div>
     <div class="ct-box">
@@ -685,7 +712,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
       </div>
     </div>
   </section>
-
+</div>
   <footer>
     <div class="footer-note">15 PROJECTS · 3 GROUPS · ALL RIGHTS RESERVED</div>
     <div class="footer-dots">
@@ -709,5 +736,18 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
     (function(){ try { const s = localStorage.getItem('pf_lang')||((navigator.language||'').toLowerCase().indexOf('ko')===0?'ko':'en'); setLang(s); } catch(e){ setLang('en'); } })();
   </script>
 
+<script>
+(function(){
+  document.body.classList.add('js-tabs');
+  var btns=document.querySelectorAll('.tab-btn'),panels=document.querySelectorAll('.tab-panel');
+  function show(t,scroll){btns.forEach(function(b){b.classList.toggle('on',b.dataset.tab===t)});panels.forEach(function(p){p.classList.toggle('on',p.dataset.tab===t)});
+    if(scroll){var bar=document.getElementById('tabbar');window.scrollTo({top:bar.getBoundingClientRect().top+window.scrollY-4,behavior:'smooth'});}}
+  function fromHash(scroll){var h=location.hash.slice(1);if(!h)return show('work',false);var el=document.getElementById(h);if(!el)return;var p=el.closest('.tab-panel');var t=p?p.dataset.tab:'work';show(t,false);
+    if(h==='work'||h==='experience'){if(scroll)show(t,true);}else if(scroll){setTimeout(function(){el.scrollIntoView({behavior:'smooth'})},30);}}
+  btns.forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();history.replaceState(null,'','#'+b.dataset.tab);show(b.dataset.tab,true);});});
+  window.addEventListener('hashchange',function(){fromHash(true)});
+  fromHash(!!location.hash);
+})();
+</script>
 </body>
 </html>
