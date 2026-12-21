@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>KRP Inventory Dashboard · Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
   <style>
     :root{
       --bg:#0b0c10; --surf:#13151c; --surf2:#1a1d27; --border:#252836;
@@ -18,47 +18,47 @@
     body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:999;opacity:0.35;}
 
     .topbar{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:20px 40px;background:linear-gradient(to bottom,rgba(11,12,16,0.9),transparent);}
-    .back-link{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+    .back-link{font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;letter-spacing:2px;color:var(--muted);text-decoration:none;transition:color 0.2s;}
     .back-link:hover{color:var(--text);}
-    .lang-toggle{display:flex;border:1px solid var(--border);border-radius:20px;overflow:hidden;font-family:'DM Mono',monospace;font-size:10px;}
+    .lang-toggle{display:flex;border:1px solid var(--border);border-radius:20px;overflow:hidden;font-family:'DM Mono','Noto Sans KR',monospace;font-size:10px;}
     .lang-toggle button{background:none;border:none;color:var(--muted);padding:6px 12px;cursor:pointer;transition:all 0.2s;letter-spacing:1px;}
     .lang-toggle button.active{background:var(--accent);color:#fff;}
 
     .hero{min-height:90vh;display:flex;flex-direction:column;justify-content:center;padding:120px 60px 60px;position:relative;overflow:hidden;}
     .hero-bg-glow{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(15,170,160,0.16) 0%,transparent 70%);top:-200px;right:-200px;animation:floatGlow 8s ease-in-out infinite;}
     @keyframes floatGlow{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(30px) scale(1.05);}}
-    .hero-tag{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:4px;color:var(--accent);text-transform:uppercase;margin-bottom:24px;display:flex;align-items:center;gap:10px;animation:fadeUp 0.8s ease both;}
+    .hero-tag{font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;letter-spacing:4px;color:var(--accent);text-transform:uppercase;margin-bottom:24px;display:flex;align-items:center;gap:10px;animation:fadeUp 0.8s ease both;}
     .hero-tag::before{content:'';width:40px;height:1px;background:var(--accent);}
-    .hero-title{word-break:keep-all;font-family:'Bebas Neue',sans-serif;font-size:clamp(56px,9vw,118px);line-height:0.9;letter-spacing:-1px;margin-bottom:32px;animation:fadeUp 0.8s ease 0.1s both;}
+    .hero-title{word-break:keep-all;font-family:'Bebas Neue','Noto Sans KR',sans-serif;font-size:clamp(56px,9vw,118px);line-height:0.9;letter-spacing:-1px;margin-bottom:32px;animation:fadeUp 0.8s ease 0.1s both;}
     .hero-title .a1{color:var(--accent);}.hero-title .a2{color:var(--accent2);}
     .hero-desc{font-size:15px;color:var(--muted);max-width:600px;line-height:1.85;animation:fadeUp 0.8s ease 0.2s both;margin-bottom:48px;}
     .hero-stats{display:flex;gap:40px;flex-wrap:wrap;animation:fadeUp 0.8s ease 0.3s both;}
     .stat{display:flex;flex-direction:column;gap:4px;}
-    .stat-num{font-family:'DM Serif Display',serif;font-size:34px;line-height:1;}
-    .stat-label{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;}
+    .stat-num{font-family:'DM Serif Display','Noto Serif KR',serif;font-size:34px;line-height:1;}
+    .stat-label{font-family:'DM Mono','Noto Sans KR',monospace;font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;}
 
     .section{padding:90px 60px;}
-    .section-label{font-family:'DM Mono',monospace;font-size:10px;color:var(--accent);letter-spacing:4px;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+    .section-label{font-family:'DM Mono','Noto Sans KR',monospace;font-size:10px;color:var(--accent);letter-spacing:4px;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:12px;}
     .section-label::after{content:'';flex:1;max-width:60px;height:1px;background:var(--accent);}
-    .section-title{font-family:'DM Serif Display',serif;font-size:clamp(32px,5vw,52px);line-height:1.1;margin-bottom:56px;}
+    .section-title{font-family:'DM Serif Display','Noto Serif KR',serif;font-size:clamp(32px,5vw,52px);line-height:1.1;margin-bottom:56px;}
     .section-title em{font-style:italic;color:var(--accent);}
 
     .sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:2px;border:1px solid var(--border);border-radius:14px;overflow:hidden;}
     .source-item{padding:26px 22px;background:var(--surf);transition:background 0.2s;border:1px solid var(--border);}
     .source-item:hover{background:var(--surf2);}
-    .source-num{font-family:'DM Mono',monospace;font-size:9px;color:var(--accent);letter-spacing:2px;margin-bottom:10px;}
+    .source-num{font-family:'DM Mono','Noto Sans KR',monospace;font-size:9px;color:var(--accent);letter-spacing:2px;margin-bottom:10px;}
     .source-icon{font-size:22px;margin-bottom:10px;}
-    .source-name{font-family:'DM Mono',monospace;font-size:11px;color:var(--text);margin-bottom:6px;}
+    .source-name{font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;color:var(--text);margin-bottom:6px;}
     .source-role{font-size:11px;color:var(--muted);line-height:1.6;}
 
     .tabs{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
     .tab-card{background:var(--surf);border:1px solid var(--border);border-radius:18px;padding:32px;position:relative;overflow:hidden;}
     .tab-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
     .tab-card.t1::before{background:var(--accent);}.tab-card.t2::before{background:var(--accent2);}
-    .tab-badge{display:inline-block;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border-radius:20px;border:1px solid;margin-bottom:16px;}
+    .tab-badge{display:inline-block;font-family:'DM Mono','Noto Sans KR',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border-radius:20px;border:1px solid;margin-bottom:16px;}
     .tab-card.t1 .tab-badge{color:var(--accent);border-color:rgba(15,170,160,0.3);background:rgba(15,170,160,0.08);}
     .tab-card.t2 .tab-badge{color:var(--accent2);border-color:rgba(91,79,207,0.3);background:rgba(91,79,207,0.08);}
-    .tab-title{font-family:'DM Serif Display',serif;font-size:23px;margin-bottom:12px;}
+    .tab-title{font-family:'DM Serif Display','Noto Serif KR',serif;font-size:23px;margin-bottom:12px;}
     .tab-desc{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:20px;}
     .tab-points{display:flex;flex-direction:column;gap:9px;}
     .tpoint{font-size:12px;color:var(--muted);display:flex;gap:9px;align-items:flex-start;}
@@ -67,11 +67,11 @@
 
     .fcst-box{background:var(--surf);border:1px solid var(--border);border-radius:18px;padding:40px;position:relative;overflow:hidden;}
     .fcst-box::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 15% 0%,rgba(91,155,245,0.06) 0%,transparent 55%),radial-gradient(ellipse at 85% 100%,rgba(232,77,111,0.06) 0%,transparent 55%);}
-    .fcst-head{position:relative;font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);letter-spacing:1px;margin-bottom:28px;}
+    .fcst-head{position:relative;font-family:'DM Mono','Noto Sans KR',monospace;font-size:12px;color:var(--muted);letter-spacing:1px;margin-bottom:28px;}
     .fcst-compare{position:relative;display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:28px;}
     .fcst-node{background:var(--surf2);border:1px solid var(--border);border-radius:12px;padding:18px 26px;text-align:center;flex:1;min-width:130px;}
-    .fcst-node-label{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:1px;margin-bottom:6px;}
-    .fcst-vs{font-family:'DM Mono',monospace;font-size:13px;color:var(--muted);}
+    .fcst-node-label{font-family:'DM Mono','Noto Sans KR',monospace;font-size:10px;color:var(--muted);letter-spacing:1px;margin-bottom:6px;}
+    .fcst-vs{font-family:'DM Mono','Noto Sans KR',monospace;font-size:13px;color:var(--muted);}
     .fcst-flags{position:relative;display:flex;gap:14px;flex-wrap:wrap;}
     .flag{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:8px 14px;border-radius:10px;border:1px solid;}
     .flag.up{color:var(--blue);border-color:rgba(91,155,245,0.3);background:rgba(91,155,245,0.07);}
@@ -84,12 +84,12 @@
     .stack-item{padding:30px 26px;border:1px solid var(--border);transition:background 0.2s;display:flex;flex-direction:column;gap:8px;}
     .stack-item:hover{background:var(--surf2);}
     .stack-emoji{font-size:26px;}
-    .stack-name{font-family:'DM Mono',monospace;font-size:12px;font-weight:500;}
+    .stack-name{font-family:'DM Mono','Noto Sans KR',monospace;font-size:12px;font-weight:500;}
     .stack-role{font-size:11px;color:var(--muted);}
 
     footer{padding:60px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
-    .footer-brand{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--muted);letter-spacing:2px;}
-    .footer-note{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:1.5px;}
+    .footer-brand{font-family:'Bebas Neue','Noto Sans KR',sans-serif;font-size:28px;color:var(--muted);letter-spacing:2px;}
+    .footer-note{font-family:'DM Mono','Noto Sans KR',monospace;font-size:10px;color:var(--muted);letter-spacing:1.5px;}
 
     @keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:none;}}
     .reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease;}
@@ -107,11 +107,15 @@
       footer{padding:40px 24px;}
     }
       .pbr{display:block;position:relative;padding-left:76px;margin-bottom:10px;line-height:1.7;overflow-wrap:anywhere;}
-    .pbr>b{position:absolute;left:0;top:.3em;font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:1.5px;color:var(--accent,#c4b5fd);text-transform:uppercase;}
+    .pbr>b{position:absolute;left:0;top:.3em;font-family:'DM Mono','Noto Sans KR',monospace;font-size:10px;font-weight:500;letter-spacing:1.5px;color:var(--accent,#c4b5fd);text-transform:uppercase;}
     @media (max-width:600px){.pbr{padding-left:0;}.pbr>b{position:static;display:block;margin-bottom:2px;}}
   </style>
 <style>.hero-title [data-ko]{line-height:1.06;}.pbr{word-break:keep-all;}</style>
 <style>.topbar{background:rgba(11,12,16,0.86)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}@media (max-width:600px){.hero-stats{display:grid!important;grid-template-columns:1fr 1fr;gap:22px 20px!important;}}</style>
+<style id="ko-type">
+/* Korean type: Latin fonts stay first; Hangul falls to fixed web fonts (no system fallback), no tracking on Hangul */
+[data-ko]{letter-spacing:0.01em !important;word-break:keep-all;}
+</style>
 </head>
 <body>
 
@@ -187,9 +191,9 @@
       <div class="fcst-head" data-ko>// 본사 예측이 실제 판매 추세와 얼마나 어긋나는지 자동 대조</div>
       <div class="fcst-head" data-en>// auto-checks how far HQ forecast drifts from actual sales trend</div>
       <div class="fcst-compare">
-        <div class="fcst-node"><div class="fcst-node-label">AVG 2025</div><div style="color:var(--accent);font-family:'DM Serif Display',serif;font-size:18px;" data-ko>실제 평균 판매</div><div style="color:var(--accent);font-family:'DM Serif Display',serif;font-size:18px;" data-en>actual avg sales</div></div>
+        <div class="fcst-node"><div class="fcst-node-label">AVG 2025</div><div style="color:var(--accent);font-family:'DM Serif Display','Noto Serif KR',serif;font-size:18px;" data-ko>실제 평균 판매</div><div style="color:var(--accent);font-family:'DM Serif Display','Noto Serif KR',serif;font-size:18px;" data-en>actual avg sales</div></div>
         <div class="fcst-vs">vs</div>
-        <div class="fcst-node"><div class="fcst-node-label">AVG FCT (6)</div><div style="color:var(--accent2);font-family:'DM Serif Display',serif;font-size:18px;" data-ko>본사 6개월 예측</div><div style="color:var(--accent2);font-family:'DM Serif Display',serif;font-size:18px;" data-en>HQ 6-mo forecast</div></div>
+        <div class="fcst-node"><div class="fcst-node-label">AVG FCT (6)</div><div style="color:var(--accent2);font-family:'DM Serif Display','Noto Serif KR',serif;font-size:18px;" data-ko>본사 6개월 예측</div><div style="color:var(--accent2);font-family:'DM Serif Display','Noto Serif KR',serif;font-size:18px;" data-en>HQ 6-mo forecast</div></div>
       </div>
       <div class="fcst-flags">
         <div class="flag up"><div class="flag-dot"></div><span data-ko>수량 과다 (파랑) — 본사 예측이 실제보다 30% 이상 높음</span><span data-en>Over-forecast (blue) — HQ forecast 30%+ above actual</span></div>

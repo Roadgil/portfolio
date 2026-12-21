@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>Customer &amp; Order Management · Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #0e0e0e; --surf: #161616; --border: #2a2a2a; --text: #f0ede6; --muted: #8a8a8a;
@@ -21,17 +21,17 @@
     }
 
     header { padding: 48px 60px 0; display: flex; justify-content: space-between; align-items: flex-start; animation: fadeDown 0.7s ease both; }
-    .back-link { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 2px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .back-link { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 11px; letter-spacing: 2px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
     .back-link:hover { color: var(--text); }
-    .lang-toggle { display: flex; border: 1px solid var(--border); border-radius: 20px; overflow: hidden; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 1px; }
+    .lang-toggle { display: flex; border: 1px solid var(--border); border-radius: 20px; overflow: hidden; font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 10px; letter-spacing: 1px; }
     .lang-toggle button { background: none; border: none; color: var(--muted); padding: 6px 12px; cursor: pointer; transition: all 0.2s; letter-spacing: 1px; }
     .lang-toggle button.active { background: var(--c1); color: #fff; }
 
     .hero { padding: 70px 60px 0; animation: fadeUp 0.8s ease 0.1s both; }
-    .hero-eyebrow { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+    .hero-eyebrow { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
     .hero-eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--muted); }
-    .hero-title {word-break:keep-all; font-family: 'Bebas Neue', sans-serif; font-size: clamp(44px, 6.5vw, 92px); line-height: 0.92; letter-spacing: -1px; margin-bottom: 28px; color: var(--c1); }
-    .hero-sub { font-size: 13px; color: var(--muted); font-family: 'DM Mono', monospace; letter-spacing: 1px; line-height: 1.8; max-width: 640px; }
+    .hero-title {word-break:keep-all; font-family: 'Bebas Neue','Noto Sans KR',sans-serif; font-size: clamp(44px, 6.5vw, 92px); line-height: 0.92; letter-spacing: -1px; margin-bottom: 28px; color: var(--c1); }
+    .hero-sub { font-size: 13px; color: var(--muted); font-family: 'DM Mono','Noto Sans KR',monospace; letter-spacing: 1px; line-height: 1.8; max-width: 640px; }
 
     .divider { margin: 50px 60px 0; height: 1px; background: var(--border); animation: scaleX 0.8s ease 0.3s both; transform-origin: left; }
     @keyframes scaleX { from { transform: scaleX(0);} to{transform:scaleX(1);} }
@@ -46,11 +46,11 @@
     .proj-card.p9::after { background: #60a5fa; }
     .proj-card:hover::after { transform: scaleX(1); }
 
-    .proj-bg-num { position: absolute; bottom: -20px; right: 20px; font-family: 'Bebas Neue', sans-serif; font-size: 150px; line-height: 1; color: rgba(255,255,255,0.025); pointer-events: none; transition: color 0.3s; }
+    .proj-bg-num { position: absolute; bottom: -20px; right: 20px; font-family: 'Bebas Neue','Noto Sans KR',sans-serif; font-size: 150px; line-height: 1; color: rgba(255,255,255,0.025); pointer-events: none; transition: color 0.3s; }
     .proj-card:hover .proj-bg-num { color: rgba(255,255,255,0.04); }
-    .proj-num { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 3px; margin-bottom: 20px; }
+    .proj-num { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 10px; color: var(--muted); letter-spacing: 3px; margin-bottom: 20px; }
     .proj-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
-    .tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 1.5px; padding: 4px 10px; border-radius: 20px; border: 1px solid; text-transform: uppercase; }
+    .tag { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 9px; letter-spacing: 1.5px; padding: 4px 10px; border-radius: 20px; border: 1px solid; text-transform: uppercase; }
     .tag-purple { color: #a78bfa; border-color: rgba(167,139,250,0.25); background: rgba(167,139,250,0.07); }
     .tag-orange { color: #fdba74; border-color: rgba(253,186,116,0.25); background: rgba(253,186,116,0.07); }
     .tag-teal   { color: #2dd4bf; border-color: rgba(45,212,191,0.25);  background: rgba(45,212,191,0.07); }
@@ -59,11 +59,11 @@
     .tag-gold   { color: #fde68a; border-color: rgba(253,230,138,0.25); background: rgba(253,230,138,0.07); }
 
     .proj-type { display: flex; gap: 6px; margin-bottom: 14px; }
-    .type-pill { font-family: 'DM Mono', monospace; font-size: 9px; font-weight: 700; letter-spacing: 2px; padding: 3px 9px; border-radius: 4px; text-transform: uppercase; }
+    .type-pill { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 9px; font-weight: 700; letter-spacing: 2px; padding: 3px 9px; border-radius: 4px; text-transform: uppercase; }
     .type-pill.dx { color: #93c5fd; background: rgba(147,197,253,0.14); }
     .type-pill.ax { color: #a78bfa; background: rgba(167,139,250,0.14); }
 
-    .proj-title { font-family: 'DM Serif Display', serif; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.15; margin-bottom: 14px; }
+    .proj-title { font-family: 'DM Serif Display','Noto Serif KR',serif; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.15; margin-bottom: 14px; }
     .proj-title em { font-style: italic; }
     .p6 .proj-title em { color: #fda4af; }
     .p7 .proj-title em { color: #2dd4bf; }
@@ -71,15 +71,15 @@
     .p9 .proj-title em { color: #60a5fa; }
     .proj-desc { font-size: 13px; color: var(--muted); line-height: 1.8; margin-bottom: 22px; max-width: 400px; }
 
-    .proj-impact { display: inline-block; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.5px; color: var(--text); background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 6px; padding: 6px 12px; margin-bottom: 28px; }
+    .proj-impact { display: inline-block; font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 10px; letter-spacing: 0.5px; color: var(--text); background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 6px; padding: 6px 12px; margin-bottom: 28px; }
     .proj-impact b { color: #86efac; }
-    .proj-history { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: baseline; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.5px; color: #8a8a8a; border-left: 2px solid #2a2a2a; padding: 2px 0 2px 12px; margin: -12px 0 26px; }
+    .proj-history { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: baseline; font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 10px; letter-spacing: 0.5px; color: #8a8a8a; border-left: 2px solid #2a2a2a; padding: 2px 0 2px 12px; margin: -12px 0 26px; }
     .proj-history .ph-k { letter-spacing: 2px; color: #5f5f5f; }
     .proj-history .ph-d { color: #e8e4da; }
     .proj-history .ph-f { display: block; color: #6f6f6f; font-size: 9.5px; overflow-wrap: anywhere; }
 
     .proj-meta { display: flex; align-items: center; justify-content: space-between; }
-    .proj-stack { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 1px; line-height: 1.8; }
+    .proj-stack { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 10px; color: var(--muted); letter-spacing: 1px; line-height: 1.8; }
     .proj-arrow { width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: var(--muted); transition: all 0.25s ease; flex-shrink: 0; }
     .proj-card:hover .proj-arrow { border-color: transparent; color: #fff; transform: rotate(-45deg); }
     .p6:hover .proj-arrow { background: #9f2b46; }
@@ -88,7 +88,7 @@
     .p9:hover .proj-arrow { background: #60a5fa; }
 
     footer { margin: 0 60px; padding: 32px 0; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; animation: fadeUp 0.8s ease 0.5s both; }
-    .footer-note { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 2px; }
+    .footer-note { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 10px; color: var(--muted); letter-spacing: 2px; }
 
     @keyframes fadeUp { from { opacity: 0; transform: translateY(20px);} to{opacity:1;transform:translateY(0);} }
     @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px);} to{opacity:1;transform:translateY(0);} }
@@ -112,6 +112,11 @@
     }
   </style>
 <style>.hero-title [data-ko]{line-height:1.06;}.pbr{word-break:keep-all;}</style>
+<style id="ko-type">
+/* Korean type: Latin fonts stay first; Hangul falls to fixed web fonts (no system fallback), no tracking on Hangul */
+[data-ko]{letter-spacing:0.01em !important;word-break:keep-all;}
+body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',sans-serif;letter-spacing:0;}
+</style>
 </head>
 <body>
 
