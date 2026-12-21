@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>Export Operations · Rebalance · HQ RMA · FedEx · Full-Cycle Automation · Portfolio</title>
+  <meta name="description" content="공급망 운영 × AI 자동화 · 수입 통관·출고·수출 자동화부터 데이터 분석까지 15개 프로젝트 | Supply chain operations × AI automation, 15 projects">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Export Operations · Rebalance · HQ RMA · FedEx · Full-Cycle Automation · Yoongil Chae">
+  <meta property="og:description" content="공급망 운영 × AI 자동화 · 수입 통관·출고·수출 자동화부터 데이터 분석까지 15개 프로젝트 | Supply chain operations × AI automation, 15 projects">
+  <meta property="og:url" content="https://portfolio-tau-silk-27.vercel.app/portfolio_export_rebalance.html">
+  <meta property="og:image" content="https://portfolio-tau-silk-27.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
   <style>
     :root{
@@ -496,6 +507,337 @@
     <h2 class="section-title"><span data-ko>알림 메일 한 통이</span><span data-en>What happens between</span><br><em><span data-ko>발송물이 되기까지</span><span data-en>one alert email and a shipment on the truck</span></em></h2>
     <div class="df-note"><span data-ko>※ 아래 값은 구조를 설명하기 위한 예시 서식 — 실제 데이터 아님</span><span data-en>※ Values below are schematic placeholders, not live data</span></div>
 
+<style>
+.ir-box{border:1px solid var(--border);border-radius:14px;background:#0a0b0f;overflow:hidden;margin-bottom:26px;}
+.ir-bar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--border);background:var(--surf2);flex-wrap:wrap;font-size:12px;color:var(--muted);}
+.ir-dot{width:9px;height:9px;border-radius:50%;background:#333;}
+.ir-title{color:var(--text);font-weight:500;}
+.ir-count{display:flex;align-items:center;gap:8px;margin-left:auto;}
+.ir-count b{font-family:'DM Mono','Noto Sans KR',monospace;font-size:13px;color:var(--accent2);font-weight:500;min-width:44px;}
+.ir-meter{display:inline-block;width:90px;height:5px;border-radius:3px;background:#252836;overflow:hidden;}
+.ir-meter i{display:block;height:100%;width:0;background:var(--accent2);transition:width .35s;}
+.ir-btn{background:none;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:4px 10px;font-size:11.5px;cursor:pointer;font-family:inherit;}
+.ir-steps{list-style:none;display:flex;gap:6px;padding:12px 16px 0;margin:0;font-size:11.5px;}
+.ir-steps li{flex:1;padding:6px 6px 7px;border-top:2px solid #252836;color:#5d6175;transition:color .3s,border-color .3s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ir-steps li.on{border-color:var(--accent2);color:var(--text);}
+.ir-steps li.done{border-color:var(--accent);color:var(--muted);}
+.ir-wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);}
+.ir-scr{position:relative;margin:14px 0 14px 16px;height:380px;border:1px solid #2a2d3a;border-radius:10px;background:#f4f4f2;color:#1d1d1f;overflow:hidden;font-size:12px;}
+.ir-chrome{display:flex;align-items:center;gap:10px;height:30px;padding:0 10px;background:#e6e6e3;border-bottom:1px solid #d2d2cf;font-size:11px;}
+.ir-tab{background:#fff;border:1px solid #d2d2cf;border-bottom:none;border-radius:6px 6px 0 0;padding:3px 10px;margin-top:6px;font-weight:500;white-space:nowrap;}
+.ir-url{flex:1;background:#fff;border-radius:12px;padding:3px 10px;color:#666;font-family:'DM Mono','Noto Sans KR',monospace;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ir-view{position:absolute;top:30px;left:0;right:0;bottom:0;}
+.ir-sc{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;padding:12px;}
+.ir-sc.on{opacity:1;visibility:visible;}
+/* mail */
+.ir-mrow{display:grid;grid-template-columns:10px 1fr auto;gap:10px;align-items:start;padding:9px 10px;border-bottom:1px solid #e3e3e0;}
+.ir-old{color:#9a9a9a;}
+.ir-new{background:#fff;border-left:3px solid #ea7a2a;max-height:0;opacity:0;padding-top:0;padding-bottom:0;overflow:hidden;transition:max-height .5s,opacity .5s,padding .5s;}
+.ir-new.on{max-height:100px;opacity:1;padding-top:9px;padding-bottom:9px;}
+.ir-unread{width:8px;height:8px;border-radius:50%;background:#ea7a2a;margin-top:5px;}
+.ir-mfrom{font-weight:500;}
+.ir-new .ir-msub{font-weight:500;color:#9a3d0a;margin-top:1px;}
+.ir-att{display:inline-block;margin-top:6px;padding:3px 9px;border:1px solid #d2d2cf;border-radius:5px;font-family:'DM Mono','Noto Sans KR',monospace;font-size:10.5px;background:#fafaf8;transition:background .3s,box-shadow .3s;}
+.ir-att.hl{background:#fde68a;box-shadow:0 0 0 2px #f59e0b;}
+.ir-mtime{font-family:'DM Mono','Noto Sans KR',monospace;font-size:10px;color:#888;}
+.ir-pill{display:inline-block;margin-top:14px;padding:6px 12px;border-radius:20px;background:#1d1d1f;color:#f0ede6;font-size:11.5px;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;}
+.ir-pill.on{opacity:1;transform:none;}
+/* sheet */
+.ir-sheet{height:100%;overflow:auto;background:#fff;border:1px solid #d2d2cf;scroll-behavior:smooth;}
+.ir-t{border-collapse:collapse;font-family:'DM Mono','Noto Sans KR',monospace;font-size:10.5px;white-space:nowrap;}
+.ir-t th{position:sticky;top:0;background:#ecece9;color:#555;font-family:'Noto Sans KR',sans-serif;font-weight:500;font-size:10.5px;padding:6px 8px;border:1px solid #d6d6d3;text-align:left;transition:background .3s,color .3s;}
+.ir-t th.lit{background:#fde3cf;color:#9a3d0a;}
+.ir-t td{padding:6px 8px;border:1px solid #e3e3e0;min-width:34px;transition:background .4s;}
+.ir-t td:first-child,.ir-t th:first-child{background:#ecece9;color:#888;text-align:center;min-width:22px;}
+.ir-done td{color:#9a9a9a;}
+.ir-row{display:none;}
+.ir-row.in{display:table-row;animation:irin .45s ease;}
+@keyframes irin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.ir-row td.g1,.ir-row td.g3,.ir-row td.g4,.ir-row td.mk{color:transparent;}
+.ir-row td.mk.f{color:#7c3aed;font-family:'Noto Sans KR',sans-serif;}
+.ir-mkn{margin-top:10px;font-size:11.5px;color:#5b21b6;line-height:1.6;opacity:0;transition:opacity .35s;}
+.ir-mkn.on{opacity:1;}
+#ot-mk.hl td{background:#f3e8ff;}
+.ir-row td.f{color:#1d1d1f;animation:irflash .7s ease;}
+@keyframes irflash{0%{background:#bbf7d0}100%{background:transparent}}
+.ir-row td.gm.ask:not(.mk){background:repeating-linear-gradient(45deg,#fff,#fff 5px,#f5f0e1 5px,#f5f0e1 10px);outline:2px dashed #b9a46a;outline-offset:-3px;}
+.ir-dup{display:none;}
+.ir-dup.in{display:table-row;}
+.ir-dup td{color:#9a3d0a;background:#fff4ec;font-family:'Noto Sans KR',sans-serif;font-size:11px;text-decoration:line-through;text-decoration-color:rgba(154,61,10,.5);transition:opacity .6s;}
+.ir-dup.out td{opacity:0;}
+/* C.I. */
+.ir-split{display:grid;grid-template-columns:1fr 34px 1fr;align-items:center;gap:6px;margin-top:4px;}
+.ir-doc{background:#fff;border:1px solid #d2d2cf;border-radius:6px;padding:12px;box-shadow:0 2px 6px rgba(0,0,0,.06);min-width:0;}
+.ir-erp{background:#f7f8fc;}
+.ir-dh{font-family:'DM Mono','Noto Sans KR',monospace;font-size:10px;letter-spacing:1px;color:#666;margin-bottom:10px;}
+.ir-dl{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#555;margin:6px 0;}
+.ir-dl b{font-family:'DM Mono','Noto Sans KR',monospace;font-weight:500;color:#1d1d1f;padding:0 3px;border-radius:3px;transition:background .3s,box-shadow .3s;min-height:15px;}
+.ir-hl.hl{background:#fde68a;box-shadow:0 0 0 2px #f59e0b;}
+.ir-lines i{display:block;height:6px;border-radius:3px;background:#e7e7e4;margin:7px 0;}
+.ir-lines i:nth-child(2){width:80%;} .ir-lines i:nth-child(3){width:60%;}
+.ir-dsub{font-size:10px;color:#999;margin-top:8px;}
+.ir-eq{font-family:'DM Mono','Noto Sans KR',monospace;font-size:22px;text-align:center;color:#bbb;transition:color .3s,transform .3s;}
+.ir-eq.on{color:#15803d;transform:scale(1.25);}
+.ir-stamp{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-8deg) scale(1.6);opacity:0;border:3px solid #15803d;color:#15803d;font-weight:700;font-size:18px;padding:4px 16px;border-radius:6px;background:rgba(255,255,255,.85);transition:opacity .25s,transform .25s;}
+.ir-stamp.on{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1);}
+.ir-reply{margin-top:14px;padding:9px 12px;background:#fff;border:1px solid #d2d2cf;border-left:3px solid #15803d;border-radius:6px;font-size:11.5px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s;}
+.ir-reply.on{opacity:1;transform:none;}
+.ir-reply em{font-style:normal;color:#15803d;font-weight:500;margin-left:8px;}
+/* pdf */
+.ir-pdf{background:#fff;border:1px solid #d2d2cf;border-radius:6px;height:calc(100% - 40px);overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.06);}
+.ir-ph{padding:8px 12px;border-bottom:1px solid #e3e3e0;font-weight:500;font-size:12px;}
+.ir-ph small{font-family:'DM Mono','Noto Sans KR',monospace;font-weight:400;color:#888;margin-left:6px;}
+.ir-pg{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:10px 12px;}
+.ir-f{border:1px solid #e3e3e0;border-radius:4px;padding:5px 8px;font-size:10.5px;color:#777;transition:background .3s,box-shadow .3s,border-color .3s;position:relative;}
+.ir-f b{display:block;font-family:'DM Mono','Noto Sans KR',monospace;font-weight:500;font-size:11px;color:#1d1d1f;margin-top:2px;}
+.ir-f.hl{background:#fff7d6;border-color:#f59e0b;box-shadow:0 0 0 2px rgba(245,158,11,.35);}
+.ir-f.ok{background:#f0fdf4;border-color:#86efac;}
+.ir-f.ok::after{content:'→';position:absolute;right:8px;top:50%;transform:translateY(-50%);color:#15803d;font-weight:700;}
+.ir-pay{grid-column:1/-1;}
+.ir-chk{display:inline-block;margin-top:8px;padding:5px 11px;border-radius:20px;background:#1d1d1f;color:#bbf7d0;font-size:11px;opacity:0;transition:opacity .35s;}
+.ir-chk.on{opacity:1;}
+/* otbi */
+.ir-otbi{background:#fff;border:1px solid #d2d2cf;border-radius:6px;padding:12px;}
+.ir-ot{width:100%;border-collapse:collapse;font-family:'DM Mono','Noto Sans KR',monospace;font-size:10.5px;}
+.ir-ot th{text-align:left;font-family:'Noto Sans KR',sans-serif;font-weight:500;color:#666;border-bottom:1px solid #d6d6d3;padding:5px 6px;}
+.ir-ot td{padding:6px;border-bottom:1px solid #efefec;transition:background .3s;}
+.ir-ot small{color:#9a3d0a;}
+.ir-dim td{color:#aaa;}
+#ot-row.hl td{background:#fff7d6;}
+.ir-conv{display:flex;align-items:center;gap:10px;margin-top:14px;font-family:'DM Mono','Noto Sans KR',monospace;font-size:12px;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;flex-wrap:wrap;}
+.ir-conv.on{opacity:1;transform:none;}
+.ir-conv span:first-child{text-decoration:line-through;color:#999;}
+.ir-arrow{color:#ea7a2a;}
+.ir-conv b{color:#15803d;background:#f0fdf4;border:1px solid #86efac;border-radius:4px;padding:2px 8px;font-weight:500;}
+.ir-convn{margin-top:10px;font-size:11.5px;color:#555;line-height:1.6;opacity:0;transition:opacity .35s;}
+.ir-convn.on{opacity:1;}
+/* caption + log */
+.ir-cap{position:absolute;left:10px;right:10px;bottom:10px;padding:8px 12px;border-radius:8px;background:rgba(20,20,24,.92);color:#f0ede6;font-size:12px;line-height:1.5;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;z-index:6;}
+.ir-cap.on{opacity:1;transform:none;}
+.ir-cap.warn{box-shadow:inset 3px 0 0 #fb923c;} .ir-cap.ok{box-shadow:inset 3px 0 0 #4ade80;}
+.ir-log{padding:16px 18px;font-size:12.5px;line-height:1.65;align-self:start;}
+.ir-l{opacity:.2;transition:opacity .35s;display:flex;gap:12px;margin-bottom:8px;}
+.ir-l.on{opacity:1;}
+.ir-ts{flex:none;min-width:40px;font-family:'DM Mono','Noto Sans KR',monospace;font-size:11.5px;color:var(--accent2);}
+.ir-w{color:#fdba74;}
+.ir-sum{border-top:1px dashed #2a2d3a;margin-top:10px;padding-top:10px;font-weight:500;}
+.ir-sum .ir-ts{color:var(--accent);}
+.ir-note{padding:0 18px 14px;font-size:11.5px;color:var(--muted);}
+@media (max-width:900px){.ir-wrap{grid-template-columns:1fr;}.ir-scr{margin:12px 12px 0;}.ir-log{padding:12px 14px;}}
+@media (max-width:600px){.ir-steps{gap:3px;padding:10px 12px 0;font-size:10px;}.ir-steps li{padding:5px 2px 6px;}.ir-scr{height:400px;font-size:11px;}.ir-pg{gap:4px 6px;padding:8px;}.ir-f{padding:3px 6px;font-size:10px;}.ir-f b{font-size:10px;}.ir-split{grid-template-columns:1fr;gap:4px;}.ir-eq{line-height:1;}.ir-doc{padding:8px 10px;}.ir-lines{display:none;}.ir-log{font-size:12px;}.ir-meter{width:60px;}}
+@media (prefers-reduced-motion:reduce){.ir-l{opacity:1;transition:none;}.ir-sc{transition:none;}}
+</style>
+    <div class="ir-box" id="exDemo">
+      <div class="ir-bar"><span class="ir-dot"></span><span class="ir-dot"></span><span class="ir-dot"></span><span class="ir-title"><span data-ko>알림 메일 1통 → 수출 발송물 1건</span><span data-en>One alert mail → one export shipment</span></span><span class="ir-count"><span data-ko>수출 실적</span><span data-en>ledger</span> <b id="ex-n">0/14</b><span class="ir-meter"><i id="ex-bar"></i></span></span><button class="ir-btn" type="button" id="ex-replay"><span data-ko>▶ 다시 재생</span><span data-en>▶ Replay</span></button></div>
+      <ol class="ir-steps" id="ex-steps">
+        <li data-s="0"><span data-ko>① 알림·판정</span><span data-en>① Alert</span></li>
+        <li data-s="1"><span data-ko>② 3PL 요청·회신</span><span data-en>② 3PL loop</span></li>
+        <li data-s="2"><span data-ko>③ Oracle 출고</span><span data-en>③ Oracle</span></li>
+        <li data-s="3"><span data-ko>④ 인보이스·실적</span><span data-en>④ Invoice · ledger</span></li>
+        <li data-s="4"><span data-ko>⑤ FedEx 발송</span><span data-en>⑤ FedEx</span></li>
+      </ol>
+      <div class="ir-wrap">
+        <div class="ir-scr" id="ex-scr" aria-hidden="true">
+          <div class="ir-chrome"><span class="ir-tab" id="ex-tab">Outlook</span><span class="ir-url" id="ex-url">Inbox</span></div>
+          <div class="ir-view">
+            <!-- mail -->
+            <div class="ir-sc" id="xc-mail">
+              <div class="ir-mrow ir-new" id="ex-mail"><span class="ir-unread"></span><div><div class="ir-mfrom" id="ex-mfrom"></div><div class="ir-msub" id="ex-msub"></div><div class="ex-mbody" id="ex-mbody"></div></div><span class="ir-mtime" id="ex-mtime">09:##</span></div>
+              <div class="ir-mrow ir-old"><span></span><div><div class="ir-mfrom">——</div><div class="ir-msub">——— ———— ——</div></div><span class="ir-mtime">08:##</span></div>
+              <div class="ir-mrow ir-old"><span></span><div><div class="ir-mfrom">——</div><div class="ir-msub">RE: ———— ———</div></div><span class="ir-mtime">##:##</span></div>
+              <div class="ex-scan" id="ex-scan"></div>
+              <div class="ir-pill" id="ex-pill"></div>
+            </div>
+            <!-- oracle -->
+            <div class="ir-sc" id="xc-erp">
+              <div class="ex-erp">
+                <div class="ir-dh">ORACLE · TRANSFER ORDER 78#####</div>
+                <ol class="ex-tx" id="ex-tx">
+                  <li><span data-ko>주문 유형 전환 → TO 번호 투입</span><span data-en>Switch order type → enter TO</span></li>
+                  <li><span data-ko>피킹 릴리즈 (백오더면 다른 룰로 재시도)</span><span data-en>Pick release (retry another rule on backorder)</span></li>
+                  <li><span data-ko>로케이터·수량 입력 · 시리얼은 한 줄씩</span><span data-en>Locator and qty · one line per serial</span></li>
+                  <li><span data-ko>Shipment 생성</span><span data-en>Create shipment</span></li>
+                  <li><span data-ko>Delivery 번호 확정</span><span data-en>Delivery number confirmed</span> <b class="ex-del" id="ex-del"></b></li>
+                </ol>
+                <div class="ex-back" id="ex-back"><span data-ko>Delivery 번호 → 재고 이동 목록에 역기입 (상대 법인이 입고 준비)</span><span data-en>Delivery number written back to the transfer list (the receiving entity preps for it)</span></div>
+              </div>
+            </div>
+            <!-- invoice -->
+            <div class="ir-sc" id="xc-ci">
+              <div class="ir-pdf ex-inv">
+                <div class="ir-ph">COMMERCIAL INVOICE <small id="ex-fname">Oracle_print.pdf</small></div>
+                <div class="ex-ig">
+                  <div class="ex-cell"><span>Ship From</span><b>KRP · Korea</b></div>
+                  <div class="ex-cell ex-blank" id="ex-cons"><span>Consignee</span><b>### ######## Ltd.</b></div>
+                  <div class="ex-cell"><span>Delivery</span><b>98#####</b></div>
+                  <div class="ex-cell"><span>TO#</span><b>78#####</b></div>
+                </div>
+                <div class="ex-lines">
+                  <div class="ex-ln ex-hd"><span>Item</span><span>Qty</span><span>Amount</span><span>HTS</span></div>
+                  <div class="ex-ln"><span>####-##-####</span><span>2</span><span>#,###,###</span><span class="ex-blank" id="ex-hts1"><b>####.##.####</b></span></div>
+                  <div class="ex-ln"><span>####-##-####</span><span>1</span><span>###,###</span><span class="ex-blank" id="ex-hts2"><b>####.##.####</b></span></div>
+                </div>
+              </div>
+              <div class="ir-chk" id="ex-chk"><span data-ko>새 서식 없이 원본 PDF 빈 여백에만 값을 얹음 → 통관 서류 레이아웃 유지</span><span data-en>Values laid onto the original PDF's blank space only; the customs layout stays intact</span></div>
+            </div>
+            <!-- ledger -->
+            <div class="ir-sc" id="xc-sheet">
+              <div class="ir-sheet">
+                <table class="ir-t" id="ex-t">
+                  <thead><tr><th></th><th>Destination</th><th>Purpose</th><th><span data-ko>수출일자</span><span data-en>Ship date</span></th><th>SO (TO#)</th><th>Delivery</th><th><span data-ko>자재코드</span><span data-en>Item</span></th><th><span data-ko>수량</span><span data-en>Qty</span></th><th><span data-ko>금액</span><span data-en>Amount</span></th><th><span data-ko>원산지</span><span data-en>Origin</span></th><th>HS</th><th>B/L</th></tr></thead>
+                  <tbody>
+                    <tr class="ir-done"><td>1</td><td>###</td><td>######</td><td>##/##</td><td>78#####</td><td>98#####</td><td>####-##-####</td><td>1</td><td>#,###,###</td><td>##</td><td>####.##</td><td>7###########</td></tr>
+                    <tr class="ir-row in" id="ex-r1"><td>2</td><td class="g1">###</td><td class="g1">######</td><td class="g1">##/##</td><td class="g1">78#####</td><td class="g1">98#####</td><td class="g1">####-##-####</td><td class="g1">2</td><td class="g1">#,###,###</td><td class="g1">##</td><td class="g1">####.##</td><td class="g4" id="ex-bl">7###########</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <!-- fedex -->
+            <div class="ir-sc" id="xc-fx">
+              <div class="ex-fx">
+                <div class="ir-dh">FEDEX · <span data-ko>발송 생성</span><span data-en>Create shipment</span></div>
+                <ol class="ex-tx ex-fxs" id="ex-fxs">
+                  <li><span data-ko>로그인 · 발송 시작</span><span data-en>Sign in · new shipment</span></li>
+                  <li><span data-ko>수취인 (목적지 코드로 주소록 선택)</span><span data-en>Recipient (address book by destination code)</span></li>
+                  <li><span data-ko>포장·제원 (3PL 회신의 무게·치수, 합계 되읽기)</span><span data-en>Packaging (weights and sizes from the 3PL reply, totals read back)</span></li>
+                  <li><span data-ko>발송일·서비스 (컷오프·공휴일 판정)</span><span data-en>Ship date and service (cut-off, holidays)</span></li>
+                  <li><span data-ko>물품 등록 · 인보이스 업로드</span><span data-en>Commodities · invoice upload</span></li>
+                  <li><span data-ko>픽업 · 청구 · 요약 화면</span><span data-en>Pickup · billing · summary</span></li>
+                </ol>
+                <div class="ex-final"><button class="ex-ship" id="ex-ship" tabindex="-1">Ship</button><span class="ex-human" id="ex-human"><span data-ko>되돌릴 수 없는 이 클릭만 사람이</span><span data-en>The one irreversible click stays human</span></span></div>
+                <div class="ex-trk" id="ex-trk"><span data-ko>트래킹</span><span data-en>Tracking</span> <b>7###########</b> · <span data-ko>라벨 → 3PL 스레드 회신 · B/L 칸·이동 목록 역기입 · 상태 '출고 완료'</span><span data-en>label → 3PL thread · written to B/L and the transfer list · status 'shipped'</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="ir-cap" id="ex-cap"></div>
+          <svg class="ex-cur" id="ex-cur" viewBox="0 0 24 24" width="22" height="22"><path d="M4 2l15 11-6.5 1 3.8 7.4-2.8 1.4-3.8-7.5L4 20z" fill="#fbbf24" stroke="#0a0a0c" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="ir-log" id="ex-log">
+          <div class="ir-l" data-k="a"><span class="ir-ts">①</span><span><span data-ko>재고 이동 알림에서 TO 번호 추출 · 같은 TO 여러 통은 1건으로</span><span data-en>TO number from the transfer alert · same-TO mails merged</span></span></div>
+          <div class="ir-l ir-w" data-k="b"><span class="ir-ts">→</span><span><span data-ko>목적지 판정: 국가 코드 → 해외 법인 수출 (본사 조직명이면 본사 RMA 수출)</span><span data-en>Destination: country code → entity export (HQ org name → HQ RMA)</span></span></div>
+          <div class="ir-l" data-k="c"><span class="ir-ts">②</span><span><span data-ko>3PL에 파트·수량 정리한 요청 메일 자동 발송</span><span data-en>Request with parts and qty sent to the 3PL</span></span></div>
+          <div class="ir-l" data-k="d"><span class="ir-ts">⏱</span><span><span data-ko>회신은 30분 간격 스캔 · 서식 없는 회신에서 TO·로케이터·수량 추출</span><span data-en>Reply scanned every 30 min · TO, locator, qty pulled from free text</span></span></div>
+          <div class="ir-l" data-k="e"><span class="ir-ts">③</span><span><span data-ko>Oracle 트랜잭션 5개 → Delivery 확정 · 목록 역기입</span><span data-en>5 Oracle transactions → delivery confirmed · written back</span></span></div>
+          <div class="ir-l" data-k="f"><span class="ir-ts">④</span><span><span data-ko>인보이스 발급 · 수하인·HTS 빈칸 보정</span><span data-en>Invoice issued · consignee and HTS filled in</span></span></div>
+          <div class="ir-l" data-k="g"><span class="ir-ts">13</span><span><span data-ko>발행된 인보이스를 단일 출처로 실적 13칸 기입</span><span data-en>13 ledger columns from the issued invoice</span></span></div>
+          <div class="ir-l" data-k="h"><span class="ir-ts">⑤</span><span><span data-ko>FedEx 발송 화면 요약까지 자동 입력 · 최종 생성은 사람</span><span data-en>FedEx form filled to the summary · final create stays human</span></span></div>
+          <div class="ir-l ir-sum" data-k="i"><span class="ir-ts">14/14</span><span><span data-ko>트래킹 번호 → B/L 칸 · 라벨 3PL 전달 · 출고 완료</span><span data-en>Tracking → B/L column · label to the 3PL · shipped</span></span></div>
+        </div>
+      </div>
+      <div class="ir-note"><span data-ko>실제 자동화 순서를 화면으로 재구성한 예시 — 값은 자릿수만 남긴 가림 처리, 실제 데이터 아님. 실적 14개 컬럼 중 11개 표시, 컬럼별 출처는 아래 지도 참고.</span><span data-en>A re-creation of the real automation order. Values are masked placeholders, not live data. 11 of the 14 ledger columns shown; see the column map below for sources.</span></div>
+    </div>
+<style>
+.ex-mbody{font-size:11px;color:#555;margin-top:4px;line-height:1.55;font-family:'DM Mono','Noto Sans KR',monospace;}
+.ex-mbody .h{background:#fde68a;box-shadow:0 0 0 2px #f59e0b;border-radius:3px;padding:0 3px;}
+.ex-scan{margin-top:10px;font-family:'DM Mono',monospace;font-size:11px;color:#777;display:flex;gap:8px;flex-wrap:wrap;}
+.ex-scan i{font-style:normal;padding:2px 8px;border-radius:12px;border:1px solid #d2d2cf;background:#fff;}
+.ex-scan i.ok{border-color:#86efac;background:#f0fdf4;color:#15803d;}
+.ex-erp,.ex-fx{background:#fff;border:1px solid #d2d2cf;border-radius:6px;padding:12px 14px;height:calc(100% - 46px);}
+.ex-tx{list-style:none;counter-reset:t;margin:0;padding:0;}
+.ex-tx li{counter-increment:t;display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:5px;font-size:12px;color:#999;transition:background .3s,color .3s;}
+.ex-tx li::before{content:counter(t);flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid #ccc;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:10px;color:#999;transition:all .3s;}
+.ex-tx li.run{background:#fff7d6;color:#1d1d1f;}
+.ex-tx li.run::before{border-color:#f59e0b;color:#b45309;}
+.ex-tx li.ok{color:#1d1d1f;}
+.ex-tx li.ok::before{content:'✓';background:#15803d;border-color:#15803d;color:#fff;}
+.ex-fxs li{padding:5px 8px;font-size:11.5px;}
+.ex-del{font-family:'DM Mono',monospace;font-weight:500;color:#15803d;margin-left:auto;}
+.ex-back{margin-top:10px;padding:8px 10px;border-left:3px solid #15803d;background:#f0fdf4;font-size:11.5px;color:#14532d;opacity:0;transition:opacity .35s;}
+.ex-back.on{opacity:1;}
+.ex-inv{height:auto;}
+.ex-ig{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:10px 12px;}
+.ex-cell{border:1px solid #e3e3e0;border-radius:4px;padding:5px 8px;font-size:10.5px;color:#777;}
+.ex-cell b,.ex-lines b{display:block;font-family:'DM Mono',monospace;font-weight:500;font-size:11px;color:#1d1d1f;margin-top:2px;}
+.ex-lines{padding:0 12px 12px;font-family:'DM Mono',monospace;font-size:11px;}
+.ex-ln{display:grid;grid-template-columns:1.4fr .5fr 1fr 1.3fr;gap:8px;padding:6px 4px;border-bottom:1px solid #efefec;align-items:center;}
+.ex-hd{color:#888;font-family:'Noto Sans KR',sans-serif;font-size:10.5px;}
+.ex-lines b{margin:0;}
+.ex-blank{background:repeating-linear-gradient(45deg,#fff,#fff 5px,#f3f3f0 5px,#f3f3f0 10px);border:1px dashed #c9c9c5;border-radius:4px;transition:background .3s,border-color .3s;}
+.ex-blank b{visibility:hidden;}
+.ex-blank.fill{background:#f5f3ff;border:1px solid #a78bfa;}
+.ex-blank.fill b{visibility:visible;color:#5b21b6;animation:exstamp .35s ease;}
+@keyframes exstamp{from{transform:scale(1.4);opacity:0}to{transform:none;opacity:1}}
+.ex-lines .ex-blank{padding:2px 6px;min-height:20px;}
+#ex-t td.g4.pend{color:#b91c1c;font-family:'Noto Sans KR',sans-serif;font-size:10px;background:#fef2f2;}
+.ex-final{display:flex;align-items:center;gap:12px;margin-top:10px;}
+.ex-ship{font-family:inherit;font-size:12px;border:1px solid #2b2b2e;background:#2b2b2e;color:#fff;border-radius:6px;padding:7px 18px;transition:transform .12s;}
+.ex-ship.press{transform:scale(.92);}
+.ex-human{font-size:11.5px;color:#b45309;font-weight:500;opacity:0;transition:opacity .3s;}
+.ex-human.on{opacity:1;}
+.ex-trk{margin-top:10px;padding:8px 10px;border-left:3px solid #15803d;background:#f0fdf4;font-size:11.5px;color:#14532d;line-height:1.55;opacity:0;transition:opacity .35s;}
+.ex-trk.on{opacity:1;}
+.ex-trk b{font-family:'DM Mono',monospace;}
+.ex-cur{position:absolute;left:0;top:0;opacity:0;transition:transform .7s cubic-bezier(.4,.1,.2,1),opacity .3s;z-index:5;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));}
+@media (max-width:600px){.ex-ig{grid-template-columns:1fr 1fr;padding:8px;}.ex-ln{grid-template-columns:1.3fr .4fr 1fr 1.3fr;font-size:9.5px;gap:4px;}.ex-tx li{font-size:11px;padding:5px 6px;}.ex-fxs li{font-size:10.5px;padding:3px 6px;}}
+</style>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)}, box=$('exDemo'); if(!box) return;
+  var run=0;
+  function sl(ms){var r=run;return new Promise(function(ok,no){setTimeout(function(){r===run?ok():no('x')},ms)})}
+  function T(ko,en){return '<span data-ko>'+ko+'</span><span data-en>'+en+'</span>'}
+  function scene(id,tab,url){['xc-mail','xc-erp','xc-ci','xc-sheet','xc-fx'].forEach(function(s){$(s).classList.toggle('on',s===id)});$('ex-tab').textContent=tab;$('ex-url').textContent=url}
+  function step(k){[].forEach.call(box.querySelectorAll('#ex-steps li'),function(li){var s=+li.dataset.s;li.className=s<k?'done':s===k?'on':''})}
+  function log(k){var e=box.querySelector('#ex-log [data-k="'+k+'"]');if(e)e.classList.add('on')}
+  function cap(ko,en,c){var e=$('ex-cap');e.className='ir-cap on'+(c?' '+c:'');e.innerHTML=T(ko,en)}
+  function count(v){$('ex-n').textContent=v+'/14';$('ex-bar').style.width=(v/14*100)+'%'}
+  function mail(fk,fe,sk,se,body,time){var m=$('ex-mail');m.classList.remove('on');$('ex-pill').classList.remove('on');$('ex-mfrom').innerHTML=T(fk,fe);$('ex-msub').innerHTML=T(sk,se);$('ex-mbody').innerHTML=body;$('ex-mtime').textContent=time;setTimeout(function(){m.classList.add('on')},60)}
+  function pill(ko,en){$('ex-pill').innerHTML=T(ko,en);$('ex-pill').classList.add('on')}
+  function hl(){[].forEach.call(box.querySelectorAll('#ex-mbody .k'),function(e){e.classList.add('h')})}
+  async function tx(id){var li=box.querySelectorAll('#'+id+' li');for(var i=0;i<li.length;i++){li[i].className='run';await sl(i===li.length-1&&id==='ex-tx'?500:560);li[i].className='ok';}}
+  function reset(){
+    run++;count(0);step(-1);
+    [].forEach.call(box.querySelectorAll('.ir-l'),function(e){e.classList.remove('on')});
+    [].forEach.call(box.querySelectorAll('.ex-tx li'),function(e){e.className=''});
+    [].forEach.call(box.querySelectorAll('#ex-r1 td'),function(e){e.classList.remove('f','pend')});
+    [].forEach.call(box.querySelectorAll('.ex-blank'),function(e){e.classList.remove('fill')});
+    ['ex-back','ex-chk','ex-human','ex-trk','ex-mail','ex-pill'].forEach(function(i){$(i).classList.remove('on')});
+    $('ex-del').textContent='';$('ex-scan').innerHTML='';$('ex-fname').textContent='Oracle_print.pdf';$('ex-bl').textContent='7###########';
+    $('ex-cap').className='ir-cap';$('ex-cur').style.opacity=0;scene('xc-mail','Outlook','Inbox');
+  }
+  function finalState(){reset();scene('xc-sheet','Excel','export_ledger.xlsx');[].forEach.call(box.querySelectorAll('#ex-r1 td'),function(e){e.classList.add('f')});[].forEach.call(box.querySelectorAll('.ir-l'),function(e){e.classList.add('on')});count(14);step(5)}
+  async function play(){
+    reset();
+    try{
+    await sl(400);step(0);
+    mail('재고 이동 관리 리스트','Stock transfer list','항목 변경 알림 · Rebalance','Item changed · Rebalance','TO <span class="k">78#####</span> · KRP → <span class="k">###</span> · ####-##-####','09:##');
+    cap('재고 이동 목록에 TO 번호가 붙으면 알림 메일이 온다','A TO number on the transfer list triggers an alert mail');
+    await sl(1200);hl();log('a');cap('TO 번호·도착지 추출 · 같은 TO 메일 여러 통은 한 건으로','TO and destination read · mails for the same TO merged');
+    await sl(1400);pill('도착지가 국가 코드 → 해외 법인 수출 (본사 조직명이면 본사 RMA 서류 규칙)','Country code → entity export (an HQ org name switches to HQ RMA rules)');log('b');
+    await sl(2000);step(1);
+    mail('보낸편지함 → 3PL 창고','Sent → 3PL warehouse','제원·로케이션 요청 · TO 78#####','Dimensions and locator request · TO 78#####','####-##-#### × 2 · ####-##-#### × 1 <b style="color:#15803d">· 자동 발송 ✓</b>','09:##');
+    cap('무엇을 몇 개 꺼낼지 정리한 요청 메일이 창고로 바로 나감','The pick list goes straight to the warehouse');log('c');
+    await sl(1700);$('ex-scan').innerHTML='<i>10:00 —</i>';cap('회신 대기: 24시간 30분 간격으로 폴더 확인','Waiting: folder checked every 30 min, 24/7');
+    await sl(500);$('ex-scan').innerHTML+='<i>10:30 —</i>';await sl(500);$('ex-scan').innerHTML+='<i class="ok">11:00 ✓</i>';
+    await sl(500);mail('3PL 창고','3PL warehouse','RE: 제원·로케이션 요청','RE: dimensions and locator','<span class="k">78#####</span> 건 Loc <span class="k">A-##-##</span> 수량 <span class="k">2</span>/<span class="k">1</span>, 1박스 ##kg ##×##×##','11:##');
+    await sl(1000);hl();log('d');cap('형식 없는 회신에서 TO·로케이터·수량 추출 · TO가 확실할 때만 진행, 애매하면 사람 확인','TO, locator, qty pulled from free text · proceeds only if the TO is certain','warn');
+    await sl(2200);step(2);scene('xc-erp','Edge · Oracle','Inventory › Transfer Orders');cap('사람 명령 없이 재고를 움직이는 트랜잭션 5개 · 단계마다 진행 상태 저장','Five stock-moving transactions, no human prompt · progress saved per step');
+    await sl(500);await tx('ex-tx');$('ex-del').textContent='98#####';
+    await sl(300);$('ex-back').classList.add('on');log('e');cap('Delivery 번호를 재고 이동 목록에 되돌려 적음','Delivery number written back to the transfer list','ok');
+    await sl(1800);step(3);scene('xc-ci','PDF','Commercial Invoice');cap('Oracle 인보이스 출력 · 수하인과 HTS 칸이 비어 있음','Oracle invoice printed · consignee and HTS are blank');
+    await sl(1200);$('ex-cons').classList.add('fill');await sl(450);$('ex-hts1').classList.add('fill');await sl(450);$('ex-hts2').classList.add('fill');
+    await sl(300);$('ex-chk').classList.add('on');$('ex-fname').textContent='KR-###_98#####.pdf';log('f');cap('빈 여백에만 값을 얹고 출발지-목적지+Delivery 이름으로 보관','Values laid onto blank space; filed as origin-destination + delivery','ok');
+    await sl(1900);scene('xc-sheet','Excel','export_ledger.xlsx › 수출신고실적');cap('발행된 인보이스를 단일 출처로 실적 기입','Ledger written from the issued invoice as the single source');
+    var cells=box.querySelectorAll('#ex-r1 td.g1');
+    for(var i=0;i<cells.length;i++){cells[i].classList.add('f');count(Math.round((i+1)/cells.length*13));await sl(200);}
+    $('ex-bl').textContent='PENDING';$('ex-bl').classList.add('f','pend');log('g');cap('B/L 칸만 비워 둠 · 트래킹 번호는 발송물이 생긴 뒤에야 나옴','B/L stays empty · tracking exists only after the shipment','warn');
+    await sl(2000);step(4);scene('xc-fx','FedEx','Ship Manager › Create shipment');cap('3PL 회신(제원)과 인보이스(품목)로 발송 화면 자동 입력','Shipping form filled from the 3PL reply and the invoice');
+    await sl(400);await tx('ex-fxs');log('h');
+    await sl(300);$('ex-human').classList.add('on');cap('되돌릴 수 없는 최종 생성만 사람이 확인하고 누른다','Only the irreversible final create is a human click','warn');
+    var c=$('ex-cur'),a=$('ex-scr').getBoundingClientRect(),bb=$('ex-ship').getBoundingClientRect();c.style.opacity=1;c.style.transform='translate('+(bb.left-a.left+20)+'px,'+(bb.top-a.top+14)+'px)';
+    await sl(1300);$('ex-ship').classList.add('press');await sl(200);$('ex-ship').classList.remove('press');c.style.opacity=0;
+    await sl(500);$('ex-trk').classList.add('on');cap('트래킹 번호는 성공 화면에서만 읽음 → 라벨 전달·역기입','Tracking read only from the success screen → label sent, written back','ok');
+    await sl(2000);scene('xc-sheet','Excel','export_ledger.xlsx › 수출신고실적');$('ex-bl').classList.remove('pend');$('ex-bl').textContent='7###########';$('ex-bl').classList.remove('f');void $('ex-bl').offsetWidth;$('ex-bl').classList.add('f');box.querySelector('#xc-sheet .ir-sheet').scrollLeft=9999;count(14);log('i');step(5);cap('14/14 · 남은 일은 창고가 상자를 싣는 것뿐','14/14 · all that is left is loading the box','ok');
+    }catch(e){}
+  }
+  function go(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){finalState();return}play()}
+  $('ex-replay').addEventListener('click',go);
+  if(!('IntersectionObserver' in window)){finalState();return;}
+  reset();
+  var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){go();o.disconnect();}},{threshold:0.3});o.observe(box);
+})();
+</script>
+
     <div class="tl">
 
       <div class="tl-item m-mail">
@@ -820,97 +1162,11 @@
       document.getElementById('btn-en').classList.toggle('active',l==='en');
       try{localStorage.setItem('pf_lang',l);}catch(e){}
     }
-    (function(){try{const s=localStorage.getItem('pf_lang')||'en';setLang(s);}catch(e){setLang('en');}})();
+    (function(){try{const s=localStorage.getItem('pf_lang')||((navigator.language||'').toLowerCase().indexOf('ko')===0?'ko':'en');setLang(s);}catch(e){setLang('en');}})();
     const observer=new IntersectionObserver((entries)=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*50);}})},{threshold:0.08});
     document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 
-    // Animated ledger: fills each column at the moment its source hands the
-    // value over. Falls back to a static, finished sheet without JS.
-    (function(){
-      var wrap = document.getElementById('xlDemo');
-      if (!wrap) return;
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-      var stageEl = document.getElementById('xlStage');
-      var countEl = document.getElementById('xlCount');
-      var barEl   = document.getElementById('xlBar');
-      var srcs    = wrap.querySelectorAll('.xl-srcbox');
-      var rows    = wrap.querySelectorAll('table.xl tbody tr');
-      var heads   = wrap.querySelectorAll('table.xl thead th');
-      var timers  = [];
-
-      var TXT = {
-        idle: ['처리 대기', 'idle'],
-        s1:   ['① 트리거 알림 메일 → TO 번호 · 목적지', '① trigger alert → TO number, destination'],
-        s2:   ['② SharePoint 조회 → 대상 파트', '② SharePoint lookup → the part'],
-        s3:   ['③ Oracle Ship Confirm → Delivery 번호', '③ Oracle Ship Confirm → delivery number'],
-        s4:   ['④ 발행된 인보이스에서 그대로 읽음', '④ read straight off the issued invoice'],
-        s5:   ['⑤ 실적 기입 — 고정값 · 처리시점 · HS 재사용', '⑤ ledger write — fixed value, run time, reused HS code'],
-        s6:   ['⑥ FedEx 발송물 생성 → 트래킹 번호를 B/L 칸에', '⑥ FedEx shipment created → tracking number into the waybill column'],
-        end:  ['14/14 자동 기입 — 마지막 칸까지 닫혔다', '14 of 14 filled automatically — the last column closed too']
-      };
-
-      function stage(k){ stageEl.innerHTML = '<span data-ko>' + TXT[k][0] + '</span><span data-en>' + TXT[k][1] + '</span>'; }
-      function count(n){ countEl.textContent = n + '/14'; barEl.style.width = (n / 14 * 100) + '%'; }
-      function at(ms, fn){ timers.push(setTimeout(fn, ms)); }
-      function only(i, cls){
-        srcs.forEach(function(s, j){
-          s.classList.remove('on', 'waiting');
-          if (j === i) s.classList.add(cls || 'on');
-        });
-      }
-      function lit(sel){ wrap.querySelectorAll(sel).forEach(function(el){ el.classList.add('lit'); }); }
-      function pop(td){
-        td.classList.add('filled', 'flash');
-        setTimeout(function(){ td.classList.remove('flash'); }, 430);
-      }
-      // Fills column by column, in the order each source hands its value over -
-      // which is deliberately not left to right.
-      function fillCols(cls, from, colStep, base, span){
-        var idx = [], t = from;
-        heads.forEach(function(th, i){ if (th.classList.contains(cls)) idx.push(i); });
-        idx.forEach(function(ci, k){
-          rows.forEach(function(tr, ri){ at(t + ri * 55, function(){ pop(tr.cells[ci]); }); });
-          t += colStep;
-          at(t, function(){ count(base + Math.round((k + 1) / idx.length * span)); });
-        });
-        return t;
-      }
-      function reset(){
-        timers.forEach(clearTimeout); timers = [];
-        wrap.querySelectorAll('td.c').forEach(function(td){ td.classList.remove('filled', 'flash'); });
-        wrap.querySelectorAll('th.col').forEach(function(th){ th.classList.remove('lit'); });
-        srcs.forEach(function(s){ s.classList.remove('on', 'waiting'); });
-        stage('idle'); count(0);
-      }
-      function play(){
-        reset();
-        at(400, function(){ only(0); stage('s1'); lit('th.col.m'); });
-        var e = fillCols('m', 700, 150, 0, 2);
-        at(e + 350, function(){ only(1); stage('s2'); lit('th.col.sp'); });
-        e = fillCols('sp', e + 600, 150, 2, 1);
-        at(e + 350, function(){ only(2); stage('s3'); lit('th.col.or'); });
-        e = fillCols('or', e + 600, 150, 3, 1);
-        at(e + 350, function(){ only(3); stage('s4'); lit('th.col.ci'); });
-        e = fillCols('ci', e + 600, 150, 4, 6);
-        at(e + 400, function(){ only(4); stage('s5'); lit('th.col.lg'); });
-        e = fillCols('lg', e + 650, 150, 10, 3);
-        at(e + 500, function(){ only(5); stage('s6'); lit('th.col.fx'); });
-        e = fillCols('fx', e + 750, 150, 13, 1);
-        at(e + 900, function(){ stage('end'); });
-      }
-
-      wrap.classList.add('xl-anim');
-      stage('idle'); count(0);
-      document.getElementById('xlReplay').addEventListener('click', play);
-
-      var played = false;
-      new IntersectionObserver(function(entries){
-        entries.forEach(function(en){
-          if (en.isIntersecting && !played){ played = true; setTimeout(play, 250); }
-        });
-      }, { threshold: 0.3 }).observe(wrap);
-    })();
   </script>
 </body>
 </html>
