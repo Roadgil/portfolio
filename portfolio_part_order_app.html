@@ -269,7 +269,7 @@
       </div>
       <div class="mod-card c2 reveal">
         <div class="mod-head">
-          <div class="mod-file">파트오더앱.py · run_bg(lane)</div>
+          <div class="mod-file">part_order_app.py · run_bg(lane)</div>
           <div class="mod-title" data-ko>동시 실행 · 일괄 처리</div>
           <div class="mod-title" data-en>Concurrency &amp; Batching</div>
         </div>
@@ -369,7 +369,7 @@
         <div class="mod-desc" data-en>Exceptions that slip past automation — typically a Salesforce notification mail that never arrived — come in as Teams DMs from engineers. Nobody is at a desk from 8 to 10 a.m., so only in that window (weekdays 07:50–10:15, every 10 minutes) a headless Claude session reads the DMs through the M365 connector. PO numbers are extracted with a regex and checked against the existing release state file; already-handled orders are only logged, unhandled ones can be handed to the existing direct mode, which keeps its Billable check and Sent Items dedup. Messages without a PO number are collected for human review. Group chats and senders outside the engineer roster are never auto-processed. It currently runs in shadow mode (log only) for a few days of verification before auto-processing is switched on.</div>
       </div>
       <div class="mod-card c1 reveal">
-        <div class="mod-head"><div class="mod-file">파트오더앱.py · 탭 3</div><div class="mod-title" data-ko>통합 · 팀 이관</div><div class="mod-title" data-en>Merged &amp; Handed Over</div></div>
+        <div class="mod-head"><div class="mod-file">part_order_app.py · Tab 3</div><div class="mod-title" data-ko>통합 · 팀 이관</div><div class="mod-title" data-en>Merged &amp; Handed Over</div></div>
         <div class="mod-desc" data-ko>따로 돌던 FSE 전용 앱을 소모품 앱의 세 번째 탭으로 흡수해 실행 파일을 하나로 줄였다. 합치는 과정에서 두 트랙이 같은 Salesforce 탭을 서로 끌고 다니던 충돌과, 종료 시 공용 브라우저를 통째로 닫아 다른 탭 작업까지 죽이던 처리를 함께 잡았다. 사용자 이름이 박혀 있던 경로는 계정 기준으로 자동 해석하게 바꾸고 설정은 계정별 파일로 분리해, 동료 PC에서도 같은 코드가 그대로 돈다.</div>
         <div class="mod-desc" data-en>The standalone FSE app became the third tab of the consumables app, collapsing two executables into one. Merging them surfaced two defects worth fixing: both tracks were navigating the same Salesforce tab out from under each other, and one path closed the shared browser on exit, killing work running in the other tab. Hard-coded user paths now resolve per Windows account and settings split into per-account files, so the same code runs on a teammate's machine.</div>
       </div>
