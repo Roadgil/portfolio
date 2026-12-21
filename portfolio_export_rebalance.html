@@ -469,7 +469,7 @@
           <div class="sop-line was"><span class="sop-k was">WAS</span><span data-ko>업무시간(9~18시)에만 돌았다. 저녁에 도착한 트리거 3건이 하루 넘게 방치됐다.</span><span data-en>Scans ran only during office hours. Three triggers that arrived one evening sat untouched for over a day.</span></div>
           <div class="sop-line now"><span class="sop-k now">NOW</span><span data-ko>트리거·회신 스캔 모두 24시간 30분 간격. 대기 건이 하나도 없으면 메일 폴더를 아예 열지 않게 막아 idle 비용을 없앴다.</span><span data-en>Both the trigger and reply scans run every thirty minutes around the clock, with a guard that skips opening the mail folder entirely when nothing is pending — so the idle cost is nil.</span></div>
         </div>
-        <div class="sop-why"><span data-ko>해외 법인이 만드는 알림은 우리 업무시간을 따르지 않는다. 아침 첫 실행이 메일 동기화보다 빨라 "없음"으로 끝나는 레이스도 실측으로 확인해, 짧은 주기로 자연스럽게 흡수되게 했다.</span><span data-en>Alerts raised by overseas entities don't keep Korean office hours. A race where the first morning scan outran the mail sync and returned "nothing" was also observed — a short interval absorbs it without special handling.</span></div>
+        <div class="sop-why"><span data-ko>해외 법인 알림은 우리 업무시간과 무관하게 와서, 짧은 주기 감시로 아침 첫 실행 누락까지 흡수</span><span data-en>Overseas alerts ignore Korean office hours; a short polling interval also absorbs first-run misses in the morning</span></div>
       </div>
 
       <div class="sop reveal" style="transition-delay:.28s">
