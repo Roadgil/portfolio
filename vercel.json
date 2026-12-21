@@ -19,6 +19,16 @@
       "source": "/en/",
       "destination": "/en",
       "permanent": false
+    },
+    {
+      "source": "/ko",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/ko/",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "rewrites": [
