@@ -52,18 +52,18 @@
     .header-right { justify-self: end; }
     .tabs { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--border); border-radius: 999px; background: var(--surf); }
     .tab-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 26px; border-radius: 999px; color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; transition: color .2s, background .2s; white-space: nowrap; }
-    .tab-btn i { font-style: normal; font-family: 'DM Mono',monospace; font-size: 10px; padding: 2px 7px; border-radius: 10px; background: #2a2a2e; color: var(--muted); }
+    .tab-btn i { font-style: normal; font-family: 'DM Mono',monospace; font-size: 11px; padding: 2px 7px; border-radius: 10px; background: #2a2a2e; color: var(--muted); }
     .tab-btn:hover { color: var(--text); }
     .tab-btn.on { background: var(--c1); color: #fff; }
     .tab-btn.on i { background: rgba(255,255,255,0.18); color: #fff; }
     .header-right { display: flex; align-items: center; gap: 20px; }
     .header-meta {
-      font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 10px; color: var(--muted);
+      font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 11px; color: var(--muted);
       letter-spacing: 2px; text-align: right; line-height: 1.8;
     }
     .lang-toggle {
       display: flex; border: 1px solid var(--border); border-radius: 20px; overflow: hidden;
-      font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 10px; letter-spacing: 1px;
+      font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 11px; letter-spacing: 1px;
     }
     .lang-toggle button {
       background: none; border: none; color: var(--muted); padding: 6px 12px; cursor: pointer;
@@ -73,7 +73,7 @@
 
     .hero { padding: 70px 60px 0; animation: fadeUp 0.8s ease 0.1s both; }
     .hero-eyebrow {
-      font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 10px; letter-spacing: 4px;
+      font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 11px; letter-spacing: 4px;
       text-transform: uppercase; color: var(--muted); margin-bottom: 20px;
       display: flex; align-items: center; gap: 12px;
     }
@@ -111,7 +111,7 @@
 
     .header-nav { display: flex; gap: 18px; }
     .header-nav a {
-      font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 10px; letter-spacing: 2px;
+      font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 11px; letter-spacing: 2px;
       text-transform: uppercase; color: var(--muted); text-decoration: none;
       padding-bottom: 3px; border-bottom: 1px solid transparent; transition: color 0.2s, border-color 0.2s;
     }
@@ -122,7 +122,7 @@
     .ov-grid { display: grid; grid-template-columns: 1.15fr 1fr; border: 1px solid var(--border); }
     .ov-intro { padding: 48px; border-right: 1px solid var(--border); align-self: start; position: sticky; top: 0; }
     .ov-label {
-      font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 9px; letter-spacing: 3px;
+      font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 10.5px; letter-spacing: 3px;
       text-transform: uppercase; color: var(--muted); margin-bottom: 18px;
       display: flex; align-items: center; gap: 10px;
     }
@@ -136,27 +136,29 @@
     .ov-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 30px; }
     .ov-cta { display: flex; gap: 10px; flex-wrap: wrap; }
     .ov-btn {
-      font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 10px; letter-spacing: 1.5px;
+      font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 11px; letter-spacing: 1.5px;
       text-transform: uppercase; text-decoration: none; padding: 10px 16px;
       border: 1px solid var(--border); border-radius: 6px; color: var(--muted);
       transition: color 0.25s, border-color 0.25s, background 0.25s;
     }
     .ov-btn:hover { color: var(--text); border-color: var(--muted); }
     .ov-btn.primary { background: var(--c1); border-color: var(--c1); color: #fff; }
+    .hero-role{font-family:'DM Mono','Noto Sans KR',monospace;font-size:13px;letter-spacing:2px;color:var(--text);margin:-8px 0 16px;}
+    .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;}
     .ov-btn.primary:hover { background: #4a3fb8; border-color: #4a3fb8; color: #fff; }
 
     .ov-side { display: flex; flex-direction: column; }
     .ov-card { padding: 32px 36px; }
     .ov-card + .ov-card { border-top: 1px solid var(--border); }
     .ov-card-label {
-      font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 9px; letter-spacing: 3px;
+      font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 10.5px; letter-spacing: 3px;
       text-transform: uppercase; color: var(--muted); margin-bottom: 18px;
       display: flex; align-items: center; gap: 10px;
     }
     .ov-card-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
     .ov-row { display: flex; gap: 16px; padding: 7px 0; font-size: 12px; line-height: 1.65; }
     .ov-k {
-      font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 9.5px; letter-spacing: 1px;
+      font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 11px; letter-spacing: 1px;
       text-transform: uppercase; color: var(--muted); width: 84px; flex-shrink: 0; padding-top: 2px;
     }
     .ov-v { color: #c9c4bb; flex: 1; }
@@ -199,12 +201,12 @@
       font-size: 150px; line-height: 1; color: rgba(255,255,255,0.025); pointer-events: none; transition: color 0.3s;
     }
     .proj-card:hover .proj-bg-num { color: rgba(255,255,255,0.04); }
-    .proj-num { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 10px; color: var(--muted); letter-spacing: 3px; margin-bottom: 20px; }
-    .proj-team { display:inline-flex; align-items:center; gap:8px; margin:-8px 0 18px; font-family:'DM Mono','Noto Sans KR',monospace; font-size:10px; letter-spacing:1.5px; color:var(--text); border:1px solid var(--border); border-radius:999px; padding:5px 12px; }
+    .proj-num { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 11px; color: var(--muted); letter-spacing: 3px; margin-bottom: 20px; }
+    .proj-team { display:inline-flex; align-items:center; gap:8px; margin:-8px 0 18px; font-family:'DM Mono','Noto Sans KR',monospace; font-size: 11px; letter-spacing:1.5px; color:var(--text); border:1px solid var(--border); border-radius:999px; padding:5px 12px; }
     .proj-team b { font-weight:500; color:var(--muted); letter-spacing:2.5px; }
     .proj-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
     .tag {
-      font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 9px; letter-spacing: 1.5px;
+      font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 10.5px; letter-spacing: 1.5px;
       padding: 4px 10px; border-radius: 20px; border: 1px solid; text-transform: uppercase;
     }
     .tag-purple { color: #a78bfa; border-color: rgba(167,139,250,0.25); background: rgba(167,139,250,0.07); }
@@ -216,7 +218,7 @@
 
     .proj-type { display: flex; gap: 6px; margin-bottom: 14px; }
     .type-pill {
-      font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 9px; font-weight: 700; letter-spacing: 2px;
+      font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 2px;
       padding: 3px 9px; border-radius: 4px; text-transform: uppercase;
     }
     .type-pill.dx { color: #93c5fd; background: rgba(147,197,253,0.14); }
@@ -233,18 +235,18 @@
     .proj-desc { font-size: 13px; color: var(--muted); line-height: 1.8; margin-bottom: 22px; max-width: 360px; }
 
     .proj-impact {
-      display: inline-block; font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 10px;
+      display: inline-block; font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 11px;
       letter-spacing: 0.5px; color: var(--text); background: rgba(255,255,255,0.04);
       border: 1px solid var(--border); border-radius: 6px; padding: 6px 12px; margin-bottom: 28px;
     }
     .proj-impact b { color: #86efac; }
-    .proj-history { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: baseline; font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 10px; letter-spacing: 0.5px; color: #8a8a8a; border-left: 2px solid #2a2a2a; padding: 2px 0 2px 12px; margin: -12px 0 26px; }
+    .proj-history { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: baseline; font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 11px; letter-spacing: 0.5px; color: #8a8a8a; border-left: 2px solid #2a2a2a; padding: 2px 0 2px 12px; margin: -12px 0 26px; }
     .proj-history .ph-k { letter-spacing: 2px; color: #5f5f5f; }
     .proj-history .ph-d { color: #e8e4da; }
-    .proj-history .ph-f { display: block; color: #6f6f6f; font-size: 9.5px; overflow-wrap: anywhere; }
+    .proj-history .ph-f { display: block; color: #949494; font-size: 10px; overflow-wrap: anywhere; }
 
     .proj-meta { display: flex; align-items: center; justify-content: space-between; }
-    .proj-stack { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 10px; color: var(--muted); letter-spacing: 1px; line-height: 1.8; }
+    .proj-stack { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 11px; color: var(--muted); letter-spacing: 1px; line-height: 1.8; }
     .proj-arrow {
       width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 50%;
       display: flex; align-items: center; justify-content: center; font-size: 16px;
@@ -262,7 +264,7 @@
       margin: 0 60px; padding: 32px 0; border-top: 1px solid var(--border);
       display: flex; justify-content: space-between; align-items: center; animation: fadeUp 0.8s ease 0.5s both;
     }
-    .footer-note { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 10px; color: var(--muted); letter-spacing: 2px; }
+    .footer-note { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 11px; color: var(--muted); letter-spacing: 2px; }
     .footer-dots { display: flex; gap: 6px; }
     .footer-dot { width: 6px; height: 6px; border-radius: 50%; }
 
@@ -300,11 +302,13 @@
       .ln{display:block;position:relative;padding-left:16px;margin-bottom:6px;overflow-wrap:anywhere;}
     .ov-grid>*{min-width:0;}
     .ln::before{content:'';position:absolute;left:0;top:.8em;width:7px;height:1px;background:currentColor;opacity:.55;}
-    .ov-since{font-style:normal;font-family:'DM Mono','Noto Sans KR',monospace;font-size:10px;letter-spacing:.5px;opacity:.6;margin-left:6px;display:inline-block;}
+    .ov-since{font-style:normal;font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;letter-spacing:.5px;opacity:.6;margin-left:6px;display:inline-block;}
     .ov-mk{min-width:0;}
+    .ov-mv{white-space:nowrap;}
+    @media (max-width:760px){.proj-card{padding:28px 20px !important;}.feat-card{padding:18px 18px 16px;}.ov-card{padding:22px 20px !important;}.hero-role{font-size:12px;letter-spacing:1px;}.proj-bg-num{display:none;}footer{flex-direction:column;align-items:flex-start;gap:12px;}}
       .ov-rows{max-width:600px;}
-    .pbr{display:block;position:relative;padding-left:76px;margin-bottom:10px;line-height:1.7;overflow-wrap:anywhere;}
-    .pbr>b{position:absolute;left:0;top:.3em;font-family:'DM Mono','Noto Sans KR',monospace;font-size:10px;font-weight:500;letter-spacing:1.5px;color:var(--accent,#c4b5fd);text-transform:uppercase;}
+    .pbr{display:block;position:relative;padding-left:90px;margin-bottom:10px;line-height:1.7;overflow-wrap:anywhere;}
+    .pbr>b{position:absolute;left:0;top:.3em;font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;font-weight:500;letter-spacing:1.5px;color:var(--accent,#c4b5fd);text-transform:uppercase;}
     @media (max-width:600px){.pbr{padding-left:0;}.pbr>b{position:static;display:block;margin-bottom:2px;}}
   </style>
 <style>
@@ -349,13 +353,14 @@ ul.cr-what li::before{content:'';position:absolute;left:0;top:.75em;width:5px;he
 .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
 .feat-card{display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;background:var(--surf);border:1px solid var(--border);border-radius:14px;text-decoration:none;color:var(--text);transition:border-color .2s,transform .2s;}
 .feat-card:hover{border-color:#5b4fcf;transform:translateY(-2px);}
-.feat-k{font-family:'DM Mono','Noto Sans KR',monospace;font-size:10px;letter-spacing:2px;color:#a99ff0;}
+.feat-k{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;letter-spacing:2px;color: #a99ff0;}
 .feat-num{font-family:'DM Serif Display','Noto Serif KR',serif;font-size:34px;line-height:1.05;word-break:keep-all;}
+.feat-basis{font-size:11.5px;color:#a3a3a3;line-height:1.5;margin-top:-4px;word-break:keep-all;}
 .feat-t{font-size:15px;font-weight:500;word-break:keep-all;}
 .feat-d{font-size:13px;color:var(--muted);line-height:1.6;word-break:keep-all;}
 .feat-card{position:relative;}
 .feat-foot{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;}
-.feat-go{font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;color:#a99ff0;text-decoration:none;margin-left:auto;}
+.feat-go{font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;color: #a99ff0;text-decoration:none;margin-left:auto;}
 .feat-go::after{content:'';position:absolute;inset:0;border-radius:14px;}
 .feat-play{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid #3a3a3a;border-radius:20px;font-size:12px;color:var(--text);text-decoration:none;background:#1c1c1f;transition:border-color .2s,background .2s;}
 .feat-play:hover{border-color:#4ade80;background:#18231b;}
@@ -391,20 +396,28 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
       <span class="t2">CHAE</span>
     </h1>
     <div class="hero-tagline"><span data-ko>공급망 운영 × AI</span><span data-en>OPERATIONS × AI</span></div>
+    <div class="hero-role"><span data-ko>Operations / SCM · 프로세스 PM</span><span data-en>Operations / SCM · Process PM</span></div>
     <p class="hero-sub">
       <span class="role"><span data-ko>공급망 운영 × AI 자동화 · 문제 정의부터 설계·구현·운영까지 끌고 가는 프로세스 오너</span><span data-en>Supply Chain Operations × AI Automation · Process owner from problem definition to daily operation</span></span><br>
-      <span data-ko>프로젝트 15개: 핵심 운영 자동화 10개(수입·수출, 주문·출고, AI 에이전트), 데이터 분석 3개, 독립 툴 2개.</span>
-      <span data-en>15 projects: 10 core operations automations (import &amp; export, order to ship, AI agents), 3 data analytics projects and 2 standalone tools.</span>
+      <span data-ko>9개국 SCM 팀, 3PL, 포워더·관세사, 재무·서비스팀과 영어로 조율.</span>
+      <span data-en>Coordinates in English with SCM teams in 9 countries, a 3PL, forwarders and a customs broker, Finance and Service.</span><br>
+      <span data-ko>8개 묶음 · 15개 프로젝트: 핵심 운영 자동화 10개(수입·수출, 주문·출고, AI 에이전트), 데이터 분석 3개, 독립 툴 2개.</span>
+      <span data-en>15 projects in 8 groups: 10 core operations automations (import &amp; export, order to ship, AI agents), 3 data analytics projects and 2 standalone tools.</span>
     </p>
+    <div class="hero-cta">
+      <a class="ov-btn primary" href="mailto:yroad2944@gmail.com"><span data-ko>메일 보내기</span><span data-en>Email me</span></a>
+      <a class="ov-btn" href="https://linkedin.com/in/yoongil-chae-4a7576319" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="ov-btn" id="resumeBtn" href="#" target="_blank" rel="noopener" hidden><span data-ko>이력서 PDF</span><span data-en>Resume PDF</span></a>
+    </div>
   </div>
 
 <div class="tab-panel on" id="work" data-tab="work">
 <section class="feat" id="featured">
   <div class="feat-label"><span data-ko>대표 프로젝트 3</span><span data-en>Featured · 3 projects</span></div>
   <div class="feat-grid">
-    <div class="feat-card"><div class="feat-k"><span data-ko>수입 · 통관</span><span data-en>IMPORT · CUSTOMS</span></div><div class="feat-num"><span data-ko>하루 2시간 → 2분</span><span data-en>2 hrs/day → 2 min</span></div><div class="feat-t"><span data-ko>수입 통관 전 과정 자동화</span><span data-en>Import & customs, end to end</span></div><div class="feat-d"><span data-ko>정정신고 월 5~10건 → 1건 이하 · 사내 AI 과제 심사에서 연간 $122,880 효율화로 평가</span><span data-en>Correction filings 5-10/mo → under 1 · valued at $122,880 a year in the company AI intake</span></div><div class="feat-foot"><a class="feat-play" href="portfolio_import_automation.html#dataflow"><span data-ko>▶ 실제 실행 화면 보기</span><span data-en>▶ Watch it run</span></a><a class="feat-go" href="portfolio_import_automation.html"><span data-ko>자세히 보기 →</span><span data-en>View project →</span></a></div></div>
-    <div class="feat-card"><div class="feat-k"><span data-ko>주문 · 출고</span><span data-en>ORDER TO SHIP</span></div><div class="feat-num"><span data-ko>승인 → 출고 5분</span><span data-en>Approve → ship 5 min</span></div><div class="feat-t"><span data-ko>부품 주문, 요청부터 출고까지 자동화</span><span data-en>Parts orders, request to shipment</span></div><div class="feat-d"><span data-ko>7단계 중 사람 몫은 승인 하나 · 출고 지시 건당 30분 → 1분 30초 · 누적 953건 오류 0</span><span data-en>6 of 7 stages automated; people only approve · 30 min → 90 s per order · 953 orders, zero errors</span></div><div class="feat-foot"><a class="feat-play" href="portfolio_part_order_app.html#replay"><span data-ko>▶ 실제 실행 화면 보기</span><span data-en>▶ Watch it run</span></a><a class="feat-go" href="portfolio_part_order_app.html"><span data-ko>자세히 보기 →</span><span data-en>View project →</span></a></div></div>
-    <div class="feat-card"><div class="feat-k"><span data-ko>AI 에이전트 · 비용</span><span data-en>AI AGENTS · COST</span></div><div class="feat-num"><span data-ko>AI 사용량 −30%</span><span data-en>AI usage −30%</span></div><div class="feat-t"><span data-ko>AI 에이전트 운영 + 비용 최적화</span><span data-en>AI agents in production + cost control</span></div><div class="feat-d"><span data-ko>권한 단계별 에이전트 4종 · IT와 사용량 점검해 월 약 $450 절감(추정) · 승인·발송은 사람이 결정</span><span data-en>4 agent types by permission · usage review with IT, est. $450/mo saved · approvals and sends stay human</span></div><div class="feat-foot"><a class="feat-go" href="portfolio_ai_agents.html"><span data-ko>자세히 보기 →</span><span data-en>View project →</span></a></div></div>
+    <div class="feat-card"><div class="feat-k"><span data-ko>수입 · 통관</span><span data-en>IMPORT · CUSTOMS</span></div><!-- TODO: "하루 2시간" 기준(측정 방법·기간) 확인 필요 --><div class="feat-num"><span data-ko>하루 2시간 → 2분</span><span data-en>2 hrs/day → 2 min</span></div><div class="feat-t"><span data-ko>수입 통관 전 과정 자동화</span><span data-en>Import & customs, end to end</span></div><div class="feat-d"><span data-ko>정정신고 월 5~10건 → 1건 이하 · 사내 AI 과제 심사에서 연간 $122,880 효율화로 평가</span><span data-en>Correction filings 5-10/mo → under 1 · valued at $122,880 a year in the company AI intake</span></div><div class="feat-foot"><a class="feat-play" href="portfolio_import_automation.html#dataflow"><span data-ko>▶ 실제 실행 화면 보기</span><span data-en>▶ Watch it run</span></a><a class="feat-go" href="portfolio_import_automation.html"><span data-ko>자세히 보기 →</span><span data-en>View project →</span></a></div></div>
+    <div class="feat-card"><div class="feat-k"><span data-ko>주문 · 출고</span><span data-en>ORDER TO SHIP</span></div><!-- TODO: "5분" 기준(평균/중앙값, 기간·건수) 확인 필요 --><div class="feat-num"><span data-ko>승인 → 출고 5분</span><span data-en>Approve → ship 5 min</span></div><div class="feat-t"><span data-ko>부품 주문, 요청부터 출고까지 자동화</span><span data-en>Parts orders, request to shipment</span></div><div class="feat-d"><span data-ko>7단계 중 사람 몫은 승인 하나 · 출고 지시 건당 30분 → 1분 30초 · 누적 953건 오류 0</span><span data-en>6 of 7 stages automated; people only approve · 30 min → 90 s per order · 953 orders, zero errors</span></div><div class="feat-foot"><a class="feat-play" href="portfolio_part_order_app.html#replay"><span data-ko>▶ 실제 실행 화면 보기</span><span data-en>▶ Watch it run</span></a><a class="feat-go" href="portfolio_part_order_app.html"><span data-ko>자세히 보기 →</span><span data-en>View project →</span></a></div></div>
+    <div class="feat-card"><div class="feat-k"><span data-ko>AI 에이전트 · 비용</span><span data-en>AI AGENTS · COST</span></div><div class="feat-num"><span data-ko>AI 사용량 −30%</span><span data-en>AI usage −30%</span></div><div class="feat-basis"><span data-ko>근무일 평균 AI 토큰 90M → 63M · 11월 대비 12/10~18 실측</span><span data-en>Avg AI tokens per working day 90M → 63M · Dec 10–18 vs November</span></div><div class="feat-t"><span data-ko>AI 에이전트 운영 + 비용 최적화</span><span data-en>AI agents in production + cost control</span></div><div class="feat-d"><span data-ko>권한 단계별 에이전트 4종 · IT와 사용량 점검해 월 약 $450 절감(추정) · 승인·발송은 사람이 결정</span><span data-en>4 agent types by permission · usage review with IT, est. $450/mo saved · approvals and sends stay human</span></div><div class="feat-foot"><a class="feat-go" href="portfolio_ai_agents.html"><span data-ko>자세히 보기 →</span><span data-en>View project →</span></a></div></div>
   </div>
 </section>
 
@@ -448,13 +461,11 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
 
         <div class="ov-card">
           <div class="ov-card-label"><span data-ko>자동화 성과</span><span data-en>Automation Impact</span></div>
-          <div class="ov-metric"><span class="ov-mk" data-ko>수입 통관 일일 작업<i class="ov-since">2026.04~</i></span><span class="ov-mk" data-en>Daily import clearance task<i class="ov-since">since 2026.04</i></span><span class="ov-mv"><span data-ko>2시간 → <b>2분</b></span><span data-en>2h → <b>2min</b></span> <span data-ko>(−98%)</span><span data-en>(−98%)</span></span></div>
           <div class="ov-metric"><span class="ov-mk" data-ko>통관 정정신고<i class="ov-since">2026.07~</i></span><span class="ov-mk" data-en>Correction filings<i class="ov-since">since 2026.07</i></span><span class="ov-mv"><span data-ko>월 5–10건 → <b>1건 이하</b></span><span data-en>5–10/mo → <b>under 1</b></span></span></div>
           <div class="ov-metric"><span class="ov-mk" data-ko>수입신고 실적 기입<i class="ov-since">2026.02~</i></span><span class="ov-mk" data-en>Import declaration record entry<i class="ov-since">since 2026.02</i></span><span class="ov-mv"><span data-ko>1시간 → <b>1분</b></span><span data-en>1h → <b>1min</b></span> <span data-ko>(−98%)</span><span data-en>(−98%)</span></span></div>
           <div class="ov-metric"><span class="ov-mk" data-ko>출고 지시(Pick Release) 건당 처리 (택배·엔지니어 출고)<i class="ov-since">2026.07~</i></span><span class="ov-mk" data-en>Warehouse pick release, per order (parcel &amp; engineer shipments)<i class="ov-since">since 2026.07</i></span><span class="ov-mv"><span data-ko>30분 → <b>1분 30초</b></span><span data-en>30min → <b>1.5min</b></span> <span data-ko>(−95%)</span><span data-en>(−95%)</span></span></div>
           <div class="ov-metric"><span class="ov-mk" data-ko>출고 지시 누적 처리<i class="ov-since">2026.07~</i></span><span class="ov-mk" data-en>Pick releases run<i class="ov-since">since 2026.07</i></span><span class="ov-mv"><b>953</b> <span data-ko>건 · 오류 0</span><span data-en>orders · zero errors</span></span></div>
           <div class="ov-metric"><span class="ov-mk" data-ko>수입 송장(C.I) 가격 자동 대조<i class="ov-since">2026.07~</i></span><span class="ov-mk" data-en>Import invoices price-checked<i class="ov-since">since 2026.07</i></span><span class="ov-mv"><b>136</b> <span data-ko>건 · 불일치 13건 적발</span><span data-en>· 13 mismatches caught</span></span></div>
-          <div class="ov-metric"><span class="ov-mk" data-ko>부품 주문 승인 → 출고·창고 통보<i class="ov-since">2026.11~</i></span><span class="ov-mk" data-en>Parts order, approval → release &amp; warehouse notice<i class="ov-since">since 2026.11</i></span><span class="ov-mv"><span data-ko><b>5분</b></span><span data-en><b>5min</b></span></span></div>
           <div class="ov-metric"><span class="ov-mk" data-ko>창고·배송비(W&amp;D) 관리<i class="ov-since">수기 2025.12~ · 자동화 2026.07~</i></span><span class="ov-mk" data-en>Warehouse &amp; distribution cost held at<i class="ov-since">manual 2025.12 · automated 2026.07</i></span><span class="ov-mv"><span data-ko>매출 대비 <b>2.5% 이내</b></span><span data-en><b>≤2.5%</b> of revenue</span></span></div>
           <div class="ov-foot">
             <span data-ko>대표 수치만 추림. 전체 수치와 근거는 아래 프로젝트 페이지에 정리. 날짜는 운영 시작 시점(처리 이력 첫 기록 기준).</span>
@@ -476,7 +487,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
     <!-- 01 Supply Chain -->
     <a class="proj-card p2" href="portfolio_supply_chain.html" style="animation-delay:0.30s;">
       <div class="proj-bg-num">01</div>
-      <div class="proj-num"><span data-ko>카테고리 · 01</span><span data-en>CATEGORY · 01</span></div>
+      <div class="proj-num"><span data-ko>01 · 프로젝트 5개</span><span data-en>01 · 5 projects</span></div>
       <div class="proj-team"><b><span data-ko>함께한 부서</span><span data-en>TEAM</span></b><span data-ko>재무 · SCM</span><span data-en>Finance · SCM</span></div>
       <div class="proj-type"><span class="type-pill dx">DX</span><span class="type-pill ax">AX</span></div>
       <div class="proj-tags">
@@ -491,7 +502,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
         <span data-en>Import clearance cut from 2 hours a day to 2 minutes, correction filings from 5-10 a month to under 1. Five projects: the 10-module import cycle, three export tracks (cross-border stock rebalance, returns to HQ, FedEx booking), customs and DHL payment requests with warehouse &amp; distribution (W&amp;D) cost tracking, and procure-to-pay with a German supplier.</span>
       </p>
       <div class="proj-impact"><b>5</b> <span data-ko>프로젝트</span><span data-en>projects</span> · <b>100%</b> <span data-ko>무인 처리</span><span data-en>hands-off</span></div>
-      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k"><span data-ko>첫 파일</span><span data-en>FIRST</span></span><span><span class="ph-d">2026.02.11</span> <span class="ph-f">run_Excelupdater.bat</span></span><span class="ph-k"><span data-ko>최근 파일</span><span data-en>LATEST</span></span><span><span class="ph-d">2026.11.27</span> <span class="ph-f">rebalance_watcher_playwright.py</span></span></div>
+      <div class="proj-history" data-tko="원본 파일 기준 (2026-11-30 조회)" data-ten="Based on source files (checked 2026-11-30)" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k"><span data-ko>첫 파일</span><span data-en>FIRST</span></span><span><span class="ph-d">2026.02.11</span> <span class="ph-f">run_Excelupdater.bat</span></span><span class="ph-k"><span data-ko>최근 파일</span><span data-en>LATEST</span></span><span><span class="ph-d">2026.11.27</span> <span class="ph-f">rebalance_watcher_playwright.py</span></span></div>
       <div class="proj-meta">
         <div class="proj-stack">Python · Selenium · Playwright · win32com · openpyxl<br>pdfplumber · SharePoint · PyMuPDF · Oracle Fusion · Claude + MCP</div>
         <div class="proj-arrow">→</div>
@@ -501,7 +512,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
     <!-- 02 Customer & Order Management -->
     <a class="proj-card p6" href="portfolio_customer_order_management.html" style="animation-delay:0.38s;">
       <div class="proj-bg-num">02</div>
-      <div class="proj-num"><span data-ko>카테고리 · 02</span><span data-en>CATEGORY · 02</span></div>
+      <div class="proj-num"><span data-ko>02 · 프로젝트 4개</span><span data-en>02 · 4 projects</span></div>
       <div class="proj-team"><b><span data-ko>함께한 부서</span><span data-en>TEAM</span></b><span data-ko>주문관리(OM)</span><span data-en>OM (Order Management)</span></div>
       <div class="proj-type"><span class="type-pill dx">DX</span></div>
       <div class="proj-tags">
@@ -516,7 +527,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
         <span data-en>Warehouse pick release cut from 30 minutes to 90 seconds per order, 953 orders with zero errors; parts orders go from approval to warehouse notice in 5 minutes. Four projects: Oracle shipping (Pick Release, Ship Confirm), Salesforce returns (154 RMA replies), cleanup of unneeded backorders (SCO) and the end-to-end parts order cycle.</span>
       </p>
       <div class="proj-impact"><b>4</b> <span data-ko>프로젝트</span><span data-en>projects</span> · <span data-ko>출고 + 반품 + 백오더 + 파트오더</span><span data-en>outbound + returns + backorder + parts order</span></div>
-      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k"><span data-ko>첫 파일</span><span data-en>FIRST</span></span><span><span class="ph-d">2026.07.09</span> <span class="ph-f">pick_release_watcher</span></span><span class="ph-k"><span data-ko>최근 파일</span><span data-en>LATEST</span></span><span><span class="ph-d">2026.11.27</span> <span class="ph-f">po_finish.py</span></span></div>
+      <div class="proj-history" data-tko="원본 파일 기준 (2026-11-30 조회)" data-ten="Based on source files (checked 2026-11-30)" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k"><span data-ko>첫 파일</span><span data-en>FIRST</span></span><span><span class="ph-d">2026.07.09</span> <span class="ph-f">pick_release_watcher</span></span><span class="ph-k"><span data-ko>최근 파일</span><span data-en>LATEST</span></span><span><span class="ph-d">2026.11.27</span> <span class="ph-f">po_finish.py</span></span></div>
       <div class="proj-meta">
         <div class="proj-stack">Python · Selenium · Playwright · Oracle Fusion<br>Salesforce · win32com · Tkinter</div>
         <div class="proj-arrow">→</div>
@@ -526,7 +537,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
     <!-- 03 AI Agents -->
     <a class="proj-card p5" href="portfolio_ai_agents.html" style="animation-delay:0.46s;">
       <div class="proj-bg-num">03</div>
-      <div class="proj-num"><span data-ko>카테고리 · 03</span><span data-en>CATEGORY · 03</span></div>
+      <div class="proj-num"><span data-ko>03 · 프로젝트 1개</span><span data-en>03 · 1 project</span></div>
       <div class="proj-team"><b><span data-ko>함께한 부서</span><span data-en>TEAM</span></b><span data-ko>본인 업무</span><span data-en>Myself</span></div>
       <div class="proj-type"><span class="type-pill ax">AX</span></div>
       <div class="proj-tags">
@@ -541,7 +552,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
         <span data-en>Parts orders from approval to warehouse notice in 5 minutes; a 16-step purchasing SOP run by an agent. Jobs whose rules were settled in conversation become dedicated agents with a set role, allowed tools and hard rules; approval, Submit and sending stay human. A usage review with IT cut AI usage by 30% (an estimated $450 a month).</span>
       </p>
       <div class="proj-impact"><b>4</b> <span data-ko>권한 단계</span><span data-en>permission levels</span> · <b>5</b> <span data-ko>건 동시 전송</span><span data-en>orders in parallel</span></div>
-      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k"><span data-ko>첫 파일</span><span data-en>FIRST</span></span><span><span class="ph-d">2026.10.12</span> <span class="ph-f">part-order.md</span></span><span class="ph-k"><span data-ko>최근 파일</span><span data-en>LATEST</span></span><span><span class="ph-d">2026.11.09</span> <span class="ph-f">part-order.md</span></span></div>
+      <div class="proj-history" data-tko="원본 파일 기준 (2026-11-30 조회)" data-ten="Based on source files (checked 2026-11-30)" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k"><span data-ko>첫 파일</span><span data-en>FIRST</span></span><span><span class="ph-d">2026.10.12</span> <span class="ph-f">part-order.md</span></span><span class="ph-k"><span data-ko>최근 파일</span><span data-en>LATEST</span></span><span><span class="ph-d">2026.11.09</span> <span class="ph-f">part-order.md</span></span></div>
       <div class="proj-meta">
         <div class="proj-stack">Claude Code Subagents · MCP · M365 · Salesforce<br>Playwright · Outlook COM · Python</div>
         <div class="proj-arrow">→</div>
@@ -556,7 +567,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
     <!-- 05 Sales Dashboard -->
     <a class="proj-card p1" href="portfolio_sales_dashboard.html" style="animation-delay:0.54s;">
       <div class="proj-bg-num">04</div>
-      <div class="proj-num"><span data-ko>프로젝트 · 04</span><span data-en>PROJECT · 04</span></div>
+      <div class="proj-num"><span data-ko>04 · 프로젝트 1개</span><span data-en>04 · 1 project</span></div>
       <div class="proj-team"><b><span data-ko>함께한 부서</span><span data-en>TEAM</span></b><span data-ko>영업팀</span><span data-en>Sales</span></div>
       <div class="proj-tags">
         <span class="tag tag-purple">React 18</span>
@@ -570,7 +581,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
         <span data-en>One shipment-based number for sales reporting, and a quarter's target gap sized ahead of time without touching real data. A 3-module web platform synced with Salesforce, with change requests from 15 sales users shipped the same day. Led the build with Sales Admin and rolled it out over a one-year grace period agreed with the team lead.</span>
       </p>
       <div class="proj-impact"><span data-ko>실시간 동기화</span><span data-en>Real-time sync</span> · <b>3</b> <span data-ko>모듈</span><span data-en>modules</span> · RBAC</div>
-      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k"><span data-ko>첫 파일</span><span data-en>FIRST</span></span><span><span class="ph-d">2026.03.25</span> <span class="ph-f">sales-dashboard · first commit</span></span><span class="ph-k"><span data-ko>최근 파일</span><span data-en>LATEST</span></span><span><span class="ph-d">2026.11.24</span> <span class="ph-f">sales-dashboard · latest commit</span></span></div>
+      <div class="proj-history" data-tko="원본 파일 기준 (2026-11-30 조회)" data-ten="Based on source files (checked 2026-11-30)" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k"><span data-ko>첫 파일</span><span data-en>FIRST</span></span><span><span class="ph-d">2026.03.25</span> <span class="ph-f">sales-dashboard · first commit</span></span><span class="ph-k"><span data-ko>최근 파일</span><span data-en>LATEST</span></span><span><span class="ph-d">2026.11.24</span> <span class="ph-f">sales-dashboard · latest commit</span></span></div>
       <div class="proj-meta">
         <div class="proj-stack">React · Firebase Auth<br>Firestore · Chart.js · Tailwind</div>
         <div class="proj-arrow">→</div>
@@ -580,7 +591,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
     <!-- 04 Inventory Dashboard -->
     <a class="proj-card p3" href="portfolio_inventory_dashboard.html" style="animation-delay:0.62s;">
       <div class="proj-bg-num">05</div>
-      <div class="proj-num"><span data-ko>프로젝트 · 05</span><span data-en>PROJECT · 05</span></div>
+      <div class="proj-num"><span data-ko>05 · 프로젝트 1개</span><span data-en>05 · 1 project</span></div>
       <div class="proj-team"><b><span data-ko>함께한 부서</span><span data-en>TEAM</span></b><span data-ko>S&amp;OP · 수요계획</span><span data-en>S&amp;OP · Demand Planning</span></div>
       <div class="proj-tags">
         <span class="tag tag-teal">SheetJS</span>
@@ -595,7 +606,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
         <span data-en>SKUs where HQ's SOP forecast drifts more than 30% from actual average sales are flagged automatically, and a weekly stock file built on the same logic is generated every week. An offline single-file HTML app merging five monthly sources for the Korea warehouse (KRP).</span>
       </p>
       <div class="proj-impact"><b>5</b> <span data-ko>소스 통합</span><span data-en>sources merged</span> · <span data-ko>예측 편차 30% 자동 플래그</span><span data-en>30% forecast-drift auto-flag</span></div>
-      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k"><span data-ko>첫 파일</span><span data-en>FIRST</span></span><span><span class="ph-d">2026.09.08</span> <span class="ph-f">krp_dashboard_app.html</span></span><span class="ph-k"><span data-ko>최근 파일</span><span data-en>LATEST</span></span><span><span class="ph-d">2026.10.07</span> <span class="ph-f">krp_dashboard_app.html</span></span></div>
+      <div class="proj-history" data-tko="원본 파일 기준 (2026-11-30 조회)" data-ten="Based on source files (checked 2026-11-30)" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k"><span data-ko>첫 파일</span><span data-en>FIRST</span></span><span><span class="ph-d">2026.09.08</span> <span class="ph-f">krp_dashboard_app.html</span></span><span class="ph-k"><span data-ko>최근 파일</span><span data-en>LATEST</span></span><span><span class="ph-d">2026.10.07</span> <span class="ph-f">krp_dashboard_app.html</span></span></div>
       <div class="proj-meta">
         <div class="proj-stack">SheetJS (xlsx) · IndexedDB<br>localStorage · Oracle ERP CSV</div>
         <div class="proj-arrow">→</div>
@@ -605,7 +616,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
     <!-- 06 Inventory & Service Monthly Closing Dashboard -->
     <a class="proj-card p5" href="portfolio_fse_inventory.html" style="animation-delay:0.70s;">
       <div class="proj-bg-num">06</div>
-      <div class="proj-num"><span data-ko>프로젝트 · 06</span><span data-en>PROJECT · 06</span></div>
+      <div class="proj-num"><span data-ko>06 · 프로젝트 1개</span><span data-en>06 · 1 project</span></div>
       <div class="proj-team"><b><span data-ko>함께한 부서</span><span data-en>TEAM</span></b><span data-ko>물류 · 서비스 · 운영</span><span data-en>Logistics · Service · Operation</span></div>
       <div class="proj-tags">
         <span class="tag tag-green">HTML/JS</span>
@@ -620,7 +631,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
         <span data-en>Found that only about 17% of field part cost is ever billed, and only 24 of 533 labor lines on billable work orders were charged. A month-end dashboard across 11 inventory categories, extended with engineer-level revenue, workload and 30-day repeat visits from 2,990 Salesforce work orders (9,102 lines), plus annual shot usage for 1,262 lasers read from device logs.</span>
       </p>
       <div class="proj-impact"><b>11</b> <span data-ko>재고 카테고리</span><span data-en>inventory categories</span> · <b>2,990</b> <span data-ko>WO 엔지니어별 분석</span><span data-en>WOs analyzed per engineer</span> · <b>1,262</b> <span data-ko>장비 샷 추적</span><span data-en>lasers tracked</span></div>
-      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k"><span data-ko>첫 파일</span><span data-en>FIRST</span></span><span><span class="ph-d">2026.05.29</span> <span class="ph-f">KRP_Closing_Dashboard.html</span></span><span class="ph-k"><span data-ko>최근 파일</span><span data-en>LATEST</span></span><span><span class="ph-d">2026.12.15</span> <span class="ph-f">monthly_closing_dashboard.html</span></span></div>
+      <div class="proj-history" data-tko="원본 파일 기준 (2026-11-30 조회)" data-ten="Based on source files (checked 2026-11-30)" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k"><span data-ko>첫 파일</span><span data-en>FIRST</span></span><span><span class="ph-d">2026.05.29</span> <span class="ph-f">KRP_Closing_Dashboard.html</span></span><span class="ph-k"><span data-ko>최근 파일</span><span data-en>LATEST</span></span><span><span class="ph-d">2026.12.15</span> <span class="ph-f">monthly_closing_dashboard.html</span></span></div>
       <div class="proj-meta">
         <div class="proj-stack">HTML/JS · localStorage · JSON Backup<br>Oracle Material Transactions · Salesforce SOQL · Playwright · Task Scheduler</div>
         <div class="proj-arrow">→</div>
@@ -635,7 +646,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
     <!-- 07 거래명세서 생성기 -->
     <a class="proj-card p4" href="portfolio_invoice_generator.html" style="animation-delay:0.78s;">
       <div class="proj-bg-num">07</div>
-      <div class="proj-num"><span data-ko>프로젝트 · 07</span><span data-en>PROJECT · 07</span></div>
+      <div class="proj-num"><span data-ko>07 · 프로젝트 1개</span><span data-en>07 · 1 project</span></div>
       <div class="proj-team"><b><span data-ko>함께한 부서</span><span data-en>TEAM</span></b><span data-ko>재무팀</span><span data-en>Finance</span></div>
       <div class="proj-tags">
         <span class="tag tag-gold"><span data-ko>품목 559개 DB</span><span data-en>559 SKU DB</span></span>
@@ -648,7 +659,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
         <span data-en>Type the item code and the transaction statement builds itself, with no manual price lookup. An HTML tool with a 559-item price DB and code aliases.</span>
       </p>
       <div class="proj-impact"><b>559</b> <span data-ko>품목 단가 DB</span><span data-en>item price DB</span> · <span data-ko>대소문자·별칭 인식</span><span data-en>alias-aware lookup</span></div>
-      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k"><span data-ko>첫 파일</span><span data-en>FIRST</span></span><span><span class="ph-d">2026.06.04</span> <span class="ph-f">거래명세서_생성기.html</span></span><span class="ph-k"><span data-ko>최근 파일</span><span data-en>LATEST</span></span><span><span class="ph-d">2026.11.04</span> <span class="ph-f">make_preship_docs.py</span></span></div>
+      <div class="proj-history" data-tko="원본 파일 기준 (2026-11-30 조회)" data-ten="Based on source files (checked 2026-11-30)" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k"><span data-ko>첫 파일</span><span data-en>FIRST</span></span><span><span class="ph-d">2026.06.04</span> <span class="ph-f"><span data-ko>거래명세서_생성기.html</span><span data-en>statement_generator.html (KR file name)</span></span></span><span class="ph-k"><span data-ko>최근 파일</span><span data-en>LATEST</span></span><span><span class="ph-d">2026.11.04</span> <span class="ph-f">make_preship_docs.py</span></span></div>
       <div class="proj-meta">
         <div class="proj-stack">HTML · JS · PRICE_DB (559)<br>Code Alias · Stamp Overlay</div>
         <div class="proj-arrow">→</div>
@@ -657,7 +668,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
 
     <a class="proj-card p6" href="portfolio_monthly_visit_pm.html" style="animation-delay:0.86s;">
       <div class="proj-bg-num">08</div>
-      <div class="proj-num"><span data-ko>프로젝트 · 08</span><span data-en>PROJECT · 08</span></div>
+      <div class="proj-num"><span data-ko>08 · 프로젝트 1개</span><span data-en>08 · 1 project</span></div>
       <div class="proj-team"><b><span data-ko>함께한 부서</span><span data-en>TEAM</span></b><span data-ko>서비스 엔지니어</span><span data-en>Service Engineers</span></div>
       <div class="proj-tags">
         <span class="tag tag-purple">Google Apps Script</span>
@@ -670,7 +681,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
         <span data-en>619 installed units registered with one upload of the raw report, and visit follow-up moved from individual calls to one link. A Google Apps Script webapp that schedules preventive maintenance (PM) under warranty and contract rules and sends personalised links and Monday reminder mails to engineers in 7 territories.</span>
       </p>
       <div class="proj-impact"><b>619</b> <span data-ko>설치 장비 자동등록</span><span data-en>installed units auto-registered</span> · <b>7</b> <span data-ko>개 권역별 개인화 알림</span><span data-en>Bricks with personalized alerts</span></div>
-      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k"><span data-ko>첫 파일</span><span data-en>FIRST</span></span><span><span class="ph-d">2026.09.07</span> <span class="ph-f">SeedData.gs</span></span><span class="ph-k"><span data-ko>최근 파일</span><span data-en>LATEST</span></span><span><span class="ph-d">2026.09.18</span> <span class="ph-f">Code.gs · Index.html</span></span></div>
+      <div class="proj-history" data-tko="원본 파일 기준 (2026-11-30 조회)" data-ten="Based on source files (checked 2026-11-30)" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k"><span data-ko>첫 파일</span><span data-en>FIRST</span></span><span><span class="ph-d">2026.09.07</span> <span class="ph-f">SeedData.gs</span></span><span class="ph-k"><span data-ko>최근 파일</span><span data-en>LATEST</span></span><span><span class="ph-d">2026.09.18</span> <span class="ph-f">Code.gs · Index.html</span></span></div>
       <div class="proj-meta">
         <div class="proj-stack">Google Apps Script · Google Sheets · SheetJS<br>MailApp · Installed Base(ISB) Import</div>
         <div class="proj-arrow">→</div>
@@ -743,7 +754,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
   </section>
 </div>
   <footer>
-    <div class="footer-note"><span data-ko>프로젝트 15개 · 분야 3개 · ALL RIGHTS RESERVED</span><span data-en>15 PROJECTS · 3 GROUPS · ALL RIGHTS RESERVED</span></div>
+    <div class="footer-note"><span data-ko>프로젝트 15개 · 분야 3개 · ALL RIGHTS RESERVED</span><span data-en>15 PROJECTS · 3 AREAS · ALL RIGHTS RESERVED</span></div>
     <div class="footer-dots">
       <div class="footer-dot" style="background:var(--c1);"></div>
       <div class="footer-dot" style="background:var(--c2);"></div>
@@ -756,13 +767,18 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
   </footer>
 
   <script>
-    function setLang(l){
+    /* 이력서 PDF 공개 URL을 넣으면 첫 화면 버튼이 나타남. 비어 있으면 숨김 */
+    var RESUME_URL = "";
+    if (RESUME_URL) { var rb=document.getElementById("resumeBtn"); rb.href=RESUME_URL; rb.hidden=false; }
+  </script>
+  <script>
+    function setLang(l){document.querySelectorAll('[data-tko]').forEach(function(e){e.title=l==='en'?e.dataset.ten:e.dataset.tko;});try{var u=new URL(location.href);if(u.searchParams.has('lang')||/^\/en\/?$/.test(u.pathname)){u.searchParams.set('lang',l);history.replaceState(null,'',u);}}catch(e){}
       document.body.classList.toggle('en', l==='en');
       document.getElementById('btn-ko').classList.toggle('active', l==='ko');
       document.getElementById('btn-en').classList.toggle('active', l==='en');
       try { localStorage.setItem('pf_lang', l); } catch(e){}
     }
-    (function(){ try { const s = localStorage.getItem('pf_lang')||((navigator.language||'').toLowerCase().indexOf('ko')===0?'ko':'en'); setLang(s); } catch(e){ setLang('en'); } })();
+    (function(){ try { const s = (function(){var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ko')return q;if(/^\/en\/?$/.test(location.pathname))return 'en';return '';})()||localStorage.getItem('pf_lang')||((navigator.language||'').toLowerCase().indexOf('ko')===0?'ko':'en'); setLang(s); } catch(e){ setLang('en'); } })();
   </script>
 
 <script>
