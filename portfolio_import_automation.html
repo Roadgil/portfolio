@@ -282,7 +282,7 @@
         <div class="flow-step"><span class="flow-num">01</span><span class="flow-icon">📧</span><div class="flow-info"><div class="flow-name">outlook_intransit_downloader</div><div class="flow-role" data-ko>Outlook → Intransit xlsx 자동 다운로드</div><div class="flow-role" data-en>Outlook → Intransit xlsx auto-download</div></div><span class="flow-badge badge-blue">Outlook</span></div>
         <div class="flow-step"><span class="flow-num">02</span><span class="flow-icon">📊</span><div class="flow-info"><div class="flow-name">intransit_to_ir_append_only</div><div class="flow-role" data-ko>Intransit → IR 신청목록 Append</div><div class="flow-role" data-en>Intransit → IR list append</div></div><span class="flow-badge badge-green">openpyxl</span></div>
         <div class="flow-step"><span class="flow-num">03</span><span class="flow-icon">📮</span><div class="flow-info"><div class="flow-name">intransit_internal_share</div><div class="flow-role" data-ko>Urgent 대조 후 내부 공유 메일</div><div class="flow-role" data-en>Urgent match → internal share email</div></div><span class="flow-badge badge-orange">win32com</span></div>
-        <div class="flow-step"><span class="flow-num">04</span><span class="flow-icon">✅</span><div class="flow-info"><div class="flow-name">icbl_ci_watcher</div><div class="flow-role" data-ko>인천관세법인 C.I. 대사(Oracle)</div><div class="flow-role" data-en>Customs-broker C.I. reconciliation (Oracle)</div></div><span class="flow-badge badge-purple">Playwright</span></div>
+        <div class="flow-step"><span class="flow-num">04</span><span class="flow-icon">✅</span><div class="flow-info"><div class="flow-name">icbl_ci_watcher</div><div class="flow-role" data-ko>관세사 송장(C.I.) 대사(Oracle)</div><div class="flow-role" data-en>Customs-broker commercial invoice (C.I.) reconciliation (Oracle)</div></div><span class="flow-badge badge-purple">Playwright</span></div>
         <div class="flow-step"><span class="flow-num">05</span><span class="flow-icon">📄</span><div class="flow-info"><div class="flow-name">outlook_imp_pdf_saver</div><div class="flow-role" data-ko>수입신고필증 PDF 자동 저장</div><div class="flow-role" data-en>Import declaration PDF auto-save</div></div><span class="flow-badge badge-blue">Outlook</span></div>
         <div class="flow-step"><span class="flow-num">06</span><span class="flow-icon">🔄</span><div class="flow-info"><div class="flow-name">auto_import_complete</div><div class="flow-role" data-ko>신규행 Append + Backfill</div><div class="flow-role" data-en>New-row append + backfill</div></div><span class="flow-badge badge-green">openpyxl</span></div>
         <div class="flow-step"><span class="flow-num">07</span><span class="flow-icon">📑</span><div class="flow-info"><div class="flow-name">pdf_auto_updater</div><div class="flow-role" data-ko>PDF → 수입신고실적 Excel + C.I. 검증</div><div class="flow-role" data-en>PDF → import-record Excel + C.I. check</div></div><span class="flow-badge badge-orange">pdfplumber</span></div>
@@ -541,7 +541,7 @@
               <th class="col s3"><span data-ko>단가</span><span data-en>Unit Price</span></th>
               <th class="col s3"><span data-ko>금액</span><span data-en>Amount</span></th>
               <th class="col s3"><span data-ko>원산지</span><span data-en>Origin</span></th>
-              <th class="col s4"><span data-ko>용마 실제 입고</span><span data-en>Actual Receipt</span></th>
+              <th class="col s4"><span data-ko>3PL 창고 실제 입고</span><span data-en>Actual Receipt</span></th>
               <th class="col mn">REMARK</th>
             </tr>
           </thead>
@@ -678,7 +678,7 @@
         <div class="lane-src" data-ko>매시간 오는 OTBI 리포트에서 실제 입고 트랜잭션을 읽어 마지막 한 칸을 채운다. TO 하나에 자재가 여러 개 실려 부분 입고되는 경우가 있어 TO가 아니라 (TO번호 + 자재코드) 단위로 맞춘다.</div>
         <div class="lane-src" data-en>Reads the actual receipt transaction from the hourly OTBI report to fill the last remaining cell. Since one TO can carry several items that arrive separately, matching is done per (TO number + item code), not per TO.</div>
         <div class="chips">
-          <span class="chip"><span data-ko>용마 실제 입고</span><span data-en>Actual Receipt</span></span>
+          <span class="chip"><span data-ko>3PL 창고 실제 입고</span><span data-en>Actual Receipt</span></span>
         </div>
         <div class="lane-src" style="font-size:10.5px;" data-ko>이 칸은 원래 '신고일+2영업일' 추정치였는데, 실입고 데이터가 확보되면서 추정 기입을 아예 막고 실데이터만 들어가게 바꿨다. 한 번 기록된 입고일은 절대 덮어쓰지 않는다.</div>
         <div class="lane-src" style="font-size:10.5px;" data-en>This cell used to hold a "declaration date + 2 business days" estimate; once real receipt data was available, the estimate was blocked from being written at all. A recorded receipt date is never overwritten.</div>
