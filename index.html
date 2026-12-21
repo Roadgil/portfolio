@@ -346,6 +346,7 @@ ul.cr-what li::before{content:'';position:absolute;left:0;top:.75em;width:5px;he
 .contact{padding:60px 60px 10px;}
 .ct-box{display:flex;flex-direction:column;gap:12px;padding:28px;border:1px solid var(--border);border-radius:14px;background:var(--surf);}
 .ct-t{font-size:17px;line-height:1.6;word-break:keep-all;}
+.ct-mail{color:#c9c2ff;text-decoration:none;border-bottom:1px solid #4a4380;}.ct-mail:hover{color:#fff;border-bottom-color:#c9c2ff;}
 .ct-s{font-size:13px;color:var(--muted);margin-bottom:6px;}
 @media (max-width:760px){.career,.contact{padding-left:24px;padding-right:24px;}.cr-row{grid-template-columns:1fr;gap:6px;}}
 .feat{padding:44px 60px 8px;}
@@ -407,7 +408,6 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
     <div class="hero-cta">
       <a class="ov-btn primary" href="mailto:yroad2944@gmail.com"><span data-ko>메일 보내기</span><span data-en>Email me</span></a>
       <a class="ov-btn" href="https://linkedin.com/in/yoongil-chae-4a7576319" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="ov-btn" id="resumeBtn" href="#" target="_blank" rel="noopener" hidden><span data-ko>이력서 PDF</span><span data-en>Resume PDF</span></a>
     </div>
   </div>
 
@@ -745,7 +745,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
     <div class="feat-label"><span data-ko>연락</span><span data-en>Contact</span></div>
     <div class="ct-box">
       <div class="ct-t"><span data-ko>프로젝트 내용이나 협업 관련 문의는 메일이나 LinkedIn으로 연락해 주세요.</span><span data-en>For questions about this work, reach me by email or LinkedIn.</span></div>
-      <div class="ct-s"><span data-ko>이력서는 요청 시 보내드립니다.</span><span data-en>Resume available on request.</span></div>
+      <div class="ct-s"><a class="ct-mail" href="mailto:yroad2944@gmail.com?subject=Resume%20request"><span data-ko>이력서가 필요하시면 메일로 요청해 주세요 →</span><span data-en>Request my resume by email →</span></a></div>
       <div class="ov-cta">
         <a class="ov-btn primary" href="mailto:yroad2944@gmail.com"><span data-ko>메일</span><span data-en>Email</span></a>
         <a class="ov-btn" href="https://linkedin.com/in/yoongil-chae-4a7576319" target="_blank" rel="noopener">LinkedIn</a>
@@ -766,11 +766,6 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
     </div>
   </footer>
 
-  <script>
-    /* 이력서 PDF 공개 URL을 넣으면 첫 화면 버튼이 나타남. 비어 있으면 숨김 */
-    var RESUME_URL = "";
-    if (RESUME_URL) { var rb=document.getElementById("resumeBtn"); rb.href=RESUME_URL; rb.hidden=false; }
-  </script>
   <script>
     function setLang(l){document.querySelectorAll('[data-tko]').forEach(function(e){e.title=l==='en'?e.dataset.ten:e.dataset.tko;});try{var u=new URL(location.href);if(u.searchParams.has('lang')||/^\/en\/?$/.test(u.pathname)){u.searchParams.set('lang',l);history.replaceState(null,'',u);}}catch(e){}
       document.body.classList.toggle('en', l==='en');
