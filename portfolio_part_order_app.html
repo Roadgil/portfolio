@@ -306,6 +306,21 @@
         <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>변경 내용은 서비스팀에 공지해 적용 시점 정렬</span><span data-en>Announced the change to the service team to align the switch-over date</span></div></div>
         </div>
       </div>
+      <div class="mod-card c2 reveal">
+        <div class="mod-head">
+          <div class="mod-file">AI Cost · 2026.12</div>
+          <div class="mod-title" data-ko>IT와 함께한 AI 토큰 최적화</div>
+          <div class="mod-title" data-en>Token Optimization with IT</div>
+        </div>
+        <div class="mod-desc"><span data-ko>사내 AI 담당(IT)이 Claude 사용 현황을 요청해, 로컬 세션 로그로 월간 토큰 사용량을 업무별로 분류해 보고했다. 11월 고객 파트오더 수작업이 전체의 37%로 가장 컸고, Claude가 주문마다 처리 목록 작성과 병원 Location 매칭을 직접 하고 있었다. IT 감사 의견(판단이 필요 없는 단계는 스크립트로, Claude는 예외만)에 맞춰 세 단계를 스크립트로 옮기고, 12월에 같은 방법으로 다시 측정했다.</span><span data-en>The company's AI lead in IT asked how I was using Claude, so I classified a month of local session logs by type of work. In November, hands-on customer part orders were the largest share at 37%: Claude was building each order's work list and matching clinic Locations by hand. Following IT's audit advice (move steps that need no judgment into scripts and leave Claude the exceptions), I moved three steps into scripts and measured again in December with the same method.</span></div>
+        <div class="mod-points">
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>근무일 평균 파트오더 수작업 토큰 35M → 19M(−45%), 전체 Claude 사용량 90M → 63M(−30%) · 11월 대비 12/10~18 실측, 변경 전인 12/1~9는 32M·89M으로 11월과 비슷</span><span data-en>Hands-on part-order tokens per working day 35M → 19M (−45%), all Claude usage 90M → 63M (−30%), measured Dec 10–18 against November; Dec 1–9, before the change, stayed close to November at 32M and 89M</span></div></div>
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>승인 후 처리 목록을 Salesforce 조회(SOQL)와 입금 원장으로 자동 생성 - 2주 53건 검증에서 36건은 Claude 없이 진행, 사람 확인으로 넘긴 16건은 모두 선출고·백오더 등 실제 판단이 필요한 건</span><span data-en>The post-approval work list is now built from a Salesforce query (SOQL) and the deposit ledger; in a two-week check of 53 orders, 36 ran without Claude and the 16 held for review were all genuine judgment cases such as pre-shipments and backorders</span></div></div>
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>병원 Location 매칭은 브라우저 검색 대신 SOQL 조회 + 별칭 파일 학습, 4개월 이력 116곳을 미리 채워 반복 병원은 Claude를 거치지 않음</span><span data-en>Location matching moved from browser search to a SOQL lookup plus a learned alias file, back-filled with four months of history (116 locations) so repeat clinics skip Claude</span></div></div>
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>접수 조건(발신자·수량 한도·회당 건수)을 설정 파일로 빼고 단가는 Location별 과거 단가로 검증해 예외로 떨어지는 주문을 줄임</span><span data-en>Intake rules (senders, quantity limit, orders per run) moved to a config file, and prices are checked against each Location's price history, so fewer orders fall back to Claude</span></div></div>
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>통관·수출·출고 자동화는 실행 시 토큰 0(순수 Python) · Claude를 부르는 예약 작업은 3개, 전체의 3%</span><span data-en>The customs, export and shipping automations use zero tokens at run time (plain Python); only three scheduled jobs call Claude, 3% of usage</span></div></div>
+        </div>
+      </div>
       <div class="mod-card c3 reveal">
         <div class="mod-head">
           <div class="mod-file">Non-billable · 2026.10</div>
