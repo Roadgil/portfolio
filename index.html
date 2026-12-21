@@ -309,6 +309,11 @@
   </style>
 <style>
 .career{padding:40px 60px 0;}
+.about{padding:40px 60px 0;}
+.ab-box{display:flex;flex-direction:column;gap:10px;padding:26px 28px;border:1px solid var(--border);border-left:3px solid var(--c1);border-radius:14px;background:var(--surf);}
+.ab-box p{font-size:15.5px;line-height:1.8;color:#d9d5cc;word-break:keep-all;max-width:860px;}
+.ab-box p.ab-goal{color:var(--text);font-weight:500;margin-top:4px;}
+@media (max-width:760px){.about{padding:28px 24px 0;}.ab-box{padding:20px;}.ab-box p{font-size:14.5px;}}
 .tab-panel [id]{scroll-margin-top:80px;}
 .js-tabs .tab-panel{display:none;} .js-tabs .tab-panel.on{display:block;}
 .cr-row{grid-template-columns:150px 260px 1fr;}
@@ -671,6 +676,15 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
 
 </div>
 <div class="tab-panel" id="experience" data-tab="experience">
+<section class="about" id="about">
+  <div class="feat-label"><span data-ko>소개</span><span data-en>About</span></div>
+  <div class="ab-box">
+    <p><span data-ko>공급망 운영 담당자로 일하면서, 매일 반복되는 업무를 직접 코드와 AI 에이전트로 옮겨 왔습니다.</span><span data-en>I work in supply chain operations and move the repetitive parts of the job into code and AI agents myself.</span></p>
+    <p><span data-ko>수입 통관은 하루 2시간 → 2분, 출고 지시는 건당 30분 → 1분 30초로 줄였고, 지금도 매일 직접 운영합니다.</span><span data-en>Import clearance went from 2 hours a day to 2 minutes and warehouse releases from 30 minutes to 90 seconds per order, and I still run them every day.</span></p>
+    <p><span data-ko>해외 9개국 공급망 담당자, 창고·포워더·관세사, 재무·서비스·영업팀 사이에서 요청과 일정을 조율합니다. 요청마다 근거 수치와 기한을 붙이고, 끝날 때까지 챙깁니다.</span><span data-en>I sit between supply chain teams in 9 countries, the warehouse, forwarders and the customs broker, and Finance, Service and Sales, coordinating requests and timelines. Every ask carries the numbers and a need-by date, and I follow it through to the end.</span></p>
+    <p class="ab-goal"><span data-ko>목표는 제 업무 중 반복되는 부분을 AI 에이전트가 맡게 하고, 저는 판단과 조율, 다음 개선에 시간을 쓰는 것입니다.</span><span data-en>My goal is to hand the repetitive part of my own job to AI agents, and spend my time on judgment, coordination and the next improvement.</span></p>
+  </div>
+</section>
 <section class="career">
   <div class="feat-label"><span data-ko>경력</span><span data-en>Experience</span></div>
   <div class="cr-list">
