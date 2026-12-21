@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>Projects · Portfolio</title>
+  <meta name="description" content="공급망 운영 × AI 자동화 · 수입 통관·출고·수출 자동화부터 데이터 분석까지 15개 프로젝트 | Supply chain operations × AI automation, 15 projects">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Yoongil Chae · Portfolio">
+  <meta property="og:description" content="공급망 운영 × AI 자동화 · 수입 통관·출고·수출 자동화부터 데이터 분석까지 15개 프로젝트 | Supply chain operations × AI automation, 15 projects">
+  <meta property="og:url" content="https://portfolio-tau-silk-27.vercel.app/">
+  <meta property="og:image" content="https://portfolio-tau-silk-27.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -284,6 +295,18 @@
     @media (max-width:600px){.pbr{padding-left:0;}.pbr>b{position:static;display:block;margin-bottom:2px;}}
   </style>
 <style>
+.career{padding:40px 60px 0;}
+.cr-list{border-top:1px solid var(--border);}
+.cr-row{display:grid;grid-template-columns:150px 260px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--border);align-items:baseline;}
+.cr-when{font-family:'DM Mono','Noto Sans KR',monospace;font-size:12px;color:var(--muted);}
+.cr-who{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--muted);}
+.cr-who b{font-size:15px;font-weight:500;color:var(--text);}
+.cr-what{font-size:13.5px;line-height:1.7;color:#cfccc4;word-break:keep-all;}
+.contact{padding:60px 60px 10px;}
+.ct-box{display:flex;flex-direction:column;gap:12px;padding:28px;border:1px solid var(--border);border-radius:14px;background:var(--surf);}
+.ct-t{font-size:17px;line-height:1.6;word-break:keep-all;}
+.ct-s{font-size:13px;color:var(--muted);margin-bottom:6px;}
+@media (max-width:760px){.career,.contact{padding-left:24px;padding-right:24px;}.cr-row{grid-template-columns:1fr;gap:6px;}}
 .feat{padding:44px 60px 8px;}
 .feat-label,.rp-label{font-family:'DM Mono','Noto Sans KR',monospace;font-size:10px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:16px;}
 .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
@@ -338,6 +361,13 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
     </p>
   </div>
 
+<section class="career" id="career">
+  <div class="feat-label"><span data-ko>경력</span><span data-en>Experience</span></div>
+  <div class="cr-list">
+    <div class="cr-row"><div class="cr-when"><span data-ko>2025.11 – 현재</span><span data-en>Nov 2025 – now</span></div><div class="cr-who"><b><span data-ko>시네론 캔델라 코리아</span><span data-en>Syneron Candela Korea</span></b><span>Operation Specialist</span></div><div class="cr-what"><span data-ko>수입 통관 · 해외 법인 재고 재배치(Rebalance) 수출 · 출고 운영. 이 페이지의 15개 프로젝트를 설계·구축하고 직접 운영</span><span data-en>Import clearance, cross-border stock rebalance exports and outbound operations. Designed, built and runs the 15 projects on this page</span></div></div>
+    <div class="cr-row"><div class="cr-when"><span data-ko>2024.08 – 2025.10</span><span data-en>Aug 2024 – Oct 2025</span></div><div class="cr-who"><b><span data-ko>로레알 코리아</span><span data-en>L'Oréal Korea</span></b><span><span data-ko>Supply Chain &amp; Operations Coordinator · 계약직</span><span data-en>Supply Chain &amp; Operations Coordinator · contract</span></span></div><div class="cr-what"><span data-ko>중국 서비스레벨 80.5% → 95.4% · ODM 공급 리드타임 91일 → 74일 · 디렉터 어시스턴트 겸 한·영 통역 · SAP MM</span><span data-en>China service level 80.5% → 95.4% · ODM supply lead time 91 → 74 days · Director's assistant and Korean-English interpreter · SAP MM</span></div></div>
+  </div>
+</section>
 <section class="feat" id="featured">
   <div class="feat-label"><span data-ko>대표 프로젝트 3</span><span data-en>Featured · 3 projects</span></div>
   <div class="feat-grid">
@@ -389,7 +419,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
           <div class="ov-card-label">Profile</div>
           <div class="ov-row"><div class="ov-k">Location</div><div class="ov-v">Seoul, KR (GMT+9)</div></div>
           <div class="ov-row"><div class="ov-k">Current</div><div class="ov-v"><b>Operation Specialist</b><br><span data-ko>시네론 캔델라 코리아 · 2025.11–</span><span data-en>Syneron Candela Korea · Nov 2025–</span></div></div>
-          <div class="ov-row"><div class="ov-k">Previous</div><div class="ov-v"><b>Supply Chain &amp; Operations Coordinator</b><br><span data-ko>로레알 코리아 · 2024.08–2025.11</span><span data-en>L'Oréal Korea · Aug 2024–Nov 2025</span></div></div>
+          <div class="ov-row"><div class="ov-k">Previous</div><div class="ov-v"><b>Supply Chain &amp; Operations Coordinator</b><br><span data-ko>로레알 코리아 · 2024.08–2025.10 (계약직)</span><span data-en>L'Oréal Korea · Aug 2024–Oct 2025 (contract)</span></div></div>
           <div class="ov-row"><div class="ov-k">Systems</div><div class="ov-v">Oracle Fusion (SCM · BI Publisher · OTBI) · SAP · Salesforce · SharePoint</div></div>
           <div class="ov-row"><div class="ov-k">Stack</div><div class="ov-v">Python (Selenium · Playwright · openpyxl · pdfplumber · win32com) · R · Power Automate · Claude + MCP</div></div>
           <div class="ov-row"><div class="ov-k">Education</div><div class="ov-v"><span data-ko>순천향대학교 AI·빅데이터 학사</span><span data-en>B.S. AI Bigdata, Soonchunhyang University</span></div></div>
@@ -644,6 +674,18 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
 
   </div>
 
+  <section class="contact" id="contact">
+    <div class="feat-label"><span data-ko>연락</span><span data-en>Contact</span></div>
+    <div class="ct-box">
+      <div class="ct-t"><span data-ko>프로젝트 내용이나 협업 관련 문의는 메일이나 LinkedIn으로 연락해 주세요.</span><span data-en>For questions about this work, reach me by email or LinkedIn.</span></div>
+      <div class="ct-s"><span data-ko>이력서는 요청 시 보내드립니다.</span><span data-en>Resume available on request.</span></div>
+      <div class="ov-cta">
+        <a class="ov-btn primary" href="mailto:yroad2944@gmail.com">Email</a>
+        <a class="ov-btn" href="https://linkedin.com/in/yoongil-chae-4a7576319" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
   <footer>
     <div class="footer-note">15 PROJECTS · 3 GROUPS · ALL RIGHTS RESERVED</div>
     <div class="footer-dots">
@@ -664,7 +706,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
       document.getElementById('btn-en').classList.toggle('active', l==='en');
       try { localStorage.setItem('pf_lang', l); } catch(e){}
     }
-    (function(){ try { const s = localStorage.getItem('pf_lang') || 'en'; setLang(s); } catch(e){ setLang('en'); } })();
+    (function(){ try { const s = localStorage.getItem('pf_lang')||((navigator.language||'').toLowerCase().indexOf('ko')===0?'ko':'en'); setLang(s); } catch(e){ setLang('en'); } })();
   </script>
 
 </body>
