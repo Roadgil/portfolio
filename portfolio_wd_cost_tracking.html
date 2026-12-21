@@ -30,7 +30,7 @@
     @keyframes floatGlow{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(28px) scale(1.05);}}
     .hero-tag{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:4px;color:var(--accent);text-transform:uppercase;margin-bottom:24px;display:flex;align-items:center;gap:10px;animation:fadeUp 0.8s ease both;}
     .hero-tag::before{content:'';width:40px;height:1px;background:var(--accent);}
-    .hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(54px,8.5vw,116px);line-height:0.9;letter-spacing:-1px;margin-bottom:32px;animation:fadeUp 0.8s ease 0.1s both;}
+    .hero-title{word-break:keep-all;font-family:'Bebas Neue',sans-serif;font-size:clamp(54px,8.5vw,116px);line-height:0.9;letter-spacing:-1px;margin-bottom:32px;animation:fadeUp 0.8s ease 0.1s both;}
     .hero-title .a1{color:var(--accent);}.hero-title .a2{color:var(--accent2);}
     .hero-desc{font-size:15px;color:var(--muted);max-width:600px;line-height:1.85;animation:fadeUp 0.8s ease 0.2s both;margin-bottom:48px;}
     .hero-stats{display:flex;gap:40px;flex-wrap:wrap;animation:fadeUp 0.8s ease 0.3s both;}
@@ -182,7 +182,7 @@
         <div class="mod-desc" data-ko>Outlook Finance 폴더에서 Oracle Fusion이 보낸 "Approval of Invoice" 메일 제목을 정규식으로 파싱해 벤더명·금액·인보이스 코드를 추출하고, 해당 월 컬럼에 자동 기입한다.</div>
         <div class="mod-desc" data-en>Regex-parses the subject line of Oracle Fusion's "Approval of Invoice" emails in the Outlook Finance folder to pull vendor, amount, and invoice code, then writes the total into that month's column.</div>
         <div class="mod-points">
-          <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>YONGMA LOGIS · INCHEON LOGIS · DHL · FEDEX · SEOUL LOGIS · JMEDI LOGIS · WECANDO · EZPUB 8개 벤더 매핑</span><span data-en>Maps 8 vendors — YONGMA LOGIS, INCHEON LOGIS, DHL, FEDEX, SEOUL LOGIS, JMEDI LOGIS, WECANDO, EZPUB</span></div>
+          <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>3PL 창고·특송·폐기 업체 등 8개 벤더 매핑</span><span data-en>Maps 8 vendors: 3PL warehouses, express carriers and disposal contractors</span></div>
           <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>관세/부가세(PDF 분리 필요)·라인아이템 필터링이 필요한 항목은 자동화 범위에서 명시적으로 제외</span><span data-en>Explicitly excludes items needing PDF-level splitting or line-item filtering, rather than guessing</span></div>
           <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>OneDrive에서 파일이 열려있으면 쓰기가 막히는 문제 — 복사 후 편집·되돌리기 + 실패 시 다음 실행 자동 재시도</span><span data-en>Handles OneDrive write-locks (file open in Excel) via copy-edit-restore, auto-retrying on the next run if it fails</span></div>
         </div>
@@ -208,8 +208,8 @@
           <div class="mod-title" data-ko>검증 · 오류 정정</div>
           <div class="mod-title" data-en>Verification &amp; Correction</div>
         </div>
-        <div class="mod-desc" data-ko>자동화를 붙이기 전, 5개월치 실제 입력값과 계산값을 전부 대조했다. 이 과정에서 위캔두(WECANDO) 4월 값이 실제로는 5월 인보이스였고 6월 건 자체가 누락돼 있던 것을 발견해 함께 정정했다.</div>
-        <div class="mod-desc" data-en>Before wiring up the automation, cross-checked 5 months of existing entries against the computed totals — surfacing that WECANDO's "April" figure was actually May's invoice, and June's invoice was missing entirely. Both were corrected.</div>
+        <div class="mod-desc" data-ko>자동화를 붙이기 전, 5개월치 실제 입력값과 계산값을 전부 대조했다. 이 과정에서 폐기 업체 한 곳의 4월 값이 실제로는 5월 인보이스였고 6월 건 자체가 누락돼 있던 것을 발견해 함께 정정했다.</div>
+        <div class="mod-desc" data-en>Before wiring up the automation, cross-checked 5 months of existing entries against the computed totals — surfacing that one disposal contractor's "April" figure was actually May's invoice, and June's invoice was missing entirely. Both were corrected.</div>
         <div class="mod-points">
           <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>FedEx 행 라벨도 실제 용도(rebalance)와 다르게 붙어있던 것을 정정 — DHL="HQ+Zimmer", FedEx="Rebalance"</span><span data-en>Also corrected the FedEx row label, which didn't match its real use — DHL = "HQ+Zimmer", FedEx = "Rebalance"</span></div>
           <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>수정 전 매번 타임스탬프 백업 생성, 실거래 데이터라 자동 삭제 대상에서 제외</span><span data-en>Timestamped backup before every write; excluded from any auto-cleanup since it's live financial data</span></div>
