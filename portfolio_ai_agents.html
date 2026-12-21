@@ -385,13 +385,14 @@
   </footer>
 
   <script>
-    function setLang(l){document.querySelectorAll('[data-tko]').forEach(function(e){e.title=l==='en'?e.dataset.ten:e.dataset.tko;});try{var u=new URL(location.href);if(document.querySelector('header .tabs')){u.searchParams.delete('lang');u.pathname=(l==='en')?'/en':'/';}else{u.searchParams.set('lang',l);}if(u.href!==location.href)history.replaceState(null,'',u);}catch(e){}
+    function pfAuto(){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}return ((navigator.language||'').toLowerCase().indexOf('ko')===0||tz==='Asia/Seoul')?'ko':'en';}
+function setLang(l,init){document.querySelectorAll('[data-tko]').forEach(function(e){e.title=l==='en'?e.dataset.ten:e.dataset.tko;});if(!init)try{var u=new URL(location.href);if(document.querySelector('header .tabs')){u.searchParams.delete('lang');u.pathname=(l==='en')?'/en':'/ko';}else{u.searchParams.set('lang',l);}if(u.href!==location.href)history.replaceState(null,'',u);}catch(e){}
       document.body.classList.toggle('en',l==='en');
       document.getElementById('btn-ko').classList.toggle('active',l==='ko');
       document.getElementById('btn-en').classList.toggle('active',l==='en');
       try{localStorage.setItem('pf_lang',l);}catch(e){}
     }
-    (function(){try{const s=(function(){var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ko')return q;if(/^\/en\/?$/.test(location.pathname))return 'en';if(document.querySelector('header .tabs'))return 'ko';return '';})()||localStorage.getItem('pf_lang')||((navigator.language||'').toLowerCase().indexOf('ko')===0?'ko':'en');setLang(s);}catch(e){setLang('en');}})();
+    (function(){try{const s=(function(){var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ko')return q;if(/^\/en\/?$/.test(location.pathname))return 'en';if(/^\/ko\/?$/.test(location.pathname))return 'ko';if(document.querySelector('header .tabs'))return pfAuto();return '';})()||localStorage.getItem('pf_lang')||pfAuto();setLang(s,1);}catch(e){setLang('en');}})();
     const observer=new IntersectionObserver((entries)=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*50);}})},{threshold:0.08});
     document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
   </script>

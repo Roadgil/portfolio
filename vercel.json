@@ -21,19 +21,18 @@
       "permanent": false
     },
     {
-      "source": "/ko",
-      "destination": "/",
-      "permanent": false
-    },
-    {
       "source": "/ko/",
-      "destination": "/",
+      "destination": "/ko",
       "permanent": false
     }
   ],
   "rewrites": [
     {
       "source": "/en",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/ko",
       "destination": "/index.html"
     }
   ]
