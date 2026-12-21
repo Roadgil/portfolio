@@ -130,8 +130,8 @@
 
   <section class="hero">
     <div class="hero-bg-glow"></div>
-    <div class="hero-tag">Warranty &amp; Contract PM · Google Apps Script · Personalized Alerts</div>
-    <h1 class="hero-title"><span class="a1" data-ko>Monthly Visit</span><span class="a1" data-en>MONTHLY VISIT</span><br><span class="a2" data-ko>정기점검(PM) 자동알림</span><span class="a2" data-en>PM AUTO-ALERT WEBAPP</span></h1>
+    <div class="hero-tag"><span data-ko>워런티 · 컨트랙 PM · Google Apps Script · 개인화 알림</span><span data-en>Warranty &amp; Contract PM · Google Apps Script · Personalized Alerts</span></div>
+    <h1 class="hero-title"><span class="a1" data-ko>장비 정기점검</span><span class="a1" data-en>MONTHLY VISIT</span><br><span class="a2" data-ko>PM 자동알림</span><span class="a2" data-en>PM AUTO-ALERT WEBAPP</span></h1>
     <p class="hero-desc">
         <span data-ko><span class="pbr"><b>문제</b>장비 정기점검(PM) 일정을 워런티·컨트랙 조건별로 손으로 계산하고 엔지니어에게 하나씩 확인</span><span class="pbr"><b>해결</b>Apps Script 웹앱: 두 가지 규칙으로 방문 일정 자동 계산, 엔지니어별 개인 링크로 담당 건만 Yes/No 응답, 매주 월요일 리마인드 메일</span><span class="pbr"><b>역할</b>대표 요청 · 단독 설계·구축·운영 · 사용: 7개 권역(Brick) 서비스 엔지니어</span><span class="pbr"><b>성과</b>설치기반(ISB) 리포트 원본 업로드 한 번으로 일괄 등록, 응답 확인이 개별 연락에서 링크 하나로</span></span>
         <span data-en><span class="pbr"><b>Problem</b>PM visit dates calculated by hand per warranty or contract terms, then confirmed engineer by engineer</span><span class="pbr"><b>Built</b>An Apps Script webapp that schedules visits under two rules, gives each engineer a personal link showing only their units for a Yes/No reply, and sends a Monday reminder</span><span class="pbr"><b>Role</b>Requested by the managing director · Designed, built and run solo · used by service engineers across 7 regions (Bricks)</span><span class="pbr"><b>Result</b>One upload of the raw installed-base report registers everything; follow-up moves from individual calls to one link</span></span>
@@ -144,7 +144,7 @@
   </section>
 
   <section class="section">
-    <div class="section-label">Build Log</div>
+    <div class="section-label"><span data-ko>구축 기록</span><span data-en>Build Log</span></div>
     <h2 class="section-title reveal"><span data-ko>배포하면서 실제로 부딪힌</span><span data-en>Three issues hit</span><br><em><span data-ko>세 가지 문제</span><span data-en>while shipping it</span></em></h2>
     <div class="trap-grid">
       <div class="trap-card reveal">
@@ -172,16 +172,16 @@
   </section>
 
   <section class="section" style="padding-top:0;">
-    <div class="section-label">Cutoff Cleanup</div>
+    <div class="section-label"><span data-ko>기준일 정리</span><span data-en>Cutoff Cleanup</span></div>
     <h2 class="section-title reveal"><span data-ko>과거 데이터는 걷어내고</span><span data-en>Old records purged</span><br><em><span data-ko>이번 분기부터 추적</span><span data-en>tracking starts this quarter</span></em></h2>
     <div class="fse-box reveal">
       <div class="fse-head" data-ko>// 대량 업로드로 몇 년 치 과거 PM 기록이 한꺼번에 들어와, 커트오프 날짜 기준으로 한 번 정리했다</div>
       <div class="fse-head" data-en>// bulk upload pulled in years of past PM records at once; cleaned up with a one-time cutoff date</div>
       <div class="fse-metrics">
-        <div class="fse-node"><div class="fse-node-label">Before Purge</div><div class="fse-node-val" data-ko>1,574건</div><div class="fse-node-val" data-en>1,574 records</div></div>
-        <div class="fse-node"><div class="fse-node-label">Cutoff</div><div class="fse-node-val">2026-10-01</div></div>
-        <div class="fse-node"><div class="fse-node-label">Removed</div><div class="fse-node-val" data-ko>1,021건 (과거분)</div><div class="fse-node-val" data-en>1,021 (past due)</div></div>
-        <div class="fse-node"><div class="fse-node-label">Kept</div><div class="fse-node-val" data-ko>553건 (Q4 2026~)</div><div class="fse-node-val" data-en>553 (Q4 2026 on)</div></div>
+        <div class="fse-node"><div class="fse-node-label"><span data-ko>정리 전</span><span data-en>Before Purge</span></div><div class="fse-node-val" data-ko>1,574건</div><div class="fse-node-val" data-en>1,574 records</div></div>
+        <div class="fse-node"><div class="fse-node-label"><span data-ko>기준일</span><span data-en>Cutoff</span></div><div class="fse-node-val">2026-10-01</div></div>
+        <div class="fse-node"><div class="fse-node-label"><span data-ko>삭제</span><span data-en>Removed</span></div><div class="fse-node-val" data-ko>1,021건 (과거분)</div><div class="fse-node-val" data-en>1,021 (past due)</div></div>
+        <div class="fse-node"><div class="fse-node-label"><span data-ko>유지</span><span data-en>Kept</span></div><div class="fse-node-val" data-ko>553건 (Q4 2026~)</div><div class="fse-node-val" data-en>553 (Q4 2026 on)</div></div>
       </div>
       <div class="fse-flags">
         <div class="flag green"><div class="flag-dot"></div><span data-ko>완료 — 진짜 해결된 건만 알림에서 제외</span><span data-en>Completed — only true resolutions drop out of alerts</span></div>
@@ -199,7 +199,7 @@
 
   <div class="stack-section">
     <div class="section" style="padding-bottom:0;">
-      <div class="section-label">Stack</div>
+      <div class="section-label"><span data-ko>기술 스택</span><span data-en>Stack</span></div>
       <h2 class="section-title reveal"><span data-ko>사용된</span><span data-en>Tech</span> <em><span data-ko>기술</span><span data-en>Stack</span></em></h2>
     </div>
     <div class="stack-grid reveal">
@@ -207,12 +207,12 @@
       <div class="stack-item"><div class="stack-emoji">📊</div><div class="stack-name">Google Sheets</div><div class="stack-role" data-ko>장비/PM일정 DB</div><div class="stack-role" data-en>Equipment &amp; PM schedule DB</div></div>
       <div class="stack-item"><div class="stack-emoji">📥</div><div class="stack-name">SheetJS</div><div class="stack-role" data-ko>브라우저에서 xlsx 원본 파싱</div><div class="stack-role" data-en>Parses raw xlsx in-browser</div></div>
       <div class="stack-item"><div class="stack-emoji">✉️</div><div class="stack-name">MailApp</div><div class="stack-role" data-ko>Brick별 개인화 알림 메일</div><div class="stack-role" data-en>Per-Brick personalized alert mail</div></div>
-      <div class="stack-item"><div class="stack-emoji">🔗</div><div class="stack-name">URL Query Param Routing</div><div class="stack-role" data-ko>?brick=N으로 담당자 구분</div><div class="stack-role" data-en>?brick=N distinguishes each FSE</div></div>
+      <div class="stack-item"><div class="stack-emoji">🔗</div><div class="stack-name"><span data-ko>URL 쿼리 파라미터 라우팅</span><span data-en>URL Query Param Routing</span></div><div class="stack-role" data-ko>?brick=N으로 담당자 구분</div><div class="stack-role" data-en>?brick=N distinguishes each FSE</div></div>
     </div>
   </div>
 
   <footer>
-    <div class="footer-brand">MONTHLY VISIT</div>
+    <div class="footer-brand"><span data-ko>장비 정기점검</span><span data-en>MONTHLY VISIT</span></div>
     <div class="footer-note">GOOGLE APPS SCRIPT · GOOGLE SHEETS · SHEETJS · MAILAPP</div>
   </footer>
 

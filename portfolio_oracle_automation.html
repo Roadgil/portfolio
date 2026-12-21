@@ -147,7 +147,7 @@
 <body>
 
   <div class="topbar">
-    <a class="back-link" href="portfolio_customer_order_management.html">← <span data-ko>Customer &amp; Order Management</span><span data-en>Customer &amp; Order Management</span></a>
+    <a class="back-link" href="portfolio_customer_order_management.html">← <span data-ko>고객·주문 관리</span><span data-en>Customer &amp; Order Management</span></a>
     <div class="lang-toggle">
       <button id="btn-ko" class="active" onclick="setLang('ko')">KO</button>
       <button id="btn-en" onclick="setLang('en')">EN</button>
@@ -157,7 +157,7 @@
   <section class="hero">
     <div class="hero-left">
       <div class="hero-bg-glow"></div>
-      <div class="hero-tag">Outbound RPA · Pick Release · Ship Confirm · 2026</div>
+      <div class="hero-tag"><span data-ko>출고 RPA · Pick Release · Ship Confirm · 2026</span><span data-en>Outbound RPA · Pick Release · Ship Confirm · 2026</span></div>
       <h1 class="hero-title"><span class="a1" data-ko>출고</span><span class="a1" data-en>OUTBOUND</span><br><span class="a2" data-ko>Oracle RPA</span><span class="a2" data-en>RPA</span></h1>
       <p class="hero-desc">
         <span data-ko><span class="pbr"><b>문제</b>서비스팀 출고요청 메일마다 Oracle에서 Pick Release와 Ship Confirm을 손으로 처리</span><span class="pbr"><b>해결</b>요청 메일을 감지해 Pick Release와 Ship Confirm을 자동 실행하는 2개 모듈 (Oracle 로그인 공유), 성공 건은 회신까지 자동</span><span class="pbr"><b>역할</b>자체 발의 · 단독 설계·구축·운영 · 서비스팀 출고 요청을 메일 한 통으로 처리</span><span class="pbr"><b>성과</b>건당 30분 → 1분 30초, 누적 694건 · 오류 0 (2026.07~)</span></span>
@@ -216,17 +216,17 @@
   </section>
 
   <section class="pipeline-section reveal">
-    <div class="section-label">Workflow</div>
+    <div class="section-label"><span data-ko>워크플로</span><span data-en>Workflow</span></div>
     <h2 class="section-title"><span data-ko>메일 감지부터</span><span data-en>From mail detection</span><br><em><span data-ko>회신 발송까지</span><span data-en>to the confirmation reply</span></em></h2>
     <div class="pipeline">
-      <div class="pipe-step"><div class="pipe-num">STEP 01</div><div class="pipe-icon">📧</div><div class="pipe-title" data-ko>출고/이동 감지</div><div class="pipe-title" data-en>Mail In</div><div class="pipe-desc" data-ko>DCD/소모품·불량프로모션·챗봇 주문 또는 장비납품이동 메일 자동 감지</div><div class="pipe-desc" data-en>Detects DCD/consumables, defect/promotion, chatbot orders, or equipment-delivery-transfer mail</div></div>
-      <div class="pipe-step"><div class="pipe-num">STEP 02</div><div class="pipe-icon">🖱️</div><div class="pipe-title" data-ko>Oracle 화면 자동 조작</div><div class="pipe-title" data-en>Oracle UI Automation</div><div class="pipe-desc" data-ko>Selenium으로 로그인·조회 후 Pick Release 또는 Ship Confirm 실행</div><div class="pipe-desc" data-en>Selenium logs in and executes Pick Release or Ship Confirm</div></div>
-      <div class="pipe-step"><div class="pipe-num">STEP 03</div><div class="pipe-icon">📮</div><div class="pipe-title" data-ko>결과 알림</div><div class="pipe-title" data-en>Notify</div><div class="pipe-desc" data-ko>Pick Release 성공 건 자동 회신, Ship Confirm 완료 회신 초안 작성</div><div class="pipe-desc" data-en>Auto-sends the reply on Pick Release success; drafts the Ship Confirm completion reply</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 01</span><span data-en>STEP 01</span></div><div class="pipe-icon">📧</div><div class="pipe-title" data-ko>출고/이동 감지</div><div class="pipe-title" data-en>Mail In</div><div class="pipe-desc" data-ko>DCD/소모품·불량프로모션·챗봇 주문 또는 장비납품이동 메일 자동 감지</div><div class="pipe-desc" data-en>Detects DCD/consumables, defect/promotion, chatbot orders, or equipment-delivery-transfer mail</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 02</span><span data-en>STEP 02</span></div><div class="pipe-icon">🖱️</div><div class="pipe-title" data-ko>Oracle 화면 자동 조작</div><div class="pipe-title" data-en>Oracle UI Automation</div><div class="pipe-desc" data-ko>Selenium으로 로그인·조회 후 Pick Release 또는 Ship Confirm 실행</div><div class="pipe-desc" data-en>Selenium logs in and executes Pick Release or Ship Confirm</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 03</span><span data-en>STEP 03</span></div><div class="pipe-icon">📮</div><div class="pipe-title" data-ko>결과 알림</div><div class="pipe-title" data-en>Notify</div><div class="pipe-desc" data-ko>Pick Release 성공 건 자동 회신, Ship Confirm 완료 회신 초안 작성</div><div class="pipe-desc" data-en>Auto-sends the reply on Pick Release success; drafts the Ship Confirm completion reply</div></div>
     </div>
   </section>
 
   <section class="section reveal">
-    <div class="section-label">Stack</div>
+    <div class="section-label"><span data-ko>기술 스택</span><span data-en>Stack</span></div>
     <h2 class="section-title"><span data-ko>사용된</span><span data-en>Tech</span> <em><span data-ko>기술</span><span data-en>Stack</span></em></h2>
     <div class="stack-grid">
       <div class="stack-item"><div class="stack-emoji">🐍</div><div class="stack-name">Python</div><div class="stack-role" data-ko>자동화 파이프라인 로직</div><div class="stack-role" data-en>Automation pipeline logic</div></div>
@@ -237,7 +237,7 @@
   </section>
 
   <footer>
-    <div class="footer-brand">OUTBOUND</div>
+    <div class="footer-brand"><span data-ko>출고</span><span data-en>OUTBOUND</span></div>
     <div class="footer-note">PYTHON · SELENIUM · ORACLE FUSION · WIN32COM<br>PICK RELEASE · SHIP CONFIRM</div>
   </footer>
 

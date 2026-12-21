@@ -154,10 +154,10 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
   </header>
 
   <div class="hero">
-    <div class="hero-eyebrow">Category · 2025–2026</div>
-    <h1 class="hero-title">SUPPLY CHAIN</h1>
+    <div class="hero-eyebrow"><span data-ko>카테고리 · 2025–2026</span><span data-en>Category · 2025–2026</span></div>
+    <h1 class="hero-title"><span data-ko>공급망</span><span data-en>SUPPLY CHAIN</span></h1>
     <p class="hero-sub">
-      <span data-ko>해외 공급망 쪽 — Import/Export Customs(수입 통관 + 수출 오퍼레이션 3트랙)와 Payment &amp; Operation(지급요청 처리 + 비용 리포트 트래킹 + 공급사 구매)으로 묶은 5개 프로젝트.</span>
+      <span data-ko>해외 공급망 쪽 — 수출입 통관(수입 통관 + 수출 오퍼레이션 3트랙)과 지급·운영(지급요청 처리 + 비용 리포트 트래킹 + 공급사 구매)으로 묶은 5개 프로젝트.</span>
       <span data-en>The supplier-side of the chain — 5 projects grouped into Import/Export Customs (import clearance + the three export tracks) and Payment &amp; Operation (payment-request processing, cost report tracking and supplier procurement).</span>
     </p>
   </div>
@@ -167,7 +167,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
   <div class="projects">
 
     <div class="group-label">
-      <span data-ko>Import/Export Customs</span>
+      <span data-ko>수출입 통관</span>
       <span data-en>Import/Export Customs</span>
     </div>
     <p class="group-desc">
@@ -178,7 +178,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
     <!-- 01 Import/Customs Clearance -->
     <a class="proj-card p2" href="portfolio_import_automation.html" style="animation-delay:0.30s;">
       <div class="proj-bg-num">01</div>
-      <div class="proj-num">PROJECT · 01</div>
+      <div class="proj-num"><span data-ko>프로젝트 · 01</span><span data-en>PROJECT · 01</span></div>
       <div class="proj-type"><span class="type-pill dx">DX</span><span class="type-pill ax">AX</span></div>
       <div class="proj-tags">
         <span class="tag tag-orange">Python</span>
@@ -192,7 +192,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
         <span data-en>A 10-module pipeline automating the entire import/customs clearance cycle end to end — Outlook intake, Oracle-based commercial invoice (C.I.) reconciliation, declaration parsing, and the monthly Finance reconciliation. Even the former manual exceptions are now automated — 100% of cases run hands-off.</span>
       </p>
       <div class="proj-impact"><span data-ko>하루 <b>2시간 → 2분</b></span><span data-en><b>2 h → 2 min</b> a day</span> · <span data-ko>정정신고 월 5~10건 → <b>1건 이하</b></span><span data-en>correction filings <b>5-10 → under 1</b>/mo</span></div>
-      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k">FIRST</span><span><span class="ph-d">2026.02.11</span> <span class="ph-f">run_Excelupdater.bat</span></span><span class="ph-k">LATEST</span><span><span class="ph-d">2026.11.26</span> <span class="ph-f">pdf_auto_updater.py</span></span></div>
+      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k"><span data-ko>첫 파일</span><span data-en>FIRST</span></span><span><span class="ph-d">2026.02.11</span> <span class="ph-f">run_Excelupdater.bat</span></span><span class="ph-k"><span data-ko>최근 파일</span><span data-en>LATEST</span></span><span><span class="ph-d">2026.11.26</span> <span class="ph-f">pdf_auto_updater.py</span></span></div>
       <div class="proj-meta">
         <div class="proj-stack">Python · Selenium · win32com · openpyxl<br>pdfplumber · Oracle Fusion · Claude + MCP</div>
         <div class="proj-arrow">→</div>
@@ -202,7 +202,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
     <!-- 02 Cross-Border Rebalance Export -->
     <a class="proj-card p8" href="portfolio_export_rebalance.html" style="animation-delay:0.38s;">
       <div class="proj-bg-num">02</div>
-      <div class="proj-num">PROJECT · 02</div>
+      <div class="proj-num"><span data-ko>프로젝트 · 02</span><span data-en>PROJECT · 02</span></div>
       <div class="proj-type"><span class="type-pill dx">DX</span></div>
       <div class="proj-tags">
         <span class="tag tag-purple">Python</span>
@@ -216,7 +216,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
         <span data-en>Three outbound tracks leaving the Korea (KRP) warehouse — cross-border rebalance to sister companies, RMA returns to US headquarters, and the FedEx booking that carries both — wired into one pipeline. Rather than transcribing the manual SOP, it redefines seven rules: the request format, the unit of work, the ledger's source of truth, and where the irreversible steps sit.</span>
       </p>
       <div class="proj-impact"><b>14/14</b> <span data-ko>수출 SOP 단계</span><span data-en>export SOP steps</span> · <b>11</b> <span data-ko>FedEx 단계 코드화</span><span data-en>FedEx steps coded</span></div>
-      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k">FIRST</span><span><span class="ph-d">2026.04.13</span> <span class="ph-f">ci_invoice_html.py</span></span><span class="ph-k">LATEST</span><span><span class="ph-d">2026.11.27</span> <span class="ph-f">rebalance_watcher_playwright.py</span></span></div>
+      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k"><span data-ko>첫 파일</span><span data-en>FIRST</span></span><span><span class="ph-d">2026.04.13</span> <span class="ph-f">ci_invoice_html.py</span></span><span class="ph-k"><span data-ko>최근 파일</span><span data-en>LATEST</span></span><span><span class="ph-d">2026.11.27</span> <span class="ph-f">rebalance_watcher_playwright.py</span></span></div>
       <div class="proj-meta">
         <div class="proj-stack">Python · Selenium · Oracle Fusion Cloud<br>win32com · SharePoint · PyMuPDF · FedEx</div>
         <div class="proj-arrow">→</div>
@@ -224,7 +224,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
     </a>
 
     <div class="group-label alt">
-      <span data-ko>Payment &amp; Operation</span>
+      <span data-ko>지급·운영</span>
       <span data-en>Payment &amp; Operation</span>
     </div>
     <p class="group-desc">
@@ -235,13 +235,13 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
     <!-- 03 Finance Automation -->
     <a class="proj-card p5" href="portfolio_finance_automation.html" style="animation-delay:0.46s;">
       <div class="proj-bg-num">03</div>
-      <div class="proj-num">PROJECT · 03</div>
+      <div class="proj-num"><span data-ko>프로젝트 · 03</span><span data-en>PROJECT · 03</span></div>
       <div class="proj-type"><span class="type-pill dx">DX</span></div>
       <div class="proj-tags">
         <span class="tag tag-blue">Python</span>
         <span class="tag tag-orange">win32com</span>
-        <span class="tag tag-green">Holiday-aware</span>
-        <span class="tag tag-purple">Dedup</span>
+        <span class="tag tag-green"><span data-ko>공휴일 인식</span><span data-en>Holiday-aware</span></span>
+        <span class="tag tag-purple"><span data-ko>중복 방지</span><span data-en>Dedup</span></span>
       </div>
       <h2 class="proj-title"><span data-ko>Finance 연계</span><span data-en>Finance Workflow</span><br><em><span data-ko>지급요청 자동화</span><span data-en>Payment Request Automation</span></em></h2>
       <p class="proj-desc">
@@ -249,7 +249,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
         <span data-en>Auto-generates and sends customs &amp; DHL payment-request emails to Finance, with Korean-holiday-aware scheduling and dedup.</span>
       </p>
       <div class="proj-impact"><span data-ko>공휴일 인식 스케줄링</span><span data-en>Holiday-aware scheduling</span> · <span data-ko>중복 발송 0</span><span data-en>zero duplicate sends</span></div>
-      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k">FIRST</span><span><span class="ph-d">2026.06.16</span> <span class="ph-f">dhl_forwarder.py</span></span><span class="ph-k">LATEST</span><span><span class="ph-d">2026.11.26</span> <span class="ph-f">finance_calendar_to_outlook.py</span></span></div>
+      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k"><span data-ko>첫 파일</span><span data-en>FIRST</span></span><span><span class="ph-d">2026.06.16</span> <span class="ph-f">dhl_forwarder.py</span></span><span class="ph-k"><span data-ko>최근 파일</span><span data-en>LATEST</span></span><span><span class="ph-d">2026.11.26</span> <span class="ph-f">finance_calendar_to_outlook.py</span></span></div>
       <div class="proj-meta">
         <div class="proj-stack">Python · win32com · holidays<br>State JSON · easyocr (OCR)</div>
         <div class="proj-arrow">→</div>
@@ -259,13 +259,13 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
     <!-- 04 W&D Cost Report Tracking -->
     <a class="proj-card p7" href="portfolio_wd_cost_tracking.html" style="animation-delay:0.54s;">
       <div class="proj-bg-num">04</div>
-      <div class="proj-num">PROJECT · 04</div>
+      <div class="proj-num"><span data-ko>프로젝트 · 04</span><span data-en>PROJECT · 04</span></div>
       <div class="proj-type"><span class="type-pill dx">DX</span></div>
       <div class="proj-tags">
         <span class="tag tag-blue">Python</span>
         <span class="tag tag-orange">win32com</span>
         <span class="tag tag-green">openpyxl</span>
-        <span class="tag tag-purple">Regex Dedup</span>
+        <span class="tag tag-purple"><span data-ko>정규식 중복 방지</span><span data-en>Regex Dedup</span></span>
       </div>
       <h2 class="proj-title"><span data-ko>창고·배송비(W&amp;D)</span><span data-en>W&amp;D (Warehouse &amp; Distribution) Cost</span><br><em><span data-ko>리포트 트래킹 자동화</span><span data-en>Report Tracking Automation</span></em></h2>
       <p class="proj-desc">
@@ -273,7 +273,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
         <span data-en>Auto-aggregates costs across 8 vendors from Oracle invoice-approval emails into the W&amp;D Cost report — the verification pass also caught and fixed 2 pre-existing manual-entry errors.</span>
       </p>
       <div class="proj-impact"><span data-ko>매출 대비 <b>2.5% 이내</b></span><span data-en><b>≤2.5%</b> of revenue</span> · <b>2</b> <span data-ko>건 과거 오류 정정</span><span data-en>legacy errors fixed</span></div>
-      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k">FIRST</span><span><span class="ph-d">2026.07.23</span> <span class="ph-f">wd_cost_monthly_updater.py</span></span><span class="ph-k">LATEST</span><span><span class="ph-d">2026.09.29</span> <span class="ph-f">wd_cost_monthly_updater.py</span></span></div>
+      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k"><span data-ko>첫 파일</span><span data-en>FIRST</span></span><span><span class="ph-d">2026.07.23</span> <span class="ph-f">wd_cost_monthly_updater.py</span></span><span class="ph-k"><span data-ko>최근 파일</span><span data-en>LATEST</span></span><span><span class="ph-d">2026.09.29</span> <span class="ph-f">wd_cost_monthly_updater.py</span></span></div>
       <div class="proj-meta">
         <div class="proj-stack">Python · win32com · openpyxl<br>Regex Dedup · Task Scheduler</div>
         <div class="proj-arrow">→</div>
@@ -283,13 +283,13 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
     <!-- 05 Supplier Procurement (P2P) -->
     <a class="proj-card p3" href="portfolio_supplier_procurement.html" style="animation-delay:0.62s;">
       <div class="proj-bg-num">05</div>
-      <div class="proj-num">PROJECT · 05</div>
+      <div class="proj-num"><span data-ko>프로젝트 · 05</span><span data-en>PROJECT · 05</span></div>
       <div class="proj-type"><span class="type-pill ax">AX</span></div>
       <div class="proj-tags">
         <span class="tag tag-purple">Claude Code</span>
         <span class="tag tag-blue">Playwright</span>
         <span class="tag tag-orange">Oracle Fusion</span>
-        <span class="tag tag-green">Human-in-the-loop</span>
+        <span class="tag tag-green"><span data-ko>사람 최종 확인</span><span data-en>Human-in-the-loop</span></span>
       </div>
       <h2 class="proj-title"><span data-ko>공급사 구매</span><span data-en>Supplier Procurement</span><br><em><span data-ko>P2P 에이전트 협업</span><span data-en>Procure-to-Pay with an AI Agent</span></em></h2>
       <p class="proj-desc">
@@ -297,7 +297,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
         <span data-en>Full procure-to-pay for finished goods (Cryo 7) and parts from the German supplier Zimmer: CEO approval, Oracle requisition, PO conversion with the U.S. buyer, PI/OC checks, Finance prepayment, production follow-up and pickup, run as a 16-step SOP with an agent handling the repetitive entry and document matching.</span>
       </p>
       <div class="proj-impact"><b>16</b> <span data-ko>단계 SOP</span><span data-en>SOP steps</span> · <b>1</b> <span data-ko>일 만에 PO 요청</span><span data-en>day to PO request</span></div>
-      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k">FIRST</span><span><span class="ph-d">2026.10.13</span> <span class="ph-f">Zimmer PR/PO SOP</span></span><span class="ph-k">LATEST</span><span><span class="ph-d">2026.11.26</span> <span class="ph-f">pdf_auto_updater.py · Zimmer</span></span></div>
+      <div class="proj-history" title="원본 파일 기준 (2026-11-30 조회)"><span class="ph-k"><span data-ko>첫 파일</span><span data-en>FIRST</span></span><span><span class="ph-d">2026.10.13</span> <span class="ph-f">Zimmer PR/PO SOP</span></span><span class="ph-k"><span data-ko>최근 파일</span><span data-en>LATEST</span></span><span><span class="ph-d">2026.11.26</span> <span class="ph-f">pdf_auto_updater.py · Zimmer</span></span></div>
       <div class="proj-meta">
         <div class="proj-stack">Claude Code · Playwright (CDP)<br>Oracle Fusion · win32com · pypdf</div>
         <div class="proj-arrow">→</div>
@@ -307,7 +307,7 @@ body:not(.en) .hero-sub,body:not(.en) .group-desc{font-family:'Noto Sans KR',san
   </div>
 
   <footer>
-    <div class="footer-note">SUPPLY CHAIN · 5 PROJECTS</div>
+    <div class="footer-note"><span data-ko>공급망 · 프로젝트 5개</span><span data-en>SUPPLY CHAIN · 5 PROJECTS</span></div>
   </footer>
 
   <script>

@@ -147,7 +147,7 @@
 <body>
 
   <div class="topbar">
-    <a class="back-link" href="portfolio_supply_chain.html">← <span data-ko>Supply Chain</span><span data-en>Supply Chain</span></a>
+    <a class="back-link" href="portfolio_supply_chain.html">← <span data-ko>공급망</span><span data-en>Supply Chain</span></a>
     <div class="lang-toggle">
       <button id="btn-ko" class="active" onclick="setLang('ko')">KO</button>
       <button id="btn-en" onclick="setLang('en')">EN</button>
@@ -157,7 +157,7 @@
   <section class="hero">
     <div class="hero-left">
       <div class="hero-bg-glow"></div>
-      <div class="hero-tag">Supplier Procurement · AI Agent</div>
+      <div class="hero-tag"><span data-ko>공급사 구매 · AI 에이전트</span><span data-en>Supplier Procurement · AI Agent</span></div>
       <h1 class="hero-title"><span class="a1" data-ko>공급사 구매</span><span class="a1" data-en>SUPPLIER</span><br><span class="a2" data-ko>P2P 에이전트</span><span class="a2" data-en>PROCURE-TO-PAY</span></h1>
       <p class="hero-desc">
         <span data-ko><span class="pbr"><b>문제</b>인수인계받은 Zimmer 구매는 승인·PR·PO·PI/OC·선결제·제작·픽업까지 16단계로 길고 서류 대조가 많음</span><span class="pbr"><b>해결</b>16단계 SOP로 정리하고, 반복 입력과 서류 대조는 Claude Code 에이전트가 수행</span><span class="pbr"><b>역할</b>인수받은 구매 업무를 직접 에이전트로 설계·운영 · 협업: 미국 Global Buyer·재무</span><span class="pbr"><b>성과</b>SOP에 없던 예외(품목코드 없는 부품)까지 실제 건으로 절차 확정, Submit과 발송은 사람이 결정</span></span>
@@ -177,7 +177,7 @@
       </div>
       <div class="mod-card c1 reveal" style="position:relative;background:var(--surf2);">
         <div class="mod-head">
-          <div class="mod-file">STEP 1–2</div>
+          <div class="mod-file"><span data-ko>단계 1–2</span><span data-en>STEP 1–2</span></div>
           <div class="mod-title" data-ko>인수인계 해석 · 승인요청</div>
           <div class="mod-title" data-en>Handover Read · Approval Request</div>
         </div>
@@ -191,7 +191,7 @@
 
       <div class="mod-card c2 reveal" style="position:relative;background:var(--surf2);transition-delay:0.08s">
         <div class="mod-head">
-          <div class="mod-file">STEP 3–10</div>
+          <div class="mod-file"><span data-ko>단계 3–10</span><span data-en>STEP 3–10</span></div>
           <div class="mod-title" data-ko>Oracle PR 에이전트 입력</div>
           <div class="mod-title" data-en>Agent-Driven Oracle Requisition</div>
         </div>
@@ -206,7 +206,7 @@
 
       <div class="mod-card c3 reveal" style="position:relative;background:var(--surf2);transition-delay:0.16s">
         <div class="mod-head">
-          <div class="mod-file">STEP 11–12</div>
+          <div class="mod-file"><span data-ko>단계 11–12</span><span data-en>STEP 11–12</span></div>
           <div class="mod-title" data-ko>PO 전환 요청 · 증빙 정리</div>
           <div class="mod-title" data-en>PO Conversion · Evidence Filing</div>
         </div>
@@ -221,7 +221,7 @@
 
       <div class="mod-card c4 reveal" style="position:relative;background:var(--surf2);transition-delay:0.24s">
         <div class="mod-head">
-          <div class="mod-file">STEP 13–16</div>
+          <div class="mod-file"><span data-ko>단계 13–16</span><span data-en>STEP 13–16</span></div>
           <div class="mod-title" data-ko>공급사 발주 · 선결제 · 제작 팔로업</div>
           <div class="mod-title" data-en>Supplier Order · Prepayment · Production</div>
         </div>
@@ -238,20 +238,20 @@
   </section>
 
   <section class="pipeline-section reveal">
-    <div class="section-label">Workflow</div>
+    <div class="section-label"><span data-ko>워크플로</span><span data-en>Workflow</span></div>
     <h2 class="section-title"><span data-ko>구매 승인부터</span><span data-en>From purchase approval</span><br><em><span data-ko>픽업까지</span><span data-en>to pickup</span></em></h2>
     <div class="pipeline">
-      <div class="pipe-step"><div class="pipe-num">STEP 01</div><div class="pipe-icon">✍️</div><div class="pipe-title" data-ko>대표 승인</div><div class="pipe-title" data-en>CEO Approval</div><div class="pipe-desc" data-ko>과거 형식 재사용 · 단가 4종 대조</div><div class="pipe-desc" data-en>Past format reused, price checked against 4 docs</div></div>
-      <div class="pipe-step"><div class="pipe-num">STEP 02</div><div class="pipe-icon">🧾</div><div class="pipe-title" data-ko>Oracle PR</div><div class="pipe-title" data-en>Oracle Requisition</div><div class="pipe-desc" data-ko>에이전트 입력 · Submit은 사람</div><div class="pipe-desc" data-en>Agent fills it in, a person submits</div></div>
-      <div class="pipe-step"><div class="pipe-num">STEP 03</div><div class="pipe-icon">🔁</div><div class="pipe-title" data-ko>PO 전환</div><div class="pipe-title" data-en>PO Conversion</div><div class="pipe-desc" data-ko>미국 Global Buyer 요청</div><div class="pipe-desc" data-en>Request to the U.S. global buyer</div></div>
-      <div class="pipe-step"><div class="pipe-num">STEP 04</div><div class="pipe-icon">📄</div><div class="pipe-title" data-ko>공급사 발주</div><div class="pipe-title" data-en>Supplier Order</div><div class="pipe-desc" data-ko>PI/OC 수령 후 PO와 대조</div><div class="pipe-desc" data-en>PI/OC received and matched to the PO</div></div>
-      <div class="pipe-step"><div class="pipe-num">STEP 05</div><div class="pipe-icon">💶</div><div class="pipe-title" data-ko>선결제</div><div class="pipe-title" data-en>Prepayment</div><div class="pipe-desc" data-ko>서류 4종 첨부 Finance 지급요청</div><div class="pipe-desc" data-en>Finance request with all 4 documents</div></div>
-      <div class="pipe-step"><div class="pipe-num">STEP 06</div><div class="pipe-icon">🚚</div><div class="pipe-title" data-ko>제작 · 픽업</div><div class="pipe-title" data-en>Production · Pickup</div><div class="pipe-desc" data-ko>송금증 전달 · 출하일 확인 · 입고</div><div class="pipe-desc" data-en>Remittance sent, ship date, receipt</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 01</span><span data-en>STEP 01</span></div><div class="pipe-icon">✍️</div><div class="pipe-title" data-ko>대표 승인</div><div class="pipe-title" data-en>CEO Approval</div><div class="pipe-desc" data-ko>과거 형식 재사용 · 단가 4종 대조</div><div class="pipe-desc" data-en>Past format reused, price checked against 4 docs</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 02</span><span data-en>STEP 02</span></div><div class="pipe-icon">🧾</div><div class="pipe-title" data-ko>Oracle PR</div><div class="pipe-title" data-en>Oracle Requisition</div><div class="pipe-desc" data-ko>에이전트 입력 · Submit은 사람</div><div class="pipe-desc" data-en>Agent fills it in, a person submits</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 03</span><span data-en>STEP 03</span></div><div class="pipe-icon">🔁</div><div class="pipe-title" data-ko>PO 전환</div><div class="pipe-title" data-en>PO Conversion</div><div class="pipe-desc" data-ko>미국 Global Buyer 요청</div><div class="pipe-desc" data-en>Request to the U.S. global buyer</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 04</span><span data-en>STEP 04</span></div><div class="pipe-icon">📄</div><div class="pipe-title" data-ko>공급사 발주</div><div class="pipe-title" data-en>Supplier Order</div><div class="pipe-desc" data-ko>PI/OC 수령 후 PO와 대조</div><div class="pipe-desc" data-en>PI/OC received and matched to the PO</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 05</span><span data-en>STEP 05</span></div><div class="pipe-icon">💶</div><div class="pipe-title" data-ko>선결제</div><div class="pipe-title" data-en>Prepayment</div><div class="pipe-desc" data-ko>서류 4종 첨부 Finance 지급요청</div><div class="pipe-desc" data-en>Finance request with all 4 documents</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 06</span><span data-en>STEP 06</span></div><div class="pipe-icon">🚚</div><div class="pipe-title" data-ko>제작 · 픽업</div><div class="pipe-title" data-en>Production · Pickup</div><div class="pipe-desc" data-ko>송금증 전달 · 출하일 확인 · 입고</div><div class="pipe-desc" data-en>Remittance sent, ship date, receipt</div></div>
     </div>
   </section>
 
   <section class="section reveal">
-    <div class="section-label">Stack</div>
+    <div class="section-label"><span data-ko>기술 스택</span><span data-en>Stack</span></div>
     <h2 class="section-title"><span data-ko>사용된</span><span data-en>Tech</span> <em><span data-ko>기술</span><span data-en>Stack</span></em></h2>
     <div class="stack-grid">
       <div class="stack-item"><div class="stack-emoji">🤖</div><div class="stack-name">Claude Code</div><div class="stack-role" data-ko>SOP 해석 · 단계별 판단</div><div class="stack-role" data-en>SOP reading, step-by-step judgment</div></div>
@@ -264,7 +264,7 @@
   </section>
 
   <footer>
-    <div class="footer-brand">SUPPLIER P2P</div>
+    <div class="footer-brand"><span data-ko>공급사 P2P</span><span data-en>SUPPLIER P2P</span></div>
     <div class="footer-note">CLAUDE CODE · PLAYWRIGHT · ORACLE FUSION · WIN32COM · HUMAN-IN-THE-LOOP</div>
   </footer>
 

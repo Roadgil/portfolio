@@ -147,7 +147,7 @@
 <body>
 
   <div class="topbar">
-    <a class="back-link" href="portfolio_customer_order_management.html">← <span data-ko>Customer &amp; Order Management</span><span data-en>Customer &amp; Order Management</span></a>
+    <a class="back-link" href="portfolio_customer_order_management.html">← <span data-ko>고객·주문 관리</span><span data-en>Customer &amp; Order Management</span></a>
     <div class="lang-toggle">
       <button id="btn-ko" class="active" onclick="setLang('ko')">KO</button>
       <button id="btn-en" onclick="setLang('en')">EN</button>
@@ -157,7 +157,7 @@
   <section class="hero">
     <div class="hero-left">
       <div class="hero-bg-glow"></div>
-      <div class="hero-tag">RMA Automation · Salesforce · 2026</div>
+      <div class="hero-tag"><span data-ko>RMA 자동화 · Salesforce · 2026</span><span data-en>RMA Automation · Salesforce · 2026</span></div>
       <h1 class="hero-title"><span class="a1" data-ko>반품</span><span class="a1" data-en>RETURNS</span><br><span class="a2" data-ko>RMA 자동화</span><span class="a2" data-en>RMA AUTO</span></h1>
       <p class="hero-desc">
         <span data-ko><span class="pbr"><b>문제</b>신규 RMA 메일마다 Salesforce에서 Order Number와 Disposition을 찾아 회신</span><span class="pbr"><b>해결</b>RMA 메일을 감지해 Order Number와 Unused/Defective를 자동 판정, 정상 건은 회신까지 자동, 예외만 초안으로</span><span class="pbr"><b>역할</b>자체 발의 · 단독 설계·구축·운영</span><span class="pbr"><b>성과</b>누적 115건 처리 (2026.07~)</span></span>
@@ -195,18 +195,18 @@
   </section>
 
   <section class="pipeline-section reveal">
-    <div class="section-label">Workflow</div>
+    <div class="section-label"><span data-ko>워크플로</span><span data-en>Workflow</span></div>
     <h2 class="section-title"><span data-ko>메일 감지부터</span><span data-en>From mail detection</span><br><em><span data-ko>회신 발송까지</span><span data-en>to the reply</span></em></h2>
     <div class="pipeline">
-      <div class="pipe-step"><div class="pipe-num">STEP 01</div><div class="pipe-icon">📧</div><div class="pipe-title" data-ko>메일 감지</div><div class="pipe-title" data-en>Mail In</div><div class="pipe-desc" data-ko>"New RMA" 메일 자동 감지</div><div class="pipe-desc" data-en>Detects "New RMA" emails</div></div>
-      <div class="pipe-step"><div class="pipe-num">STEP 02</div><div class="pipe-icon">🔎</div><div class="pipe-title" data-ko>Salesforce 조회</div><div class="pipe-title" data-en>Salesforce Lookup</div><div class="pipe-desc" data-ko>Order Number · Parts Order Lines 파싱</div><div class="pipe-desc" data-en>Parses Order Number &amp; Parts Order Lines</div></div>
-      <div class="pipe-step"><div class="pipe-num">STEP 03</div><div class="pipe-icon">🏷️</div><div class="pipe-title" data-ko>판정</div><div class="pipe-title" data-en>Classify</div><div class="pipe-desc" data-ko>Disposition 기준 Unused/Defective 분류</div><div class="pipe-desc" data-en>Classifies by Disposition: Unused/Defective</div></div>
-      <div class="pipe-step"><div class="pipe-num">STEP 04</div><div class="pipe-icon">✉️</div><div class="pipe-title" data-ko>회신 발송</div><div class="pipe-title" data-en>Send Reply</div><div class="pipe-desc" data-ko>정상 건 자동 발송 + 3PL 창고 CC</div><div class="pipe-desc" data-en>Auto-sends on confirmed cases, CCs the 3PL warehouse</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 01</span><span data-en>STEP 01</span></div><div class="pipe-icon">📧</div><div class="pipe-title" data-ko>메일 감지</div><div class="pipe-title" data-en>Mail In</div><div class="pipe-desc" data-ko>"New RMA" 메일 자동 감지</div><div class="pipe-desc" data-en>Detects "New RMA" emails</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 02</span><span data-en>STEP 02</span></div><div class="pipe-icon">🔎</div><div class="pipe-title" data-ko>Salesforce 조회</div><div class="pipe-title" data-en>Salesforce Lookup</div><div class="pipe-desc" data-ko>Order Number · Parts Order Lines 파싱</div><div class="pipe-desc" data-en>Parses Order Number &amp; Parts Order Lines</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 03</span><span data-en>STEP 03</span></div><div class="pipe-icon">🏷️</div><div class="pipe-title" data-ko>판정</div><div class="pipe-title" data-en>Classify</div><div class="pipe-desc" data-ko>Disposition 기준 Unused/Defective 분류</div><div class="pipe-desc" data-en>Classifies by Disposition: Unused/Defective</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 04</span><span data-en>STEP 04</span></div><div class="pipe-icon">✉️</div><div class="pipe-title" data-ko>회신 발송</div><div class="pipe-title" data-en>Send Reply</div><div class="pipe-desc" data-ko>정상 건 자동 발송 + 3PL 창고 CC</div><div class="pipe-desc" data-en>Auto-sends on confirmed cases, CCs the 3PL warehouse</div></div>
     </div>
   </section>
 
   <section class="section reveal">
-    <div class="section-label">Stack</div>
+    <div class="section-label"><span data-ko>기술 스택</span><span data-en>Stack</span></div>
     <h2 class="section-title"><span data-ko>사용된</span><span data-en>Tech</span> <em><span data-ko>기술</span><span data-en>Stack</span></em></h2>
     <div class="stack-grid">
       <div class="stack-item"><div class="stack-emoji">🐍</div><div class="stack-name">Python</div><div class="stack-role" data-ko>자동화 파이프라인 로직</div><div class="stack-role" data-en>Automation pipeline logic</div></div>
@@ -217,7 +217,7 @@
   </section>
 
   <footer>
-    <div class="footer-brand">RETURNS / RMA</div>
+    <div class="footer-brand"><span data-ko>반품 / RMA</span><span data-en>RETURNS / RMA</span></div>
     <div class="footer-note">PYTHON · SELENIUM · SALESFORCE · WIN32COM</div>
   </footer>
 
