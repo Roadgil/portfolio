@@ -130,6 +130,7 @@
     .pbr>b{position:absolute;left:0;top:.3em;font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:1.5px;color:var(--accent,#c4b5fd);text-transform:uppercase;}
     @media (max-width:600px){.pbr{padding-left:0;}.pbr>b{position:static;display:block;margin-bottom:2px;}}
   </style>
+<style>.hero-title [data-ko]{line-height:1.06;}.pbr{word-break:keep-all;}</style>
 </head>
 <body>
 
@@ -147,14 +148,14 @@
       <div class="hero-tag">Order-to-Ship · Salesforce/ServiceMax + Oracle TO · 2026</div>
       <h1 class="hero-title"><span class="a1" data-ko>파트오더</span><span class="a1" data-en>ORDER-TO-SHIP</span><br><span class="a2" data-ko>전 구간 자동화</span><span class="a2" data-en>PART ORDER CYCLE</span></h1>
       <p class="hero-desc">
-        <span data-ko><span class="pbr"><b>문제</b>출고요청 → 입금 확인 → 파트오더 생성 → Oracle 전송 → 릴리즈 → 창고 통보가 서비스팀과 나뉜 수작업 (본인 담당은 릴리즈 한 단계)</span><span class="pbr"><b>해결</b>Pick Release 자동화에서 시작해 앞뒤 공정을 흡수, 7단계를 한 앱에서 처리 (소모품·엔지니어 파트오더 2트랙)</span><span class="pbr"><b>성과</b>사람 개입은 Send to Approval 1회, Pick Release 누적 694건 · 오류 0</span></span>
-        <span data-en><span class="pbr"><b>Problem</b>Request, deposit check, order creation, Oracle interface, release and warehouse notice were split with the service team and done by hand; my part was release only</span><span class="pbr"><b>Built</b>Starting from Pick Release automation, absorbed the steps on either side into one app running all seven (consumables and engineer orders as two tracks)</span><span class="pbr"><b>Result</b>One human click left, Send to Approval; 694 Pick Release orders with zero errors</span></span>
+        <span data-ko><span class="pbr"><b>문제</b>출고요청 → 입금 확인 → 파트오더 생성 → Oracle 전송 → 릴리즈 → 창고 통보가 서비스팀과 나뉜 수작업 (본인 담당은 릴리즈 한 단계)</span><span class="pbr"><b>해결</b>Pick Release 자동화에서 시작해 앞뒤 공정을 흡수, 7단계를 한 앱에서 처리 (소모품·엔지니어 파트오더 2트랙)</span><span class="pbr"><b>역할</b>자체 발의 · 단독 설계·구축·운영 · 협업: OM팀 · 팀원 PC로 이관해 함께 운영</span><span class="pbr"><b>성과</b>사람 개입은 Send to Approval 1회, Pick Release 누적 694건 · 오류 0</span></span>
+        <span data-en><span class="pbr"><b>Problem</b>Request, deposit check, order creation, Oracle interface, release and warehouse notice were split with the service team and done by hand; my part was release only</span><span class="pbr"><b>Built</b>Starting from Pick Release automation, absorbed the steps on either side into one app running all seven (consumables and engineer orders as two tracks)</span><span class="pbr"><b>Role</b>Self-initiated · designed, built and run solo · worked with Order Management · handed over to a teammate's PC and run together</span><span class="pbr"><b>Result</b>One human click left, Send to Approval; 694 Pick Release orders with zero errors</span></span>
       </p>
       <div class="hero-stats">
-        <div class="stat"><span class="stat-num" style="color:var(--accent);">6/7</span><span class="stat-label" data-ko>공정 자동화 단계 - 승인만 사람</span><span class="stat-label" data-en>stages automated - approval stays human</span></div>
-        <div class="stat"><span class="stat-num" style="color:var(--accent3);">694</span><span class="stat-label" data-ko>Pick Release 누적 - 확장의 출발점</span><span class="stat-label" data-en>orders released to date - the starting point</span></div>
-        <div class="stat"><span class="stat-num" style="color:var(--accent2);"><span data-ko>20~30분</span><span data-en>20–30 min</span></span><span class="stat-label" data-ko>건당 수작업 → 승인 클릭 1회</span><span class="stat-label" data-en>manual minutes per order → one approval click</span></div>
-        <div class="stat"><span class="stat-num" style="color:var(--accent4);"><span data-ko>5분</span><span data-en>5 min</span></span><span class="stat-label" data-ko>승인 → 출고·창고 통보·입금원장 기입</span><span class="stat-label" data-en>approval → release, warehouse notice &amp; ledger</span></div>
+        <div class="stat"><span class="stat-num" style="color:var(--accent);"><span data-ko>20~30분</span><span data-en>20–30 min</span></span><span class="stat-label" data-ko>건당 수작업 → 승인 클릭 1회</span><span class="stat-label" data-en>manual minutes per order → one approval click</span></div>
+        <div class="stat"><span class="stat-num" style="color:var(--accent2);"><span data-ko>5분</span><span data-en>5 min</span></span><span class="stat-label" data-ko>승인 → 출고·창고 통보·입금원장 기입</span><span class="stat-label" data-en>approval → release, warehouse notice &amp; ledger</span></div>
+        <div class="stat"><span class="stat-num" style="color:var(--accent3);">6/7</span><span class="stat-label" data-ko>공정 자동화 단계 - 승인만 사람</span><span class="stat-label" data-en>stages automated - approval stays human</span></div>
+        <div class="stat"><span class="stat-num" style="color:var(--accent4);">694</span><span class="stat-label" data-ko>Pick Release 누적 - 확장의 출발점</span><span class="stat-label" data-en>orders released to date - the starting point</span></div>
       </div>
     </div>
 
