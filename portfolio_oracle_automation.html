@@ -126,6 +126,7 @@
     .pbr>b{position:absolute;left:0;top:.3em;font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:1.5px;color:var(--accent,#c4b5fd);text-transform:uppercase;}
     @media (max-width:600px){.pbr{padding-left:0;}.pbr>b{position:static;display:block;margin-bottom:2px;}}
   </style>
+<style>.hero-title [data-ko]{line-height:1.06;}.pbr{word-break:keep-all;}</style>
 </head>
 <body>
 
@@ -143,8 +144,8 @@
       <div class="hero-tag">Outbound RPA · Pick Release · Ship Confirm · 2026</div>
       <h1 class="hero-title"><span class="a1" data-ko>출고</span><span class="a1" data-en>OUTBOUND</span><br><span class="a2" data-ko>Oracle RPA</span><span class="a2" data-en>RPA</span></h1>
       <p class="hero-desc">
-        <span data-ko><span class="pbr"><b>문제</b>서비스팀 출고요청 메일마다 Oracle에서 Pick Release와 Ship Confirm을 손으로 처리</span><span class="pbr"><b>해결</b>요청 메일을 감지해 Pick Release와 Ship Confirm을 자동 실행하는 2개 모듈 (Oracle 로그인 공유), 성공 건은 회신까지 자동</span><span class="pbr"><b>성과</b>건당 30분 → 1분 30초, 누적 694건 · 오류 0 (2026.07~)</span></span>
-        <span data-en><span class="pbr"><b>Problem</b>Every service-team shipment request meant running Pick Release and Ship Confirm in Oracle by hand</span><span class="pbr"><b>Built</b>Two modules sharing one Oracle login that detect the request emails, run Pick Release and Ship Confirm, and reply on success</span><span class="pbr"><b>Result</b>30 minutes per order down to 90 seconds; 694 orders since 2026.07 with zero errors</span></span>
+        <span data-ko><span class="pbr"><b>문제</b>서비스팀 출고요청 메일마다 Oracle에서 Pick Release와 Ship Confirm을 손으로 처리</span><span class="pbr"><b>해결</b>요청 메일을 감지해 Pick Release와 Ship Confirm을 자동 실행하는 2개 모듈 (Oracle 로그인 공유), 성공 건은 회신까지 자동</span><span class="pbr"><b>역할</b>자체 발의 · 단독 설계·구축·운영 · 서비스팀 출고 요청을 메일 한 통으로 처리</span><span class="pbr"><b>성과</b>건당 30분 → 1분 30초, 누적 694건 · 오류 0 (2026.07~)</span></span>
+        <span data-en><span class="pbr"><b>Problem</b>Every service-team shipment request meant running Pick Release and Ship Confirm in Oracle by hand</span><span class="pbr"><b>Built</b>Two modules sharing one Oracle login that detect the request emails, run Pick Release and Ship Confirm, and reply on success</span><span class="pbr"><b>Role</b>Self-initiated · designed, built and run solo · handles service-team shipment requests from one email</span><span class="pbr"><b>Result</b>30 minutes per order down to 90 seconds; 694 orders since 2026.07 with zero errors</span></span>
       </p>
       <div class="hero-stats">
         <div class="stat"><span class="stat-num" style="color:var(--accent);"><span data-ko>30분→1분30초</span><span data-en>30 min→90 s</span></span><span class="stat-label" data-ko>건당 출고 처리 시간</span><span class="stat-label" data-en>Handling time per order</span></div>

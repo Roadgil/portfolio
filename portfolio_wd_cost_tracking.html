@@ -124,6 +124,7 @@
     .pbr>b{position:absolute;left:0;top:.3em;font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:1.5px;color:var(--accent,#c4b5fd);text-transform:uppercase;}
     @media (max-width:600px){.pbr{padding-left:0;}.pbr>b{position:static;display:block;margin-bottom:2px;}}
   </style>
+<style>.hero-title [data-ko]{line-height:1.06;}.pbr{word-break:keep-all;}</style>
 </head>
 <body>
 
@@ -141,14 +142,13 @@
       <div class="hero-tag">Cost Reconciliation · E2E Automation</div>
       <h1 class="hero-title"><span class="a1" data-ko>W&amp;D 비용</span><span class="a1" data-en>W&amp;D COST</span><br><span class="a2" data-ko>리포트 트래킹</span><span class="a2" data-en>REPORT TRACKING</span></h1>
       <p class="hero-desc">
-        <span data-ko><span class="pbr"><b>문제</b>물류·폐기 8개 벤더 비용을 인보이스 승인 메일에서 손으로 옮겨 적음</span><span class="pbr"><b>해결</b>Oracle 인보이스 승인 메일을 읽어 벤더별 월 비용을 자동 집계하고 창고·배송비(W&amp;D, Warehouse &amp; Distribution) 리포트에 기입 (수기 2025.12~, 자동화 2026.07~)</span><span class="pbr"><b>성과</b>매출 대비 W&amp;D 2.5% 이내 관리, 과거 수기 입력 오류 2건 발견</span></span>
-        <span data-en><span class="pbr"><b>Problem</b>Costs for 8 logistics and disposal vendors copied by hand from invoice-approval emails</span><span class="pbr"><b>Built</b>Reads Oracle's invoice-approval emails, totals each vendor's monthly cost and writes it into the warehouse &amp; distribution (W&amp;D) cost report (manual since 2025.12, automated since 2026.07)</span><span class="pbr"><b>Result</b>W&amp;D held within 2.5% of revenue; 2 historical manual-entry errors found</span></span>
+        <span data-ko><span class="pbr"><b>문제</b>물류·폐기 8개 벤더 비용을 인보이스 승인 메일에서 손으로 옮겨 적음</span><span class="pbr"><b>해결</b>Oracle 인보이스 승인 메일을 읽어 벤더별 월 비용을 자동 집계하고 창고·배송비(W&amp;D, Warehouse &amp; Distribution) 리포트에 기입 (수기 2025.12~, 자동화 2026.07~)</span><span class="pbr"><b>역할</b>자체 발의 · 단독 설계·구축·운영 · 월마감 비용 보고에 사용</span><span class="pbr"><b>성과</b>매출 대비 W&amp;D 2.5% 이내 관리, 과거 수기 입력 오류 2건 발견</span></span>
+        <span data-en><span class="pbr"><b>Problem</b>Costs for 8 logistics and disposal vendors copied by hand from invoice-approval emails</span><span class="pbr"><b>Built</b>Reads Oracle's invoice-approval emails, totals each vendor's monthly cost and writes it into the warehouse &amp; distribution (W&amp;D) cost report (manual since 2025.12, automated since 2026.07)</span><span class="pbr"><b>Role</b>Self-initiated · designed, built and run solo · feeds month-end cost reporting</span><span class="pbr"><b>Result</b>W&amp;D held within 2.5% of revenue; 2 historical manual-entry errors found</span></span>
       </p>
       <div class="hero-stats">
-        <div class="stat"><span class="stat-num" style="color:var(--accent);">8</span><span class="stat-label" data-ko>벤더 자동 매핑</span><span class="stat-label" data-en>Vendors Mapped</span></div>
-        <div class="stat"><span class="stat-num" style="color:var(--accent2);">≤2.5%</span><span class="stat-label" data-ko>매출 대비 창고·배송비</span><span class="stat-label" data-en>Warehouse &amp; distribution cost to revenue</span></div>
-        <div class="stat"><span class="stat-num" style="color:var(--accent3);">2</span><span class="stat-label" data-ko>과거 오류 발견·정정</span><span class="stat-label" data-en>Legacy Errors Caught</span></div>
-        <div class="stat"><span class="stat-num" style="color:var(--accent4);">0</span><span class="stat-label" data-ko>불필요한 일일 실행</span><span class="stat-label" data-en>Unnecessary Daily Runs</span></div>
+        <div class="stat"><span class="stat-num" style="color:var(--accent);">≤2.5%</span><span class="stat-label" data-ko>매출 대비 창고·배송비</span><span class="stat-label" data-en>Warehouse &amp; distribution cost to revenue</span></div>
+        <div class="stat"><span class="stat-num" style="color:var(--accent2);">2</span><span class="stat-label" data-ko>과거 오류 발견·정정</span><span class="stat-label" data-en>Legacy Errors Caught</span></div>
+        <div class="stat"><span class="stat-num" style="color:var(--accent3);">8</span><span class="stat-label" data-ko>벤더 자동 매핑</span><span class="stat-label" data-en>Vendors Mapped</span></div>
       </div>
     </div>
 

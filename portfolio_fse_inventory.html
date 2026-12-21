@@ -103,6 +103,7 @@
     .pbr>b{position:absolute;left:0;top:.3em;font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:1.5px;color:var(--accent,#c4b5fd);text-transform:uppercase;}
     @media (max-width:600px){.pbr{padding-left:0;}.pbr>b{position:static;display:block;margin-bottom:2px;}}
   </style>
+<style>.hero-title [data-ko]{line-height:1.06;}.pbr{word-break:keep-all;}</style>
 </head>
 <body>
 
@@ -119,15 +120,14 @@
     <div class="hero-tag">Monthly Closing · Inventory &amp; Service Analytics · Single-file App</div>
     <h1 class="hero-title"><span class="a1" data-ko>Inventory &amp; Service</span><span class="a1" data-en>INVENTORY &amp; SERVICE</span><br><span class="a2" data-ko>월마감 대시보드</span><span class="a2" data-en>MONTHLY CLOSING DASHBOARD</span></h1>
     <p class="hero-desc">
-        <span data-ko><span class="pbr"><b>문제</b>필드 엔지니어(FSE) 재고가 다른 재고에 섞여 엔지니어별 소비·회전율을 볼 수 없었고, 부품 출고가 늘어도 서비스 매출로 이어지는지, 엔지니어별 업무량·성과는 어떤지 볼 수 있는 숫자가 없었음</span><span class="pbr"><b>해결</b>11개 재고 카테고리 월마감 대시보드 + 엔지니어별 재고 모듈에 Salesforce WO 2,990건·서비스 오더 라인 9,102건 기반 서비스 분석(매출 구조·업무량·재방문율)과 장비 1,262대 샷 사용량 탭을 더함</span><span class="pbr"><b>성과</b>FSE 출고 부품원가 중 유상 청구분이 약 17%뿐임을 수치로 확인, 레이버 표준요율 부재로 유상 WO 레이버 533건 중 24건만 청구되던 구조 발견, 월마감 수집 4분 → 2분 21초(병렬)</span></span>
-        <span data-en><span class="pbr"><b>Problem</b>Field engineer (FSE) stock was mixed into everything else, and there was no number showing whether rising part issues turned into service revenue, or how workload and quality differed by engineer</span><span class="pbr"><b>Built</b>A month-end dashboard across 11 inventory categories and a per-engineer stock module, extended with service analytics on 2,990 Salesforce work orders and 9,102 service-order lines (revenue mix, workload, repeat-visit rate) and a shot-usage tab for 1,262 installed lasers</span><span class="pbr"><b>Result</b>Showed only ~17% of FSE part cost is billed; found that with no standard labor rate only 24 of 533 billable-WO labor lines were charged; month-end collection cut from 4 min to 2 min 21 s</span></span>
+        <span data-ko><span class="pbr"><b>문제</b>필드 엔지니어(FSE) 재고가 다른 재고에 섞여 엔지니어별 소비·회전율을 볼 수 없었고, 부품 출고가 늘어도 서비스 매출로 이어지는지, 엔지니어별 업무량·성과는 어떤지 볼 수 있는 숫자가 없었음</span><span class="pbr"><b>해결</b>11개 재고 카테고리 월마감 대시보드 + 엔지니어별 재고 모듈에 Salesforce WO 2,990건·서비스 오더 라인 9,102건 기반 서비스 분석(매출 구조·업무량·재방문율)과 장비 1,262대 샷 사용량 탭을 더함</span><span class="pbr"><b>역할</b>단독 설계·구축·운영 · 사용: 물류·서비스·운영</span><span class="pbr"><b>성과</b>FSE 출고 부품원가 중 유상 청구분이 약 17%뿐임을 수치로 확인, 레이버 표준요율 부재로 유상 WO 레이버 533건 중 24건만 청구되던 구조 발견, 월마감 수집 4분 → 2분 21초(병렬)</span></span>
+        <span data-en><span class="pbr"><b>Problem</b>Field engineer (FSE) stock was mixed into everything else, and there was no number showing whether rising part issues turned into service revenue, or how workload and quality differed by engineer</span><span class="pbr"><b>Built</b>A month-end dashboard across 11 inventory categories and a per-engineer stock module, extended with service analytics on 2,990 Salesforce work orders and 9,102 service-order lines (revenue mix, workload, repeat-visit rate) and a shot-usage tab for 1,262 installed lasers</span><span class="pbr"><b>Role</b>Designed, built and run solo · used by Logistics, Service and Operations</span><span class="pbr"><b>Result</b>Showed only ~17% of FSE part cost is billed; found that with no standard labor rate only 24 of 533 billable-WO labor lines were charged; month-end collection cut from 4 min to 2 min 21 s</span></span>
       </p>
     <div class="hero-stats">
-      <div class="stat"><span class="stat-num" style="color:var(--accent2);">11</span><span class="stat-label" data-ko>재고 카테고리 · 11개월 데이터</span><span class="stat-label" data-en>inventory categories · 11 months</span></div>
-      <div class="stat"><span class="stat-num" style="color:var(--accent);">10</span><span class="stat-label" data-ko>FSE 모듈 - 엔지니어별 추적</span><span class="stat-label" data-en>FSE module - engineers tracked</span></div>
-      <div class="stat"><span class="stat-num" style="color:var(--accent3);">2,990</span><span class="stat-label" data-ko>WO · 9,102 라인 엔지니어별 서비스 분석</span><span class="stat-label" data-en>WOs · 9,102 lines analyzed per engineer</span></div>
-      <div class="stat"><span class="stat-num" style="color:var(--accent4);">1,262</span><span class="stat-label" data-ko>장비 샷 사용량 추적(WO 첨부 로그)</span><span class="stat-label" data-en>lasers with shot usage tracked (WO log files)</span></div>
-      <div class="stat"><span class="stat-num" style="color:#a78bfa;">17%</span><span class="stat-label" data-ko>현장 부품원가 중 유상 청구 비율</span><span class="stat-label" data-en>of field part cost ever billed</span></div>
+      <div class="stat"><span class="stat-num" style="color:var(--accent);">17%</span><span class="stat-label" data-ko>현장 부품원가 중 유상 청구 비율</span><span class="stat-label" data-en>of field part cost ever billed</span></div>
+      <div class="stat"><span class="stat-num" style="color:var(--accent2);">2,990</span><span class="stat-label" data-ko>WO · 9,102 라인 엔지니어별 서비스 분석</span><span class="stat-label" data-en>WOs · 9,102 lines analyzed per engineer</span></div>
+      <div class="stat"><span class="stat-num" style="color:var(--accent3);">1,262</span><span class="stat-label" data-ko>장비 샷 사용량 추적(WO 첨부 로그)</span><span class="stat-label" data-en>lasers with shot usage tracked (WO log files)</span></div>
+      <div class="stat"><span class="stat-num" style="color:var(--accent4);">11</span><span class="stat-label" data-ko>재고 카테고리 · 11개월 데이터</span><span class="stat-label" data-en>inventory categories · 11 months</span></div>
     </div>
   </section>
 
