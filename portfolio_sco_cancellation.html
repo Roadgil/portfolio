@@ -130,7 +130,7 @@
 <body>
 
   <div class="topbar">
-    <a class="back-link" href="portfolio_customer_order_management.html">← <span data-ko>Customer &amp; Order Management</span><span data-en>Customer &amp; Order Management</span></a>
+    <a class="back-link" href="portfolio_customer_order_management.html">← <span data-ko>고객·주문 관리</span><span data-en>Customer &amp; Order Management</span></a>
     <div class="lang-toggle">
       <button id="btn-ko" class="active" onclick="setLang('ko')">KO</button>
       <button id="btn-en" onclick="setLang('en')">EN</button>
@@ -140,7 +140,7 @@
   <section class="hero">
     <div class="hero-left">
       <div class="hero-bg-glow"></div>
-      <div class="hero-tag">SCO Cancellation · Oracle Fusion · 2026</div>
+      <div class="hero-tag"><span data-ko>SCO 취소 · Oracle Fusion · 2026</span><span data-en>SCO Cancellation · Oracle Fusion · 2026</span></div>
       <h1 class="hero-title"><span class="a1" data-ko>백오더</span><span class="a1" data-en>BACKORDER</span><br><span class="a2" data-ko>취소 자동화</span><span class="a2" data-en>CANCELLATION</span></h1>
       <p class="hero-desc">
         <span data-ko><span class="pbr"><b>문제</b>더 이상 필요 없는 재고 요청 오더(SCO, Transfer Order 백오더) 라인이 30~90일째 열린 채 쌓여 월마감마다 손으로 정리</span><span class="pbr"><b>해결</b>월말 BI Publisher 리포트에서 대상 라인을 골라 Oracle에서 직접 취소·수량 정정, 수치가 서로 안 맞는 건만 알림</span><span class="pbr"><b>역할</b>자체 발의 · 단독 설계·구축·운영</span><span class="pbr"><b>성과</b>누적 95라인 처리 · 에러 0</span></span>
@@ -177,18 +177,18 @@
   </section>
 
   <section class="pipeline-section reveal">
-    <div class="section-label">Workflow</div>
+    <div class="section-label"><span data-ko>워크플로</span><span data-en>Workflow</span></div>
     <h2 class="section-title"><span data-ko>리포트 감지부터</span><span data-en>From report detection</span><br><em><span data-ko>Oracle 제출까지</span><span data-en>to Oracle submission</span></em></h2>
     <div class="pipeline">
-      <div class="pipe-step"><div class="pipe-num">STEP 01</div><div class="pipe-icon">📧</div><div class="pipe-title" data-ko>리포트 감지</div><div class="pipe-title" data-en>Report In</div><div class="pipe-desc" data-ko>월간 Open TO 리포트 메일 자동 감지</div><div class="pipe-desc" data-en>Detects the monthly Open TO report email</div></div>
-      <div class="pipe-step"><div class="pipe-num">STEP 02</div><div class="pipe-icon">🔍</div><div class="pipe-title" data-ko>조건 필터링</div><div class="pipe-title" data-en>Filter Lines</div><div class="pipe-desc" data-ko>KRP · SCO · Days Open 30~90일 조건으로 필터링</div><div class="pipe-desc" data-en>Filters by Ship From=KRP, Line Type=SCO, 30–90 days open</div></div>
-      <div class="pipe-step"><div class="pipe-num">STEP 03</div><div class="pipe-icon">🏷️</div><div class="pipe-title" data-ko>Oracle 판정</div><div class="pipe-title" data-en>Classify in Oracle</div><div class="pipe-desc" data-ko>TO별 라인을 취소 대상/정정 대상으로 판정</div><div class="pipe-desc" data-en>Classifies each TO's lines as cancel or correct</div></div>
-      <div class="pipe-step"><div class="pipe-num">STEP 04</div><div class="pipe-icon">✅</div><div class="pipe-title" data-ko>자동 처리</div><div class="pipe-title" data-en>Auto Submit</div><div class="pipe-desc" data-ko>Cancel Line 또는 수량 정정 후 Submit</div><div class="pipe-desc" data-en>Cancels or corrects quantity, then submits</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 01</span><span data-en>STEP 01</span></div><div class="pipe-icon">📧</div><div class="pipe-title" data-ko>리포트 감지</div><div class="pipe-title" data-en>Report In</div><div class="pipe-desc" data-ko>월간 Open TO 리포트 메일 자동 감지</div><div class="pipe-desc" data-en>Detects the monthly Open TO report email</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 02</span><span data-en>STEP 02</span></div><div class="pipe-icon">🔍</div><div class="pipe-title" data-ko>조건 필터링</div><div class="pipe-title" data-en>Filter Lines</div><div class="pipe-desc" data-ko>KRP · SCO · Days Open 30~90일 조건으로 필터링</div><div class="pipe-desc" data-en>Filters by Ship From=KRP, Line Type=SCO, 30–90 days open</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 03</span><span data-en>STEP 03</span></div><div class="pipe-icon">🏷️</div><div class="pipe-title" data-ko>Oracle 판정</div><div class="pipe-title" data-en>Classify in Oracle</div><div class="pipe-desc" data-ko>TO별 라인을 취소 대상/정정 대상으로 판정</div><div class="pipe-desc" data-en>Classifies each TO's lines as cancel or correct</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 04</span><span data-en>STEP 04</span></div><div class="pipe-icon">✅</div><div class="pipe-title" data-ko>자동 처리</div><div class="pipe-title" data-en>Auto Submit</div><div class="pipe-desc" data-ko>Cancel Line 또는 수량 정정 후 Submit</div><div class="pipe-desc" data-en>Cancels or corrects quantity, then submits</div></div>
     </div>
   </section>
 
   <section class="section reveal">
-    <div class="section-label">Stack</div>
+    <div class="section-label"><span data-ko>기술 스택</span><span data-en>Stack</span></div>
     <h2 class="section-title"><span data-ko>사용된</span><span data-en>Tech</span> <em><span data-ko>기술</span><span data-en>Stack</span></em></h2>
     <div class="stack-grid">
       <div class="stack-item"><div class="stack-emoji">🐍</div><div class="stack-name">Python</div><div class="stack-role" data-ko>자동화 파이프라인 로직</div><div class="stack-role" data-en>Automation pipeline logic</div></div>
@@ -199,7 +199,7 @@
   </section>
 
   <footer>
-    <div class="footer-brand">SCO CANCELLATION</div>
+    <div class="footer-brand"><span data-ko>SCO 취소</span><span data-en>SCO CANCELLATION</span></div>
     <div class="footer-note">PYTHON · SELENIUM · ORACLE FUSION · WIN32COM</div>
   </footer>
 

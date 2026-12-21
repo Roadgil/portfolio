@@ -146,7 +146,7 @@
 <body>
 
   <div class="topbar">
-    <a class="back-link" href="portfolio_supply_chain.html">← <span data-ko>Supply Chain</span><span data-en>Supply Chain</span></a>
+    <a class="back-link" href="portfolio_supply_chain.html">← <span data-ko>공급망</span><span data-en>Supply Chain</span></a>
     <div class="lang-toggle">
       <button id="btn-ko" class="active" onclick="setLang('ko')">KO</button>
       <button id="btn-en" onclick="setLang('en')">EN</button>
@@ -156,7 +156,7 @@
   <section class="hero">
     <div class="hero-left">
       <div class="hero-bg-glow"></div>
-      <div class="hero-tag">Finance Workflow · Automation</div>
+      <div class="hero-tag"><span data-ko>재무 워크플로 · 자동화</span><span data-en>Finance Workflow · Automation</span></div>
       <h1 class="hero-title"><span class="a1" data-ko>지급요청</span><span class="a1" data-en>PAYMENT</span><br><span class="a2" data-ko>자동화</span><span class="a2" data-en>REQUEST AUTO</span></h1>
       <p class="hero-desc">
         <span data-ko><span class="pbr"><b>문제</b>관세·DHL 지급요청 메일을 지급 차수와 공휴일에 맞춰 매번 손으로 작성</span><span class="pbr"><b>해결</b>고지서·청구서를 읽어 지급요청 메일을 자동 생성, 한국 공휴일을 반영한 2회차 지급 스케줄링, 이미지 메일 속 마감일은 OCR로 판독</span><span class="pbr"><b>역할</b>자체 발의 · 단독 설계·구축·운영 · 사용: 재무팀</span><span class="pbr"><b>성과</b>지급요청 작성 수작업 제거, 같은 청구서의 중복 발송 차단</span></span>
@@ -227,34 +227,34 @@
   </section>
 
   <section class="pipeline-section reveal">
-    <div class="section-label">Workflow</div>
+    <div class="section-label"><span data-ko>워크플로</span><span data-en>Workflow</span></div>
     <h2 class="section-title"><span data-ko>비용 인지부터</span><span data-en>From cost notice</span><br><em><span data-ko>지급요청까지</span><span data-en>to payment request</span></em></h2>
     <div class="pipeline">
-      <div class="pipe-step"><div class="pipe-num">STEP 01</div><div class="pipe-icon">📩</div><div class="pipe-title" data-ko>비용 통지 수신</div><div class="pipe-title" data-en>Cost Notice In</div><div class="pipe-desc" data-ko>통관 브로커 NT- PDF · DHL 인보이스 · 이미지 메일 자동 감지</div><div class="pipe-desc" data-en>Detects broker NT- PDFs, DHL invoices, and image emails</div></div>
-      <div class="pipe-step"><div class="pipe-num">STEP 02</div><div class="pipe-icon">🔍</div><div class="pipe-title" data-ko>파싱 · OCR · 검증</div><div class="pipe-title" data-en>Parse · OCR · Verify</div><div class="pipe-desc" data-ko>PDF 금액 추출 · 이미지 마감일 OCR · Claude 블라인드 재판독 대조 · 독촉장 제외</div><div class="pipe-desc" data-en>Extracts amounts, OCRs deadlines, cross-checks with a blind Claude re-read, excludes dunning</div></div>
-      <div class="pipe-step"><div class="pipe-num">STEP 03</div><div class="pipe-icon">🗓️</div><div class="pipe-title" data-ko>스케줄 판정</div><div class="pipe-title" data-en>Schedule Check</div><div class="pipe-desc" data-ko>공휴일·영업일 기준 2회차 결제 타이밍 계산</div><div class="pipe-desc" data-en>Computes 2-round timing by holiday/working day</div></div>
-      <div class="pipe-step"><div class="pipe-num">STEP 04</div><div class="pipe-icon">✉️</div><div class="pipe-title" data-ko>메일 생성</div><div class="pipe-title" data-en>Email Build</div><div class="pipe-desc" data-ko>Finance 대상 지급요청 메일 작성 · CC 자동 지정</div><div class="pipe-desc" data-en>Drafts the Finance payment request, auto-CCs</div></div>
-      <div class="pipe-step"><div class="pipe-num">STEP 05</div><div class="pipe-icon">✅</div><div class="pipe-title" data-ko>중복 방지 발송</div><div class="pipe-title" data-en>Dedup Send</div><div class="pipe-desc" data-ko>State JSON 대조 후 발송 · 캘린더 일정 등록</div><div class="pipe-desc" data-en>Sends after state check, adds calendar events</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 01</span><span data-en>STEP 01</span></div><div class="pipe-icon">📩</div><div class="pipe-title" data-ko>비용 통지 수신</div><div class="pipe-title" data-en>Cost Notice In</div><div class="pipe-desc" data-ko>통관 브로커 NT- PDF · DHL 인보이스 · 이미지 메일 자동 감지</div><div class="pipe-desc" data-en>Detects broker NT- PDFs, DHL invoices, and image emails</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 02</span><span data-en>STEP 02</span></div><div class="pipe-icon">🔍</div><div class="pipe-title" data-ko>파싱 · OCR · 검증</div><div class="pipe-title" data-en>Parse · OCR · Verify</div><div class="pipe-desc" data-ko>PDF 금액 추출 · 이미지 마감일 OCR · Claude 블라인드 재판독 대조 · 독촉장 제외</div><div class="pipe-desc" data-en>Extracts amounts, OCRs deadlines, cross-checks with a blind Claude re-read, excludes dunning</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 03</span><span data-en>STEP 03</span></div><div class="pipe-icon">🗓️</div><div class="pipe-title" data-ko>스케줄 판정</div><div class="pipe-title" data-en>Schedule Check</div><div class="pipe-desc" data-ko>공휴일·영업일 기준 2회차 결제 타이밍 계산</div><div class="pipe-desc" data-en>Computes 2-round timing by holiday/working day</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 04</span><span data-en>STEP 04</span></div><div class="pipe-icon">✉️</div><div class="pipe-title" data-ko>메일 생성</div><div class="pipe-title" data-en>Email Build</div><div class="pipe-desc" data-ko>Finance 대상 지급요청 메일 작성 · CC 자동 지정</div><div class="pipe-desc" data-en>Drafts the Finance payment request, auto-CCs</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 05</span><span data-en>STEP 05</span></div><div class="pipe-icon">✅</div><div class="pipe-title" data-ko>중복 방지 발송</div><div class="pipe-title" data-en>Dedup Send</div><div class="pipe-desc" data-ko>State JSON 대조 후 발송 · 캘린더 일정 등록</div><div class="pipe-desc" data-en>Sends after state check, adds calendar events</div></div>
     </div>
   </section>
 
   <section class="section reveal">
-    <div class="section-label">Stack</div>
+    <div class="section-label"><span data-ko>기술 스택</span><span data-en>Stack</span></div>
     <h2 class="section-title"><span data-ko>사용된</span><span data-en>Tech</span> <em><span data-ko>기술</span><span data-en>Stack</span></em></h2>
     <div class="stack-grid">
       <div class="stack-item"><div class="stack-emoji">🐍</div><div class="stack-name">Python</div><div class="stack-role" data-ko>파이프라인 로직</div><div class="stack-role" data-en>Pipeline logic</div></div>
       <div class="stack-item"><div class="stack-emoji">📧</div><div class="stack-name">win32com</div><div class="stack-role" data-ko>Outlook 메일·캘린더 연동</div><div class="stack-role" data-en>Outlook mail &amp; calendar</div></div>
       <div class="stack-item"><div class="stack-emoji">👁️</div><div class="stack-name">easyocr</div><div class="stack-role" data-ko>이미지 마감일 텍스트 추출</div><div class="stack-role" data-en>Image deadline OCR</div></div>
       <div class="stack-item"><div class="stack-emoji">📅</div><div class="stack-name">holidays</div><div class="stack-role" data-ko>한국 공휴일·영업일 계산</div><div class="stack-role" data-en>KR holiday/working-day calc</div></div>
-      <div class="stack-item"><div class="stack-emoji">📝</div><div class="stack-name">JSON State</div><div class="stack-role" data-ko>중복 발송 방지</div><div class="stack-role" data-en>Duplicate-send guard</div></div>
+      <div class="stack-item"><div class="stack-emoji">📝</div><div class="stack-name"><span data-ko>JSON 상태 파일</span><span data-en>JSON State</span></div><div class="stack-role" data-ko>중복 발송 방지</div><div class="stack-role" data-en>Duplicate-send guard</div></div>
       <div class="stack-item"><div class="stack-emoji">📑</div><div class="stack-name">pdfplumber</div><div class="stack-role" data-ko>관세 통지 PDF 파싱</div><div class="stack-role" data-en>Customs notice PDF parse</div></div>
       <div class="stack-item"><div class="stack-emoji">🤖</div><div class="stack-name">Claude Code CLI</div><div class="stack-role" data-ko>OCR 결과 블라인드 재판독·검증</div><div class="stack-role" data-en>Blind re-read &amp; verification of OCR output</div></div>
     </div>
   </section>
 
   <footer>
-    <div class="footer-brand">FINANCE AUTO</div>
-    <div class="footer-note">PYTHON · WIN32COM · EASYOCR · CLAUDE VERIFY · HOLIDAYS · JSON STATE</div>
+    <div class="footer-brand"><span data-ko>재무 자동화</span><span data-en>FINANCE AUTO</span></div>
+    <div class="footer-note"><span data-ko>PYTHON · WIN32COM · EASYOCR · CLAUDE 검증 · HOLIDAYS · JSON 상태</span><span data-en>PYTHON · WIN32COM · EASYOCR · CLAUDE VERIFY · HOLIDAYS · JSON STATE</span></div>
   </footer>
 
   <script>

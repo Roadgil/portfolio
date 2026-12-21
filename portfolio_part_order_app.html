@@ -264,7 +264,7 @@
 <body>
 
   <div class="topbar">
-    <a class="back-link" href="portfolio_customer_order_management.html">← <span data-ko>Customer &amp; Order Management</span><span data-en>Customer &amp; Order Management</span></a>
+    <a class="back-link" href="portfolio_customer_order_management.html">← <span data-ko>고객·주문 관리</span><span data-en>Customer &amp; Order Management</span></a>
     <div class="lang-toggle">
       <button id="btn-ko" class="active" onclick="setLang('ko')">KO</button>
       <button id="btn-en" onclick="setLang('en')">EN</button>
@@ -274,7 +274,7 @@
   <section class="hero">
     <div class="hero-left">
       <div class="hero-bg-glow"></div>
-      <div class="hero-tag">Order-to-Ship · Salesforce/ServiceMax + Oracle TO · 2026</div>
+      <div class="hero-tag"><span data-ko>주문→출고 · Salesforce/ServiceMax + Oracle TO · 2026</span><span data-en>Order-to-Ship · Salesforce/ServiceMax + Oracle TO · 2026</span></div>
       <h1 class="hero-title"><span class="a1" data-ko>파트오더</span><span class="a1" data-en>ORDER-TO-SHIP</span><br><span class="a2" data-ko>전 구간 자동화</span><span class="a2" data-en>PART ORDER CYCLE</span></h1>
       <p class="hero-desc">
         <span data-ko><span class="pbr"><b>문제</b>출고요청 → 입금 확인 → 파트오더 생성 → Oracle 전송 → 릴리즈 → 창고 통보가 서비스팀과 나뉜 수작업 (본인 담당은 릴리즈 한 단계)</span><span class="pbr"><b>해결</b>Pick Release 자동화에서 시작해 앞뒤 공정을 흡수, 7단계를 한 앱에서 처리 (소모품·엔지니어 파트오더 2트랙)</span><span class="pbr"><b>역할</b>자체 발의 · 단독 설계·구축·운영 · 협업: OM팀 · 팀원 PC로 이관해 함께 운영</span><span class="pbr"><b>성과</b>사람 개입은 Send to Approval 1회, Pick Release 누적 694건 · 오류 0</span></span>
@@ -293,21 +293,21 @@
         <div class="hero-right-bg-cell"></div><div class="hero-right-bg-cell"></div><div class="hero-right-bg-cell"></div>
         <div class="hero-right-bg-cell"></div><div class="hero-right-bg-cell"></div><div class="hero-right-bg-cell"></div>
       </div>
-      <div class="mod-file" style="margin:0 0 10px 2px;">TRACK A · <span data-ko>소모품 파트오더</span><span data-en>Consumables Parts Order</span></div>
+      <div class="mod-file" style="margin:0 0 10px 2px;"><span data-ko>트랙 A</span><span data-en>TRACK A</span> · <span data-ko>소모품 파트오더</span><span data-en>Consumables Parts Order</span></div>
       <div class="hero-flow">
-        <div class="flow-step"><div class="flow-num">01</div><div class="flow-icon">📧</div><div class="flow-info"><div class="flow-name" data-ko>주문 접수</div><div class="flow-name" data-en>Order Intake</div><div class="flow-role" data-ko>출고요청 메일 · 문자 접수분 수기 입력</div><div class="flow-role" data-en>Request email, or manual entry for phone orders</div></div><div class="flow-badge badge-blue">AUTO</div></div>
-        <div class="flow-step"><div class="flow-num">02</div><div class="flow-icon">🧩</div><div class="flow-info"><div class="flow-name" data-ko>파싱 · 매핑</div><div class="flow-name" data-en>Parse &amp; Map</div><div class="flow-role" data-ko>병원·품목·단가·주문채널 추출</div><div class="flow-role" data-en>Hospital, item, price, channel</div></div><div class="flow-badge badge-blue">AUTO</div></div>
-        <div class="flow-step"><div class="flow-num">03</div><div class="flow-icon">💰</div><div class="flow-info"><div class="flow-name" data-ko>입금 대조</div><div class="flow-name" data-en>Deposit Check</div><div class="flow-role" data-ko>계좌이체 건은 재무 원장과 금액·일자 대조</div><div class="flow-role" data-en>Bank-transfer orders matched to the finance ledger</div></div><div class="flow-badge badge-blue">AUTO</div></div>
-        <div class="flow-step"><div class="flow-num">04</div><div class="flow-icon">🗂️</div><div class="flow-info"><div class="flow-name" data-ko>Case / PO 생성</div><div class="flow-name" data-en>Case / PO Create</div><div class="flow-role" data-ko>Playwright(CDP)로 ServiceMax 생성</div><div class="flow-role" data-en>ServiceMax via Playwright over CDP</div></div><div class="flow-badge badge-blue">AUTO</div></div>
-        <div class="flow-step"><div class="flow-num">05</div><div class="flow-icon">🔏</div><div class="flow-info"><div class="flow-name" data-ko>Send to Approval</div><div class="flow-name" data-en>Send to Approval</div><div class="flow-role" data-ko>앱은 절대 누르지 않음 - 사람이 직접</div><div class="flow-role" data-en>Never auto-clicked - human only</div></div><div class="flow-badge badge-green">HUMAN</div></div>
-        <div class="flow-step"><div class="flow-num">06</div><div class="flow-icon">🔁</div><div class="flow-info"><div class="flow-name" data-ko>오라클 전송 · 릴리즈</div><div class="flow-name" data-en>Oracle Interface &amp; Release</div><div class="flow-role" data-ko>승인 메일 감지 후 2건 동시 처리</div><div class="flow-role" data-en>Detects approval mail, runs 2 orders in parallel</div></div><div class="flow-badge badge-blue">AUTO</div></div>
-        <div class="flow-step"><div class="flow-num">07</div><div class="flow-icon">📮</div><div class="flow-info"><div class="flow-name" data-ko>완료 통보</div><div class="flow-name" data-en>Completion Notice</div><div class="flow-role" data-ko>물류창고 앞 발송 - 보낸편지함 중복 확인</div><div class="flow-role" data-en>To the 3PL warehouse - dup-checked in Sent Items</div></div><div class="flow-badge badge-blue">AUTO</div></div>
+        <div class="flow-step"><div class="flow-num">01</div><div class="flow-icon">📧</div><div class="flow-info"><div class="flow-name" data-ko>주문 접수</div><div class="flow-name" data-en>Order Intake</div><div class="flow-role" data-ko>출고요청 메일 · 문자 접수분 수기 입력</div><div class="flow-role" data-en>Request email, or manual entry for phone orders</div></div><div class="flow-badge badge-blue"><span data-ko>자동</span><span data-en>AUTO</span></div></div>
+        <div class="flow-step"><div class="flow-num">02</div><div class="flow-icon">🧩</div><div class="flow-info"><div class="flow-name" data-ko>파싱 · 매핑</div><div class="flow-name" data-en>Parse &amp; Map</div><div class="flow-role" data-ko>병원·품목·단가·주문채널 추출</div><div class="flow-role" data-en>Hospital, item, price, channel</div></div><div class="flow-badge badge-blue"><span data-ko>자동</span><span data-en>AUTO</span></div></div>
+        <div class="flow-step"><div class="flow-num">03</div><div class="flow-icon">💰</div><div class="flow-info"><div class="flow-name" data-ko>입금 대조</div><div class="flow-name" data-en>Deposit Check</div><div class="flow-role" data-ko>계좌이체 건은 재무 원장과 금액·일자 대조</div><div class="flow-role" data-en>Bank-transfer orders matched to the finance ledger</div></div><div class="flow-badge badge-blue"><span data-ko>자동</span><span data-en>AUTO</span></div></div>
+        <div class="flow-step"><div class="flow-num">04</div><div class="flow-icon">🗂️</div><div class="flow-info"><div class="flow-name" data-ko>Case / PO 생성</div><div class="flow-name" data-en>Case / PO Create</div><div class="flow-role" data-ko>Playwright(CDP)로 ServiceMax 생성</div><div class="flow-role" data-en>ServiceMax via Playwright over CDP</div></div><div class="flow-badge badge-blue"><span data-ko>자동</span><span data-en>AUTO</span></div></div>
+        <div class="flow-step"><div class="flow-num">05</div><div class="flow-icon">🔏</div><div class="flow-info"><div class="flow-name" data-ko>Send to Approval</div><div class="flow-name" data-en>Send to Approval</div><div class="flow-role" data-ko>앱은 절대 누르지 않음 - 사람이 직접</div><div class="flow-role" data-en>Never auto-clicked - human only</div></div><div class="flow-badge badge-green"><span data-ko>사람</span><span data-en>HUMAN</span></div></div>
+        <div class="flow-step"><div class="flow-num">06</div><div class="flow-icon">🔁</div><div class="flow-info"><div class="flow-name" data-ko>오라클 전송 · 릴리즈</div><div class="flow-name" data-en>Oracle Interface &amp; Release</div><div class="flow-role" data-ko>승인 메일 감지 후 2건 동시 처리</div><div class="flow-role" data-en>Detects approval mail, runs 2 orders in parallel</div></div><div class="flow-badge badge-blue"><span data-ko>자동</span><span data-en>AUTO</span></div></div>
+        <div class="flow-step"><div class="flow-num">07</div><div class="flow-icon">📮</div><div class="flow-info"><div class="flow-name" data-ko>완료 통보</div><div class="flow-name" data-en>Completion Notice</div><div class="flow-role" data-ko>물류창고 앞 발송 - 보낸편지함 중복 확인</div><div class="flow-role" data-en>To the 3PL warehouse - dup-checked in Sent Items</div></div><div class="flow-badge badge-blue"><span data-ko>자동</span><span data-en>AUTO</span></div></div>
       </div>
     </div>
   </section>
 
 <section class="section" id="replay">
-  <div class="section-label">Live Run · Pick Release</div>
+  <div class="section-label"><span data-ko>실행 화면 · Pick Release</span><span data-en>Live Run · Pick Release</span></div>
   <h2 class="section-title"><span data-ko>실제 출고 지시 1건을</span><span data-en>One real Pick Release,</span><br><em><span data-ko>화면으로 다시 보기</span><span data-en>replayed on screen</span></em></h2>
   <div class="rp-box">
     <div class="rp-bar"><span class="rp-dot"></span><span class="rp-dot"></span><span class="rp-dot"></span><span class="rs-title">2026-12-17 · <b id="rs-clock">16:44:48</b></span><span class="rs-speed"><span data-ko>실제 2분 07초 → 약 35초로 압축</span><span data-en>2 min 07 s, compressed to ~35 s</span></span><button class="rp-btn" type="button" onclick="rpPlay()"><span data-ko>▶ 다시 재생</span><span data-en>▶ Replay</span></button></div>
@@ -398,7 +398,7 @@
         <div class="rp-l rp-warn" data-k="decide"><span class="rp-ts">16:46:34</span><span><span data-ko>백오더 감지 → FG 창고 추가 릴리즈 판단</span><span data-en>Backorder → decides to release from FG too</span></span></div>
         <div class="rp-l rp-ok" data-k="fg"><span class="rp-ts">16:46:55</span><span><span data-ko>FG 창고 릴리즈: 출고 1라인 ✓</span><span data-en>FG release: 1 line shipped ✓</span></span></div>
         <div class="rp-l rp-ok" data-k="reply"><span class="rp-ts">✉</span><span><span data-ko>완료 답장 자동 발송 (담당자 + 물류 창고)</span><span data-en>Completion reply sent (requester + warehouse)</span></span></div>
-        <div class="rp-l rp-sum" data-k="sum"><span class="rp-ts">TOTAL</span><span><span data-ko>2분 07초 · 재로그인·재시도·백오더 판단 포함, 사람 개입 0</span><span data-en>2 min 07 s · re-login, retries and backorder call included, zero human touches</span></span></div>
+        <div class="rp-l rp-sum" data-k="sum"><span class="rp-ts"><span data-ko>합계</span><span data-en>TOTAL</span></span><span><span data-ko>2분 07초 · 재로그인·재시도·백오더 판단 포함, 사람 개입 0</span><span data-en>2 min 07 s · re-login, retries and backorder call included, zero human touches</span></span></div>
       </div>
     </div>
     <div class="rp-note"><span data-ko>12/17 실제 실행 로그를 화면으로 재구성: 시각·순서·재시도는 원본 그대로, 주문번호·고객명은 가림. 화면은 이해를 돕기 위한 재현.</span><span data-en>Rebuilt from the 12/17 run log: timestamps, order of steps and retries unchanged; order number and customer masked. Screens are a re-creation.</span></div>
@@ -485,18 +485,18 @@ var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){rpPlay();o.
 </script>
 
   <section class="pipeline-section reveal">
-    <div class="section-label">Workflow · Track A</div>
+    <div class="section-label"><span data-ko>워크플로 · 트랙 A</span><span data-en>Workflow · Track A</span></div>
     <h2 class="section-title"><span data-ko>사람이 봐야 할 지점만</span><span data-en>Only the two points</span><br><em><span data-ko>남기고 나머지는 자동</span><span data-en>a human must see stay manual</span></em></h2>
     <div class="pipeline">
-      <div class="pipe-step"><div class="pipe-num">STEP 01</div><div class="pipe-icon">📥</div><div class="pipe-title" data-ko>메일 → 파싱</div><div class="pipe-title" data-en>Mail → Parse</div><div class="pipe-desc" data-ko>표 형태가 제각각인 출고요청 메일을 라벨/구간 기준으로 구조화</div><div class="pipe-desc" data-en>Structures inconsistently-formatted request emails by label/section boundaries</div></div>
-      <div class="pipe-step"><div class="pipe-num">STEP 02</div><div class="pipe-icon">🖥️</div><div class="pipe-title" data-ko>탭1 - 생성</div><div class="pipe-title" data-en>Tab 1 - Create</div><div class="pipe-desc" data-ko>병원/Location/품목 확인 후 Case+Parts Order 생성, 월마감이면 선출고 문서까지</div><div class="pipe-desc" data-en>Confirms hospital/Location/items, creates Case+PO, plus pre-shipment docs in month-end mode</div></div>
-      <div class="pipe-step"><div class="pipe-num">STEP 03</div><div class="pipe-icon">✋</div><div class="pipe-title" data-ko>승인 (수동)</div><div class="pipe-title" data-en>Approval (manual)</div><div class="pipe-desc" data-ko>Send to Approval은 화면 보고 사람이 직접 클릭</div><div class="pipe-desc" data-en>A human clicks Send to Approval after reviewing the screen</div></div>
-      <div class="pipe-step"><div class="pipe-num">STEP 04</div><div class="pipe-icon">📤</div><div class="pipe-title" data-ko>탭2 - 승인 후</div><div class="pipe-title" data-en>Tab 2 - Post-Approval</div><div class="pipe-desc" data-ko>오라클 Trigger → Release → 완료메일을 버튼 하나로, 중복 발송은 발신함 조회로 차단</div><div class="pipe-desc" data-en>Trigger → Release → completion mail in one click, dup-checked against Sent Items</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 01</span><span data-en>STEP 01</span></div><div class="pipe-icon">📥</div><div class="pipe-title" data-ko>메일 → 파싱</div><div class="pipe-title" data-en>Mail → Parse</div><div class="pipe-desc" data-ko>표 형태가 제각각인 출고요청 메일을 라벨/구간 기준으로 구조화</div><div class="pipe-desc" data-en>Structures inconsistently-formatted request emails by label/section boundaries</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 02</span><span data-en>STEP 02</span></div><div class="pipe-icon">🖥️</div><div class="pipe-title" data-ko>탭1 - 생성</div><div class="pipe-title" data-en>Tab 1 - Create</div><div class="pipe-desc" data-ko>병원/Location/품목 확인 후 Case+Parts Order 생성, 월마감이면 선출고 문서까지</div><div class="pipe-desc" data-en>Confirms hospital/Location/items, creates Case+PO, plus pre-shipment docs in month-end mode</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 03</span><span data-en>STEP 03</span></div><div class="pipe-icon">✋</div><div class="pipe-title" data-ko>승인 (수동)</div><div class="pipe-title" data-en>Approval (manual)</div><div class="pipe-desc" data-ko>Send to Approval은 화면 보고 사람이 직접 클릭</div><div class="pipe-desc" data-en>A human clicks Send to Approval after reviewing the screen</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 04</span><span data-en>STEP 04</span></div><div class="pipe-icon">📤</div><div class="pipe-title" data-ko>탭2 - 승인 후</div><div class="pipe-title" data-en>Tab 2 - Post-Approval</div><div class="pipe-desc" data-ko>오라클 Trigger → Release → 완료메일을 버튼 하나로, 중복 발송은 발신함 조회로 차단</div><div class="pipe-desc" data-en>Trigger → Release → completion mail in one click, dup-checked against Sent Items</div></div>
     </div>
   </section>
 
   <section class="section reveal">
-    <div class="section-label">Core Modules · Track A</div>
+    <div class="section-label"><span data-ko>핵심 모듈 · 트랙 A</span><span data-en>Core Modules · Track A</span></div>
     <h2 class="section-title"><span data-ko>메일 파서부터</span><span data-en>From the mail parser</span><br><em><span data-ko>입금 대조까지 9개 모듈</span><span data-en>to deposit checks, 9 modules</span></em></h2>
     <div class="mod-grid">
       <div class="mod-card c1 reveal">
@@ -603,7 +603,7 @@ var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){rpPlay();o.
       </div>
       <div class="mod-card c1 reveal">
         <div class="mod-head">
-          <div class="mod-file">Process · 2026.11</div>
+          <div class="mod-file"><span data-ko>프로세스 · 2026.11</span><span data-en>Process · 2026.11</span></div>
           <div class="mod-title" data-ko>승인 라인 재설계</div>
           <div class="mod-title" data-en>Approval Flow Redesign</div>
         </div>
@@ -617,7 +617,7 @@ var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){rpPlay();o.
       </div>
       <div class="mod-card c2 reveal">
         <div class="mod-head">
-          <div class="mod-file">AI Cost · 2026.12</div>
+          <div class="mod-file"><span data-ko>AI 비용 · 2026.12</span><span data-en>AI Cost · 2026.12</span></div>
           <div class="mod-title" data-ko>IT와 함께한 AI 사용량 최적화</div>
           <div class="mod-title" data-en>AI Usage Optimization with IT</div>
         </div>
@@ -633,7 +633,7 @@ var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){rpPlay();o.
       </div>
       <div class="mod-card c3 reveal">
         <div class="mod-head">
-          <div class="mod-file">Non-billable · 2026.10</div>
+          <div class="mod-file"><span data-ko>무상 출고 · 2026.10</span><span data-en>Non-billable · 2026.10</span></div>
           <div class="mod-title" data-ko>빈캔 프로모션 · 불량캔 일괄 생성</div>
           <div class="mod-title" data-en>Promotion &amp; Defect Orders in Bulk</div>
         </div>
@@ -647,18 +647,18 @@ var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){rpPlay();o.
   </section>
 
   <section class="pipeline-section reveal">
-    <div class="section-label">Workflow · Track B</div>
+    <div class="section-label"><span data-ko>워크플로 · 트랙 B</span><span data-en>Workflow · Track B</span></div>
     <h2 class="section-title"><span data-ko>엔지니어 앞 Parts Order는</span><span data-en>Parts Orders addressed to field service engineers</span><br><em><span data-ko>Oracle에서 직접 릴리즈</span><span data-en>get released straight from Oracle</span></em></h2>
     <div class="pipeline">
-      <div class="pipe-step"><div class="pipe-num">STEP 01</div><div class="pipe-icon">📬</div><div class="pipe-title" data-ko>공유메일함 스캔</div><div class="pipe-title" data-en>Shared-Mailbox Scan</div><div class="pipe-desc" data-ko>"New Parts Order#" 알림을 최근 48시간 창으로 스캔</div><div class="pipe-desc" data-en>Scans "New Parts Order#" notifications in a rolling 48h window</div></div>
-      <div class="pipe-step"><div class="pipe-num">STEP 02</div><div class="pipe-icon">🧮</div><div class="pipe-title" data-ko>Order Type 필터</div><div class="pipe-title" data-en>Order Type Filter</div><div class="pipe-desc" data-ko>Shipping Only만 통과, Billable·Closed는 자동 스킵</div><div class="pipe-desc" data-en>Only Shipping Only passes through; Billable and Closed auto-skip</div></div>
-      <div class="pipe-step"><div class="pipe-num">STEP 03</div><div class="pipe-icon">🚚</div><div class="pipe-title" data-ko>SP → FG 릴리즈</div><div class="pipe-title" data-en>SP → FG Release</div><div class="pipe-desc" data-ko>KRP_Pick_Release_SP 먼저, backorder 남으면 FG를 1회만 추가 릴리즈</div><div class="pipe-desc" data-en>KRP_Pick_Release_SP first, then one extra FG pass only if backorder lines remain</div></div>
-      <div class="pipe-step"><div class="pipe-num">STEP 04</div><div class="pipe-icon">✉️</div><div class="pipe-title" data-ko>릴리즈 메일</div><div class="pipe-title" data-en>Release Mail</div><div class="pipe-desc" data-ko>3PL 창고 + 원발신자에게 발송 전 발신함 재확인</div><div class="pipe-desc" data-en>Re-checks Sent Items before mailing the 3PL warehouse + the original sender</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 01</span><span data-en>STEP 01</span></div><div class="pipe-icon">📬</div><div class="pipe-title" data-ko>공유메일함 스캔</div><div class="pipe-title" data-en>Shared-Mailbox Scan</div><div class="pipe-desc" data-ko>"New Parts Order#" 알림을 최근 48시간 창으로 스캔</div><div class="pipe-desc" data-en>Scans "New Parts Order#" notifications in a rolling 48h window</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 02</span><span data-en>STEP 02</span></div><div class="pipe-icon">🧮</div><div class="pipe-title" data-ko>Order Type 필터</div><div class="pipe-title" data-en>Order Type Filter</div><div class="pipe-desc" data-ko>Shipping Only만 통과, Billable·Closed는 자동 스킵</div><div class="pipe-desc" data-en>Only Shipping Only passes through; Billable and Closed auto-skip</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 03</span><span data-en>STEP 03</span></div><div class="pipe-icon">🚚</div><div class="pipe-title" data-ko>SP → FG 릴리즈</div><div class="pipe-title" data-en>SP → FG Release</div><div class="pipe-desc" data-ko>KRP_Pick_Release_SP 먼저, backorder 남으면 FG를 1회만 추가 릴리즈</div><div class="pipe-desc" data-en>KRP_Pick_Release_SP first, then one extra FG pass only if backorder lines remain</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 04</span><span data-en>STEP 04</span></div><div class="pipe-icon">✉️</div><div class="pipe-title" data-ko>릴리즈 메일</div><div class="pipe-title" data-en>Release Mail</div><div class="pipe-desc" data-ko>3PL 창고 + 원발신자에게 발송 전 발신함 재확인</div><div class="pipe-desc" data-en>Re-checks Sent Items before mailing the 3PL warehouse + the original sender</div></div>
     </div>
   </section>
 
   <section class="section reveal">
-    <div class="section-label">Core Modules · Track B</div>
+    <div class="section-label"><span data-ko>핵심 모듈 · 트랙 B</span><span data-en>Core Modules · Track B</span></div>
     <h2 class="section-title"><span data-ko>기존 Pick Release 코드를</span><span data-en>Reusing the existing</span><br><em><span data-ko>그대로 재사용한 4개 모듈</span><span data-en>Pick Release code, 4 modules</span></em></h2>
     <div class="mod-grid">
       <div class="mod-card c3 reveal">
@@ -677,7 +677,7 @@ var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){rpPlay();o.
         <div class="mod-desc" data-en>Exceptions that slip past automation — typically a Salesforce notification mail that never arrived — come in as Teams DMs from engineers. Nobody is at a desk from 8 to 10 a.m., so only in that window (weekdays 07:50–10:15, every 10 minutes) a headless Claude session reads the DMs through the M365 connector. PO numbers are extracted with a regex and checked against the existing release state file; already-handled orders are only logged, unhandled ones can be handed to the existing direct mode, which keeps its Billable check and Sent Items dedup. Messages without a PO number are collected for human review. Group chats and senders outside the engineer roster are never auto-processed. It currently runs in shadow mode (log only) for a few days of verification before auto-processing is switched on.</div>
       </div>
       <div class="mod-card c1 reveal">
-        <div class="mod-head"><div class="mod-file">part_order_app.py · Tab 3</div><div class="mod-title" data-ko>통합 · 팀 이관</div><div class="mod-title" data-en>Merged &amp; Handed Over</div></div>
+        <div class="mod-head"><div class="mod-file"><span data-ko>part_order_app.py · 탭 3</span><span data-en>part_order_app.py · Tab 3</span></div><div class="mod-title" data-ko>통합 · 팀 이관</div><div class="mod-title" data-en>Merged &amp; Handed Over</div></div>
         <div class="mod-desc" data-ko>따로 돌던 FSE 전용 앱을 소모품 앱의 세 번째 탭으로 흡수해 실행 파일을 하나로 줄였다. 합치는 과정에서 두 트랙이 같은 Salesforce 탭을 서로 끌고 다니던 충돌과, 종료 시 공용 브라우저를 통째로 닫아 다른 탭 작업까지 죽이던 처리를 함께 잡았다. 사용자 이름이 박혀 있던 경로는 계정 기준으로 자동 해석하게 바꾸고 설정은 계정별 파일로 분리해, 동료 PC에서도 같은 코드가 그대로 돈다.</div>
         <div class="mod-desc" data-en>The standalone FSE app became the third tab of the consumables app, collapsing two executables into one. Merging them surfaced two defects worth fixing: both tracks were navigating the same Salesforce tab out from under each other, and one path closed the shared browser on exit, killing work running in the other tab. Hard-coded user paths now resolve per Windows account and settings split into per-account files, so the same code runs on a teammate's machine.</div>
       </div>
@@ -692,7 +692,7 @@ var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){rpPlay();o.
   </section>
 
   <section class="section reveal">
-    <div class="section-label">Stack</div>
+    <div class="section-label"><span data-ko>기술 스택</span><span data-en>Stack</span></div>
     <h2 class="section-title"><span data-ko>사용된</span><span data-en>Tech</span> <em><span data-ko>기술</span><span data-en>Stack</span></em></h2>
     <div class="stack-grid">
       <div class="stack-item"><div class="stack-emoji">🐍</div><div class="stack-name">Python</div><div class="stack-role" data-ko>파서·매핑·자동화 로직</div><div class="stack-role" data-en>Parser, mapping, automation logic</div></div>
@@ -706,7 +706,7 @@ var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){rpPlay();o.
   </section>
 
   <footer>
-    <div class="footer-brand">PART ORDER APP</div>
+    <div class="footer-brand"><span data-ko>파트오더 앱</span><span data-en>PART ORDER APP</span></div>
     <div class="footer-note">PYTHON · PLAYWRIGHT · TKINTER · WIN32COM · SALESFORCE · ORACLE FUSION</div>
   </footer>
 

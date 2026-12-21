@@ -213,7 +213,7 @@
 <body>
 
   <div class="topbar">
-    <a class="back-link" href="portfolio_supply_chain.html">← <span data-ko>Supply Chain</span><span data-en>Supply Chain</span></a>
+    <a class="back-link" href="portfolio_supply_chain.html">← <span data-ko>공급망</span><span data-en>Supply Chain</span></a>
     <div class="lang-toggle">
       <button id="btn-ko" class="active" onclick="setLang('ko')">KO</button>
       <button id="btn-en" onclick="setLang('en')">EN</button>
@@ -223,7 +223,7 @@
   <!-- HERO -->
   <section class="hero">
     <div class="hero-left">
-      <div class="hero-eyebrow"><span class="line"></span>Import/Customs Clearance Full-Cycle · 2025–2026</div>
+      <div class="hero-eyebrow"><span class="line"></span><span data-ko>수입·통관 풀사이클 · 2025–2026</span><span data-en>Import/Customs Clearance Full-Cycle · 2025–2026</span></div>
       <div>
         <h1 class="hero-title">
           <span data-ko>수입/통관</span><span data-en>IMPORT/CUSTOMS</span><br>
@@ -293,7 +293,7 @@
 
   <!-- MODULES -->
   <section class="section reveal">
-    <div class="label">Modules</div>
+    <div class="label"><span data-ko>모듈</span><span data-en>Modules</span></div>
     <h2 class="sec-title"><span data-ko>10개 모듈이</span><span data-en>Ten modules,</span><br><em><span data-ko>흐름대로 잇는 파이프라인</span><span data-en>one pipeline, in flow order</span></em></h2>
 
     <div class="module-grid">
@@ -314,7 +314,7 @@
       <div class="module-card c2 reveal" style="transition-delay:0.05s">
         <div class="module-num">02</div><div class="module-icon">📊</div>
         <div class="module-file">intransit_to_ir_append_only.py</div>
-        <div class="module-title" data-ko>Intransit → IR Append</div><div class="module-title" data-en>Intransit → IR Append</div>
+        <div class="module-title" data-ko>Intransit → IR 누적 기록</div><div class="module-title" data-en>Intransit → IR Append</div>
         <div class="module-desc" data-ko>최신 Intransit xlsx를 선택해 신규 데이터만 Ship Date 오름차순으로 append. 기존 행 순서는 보존.</div>
         <div class="module-desc" data-en>Selects the latest Intransit xlsx and appends only new rows by ascending Ship Date, preserving existing order.</div>
         <div class="module-points">
@@ -342,7 +342,7 @@
         <div class="module-num">04</div><div class="module-icon">✅</div>
         <div class="module-file">icbl_ci_watcher.py</div>
         <div class="module-title" data-ko>C.I. 송장 검증기</div><div class="module-title" data-en>C.I. Invoice Watcher</div>
-        <div class="module-desc" data-ko>인천관세법인 메일의 AWB/DHL 송장을 자동 감지하고, Playwright로 Oracle Fusion에 로그인해 신고 금액과 실시간 대사한다. 5회 연속 라이브 테스트에서 100% 일치. (2026-09-30 Selenium → Playwright 전환, 재시도/JS 클릭 우회 코드 다수 제거)</div>
+        <div class="module-desc" data-ko>관세사 메일의 AWB/DHL 송장을 자동 감지하고, Playwright로 Oracle Fusion에 로그인해 신고 금액과 실시간 대사한다. 5회 연속 라이브 테스트에서 100% 일치. (2026-09-30 Selenium → Playwright 전환, 재시도/JS 클릭 우회 코드 다수 제거)</div>
         <div class="module-desc" data-en>Detects AWB/DHL invoices from the customs broker's mail and drives Oracle Fusion via Playwright to reconcile amounts against declared values in real time — a 100% match across 5 consecutive live runs. (Migrated from Selenium to Playwright on 2026-09-30, removing much of the retry/JS-click workaround code.)</div>
         <div class="module-points">
           <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent4);"></div><span data-ko>본사가 계열사 간 Transfer Price(관계사 판매가) 변경을 사전에 통지하지 않는 경우가 있어, 통관 브로커의 신고 금액이 바뀐 가격과 어긋난 채로 통관되는 관세 감사 리스크가 존재 — 이를 막기 위해 건마다 Oracle Fusion의 실제 거래 금액과 자동 대사해, TP 변경으로 인한 불일치를 통관 완료 전에 잡아낸다</span><span data-en>HQ doesn't always give advance notice when it changes transfer prices between related entities, which risked the broker clearing shipments at a stale declared value — a customs-audit exposure. Built this reconciliation specifically to catch that: every invoice is checked against Oracle Fusion's actual transaction amount before clearance, so a TP change surfaces as a mismatch instead of slipping through</span></div>
@@ -369,20 +369,20 @@
         <div class="module-num">05</div><div class="module-icon">📄</div>
         <div class="module-file">outlook_imp_pdf_saver.py</div>
         <div class="module-title" data-ko>수입신고필증 PDF 저장기</div><div class="module-title" data-en>Declaration PDF Saver</div>
-        <div class="module-desc" data-ko>인천관세법인 메일에서 IMP_ 프리픽스 PDF 첨부를 자동 저장. State JSON으로 중복 스캔 방지, 수정신고 시 덮어쓰기.</div>
+        <div class="module-desc" data-ko>관세사 메일에서 IMP_ 프리픽스 PDF 첨부를 자동 저장. State JSON으로 중복 스캔 방지, 수정신고 시 덮어쓰기.</div>
         <div class="module-desc" data-en>Auto-saves IMP_-prefixed PDF attachments from the customs broker's mail. State JSON prevents re-scans; amended filings overwrite the existing PDF.</div>
         <div class="module-points">
           <div class="mpoint"><div class="mpoint-dot" style="background:var(--gold);"></div><span data-ko>State JSON 기반 마지막 실행 추적</span><span data-en>State-JSON tracks last run</span></div>
           <div class="mpoint"><div class="mpoint-dot" style="background:var(--gold);"></div><span data-ko>cutoff 이후만 스캔</span><span data-en>Scans only after cutoff</span></div>
           <div class="mpoint"><div class="mpoint-dot" style="background:var(--gold);"></div><span data-ko>동일 파일명 덮어쓰기 (수정신고)</span><span data-en>Overwrites on amended filings</span></div>
-          <div class="mpoint"><div class="mpoint-dot" style="background:var(--gold);"></div><span data-ko>[2026.10] 두 번째 관세사(SJ관세사무소) 발송분 추가 - 파일명이 IMP_로 시작하지 않는 스캔본이 섞여 있어 발신처 + 본문 '수입신고필증' + PDF 첨부 조건으로 식별</span><span data-en>[2026.10] Added a second customs broker, whose filings include scans not named IMP_; they are identified by sender, the declaration phrase in the body and a PDF attachment</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--gold);"></div><span data-ko>[2026.10] 두 번째 관세사 발송분 추가 - 파일명이 IMP_로 시작하지 않는 스캔본이 섞여 있어 발신처 + 본문 '수입신고필증' + PDF 첨부 조건으로 식별</span><span data-en>[2026.10] Added a second customs broker, whose filings include scans not named IMP_; they are identified by sender, the declaration phrase in the body and a PDF attachment</span></div>
         </div>
       </div>
 
       <div class="module-card c1 reveal" style="transition-delay:0.25s">
         <div class="module-num">06</div><div class="module-icon">🔄</div>
         <div class="module-file">auto_import_complete.py</div>
-        <div class="module-title" data-ko>Append + Backfill</div><div class="module-title" data-en>Append + Backfill</div>
+        <div class="module-title" data-ko>신규행 추가 + 누락분 보충</div><div class="module-title" data-en>Append + Backfill</div>
         <div class="module-desc" data-ko>수입될 품목을 Intransit 데이터 기준으로 실적에 먼저 기입(Append)하고, 기존 행의 빈 칸(SN/Lot)을 Backfill. 유일 후보만 채워 오류 방지. 통관정보(C.I./신고필증)는 이 시점엔 아직 없고, 07번에서 통관 완료 후 채워진다.</div>
         <div class="module-desc" data-en>First appends items pending import to the record using Intransit data, then backfills empty SN/Lot cells on existing rows — filling only unique candidates to avoid errors. Customs/declaration info isn't in these rows yet; Module 07 fills that in once clearance is complete.</div>
         <div class="module-points">
@@ -460,7 +460,7 @@
 
   <!-- DATA FLOW -->
   <section class="section reveal" id="dataflow">
-    <div class="label">Data Flow · One Record Row</div>
+    <div class="label"><span data-ko>데이터 흐름 · 레코드 한 행</span><span data-en>Data Flow · One Record Row</span></div>
     <h2 class="sec-title"><span data-ko>실적 한 행이</span><span data-en>How a single record row</span><br><em><span data-ko>채워지는 순서</span><span data-en>fills up, stage by stage</span></em></h2>
     <div class="df-note"><span data-ko>※ 아래 값은 구조를 설명하기 위한 예시 서식 — 실제 데이터 아님</span><span data-en>※ Values below are schematic placeholders, not live data</span></div>
 
@@ -769,7 +769,7 @@
     <div class="lane-grid">
 
       <div class="lane l1">
-        <div class="lane-when">STAGE 01 · <span data-ko>선적 시점</span><span data-en>at shipment</span></div>
+        <div class="lane-when"><span data-ko>단계 01</span><span data-en>STAGE 01</span> · <span data-ko>선적 시점</span><span data-en>at shipment</span></div>
         <div class="lane-name" data-ko>Intransit 파싱</div><div class="lane-name" data-en>Intransit Parse</div>
         <div class="lane-src" data-ko>본사 Intransit 스냅샷(xlsx)을 읽어 실적에 신규 행을 먼저 만든다. 통관 정보는 아직 없는 상태.</div>
         <div class="lane-src" data-en>Reads the HQ Intransit snapshot (xlsx) and creates the record row up front. No customs data exists yet at this point.</div>
@@ -788,7 +788,7 @@
       </div>
 
       <div class="lane l2">
-        <div class="lane-when">STAGE 02 · <span data-ko>통관 전</span><span data-en>before clearance</span></div>
+        <div class="lane-when"><span data-ko>단계 02</span><span data-en>STAGE 02</span> · <span data-ko>통관 전</span><span data-en>before clearance</span></div>
         <div class="lane-name" data-ko>C.I. 대사 게이트</div><div class="lane-name" data-en>C.I. Reconcile Gate</div>
         <div class="lane-src" data-ko>이 단계는 컬럼을 채우지 않는다. 브로커가 신고하려는 금액이 Oracle 실거래액과 맞는지만 판정하는 관문.</div>
         <div class="lane-src" data-en>This stage writes nothing to the record. It only judges whether the amount the broker is about to declare matches Oracle's actual transaction value.</div>
@@ -804,7 +804,7 @@
       </div>
 
       <div class="lane l3">
-        <div class="lane-when">STAGE 03 · <span data-ko>통관 완료</span><span data-en>cleared</span></div>
+        <div class="lane-when"><span data-ko>단계 03</span><span data-en>STAGE 03</span> · <span data-ko>통관 완료</span><span data-en>cleared</span></div>
         <div class="lane-name" data-ko>신고필증 PDF 파싱</div><div class="lane-name" data-en>Declaration PDF Parse</div>
         <div class="lane-src" data-ko>통관이 끝나 도착한 필증 PDF를 읽어, 01에서 만들어둔 바로 그 행에 통관 정보를 얹는다. 매칭 키는 Delivery No + 자재코드.</div>
         <div class="lane-src" data-en>Parses the declaration PDF that arrives after clearance and layers customs data onto the very row stage 01 created. Match key: Delivery No + Item Code.</div>
@@ -826,7 +826,7 @@
       </div>
 
       <div class="lane l4">
-        <div class="lane-when">STAGE 04 · <span data-ko>입고 후</span><span data-en>after receipt</span></div>
+        <div class="lane-when"><span data-ko>단계 04</span><span data-en>STAGE 04</span> · <span data-ko>입고 후</span><span data-en>after receipt</span></div>
         <div class="lane-name" data-ko>OTBI 실입고 확정</div><div class="lane-name" data-en>OTBI Actual Receipt</div>
         <div class="lane-src" data-ko>매시간 오는 OTBI 리포트에서 실제 입고 트랜잭션을 읽어 마지막 한 칸을 채운다. TO 하나에 자재가 여러 개 실려 부분 입고되는 경우가 있어 TO가 아니라 (TO번호 + 자재코드) 단위로 맞춘다.</div>
         <div class="lane-src" data-en>Reads the actual receipt transaction from the hourly OTBI report to fill the last remaining cell. Since one TO can carry several items that arrive separately, matching is done per (TO number + item code), not per TO.</div>
@@ -854,8 +854,8 @@
         </div>
         <div class="flow-arrow">▼</div>
         <div class="parse-out">
-          <div><b>fix</b><span data-ko>스냅샷마다 상단 Parameters 블록 줄 수가 달라 헤더 행 위치가 움직인다 — 'From Org'와 'To Org'가 같은 행에 함께 있는 첫 행을 헤더로 잡아 위치 변동에 영향받지 않게 했다</span><span data-en>The number of Parameters lines at the top shifts between snapshots, moving the header row — so it locks onto the first row containing both 'From Org' and 'To Org' instead of a fixed row index</span></div>
-          <div><b>key</b><span data-ko>중복 판정 키 = Ship Date + Item + Delivery + TO# + Line — 매일 쌓이는 스냅샷을 전부 다시 훑어도 같은 행이 두 번 들어가지 않는다</span><span data-en>Dedup key = Ship Date + Item + Delivery + TO# + Line, so replaying every daily snapshot never double-inserts a row</span></div>
+          <div><b><span data-ko>보정</span><span data-en>fix</span></b><span data-ko>스냅샷마다 상단 Parameters 블록 줄 수가 달라 헤더 행 위치가 움직인다 — 'From Org'와 'To Org'가 같은 행에 함께 있는 첫 행을 헤더로 잡아 위치 변동에 영향받지 않게 했다</span><span data-en>The number of Parameters lines at the top shifts between snapshots, moving the header row — so it locks onto the first row containing both 'From Org' and 'To Org' instead of a fixed row index</span></div>
+          <div><b><span data-ko>키</span><span data-en>key</span></b><span data-ko>중복 판정 키 = Ship Date + Item + Delivery + TO# + Line — 매일 쌓이는 스냅샷을 전부 다시 훑어도 같은 행이 두 번 들어가지 않는다</span><span data-en>Dedup key = Ship Date + Item + Delivery + TO# + Line, so replaying every daily snapshot never double-inserts a row</span></div>
         </div>
       </div>
 
@@ -870,10 +870,10 @@
         </div>
         <div class="flow-arrow">▼</div>
         <div class="parse-out">
-          <div><b>ocr</b><span data-ko>스캔 PDF라 글자를 그림에서 읽어내야 하는데, 저배율에서 앞자리가 잘리는 사례가 있어 저배율·고배율 두 번 읽고 서로 교차 검증한다</span><span data-en>These arrive as scans, so digits come from image recognition — and leading digits were being clipped at low zoom, so it reads twice at two zoom levels and cross-checks the results</span></div>
-          <div><b>key</b><span data-ko>1차 키는 C.I에서 읽은 Delivery No.(양식 무관 — Candela는 NUMBER / DELIVERY·Livraison 칸, CEVA는 WMS ORDER ID·ORDER REFERENCE 칸) 실적에 없으면 보조 키로 같은 shipment의 Delivery를 찾는다 — FedEx·DHL·HAWB는 운송장(Tracking) 번호, 운송장이 실적과 다른 체계인 포워더 건은 SO 번호. 자릿수가 같고 글자 차이가 기준 이내(운송장 2자, SO 1자)인 후보가 하나뿐일 때만 바꾸고, 애매하면 그대로 보류한다</span><span data-en>Primary key is the Delivery No. read off the C.I., whatever the layout (NUMBER / DELIVERY or Livraison on Candela forms, WMS ORDER ID or ORDER REFERENCE on CEVA forms). If the record file doesn't have it, a fallback key finds the same shipment's Delivery — the tracking number for FedEx, DHL and HAWB, the SO number for a forwarder whose tracking IDs follow a different scheme. Swapped in only when exactly one candidate has the same length and differs within the limit (two digits by tracking, one by SO); anything ambiguous stays on hold</span></div>
-          <div><b>edge</b><span data-ko>TOTAL 문구 자체가 없는 인보이스는 품목별 금액을 합산해 총액을 만들고, 같은 배치로 딸려온 다른 창고 품목은 분리해 따로 대사한다</span><span data-en>Invoices with no TOTAL label get their total summed from the line items, and items from a second warehouse that rode along in the same batch are split out and reconciled separately</span></div>
-          <div><b>rule</b><span data-ko>Oracle 합계가 문서 총액에 못 미치면 무조건 품목 누락으로 판정한다 — 창고 라벨(FBC/FBS)은 신뢰하지 않고, 같은 선적일에 걸린 다른 Delivery를 전부 후보로 넣어 합계가 맞을 때까지 재대사한다</span><span data-en>If the Oracle sum falls short of the document total, it's always treated as a missing item — the warehouse label (FBC/FBS) isn't trusted, so every Delivery sharing the same ship date becomes a candidate, re-checked until the sum matches</span></div>
+          <div><b><span data-ko>OCR</span><span data-en>ocr</span></b><span data-ko>스캔 PDF라 글자를 그림에서 읽어내야 하는데, 저배율에서 앞자리가 잘리는 사례가 있어 저배율·고배율 두 번 읽고 서로 교차 검증한다</span><span data-en>These arrive as scans, so digits come from image recognition — and leading digits were being clipped at low zoom, so it reads twice at two zoom levels and cross-checks the results</span></div>
+          <div><b><span data-ko>키</span><span data-en>key</span></b><span data-ko>1차 키는 C.I에서 읽은 Delivery No.(양식 무관 — Candela는 NUMBER / DELIVERY·Livraison 칸, CEVA는 WMS ORDER ID·ORDER REFERENCE 칸) 실적에 없으면 보조 키로 같은 shipment의 Delivery를 찾는다 — FedEx·DHL·HAWB는 운송장(Tracking) 번호, 운송장이 실적과 다른 체계인 포워더 건은 SO 번호. 자릿수가 같고 글자 차이가 기준 이내(운송장 2자, SO 1자)인 후보가 하나뿐일 때만 바꾸고, 애매하면 그대로 보류한다</span><span data-en>Primary key is the Delivery No. read off the C.I., whatever the layout (NUMBER / DELIVERY or Livraison on Candela forms, WMS ORDER ID or ORDER REFERENCE on CEVA forms). If the record file doesn't have it, a fallback key finds the same shipment's Delivery — the tracking number for FedEx, DHL and HAWB, the SO number for a forwarder whose tracking IDs follow a different scheme. Swapped in only when exactly one candidate has the same length and differs within the limit (two digits by tracking, one by SO); anything ambiguous stays on hold</span></div>
+          <div><b><span data-ko>예외</span><span data-en>edge</span></b><span data-ko>TOTAL 문구 자체가 없는 인보이스는 품목별 금액을 합산해 총액을 만들고, 같은 배치로 딸려온 다른 창고 품목은 분리해 따로 대사한다</span><span data-en>Invoices with no TOTAL label get their total summed from the line items, and items from a second warehouse that rode along in the same batch are split out and reconciled separately</span></div>
+          <div><b><span data-ko>규칙</span><span data-en>rule</span></b><span data-ko>Oracle 합계가 문서 총액에 못 미치면 무조건 품목 누락으로 판정한다 — 창고 라벨(FBC/FBS)은 신뢰하지 않고, 같은 선적일에 걸린 다른 Delivery를 전부 후보로 넣어 합계가 맞을 때까지 재대사한다</span><span data-en>If the Oracle sum falls short of the document total, it's always treated as a missing item — the warehouse label (FBC/FBS) isn't trusted, so every Delivery sharing the same ship date becomes a candidate, re-checked until the sum matches</span></div>
         </div>
       </div>
 
@@ -890,9 +890,9 @@
         </div>
         <div class="flow-arrow">▼</div>
         <div class="parse-out">
-          <div><b>split</b><span data-ko>한 장의 필증에 품목이 여러 란으로 나뉘어 있고 란마다 HS code·관세율·원산지가 다를 수 있어, 문서를 란 단위로 쪼갠 뒤 각각 따로 읽는다</span><span data-en>One declaration can carry several line items, each with its own HS code, duty rate, and origin — so the document is split per line and each is parsed on its own</span></div>
-          <div><b>guard</b><span data-ko>Delivery No + 자재코드가 정확히 맞는 행에만 쓴다. 애매하면 채우지 않고 비워두는 쪽을 택했다 — 엉뚱한 행에 통관 정보가 들어가는 게 공란보다 훨씬 위험해서</span><span data-en>It writes only where Delivery No + Item Code match exactly; anything ambiguous is left blank on purpose, since customs data landing on the wrong row is far worse than an empty cell</span></div>
-          <div><b>once</b><span data-ko>같은 필증이 다시 와도 파일 지문(해시)으로 걸러 두 번 반영되지 않고, 수기로 입력한 컬럼은 덮어쓰지 않는다</span><span data-en>A re-sent declaration is caught by its file fingerprint so it never applies twice, and manually maintained columns are never overwritten</span></div>
+          <div><b><span data-ko>분할</span><span data-en>split</span></b><span data-ko>한 장의 필증에 품목이 여러 란으로 나뉘어 있고 란마다 HS code·관세율·원산지가 다를 수 있어, 문서를 란 단위로 쪼갠 뒤 각각 따로 읽는다</span><span data-en>One declaration can carry several line items, each with its own HS code, duty rate, and origin — so the document is split per line and each is parsed on its own</span></div>
+          <div><b><span data-ko>안전장치</span><span data-en>guard</span></b><span data-ko>Delivery No + 자재코드가 정확히 맞는 행에만 쓴다. 애매하면 채우지 않고 비워두는 쪽을 택했다 — 엉뚱한 행에 통관 정보가 들어가는 게 공란보다 훨씬 위험해서</span><span data-en>It writes only where Delivery No + Item Code match exactly; anything ambiguous is left blank on purpose, since customs data landing on the wrong row is far worse than an empty cell</span></div>
+          <div><b><span data-ko>1회만</span><span data-en>once</span></b><span data-ko>같은 필증이 다시 와도 파일 지문(해시)으로 걸러 두 번 반영되지 않고, 수기로 입력한 컬럼은 덮어쓰지 않는다</span><span data-en>A re-sent declaration is caught by its file fingerprint so it never applies twice, and manually maintained columns are never overwritten</span></div>
         </div>
       </div>
 
@@ -901,7 +901,7 @@
 
   <!-- SUPPORTING TOOLS -->
   <section class="section reveal">
-    <div class="label">Supporting Tools · Not part of the automated flow</div>
+    <div class="label"><span data-ko>보조 도구 · 자동화 흐름 외</span><span data-en>Supporting Tools · Not part of the automated flow</span></div>
     <h2 class="sec-title"><span data-ko>흐름 밖에서,</span><span data-en>Outside the flow,</span><br><em><span data-ko>파이프라인을 굴리는 도구들</span><span data-en>the tooling that runs it</span></em></h2>
 
     <div class="module-grid supporting-grid">
@@ -920,7 +920,7 @@
       </div>
 
       <div class="module-card c4 reveal" style="transition-delay:0.05s">
-        <div class="module-num">RUN</div><div class="module-icon">🔁</div>
+        <div class="module-num"><span data-ko>실행</span><span data-en>RUN</span></div><div class="module-icon">🔁</div>
         <div class="module-file">intransit_update_runner.py</div>
         <div class="module-title" data-ko>업데이트 러너 + 상태 추적</div><div class="module-title" data-en>Update Runner + State</div>
         <div class="module-desc" data-ko>01·02번 모듈을 subprocess로 실행하고 stdout을 파싱해 결과를 JSON으로 저장하는 오케스트레이터. CP949/UTF-8 자동 감지로 한글 로그가 깨지지 않는다. 새로운 비즈니스 액션을 하지 않고 다른 모듈을 실행·기록만 하므로 flow 번호에서 제외.</div>
@@ -938,32 +938,32 @@
 
   <!-- PIPELINE -->
   <section class="pipeline-section reveal">
-    <div class="label">Workflow</div>
+    <div class="label"><span data-ko>워크플로</span><span data-en>Workflow</span></div>
     <h2 class="sec-title"><span data-ko>자동화</span><span data-en>The</span><br><em><span data-ko>워크플로우</span><span data-en>workflow</span></em></h2>
     <div class="pipeline">
-      <div class="pipe-step"><div class="pipe-num">STEP 01</div><div class="pipe-icon">📧</div><div class="pipe-title" data-ko>Outlook 수신</div><div class="pipe-title" data-en>Outlook In</div><div class="pipe-desc" data-ko>Intransit 리포트 & 수입신고필증 PDF 자동 감지</div><div class="pipe-desc" data-en>Detects Intransit reports &amp; declaration PDFs</div></div>
-      <div class="pipe-step"><div class="pipe-num">STEP 02</div><div class="pipe-icon">💾</div><div class="pipe-title" data-ko>파일 저장</div><div class="pipe-title" data-en>Save Files</div><div class="pipe-desc" data-ko>날짜 suffix · 중복 방지 후 공유 드라이브 저장</div><div class="pipe-desc" data-en>Date-suffix, dedup, save to shared drive</div></div>
-      <div class="pipe-step"><div class="pipe-num">STEP 03</div><div class="pipe-icon">🔍</div><div class="pipe-title" data-ko>Urgent 대조</div><div class="pipe-title" data-en>Urgent Match</div><div class="pipe-desc" data-ko>요청 품목 선적 확인 · 내부 공유 메일 발송</div><div class="pipe-desc" data-en>Checks requested parts shipped, sends internal share mail</div></div>
-      <div class="pipe-step"><div class="pipe-num">STEP 04</div><div class="pipe-icon">✅</div><div class="pipe-title" data-ko>C.I. 대사</div><div class="pipe-title" data-en>C.I. Reconcile</div><div class="pipe-desc" data-ko>인천관세법인 송장을 Oracle과 실시간 대사(통관 전)</div><div class="pipe-desc" data-en>Reconciles broker invoices against Oracle, before clearance</div></div>
-      <div class="pipe-step"><div class="pipe-num">STEP 05</div><div class="pipe-icon">📊</div><div class="pipe-title" data-ko>Excel 반영</div><div class="pipe-title" data-en>Excel Update</div><div class="pipe-desc" data-ko>수입면장 저장 · 실적에 Append + Backfill + C.I. 검증</div><div class="pipe-desc" data-en>Saves declaration, appends + backfills + C.I. check</div></div>
-      <div class="pipe-step"><div class="pipe-num">STEP 06</div><div class="pipe-icon">📦</div><div class="pipe-title" data-ko>실입고 확인</div><div class="pipe-title" data-en>Actual Receipt</div><div class="pipe-desc" data-ko>OTBI 실입고 트랜잭션으로 창고 입고일 확정</div><div class="pipe-desc" data-en>Settles the warehouse arrival date from OTBI transactions</div></div>
-      <div class="pipe-step"><div class="pipe-num">STEP 07</div><div class="pipe-icon">📮</div><div class="pipe-title" data-ko>Urgent 입고확정</div><div class="pipe-title" data-en>Urgent Arrival</div><div class="pipe-desc" data-ko>수식 고정 + 서비스팀 입고 알림 메일 자동 발송</div><div class="pipe-desc" data-en>Freezes formulas, auto-emails service team on arrival</div></div>
-      <div class="pipe-step"><div class="pipe-num">STEP 08</div><div class="pipe-icon">🤖</div><div class="pipe-title" data-ko>AI 질의 응답</div><div class="pipe-title" data-en>AI Query</div><div class="pipe-desc" data-ko>필요할 때 자연어로 실적·리드타임 즉시 조회</div><div class="pipe-desc" data-en>On-demand natural-language volume &amp; lead-time lookup</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 01</span><span data-en>STEP 01</span></div><div class="pipe-icon">📧</div><div class="pipe-title" data-ko>Outlook 수신</div><div class="pipe-title" data-en>Outlook In</div><div class="pipe-desc" data-ko>Intransit 리포트 & 수입신고필증 PDF 자동 감지</div><div class="pipe-desc" data-en>Detects Intransit reports &amp; declaration PDFs</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 02</span><span data-en>STEP 02</span></div><div class="pipe-icon">💾</div><div class="pipe-title" data-ko>파일 저장</div><div class="pipe-title" data-en>Save Files</div><div class="pipe-desc" data-ko>날짜 suffix · 중복 방지 후 공유 드라이브 저장</div><div class="pipe-desc" data-en>Date-suffix, dedup, save to shared drive</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 03</span><span data-en>STEP 03</span></div><div class="pipe-icon">🔍</div><div class="pipe-title" data-ko>Urgent 대조</div><div class="pipe-title" data-en>Urgent Match</div><div class="pipe-desc" data-ko>요청 품목 선적 확인 · 내부 공유 메일 발송</div><div class="pipe-desc" data-en>Checks requested parts shipped, sends internal share mail</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 04</span><span data-en>STEP 04</span></div><div class="pipe-icon">✅</div><div class="pipe-title" data-ko>C.I. 대사</div><div class="pipe-title" data-en>C.I. Reconcile</div><div class="pipe-desc" data-ko>관세사 송장을 Oracle과 실시간 대사(통관 전)</div><div class="pipe-desc" data-en>Reconciles broker invoices against Oracle, before clearance</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 05</span><span data-en>STEP 05</span></div><div class="pipe-icon">📊</div><div class="pipe-title" data-ko>Excel 반영</div><div class="pipe-title" data-en>Excel Update</div><div class="pipe-desc" data-ko>수입면장 저장 · 실적에 Append + Backfill + C.I. 검증</div><div class="pipe-desc" data-en>Saves declaration, appends + backfills + C.I. check</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 06</span><span data-en>STEP 06</span></div><div class="pipe-icon">📦</div><div class="pipe-title" data-ko>실입고 확인</div><div class="pipe-title" data-en>Actual Receipt</div><div class="pipe-desc" data-ko>OTBI 실입고 트랜잭션으로 창고 입고일 확정</div><div class="pipe-desc" data-en>Settles the warehouse arrival date from OTBI transactions</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 07</span><span data-en>STEP 07</span></div><div class="pipe-icon">📮</div><div class="pipe-title" data-ko>Urgent 입고확정</div><div class="pipe-title" data-en>Urgent Arrival</div><div class="pipe-desc" data-ko>수식 고정 + 서비스팀 입고 알림 메일 자동 발송</div><div class="pipe-desc" data-en>Freezes formulas, auto-emails service team on arrival</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 08</span><span data-en>STEP 08</span></div><div class="pipe-icon">🤖</div><div class="pipe-title" data-ko>AI 질의 응답</div><div class="pipe-title" data-en>AI Query</div><div class="pipe-desc" data-ko>필요할 때 자연어로 실적·리드타임 즉시 조회</div><div class="pipe-desc" data-en>On-demand natural-language volume &amp; lead-time lookup</div></div>
     </div>
   </section>
 
   <!-- STACK -->
   <section class="section reveal">
-    <div class="label">Stack</div>
+    <div class="label"><span data-ko>기술 스택</span><span data-en>Stack</span></div>
     <h2 class="sec-title"><span data-ko>사용된</span><span data-en>Tech</span> <em><span data-ko>기술 스택</span><span data-en>Stack</span></em></h2>
     <div class="stack-grid">
       <div class="stack-card reveal"><div class="stack-emoji">🐍</div><div class="stack-name">Python 3.7+</div><div class="stack-role" data-ko>타입 힌트 · pathlib 경로 관리</div><div class="stack-role" data-en>Type hints · pathlib paths</div></div>
       <div class="stack-card reveal" style="transition-delay:0.05s"><div class="stack-emoji">📧</div><div class="stack-name">win32com (pywin32)</div><div class="stack-role" data-ko>Outlook 메일 수신/발송·캘린더</div><div class="stack-role" data-en>Outlook mail &amp; calendar</div></div>
-      <div class="stack-card reveal" style="transition-delay:0.1s"><div class="stack-emoji">📊</div><div class="stack-name">openpyxl</div><div class="stack-role" data-ko>xlsx Append / Backfill</div><div class="stack-role" data-en>xlsx append / backfill</div></div>
+      <div class="stack-card reveal" style="transition-delay:0.1s"><div class="stack-emoji">📊</div><div class="stack-name">openpyxl</div><div class="stack-role" data-ko>xlsx 행 추가 / 누락분 보충</div><div class="stack-role" data-en>xlsx append / backfill</div></div>
       <div class="stack-card reveal" style="transition-delay:0.15s"><div class="stack-emoji">📑</div><div class="stack-name">pdfplumber</div><div class="stack-role" data-ko>수입신고필증 PDF 파싱</div><div class="stack-role" data-en>Declaration PDF parsing</div></div>
       <div class="stack-card reveal" style="transition-delay:0.2s"><div class="stack-emoji">🖥️</div><div class="stack-name">tkinter</div><div class="stack-role" data-ko>통합 런처 GUI</div><div class="stack-role" data-en>Unified launcher GUI</div></div>
       <div class="stack-card reveal" style="transition-delay:0.3s"><div class="stack-emoji">⚙️</div><div class="stack-name">subprocess</div><div class="stack-role" data-ko>스크립트 파이프라인 연결</div><div class="stack-role" data-en>Script pipeline glue</div></div>
-      <div class="stack-card reveal" style="transition-delay:0.35s"><div class="stack-emoji">📝</div><div class="stack-name">JSON State</div><div class="stack-role" data-ko>중복 방지 · 재실행 안전성</div><div class="stack-role" data-en>Dedup · safe re-runs</div></div>
+      <div class="stack-card reveal" style="transition-delay:0.35s"><div class="stack-emoji">📝</div><div class="stack-name"><span data-ko>JSON 상태 파일</span><span data-en>JSON State</span></div><div class="stack-role" data-ko>중복 방지 · 재실행 안전성</div><div class="stack-role" data-en>Dedup · safe re-runs</div></div>
       <div class="stack-card reveal" style="transition-delay:0.4s"><div class="stack-emoji">🎭</div><div class="stack-name">Playwright</div><div class="stack-role" data-ko>Oracle Fusion 화면 C.I. 대사</div><div class="stack-role" data-en>Oracle Fusion C.I. reconciliation</div></div>
       <div class="stack-card reveal" style="transition-delay:0.45s"><div class="stack-emoji">☁️</div><div class="stack-name">Oracle Fusion / OTBI</div><div class="stack-role" data-ko>실입고 조회 · Report_202606 대사</div><div class="stack-role" data-en>Actual-receipt lookup · Report_202606 reconciliation</div></div>
       <div class="stack-card reveal" style="transition-delay:0.5s"><div class="stack-emoji">🤖</div><div class="stack-name">Claude + MCP</div><div class="stack-role" data-ko>브리핑·모니터링 AI 에이전트</div><div class="stack-role" data-en>Briefing and monitoring AI agent</div></div>
@@ -971,7 +971,7 @@
   </section>
 
   <footer>
-    <div><div class="footer-brand">IMPORT/CUSTOMS<br><span>FULL-CYCLE</span></div></div>
+    <div><div class="footer-brand"><span data-ko>수입/통관<br><span>풀사이클</span></span><span data-en>IMPORT/CUSTOMS<br><span>FULL-CYCLE</span></span></div></div>
     <div class="footer-stack">PYTHON · WIN32COM · OPENPYXL<br>PDFPLUMBER · TKINTER · SUBPROCESS<br>JSON STATE · PLAYWRIGHT · ORACLE FUSION · CLAUDE + MCP</div>
   </footer>
 
