@@ -49,6 +49,7 @@ Data Analyst · BI · Service/Sales Ops · S&OP 쪽 JD에 맞춰 골라 쓰는 �
 |---|---|---|---|
 | 17 | Sales Admin과 협업해 사내 영업 실적 대시보드 구축을 주도, Salesforce에 없는 출하 기준 매출·담당자별 목표·거래 구분 데이터 통합. | Led the build of an internal sales performance dashboard with Sales Admin, adding shipment-based revenue, per-rep targets and channel detail not visible in Salesforce. | BI, Stakeholder management |
 | 18 | 반기 영업 발표 자료를 실데이터 리포트로 대체하고 기존 덱 수치와 대조 검증. | Replaced the manually built half-year sales meeting deck with a live-data report, reconciled against prior deck figures. | Reporting automation |
+| 19 | DCD 매출 분석으로 써드파티(비정품) 캔 사용이 의심되는 병원을 추출해 정품 사용 병원 리스트에서 제외. | Analyzed DCD sales to identify clinics suspected of using third-party (non-genuine) cans and removed them from the genuine-user clinic list. | Sales analytics, Anomaly detection |
 
 ---
 
