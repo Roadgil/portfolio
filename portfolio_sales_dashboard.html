@@ -566,7 +566,7 @@
         <span data-ko>그래프나 표를 누르면 전체 화면으로 커지고 ← → 로 넘기는 발표 모드, 분기 추이 추세선, 수치 라벨 표시 토글을 넣었다. 작은 도넛 조각 라벨은 바깥으로 빼 지시선으로 연결해 겹치지 않게 했다.</span>
         <span data-en>Click any chart or table for a full-screen presentation mode navigated with the arrow keys; quarterly trends carry a trend line, and value labels can be toggled on. Labels for thin donut slices move outside on leader lines so nothing overlaps.</span>
       </div>
-      <div class="sn-item reveal" style="transition-delay:0.2s">
+      <div class="sn-item reveal" style="transition-delay:0.2s;grid-column:1/-1;">
         <div class="sn-label" data-ko>거래 구분별 실적</div><div class="sn-label" data-en>Results by deal channel</div>
         <span data-ko>직판 · 간접판매 · 홀딩스 거래 구분별 실적 섹션을 추가하고, 입력 폼은 영업팀 요청으로 거래 구분마다 고를 수 있는 딜러 목록을 나눴다. 구분이 비어 있는 과거 건은 딜러명 규칙으로 분류해 보여준다.</span>
         <span data-en>A new section breaks results out by direct, indirect and holdings channels, and at the sales team's request the entry form now offers a separate dealer list per channel. Older deals with no channel are classified by dealer-name rules for display.</span>
@@ -625,6 +625,11 @@
         <div class="sn-label" data-ko>쓰면서 고친 것</div><div class="sn-label" data-en>Fixed while in use</div>
         <span data-ko>유예기간 동안 영업팀 요청을 받아 계속 반영했다. 요구사항 미팅에서 나온 수정은 당일 반영했고, 거래 구분별 딜러 목록 분리, 담당자·개인 목표 추가, 과거 건 거래 구분 일괄 정리 같은 요청도 처리했다.</span>
         <span data-en>Requests from the sales team kept coming in during the grace period and were folded in: changes from the requirements meeting shipped the same day, followed by per-channel dealer lists, new reps and personal targets, and a bulk clean-up of channel tags on past deals.</span>
+      </div>
+      <div class="sn-item reveal" style="transition-delay:0.2s;grid-column:1/-1;">
+        <div class="sn-label" data-ko>DCD 매출로 정품 리스트 검증</div><div class="sn-label" data-en>Checking the genuine-user list with DCD sales</div>
+        <span data-ko>DCD 매출 데이터를 분석해 써드파티(비정품) 캔 사용이 의심되는 병원을 추려내고, 정품 사용 병원 리스트에서 제외했다.</span>
+        <span data-en>Analyzed DCD sales data to flag clinics suspected of using third-party (non-genuine) cans and removed them from the genuine-user clinic list.</span>
       </div>
     </div>
   </section>
