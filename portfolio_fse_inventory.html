@@ -136,8 +136,8 @@
     <div class="hero-tag"><span data-ko>월마감 · 재고·서비스 분석 · 단일 파일 앱</span><span data-en>Monthly Closing · Inventory &amp; Service Analytics · Single-file App</span></div>
     <h1 class="hero-title"><span class="a1" data-ko>재고·서비스</span><span class="a1" data-en>INVENTORY &amp; SERVICE</span><br><span class="a2" data-ko>월마감 대시보드</span><span class="a2" data-en>MONTHLY CLOSING DASHBOARD</span></h1>
     <p class="hero-desc">
-        <span data-ko><span class="pbr"><b>문제</b>필드 엔지니어(FSE) 재고가 다른 재고에 섞여 엔지니어별 소비·회전율을 볼 수 없었고, 부품 출고가 늘어도 서비스 매출로 이어지는지, 엔지니어별 업무량·성과는 어떤지 볼 수 있는 숫자가 없었음</span><span class="pbr"><b>해결</b>11개 재고 카테고리 월마감 대시보드 + 엔지니어별 재고 모듈에 Salesforce WO 2,990건·서비스 오더 라인 9,102건 기반 서비스 분석(매출 구조·업무량·재방문율)과 장비 1,262대 샷 사용량 탭을 더함</span><span class="pbr"><b>역할</b>단독 설계·구축·운영 · 사용: 물류·서비스·운영</span><span class="pbr"><b>성과</b>FSE 출고 부품원가 중 유상 청구분이 약 17%뿐임을 수치로 확인, 레이버 표준요율 부재로 유상 WO 레이버 533건 중 24건만 청구되던 구조 발견, 월마감 수집 4분 → 2분 21초(병렬)</span></span>
-        <span data-en><span class="pbr"><b>Problem</b>Field engineer (FSE) stock was mixed into everything else, and there was no number showing whether rising part issues turned into service revenue, or how workload and quality differed by engineer</span><span class="pbr"><b>Built</b>A month-end dashboard across 11 inventory categories and a per-engineer stock module, extended with service analytics on 2,990 Salesforce work orders and 9,102 service-order lines (revenue mix, workload, repeat-visit rate) and a shot-usage tab for 1,262 installed lasers</span><span class="pbr"><b>Role</b>Designed, built and run solo · used by Logistics, Service and Operations</span><span class="pbr"><b>Result</b>Showed only ~17% of FSE part cost is billed; found that with no standard labor rate only 24 of 533 billable-WO labor lines were charged; month-end collection cut from 4 min to 2 min 21 s</span></span>
+        <span data-ko><span class="pbr"><b>문제</b>필드 엔지니어(FSE) 재고가 다른 재고에 섞여 엔지니어별 소비·회전율을 볼 수 없었고, 부품 출고가 늘어도 서비스 매출로 이어지는지, 엔지니어별 업무량·성과는 어떤지 볼 수 있는 숫자가 없었음</span><span class="pbr"><b>해결</b>11개 재고 카테고리 월마감 대시보드 + 엔지니어별 재고 모듈에 Salesforce WO 2,990건·서비스 오더 라인 9,102건 기반 서비스 분석(매출 구조·업무량·재방문율)과 장비 1,262대 샷 사용량 탭, 장비 로그 기반 DCD 주문 감소 원인 분석을 더함</span><span class="pbr"><b>역할</b>단독 설계·구축·운영 · 사용: 물류·서비스·운영</span><span class="pbr"><b>성과</b>FSE 출고 부품원가 중 유상 청구분이 약 17%뿐임을 수치로 확인, 레이버 표준요율 부재로 유상 WO 레이버 533건 중 24건만 청구되던 구조 발견, 월마감 수집 4분 → 2분 21초(병렬)</span></span>
+        <span data-en><span class="pbr"><b>Problem</b>Field engineer (FSE) stock was mixed into everything else, and there was no number showing whether rising part issues turned into service revenue, or how workload and quality differed by engineer</span><span class="pbr"><b>Built</b>A month-end dashboard across 11 inventory categories and a per-engineer stock module, extended with service analytics on 2,990 Salesforce work orders and 9,102 service-order lines (revenue mix, workload, repeat-visit rate) a shot-usage tab for 1,262 installed lasers, and a log-based check on why clinics order less DCD</span><span class="pbr"><b>Role</b>Designed, built and run solo · used by Logistics, Service and Operations</span><span class="pbr"><b>Result</b>Showed only ~17% of FSE part cost is billed; found that with no standard labor rate only 24 of 533 billable-WO labor lines were charged; month-end collection cut from 4 min to 2 min 21 s</span></span>
       </p>
     <div class="hero-stats">
       <div class="stat"><span class="stat-num" style="color:var(--accent);">17%</span><span class="stat-label" data-ko>현장 부품원가 중 유상 청구 비율</span><span class="stat-label" data-en>of field part cost ever billed</span></div>
@@ -273,6 +273,27 @@
         <div class="trap-title" data-en>Turning counters into annual usage</div>
         <div class="trap-desc" data-ko>설치일을 0으로 두고, 두 로그 사이 증가분을 날짜 비율로 연도에 나눈다. 줄었다 회복하면 이상치로 빼고, 계속 낮으면 카운터 리셋으로 본다. 설치부터 첫 로그까지의 속도가 이후보다 3배 이상 빠르면 중고·이전 장비로 경고하고 중앙값에서 제외한다. 화면 필터 그대로 엑셀로 내보낼 수 있다.</div>
         <div class="trap-desc" data-en>Install date is the zero point and each increase between two logs is split across years by day share. A dip that recovers is dropped as an outlier; a dip that stays is treated as a counter reset. If install-to-first-log pace runs 3× faster than later, the unit is flagged as used or relocated and left out of the median. The filtered view exports to Excel as is.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="section-label"><span data-ko>DCD 주문 감소 원인</span><span data-en>Why DCD Orders Drop</span></div>
+    <h2 class="section-title reveal"><span data-ko>주문이 줄어든 병원을</span><span data-en>For clinics ordering less,</span><br><em><span data-ko>환자 감소인지 캔 대체인지 가른다</span><span data-en>fewer patients or a different can</span></em></h2>
+    <div class="trap-grid">
+      <div class="trap-card reveal">
+        <div class="trap-icon">📉</div>
+        <div class="trap-title" data-ko>주문 감소 3단계 판정</div>
+        <div class="trap-title" data-en>Three tiers of order drop</div>
+        <div class="trap-desc" data-ko>Salesforce 파트오더로 병원별 월 DCD 주문량을 쌓고, 직전 6개월 평소량과 최근 2개월을 비교한다. 꾸준히 사다 2개월 0이면 '주문 끊김', 평소 월 3박스 이상에서 50% 이상 줄면 '급감', 40~50%면 '감소 주의'. 30%까지 내리면 소량 병원 노이즈만 늘어 40%를 유지했다. 걸린 병원은 사용량 표 아래 별도 목록으로 모은다.</div>
+        <div class="trap-desc" data-en>Monthly DCD orders per clinic come from Salesforce part orders; the last two months are compared with the six before. Steady buyers at zero for two months are 'stopped', a 50%+ fall from 3+ boxes a month is a 'sharp drop', 40–50% is 'watch'. A 30% cut-off only added small-clinic noise, so 40% stayed. Flagged clinics are listed in a separate table under the usage table.</div>
+      </div>
+      <div class="trap-card reveal">
+        <div class="trap-icon">❄️</div>
+        <div class="trap-title" data-ko>장비 로그로 원인 추정</div>
+        <div class="trap-title" data-en>Reading the cause from laser logs</div>
+        <div class="trap-desc" data-ko>병원 GentleMax의 방문별 LVM에서 최근 시술 64건의 쿨링 방식(DCD·에어쿨링·끔)과 Alex·YAG 카운터를 읽는다. DCD를 안 쓰는 YAG 0.5ms 이하 토닝은 뺀다. 같은 장비끼리 주문 전후 샷을 비교해, 샷이 줄면 환자 감소, 쿨링이 바뀌면 에어쿨링 전환, 샷도 DCD도 그대로인데 주문만 줄면 써드파티(비정품) 캔 의심으로 분류한다. 첫 분석에서 감소 병원 19곳 중 환자 감소 0곳, 에어쿨링 전환 3곳, DCD 끔 1곳, 써드파티 캔 의심 11곳 - FSE 방문 시 캔 라벨 확인 대상으로 넘겼다. 매달 월마감 때 LVM을 새로 받아 자동 재분석한다.</div>
+        <div class="trap-desc" data-en>Per-visit LVM logs from each clinic's GentleMax give the cooling mode of the last 64 treatments (DCD, air cooling, off) plus Alex and YAG counters; YAG toning at 0.5 ms or shorter, which never uses DCD, is left out. Shots are compared on the same unit before and after the drop: fewer shots means fewer patients, a cooling change means a switch to air, and unchanged shots with DCD still on while orders fall points to third-party (non-genuine) cans. In the first run, of 19 flagged clinics 0 showed patient decline, 3 had moved to air cooling, 1 had DCD off and 11 were suspected of third-party cans — passed to field engineers for a can-label check. The month-end run pulls fresh LVMs and repeats it.</div>
       </div>
     </div>
   </section>
