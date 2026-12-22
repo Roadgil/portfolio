@@ -292,8 +292,8 @@
         <div class="trap-icon">❄️</div>
         <div class="trap-title" data-ko>장비 로그로 원인 추정</div>
         <div class="trap-title" data-en>Reading the cause from laser logs</div>
-        <div class="trap-desc" data-ko>병원 GentleMax의 방문별 LVM에서 최근 시술 64건의 쿨링 방식(DCD·에어쿨링·끔)과 Alex·YAG 카운터를 읽는다. DCD를 안 쓰는 YAG 0.5ms 이하 토닝은 뺀다. 같은 장비끼리 주문 전후 샷을 비교해, 샷이 줄면 환자 감소, 쿨링이 바뀌면 에어쿨링 전환, 샷도 DCD도 그대로인데 주문만 줄면 써드파티(비정품) 캔 의심으로 분류한다. 첫 분석에서 감소 병원 19곳 중 환자 감소 0곳, 에어쿨링 전환 3곳, DCD 끔 1곳, 써드파티 캔 의심 11곳 - FSE 방문 시 캔 라벨 확인 대상으로 넘겼다. 매달 월마감 때 LVM을 새로 받아 자동 재분석한다.</div>
-        <div class="trap-desc" data-en>Per-visit LVM logs from each clinic's GentleMax give the cooling mode of the last 64 treatments (DCD, air cooling, off) plus Alex and YAG counters; YAG toning at 0.5 ms or shorter, which never uses DCD, is left out. Shots are compared on the same unit before and after the drop: fewer shots means fewer patients, a cooling change means a switch to air, and unchanged shots with DCD still on while orders fall points to third-party (non-genuine) cans. In the first run, of 19 flagged clinics 0 showed patient decline, 3 had moved to air cooling, 1 had DCD off and 11 were suspected of third-party cans — passed to field engineers for a can-label check. The month-end run pulls fresh LVMs and repeats it.</div>
+        <div class="trap-desc" data-ko><b>감소 19곳 → 환자 감소 0 · 에어쿨링 전환 3 · DCD 끔 1 · 써드파티 캔 의심 11</b><br>장비 로그에서 시술별 쿨링 방식과 샷 수를 읽어 같은 장비의 주문 전후를 비교한다(DCD를 안 쓰는 토닝은 제외). 샷이 줄면 환자 감소, 쿨링이 바뀌면 전환, 둘 다 그대로인데 주문만 줄면 캔 대체로 본다. 의심 병원은 FSE 현장 라벨 확인으로 넘기고, 매달 월마감 때 자동으로 다시 돈다.</div>
+        <div class="trap-desc" data-en><b>19 flagged → 0 patient decline · 3 switched to air cooling · 1 DCD off · 11 suspected third-party cans</b><br>Laser logs give the cooling mode and shot count of each treatment, compared on the same unit before and after the drop (toning, which never uses DCD, is left out). Fewer shots means fewer patients, a cooling change means a switch, and unchanged use with fewer orders means another can. Suspected clinics go to field engineers for a label check; the month-end run repeats it automatically.</div>
       </div>
     </div>
   </section>
