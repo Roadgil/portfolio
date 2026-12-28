@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Outbound RPA · Pick Release & Ship Confirm · Portfolio</title>
+  <meta name="description" content="공급망 운영 × AI 자동화 · 수입 통관·출고·수출 자동화부터 데이터 분석까지 15개 프로젝트 | Supply chain operations × AI automation, 15 projects">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Outbound RPA · Pick Release &amp; Ship Confirm · Yoongil Chae">
+  <meta property="og:description" content="공급망 운영 × AI 자동화 · 수입 통관·출고·수출 자동화부터 데이터 분석까지 15개 프로젝트 | Supply chain operations × AI automation, 15 projects">
+  <meta property="og:url" content="https://portfolio-tau-silk-27.vercel.app/portfolio_oracle_automation.html">
+  <meta property="og:image" content="https://portfolio-tau-silk-27.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0c10; --surf:#13151c; --surf2:#1a1d27; --border:#252836;
+      --accent:#fb7185; --accent2:#38bdf8; --accent3:#fbbf24; --accent4:#a78bfa;
+      --text:#eef0f8; --muted:#8b90a6; --green:#0fa878;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;overflow-x:hidden;}
+    body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:999;opacity:0.35;}
+
+    .topbar{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:20px 40px;background:linear-gradient(to bottom,rgba(11,12,16,0.9),transparent);}
+    .back-link{font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;letter-spacing:2px;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+    .back-link:hover{color:var(--text);}
+    .lang-toggle{display:flex;border:1px solid var(--border);border-radius:20px;overflow:hidden;font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;}
+    .lang-toggle button{background:none;border:none;color:var(--muted);padding:6px 12px;cursor:pointer;transition:all 0.2s;letter-spacing:1px;}
+    .lang-toggle button.active{background:var(--accent);color:#0b0c10;}
+
+    .hero{min-height:90vh;display:grid;grid-template-columns:1fr 1fr;}
+    .hero-left{padding:120px 60px 60px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;}
+    .hero-bg-glow{position:absolute;width:680px;height:680px;border-radius:50%;background:radial-gradient(circle,rgba(251,113,133,0.14) 0%,transparent 70%);top:-180px;left:-160px;animation:floatGlow 9s ease-in-out infinite;}
+    @keyframes floatGlow{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(28px) scale(1.05);}}
+    .hero-tag{font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;letter-spacing:4px;color:var(--accent);text-transform:uppercase;margin-bottom:24px;display:flex;align-items:center;gap:10px;animation:fadeUp 0.8s ease both;}
+    .hero-tag::before{content:'';width:40px;height:1px;background:var(--accent);}
+    .hero-title{word-break:keep-all;font-family:'Bebas Neue','Noto Sans KR',sans-serif;font-size:clamp(54px,8.5vw,116px);line-height:0.9;letter-spacing:-1px;margin-bottom:32px;animation:fadeUp 0.8s ease 0.1s both;}
+    .hero-title .a1{color:var(--accent);}.hero-title .a2{color:var(--accent2);}
+    .hero-desc{font-size:15px;color:var(--muted);max-width:620px;line-height:1.85;animation:fadeUp 0.8s ease 0.2s both;margin-bottom:48px;}
+    .hero-stats{display:flex;gap:40px;flex-wrap:wrap;animation:fadeUp 0.8s ease 0.3s both;}
+    .stat{display:flex;flex-direction:column;gap:4px;}
+    .stat-num{font-family:'DM Serif Display','Noto Serif KR',serif;font-size:34px;line-height:1;}
+    .stat-label{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;}
+
+    .hero-right{padding:120px 60px 60px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;background:var(--surf);}
+    .hero-right-bg{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(8,1fr);gap:1px;opacity:0.08;}
+    .hero-right-bg-cell{background:white;}
+    .hero-right-bg-cell:nth-child(odd){background:transparent;}
+    .hero-flow{position:relative;display:flex;flex-direction:column;gap:0;}
+    .flow-step{display:flex;align-items:center;gap:16px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,0.1);animation:fadeRight 0.6s ease both;}
+    .flow-step:last-child{border-bottom:none;}
+    .flow-step:nth-child(1){animation-delay:.1s}.flow-step:nth-child(2){animation-delay:.16s}.flow-step:nth-child(3){animation-delay:.22s}.flow-step:nth-child(4){animation-delay:.28s}
+    .flow-num{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;color:rgba(255,255,255,0.25);width:24px;flex-shrink:0;}
+    .flow-icon{font-size:19px;width:34px;text-align:center;flex-shrink:0;}
+    .flow-info{flex:1;}
+    .flow-name{font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;color:rgba(255,255,255,0.9);margin-bottom:3px;}
+    .flow-role{font-size:11px;color:rgba(255,255,255,0.4);}
+    .flow-badge{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 10.5px;padding:3px 9px;border-radius:12px;letter-spacing:1px;flex-shrink:0;}
+    .badge-green{background:rgba(45,80,22,0.6);color:#86efac;border:1px solid rgba(134,239,172,0.3);}
+    .badge-orange{background:rgba(196,98,26,0.4);color:#fdba74;border:1px solid rgba(253,186,116,0.3);}
+    .badge-blue{background:rgba(26,74,110,0.5);color:#93c5fd;border:1px solid rgba(147,197,253,0.3);}
+    .badge-red{background:rgba(124,45,18,0.5);color:#fca5a5;border:1px solid rgba(252,165,165,0.3);}
+    .badge-gold{background:rgba(181,147,10,0.35);color:#fde68a;border:1px solid rgba(253,230,138,0.3);}
+    .badge-purple{background:rgba(91,79,207,0.4);color:#c4b5fd;border:1px solid rgba(196,181,253,0.3);}
+    @keyframes fadeRight{from{opacity:0;transform:translateX(-16px);}to{opacity:1;transform:translateX(0);}}
+
+    .section{padding:90px 60px;}
+    .section-label{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;color:var(--accent);letter-spacing:4px;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+    .section-label::after{content:'';flex:1;max-width:60px;height:1px;background:var(--accent);}
+    .section-title{font-family:'DM Serif Display','Noto Serif KR',serif;font-size:clamp(32px,5vw,52px);line-height:1.1;margin-bottom:56px;}
+    .section-title em{font-style:italic;color:var(--accent);}
+
+    /* module cards */
+    .mod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}
+    .mod-card{background:var(--surf);border:1px solid var(--border);border-radius:18px;overflow:hidden;transition:transform 0.3s,border-color 0.3s;}
+    .mod-card:hover{transform:translateY(-5px);border-color:var(--accent);}
+    .mod-head{padding:26px 28px 0;}
+    .mod-file{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;color:var(--muted);letter-spacing:1px;background:var(--surf2);padding:5px 10px;border-radius:5px;display:inline-block;margin-bottom:14px;}
+    .mod-title{font-family:'DM Serif Display','Noto Serif KR',serif;font-size:21px;margin-bottom:10px;}
+    .mod-desc{font-size:12.5px;color:var(--muted);line-height:1.75;padding:0 28px 18px;}
+    .mod-points{padding:0 28px 26px;display:flex;flex-direction:column;gap:8px;}
+    .mpoint{font-size:11.5px;color:var(--muted);display:flex;gap:9px;align-items:flex-start;}
+    .mpoint-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:6px;}
+    .mod-card.c1 .mpoint-dot{background:var(--accent);}.mod-card.c1 .mod-title{color:var(--accent);}
+    .mod-card.c2 .mpoint-dot{background:var(--accent2);}.mod-card.c2 .mod-title{color:var(--accent2);}
+    .mod-card.c3 .mpoint-dot{background:var(--accent3);}.mod-card.c3 .mod-title{color:var(--accent3);}
+    .mod-card.c4 .mpoint-dot{background:var(--accent4);}.mod-card.c4 .mod-title{color:var(--accent4);}
+
+    /* pipeline */
+    .pipeline-section{padding:90px 60px;background:var(--surf);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+    .pipeline{display:flex;align-items:stretch;border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+    .pipe-step{flex:1;padding:30px 22px;border-right:1px solid var(--border);position:relative;transition:background 0.2s;}
+    .pipe-step:last-child{border-right:none;}
+    .pipe-step:hover{background:var(--surf2);}
+    .pipe-num{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 10.5px;color:var(--muted);letter-spacing:2px;margin-bottom:12px;}
+    .pipe-icon{font-size:24px;margin-bottom:14px;}
+    .pipe-title{font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;color:var(--text);margin-bottom:6px;}
+    .pipe-desc{font-size:11px;color:var(--muted);line-height:1.6;}
+
+    .stack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:2px;}
+    .stack-item{padding:30px 26px;border:1px solid var(--border);transition:background 0.2s;display:flex;flex-direction:column;gap:8px;}
+    .stack-item:hover{background:var(--surf2);}
+    .stack-emoji{font-size:26px;}
+    .stack-name{font-family:'DM Mono','Noto Sans KR',monospace;font-size:12px;font-weight:500;}
+    .stack-role{font-size:11px;color:var(--muted);}
+
+    footer{padding:60px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+    .footer-brand{font-family:'Bebas Neue','Noto Sans KR',sans-serif;font-size:28px;color:var(--muted);letter-spacing:2px;}
+    .footer-note{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;color:var(--muted);letter-spacing:1.5px;}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:none;}}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease;}
+    .reveal.visible{opacity:1;transform:none;}
+
+    [data-en]{display:none;}
+    body.en [data-ko]{display:none;}
+    body.en [data-en]{display:inline;}
+    body.en div[data-en]{display:block;}
+
+    @media (max-width:900px){
+      .topbar{padding:16px 24px;}
+      .hero{grid-template-columns:1fr;}
+      .hero-left,.hero-right{padding:90px 24px 50px;}
+      .hero-right{min-height:60vh;}
+      .section,.pipeline-section{padding:90px 24px 50px;}
+      .pipeline{flex-direction:column;}
+      footer{padding:40px 24px;}
+    }
+      .pbr{display:block;position:relative;padding-left:76px;margin-bottom:10px;line-height:1.7;overflow-wrap:anywhere;}
+    .pbr>b{position:absolute;left:0;top:.3em;font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;font-weight:500;letter-spacing:1.5px;color:var(--accent,#c4b5fd);text-transform:uppercase;}
+    @media (max-width:600px){.pbr{padding-left:0;}.pbr>b{position:static;display:block;margin-bottom:2px;}}
+  </style>
+<style>.hero-title [data-ko]{line-height:1.06;}.pbr{word-break:keep-all;}</style>
+<style>.topbar{background:rgba(11,12,16,0.86)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}@media (max-width:600px){.hero-stats{display:grid!important;grid-template-columns:1fr 1fr;gap:22px 20px!important;}}</style>
+<style id="ko-type">
+/* Korean type: Latin fonts stay first; Hangul falls to fixed web fonts (no system fallback), no tracking on Hangul */
+[data-ko]{letter-spacing:0.01em !important;word-break:keep-all;}
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <a class="back-link" href="portfolio_customer_order_management.html">← <span data-ko>고객·주문 관리</span><span data-en>Customer &amp; Order Management</span></a>
+    <div class="lang-toggle">
+      <button id="btn-ko" class="active" onclick="setLang('ko')">KO</button>
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-bg-glow"></div>
+      <div class="hero-tag"><span data-ko>출고 RPA · Pick Release · Ship Confirm · 2026</span><span data-en>Outbound RPA · Pick Release · Ship Confirm · 2026</span></div>
+      <h1 class="hero-title"><span class="a1" data-ko>출고</span><span class="a1" data-en>OUTBOUND</span><br><span class="a2" data-ko>Oracle RPA</span><span class="a2" data-en>RPA</span></h1>
+      <p class="hero-desc">
+        <span data-ko><span class="pbr"><b>문제</b>서비스팀 출고요청 메일마다 Oracle에서 Pick Release와 Ship Confirm을 손으로 처리</span><span class="pbr"><b>해결</b>요청 메일을 감지해 Pick Release와 Ship Confirm을 자동 실행하는 2개 모듈 (Oracle 로그인 공유), 성공 건은 회신까지 자동</span><span class="pbr"><b>역할</b>자체 발의 · 단독 설계·구축·운영 · 서비스팀 출고 요청을 메일 한 통으로 처리</span><span class="pbr"><b>성과</b>건당 30분 → 1분 30초, 누적 953건 · 오류 0 (2026.07~)</span></span>
+        <span data-en><span class="pbr"><b>Problem</b>Every service-team shipment request meant running Pick Release and Ship Confirm in Oracle by hand</span><span class="pbr"><b>Built</b>Two modules sharing one Oracle login that detect the request emails, run Pick Release and Ship Confirm, and reply on success</span><span class="pbr"><b>Role</b>Self-initiated · designed, built and run solo · handles service-team shipment requests from one email</span><span class="pbr"><b>Result</b>30 minutes per order down to 90 seconds; 953 orders since 2026.07 with zero errors</span></span>
+      </p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" style="color:var(--accent);"><span data-ko>30분→1분30초</span><span data-en>30 min→90 s</span></span><span class="stat-label" data-ko>건당 출고 처리 시간</span><span class="stat-label" data-en>Handling time per order</span></div>
+        <div class="stat"><span class="stat-num" style="color:var(--accent3);">25</span><span class="stat-label" data-ko>건/메일 동시 처리(Pick Release)</span><span class="stat-label" data-en>Orders per Email (Pick Release)</span></div>
+        <div class="stat"><span class="stat-num" style="color:var(--accent4);">953</span><span class="stat-label" data-ko>누적 처리 · 오류 0 (2026.07~)</span><span class="stat-label" data-en>Orders run, zero errors (since 2026.07)</span></div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-right-bg">
+        <div class="hero-right-bg-cell"></div><div class="hero-right-bg-cell"></div><div class="hero-right-bg-cell"></div>
+        <div class="hero-right-bg-cell"></div><div class="hero-right-bg-cell"></div><div class="hero-right-bg-cell"></div>
+      </div>
+      <div class="mod-card c2 reveal" style="position:relative;background:var(--surf2);">
+        <div class="mod-head">
+          <div class="mod-file">pick_release_watcher.py</div>
+          <div class="mod-title" data-ko>출고요청 자동 처리기</div>
+          <div class="mod-title" data-en>Pick Release Watcher</div>
+        </div>
+        <div class="mod-desc" data-ko>서비스팀의 DCD/소모품·불량프로모션·챗봇 출고요청 메일을 감지해 Oracle Fusion에서 Pick Release를 자동 실행하고, 성공한 건에 대해서만 완료 회신을 그 자리에서 자동 발송한다.</div>
+        <div class="mod-desc" data-en>Detects service-team stock-request emails — DCD/consumables, defect/promotion, and chatbot orders — executes Pick Release directly in Oracle Fusion, and auto-sends the completion reply immediately, but only for successful releases.</div>
+        <div class="mod-points">
+          <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>메일 파싱부터 Oracle 트랜잭션 실행, 회신 발송까지 무인 처리 — 재로그인 필요 등 애매한 케이스만 사람 확인용 초안으로 남김</span><span data-en>Unattended end to end — from parsing the email through the Oracle transaction to sending the reply; only ambiguous cases (e.g. re-login required) fall back to a draft for human review</span></div>
+          <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>메일 1건에 병원 여러 곳(최대 25건)이 묶여도 각각 개별 자동 처리</span><span data-en>Splits up to 25 bundled orders from a single email and processes each individually</span></div>
+          <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>[도구 전환] Selenium → Playwright 단계적 이관: 새 엔진이 실패하면 같은 회차에 기존 엔진으로 자동 전환해 운영 중단 없이 교체</span><span data-en>[Tooling] Phased Selenium → Playwright migration: if the new engine fails, the same run falls back to the old one, so the switch caused no downtime</span></div>
+          <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>Oracle SSO 세션이 끊겨도 자동 재로그인 후 계속 진행 (라이브 검증 완료)</span><span data-en>Auto re-authenticates via SSO on session drop and resumes — verified live</span></div>
+          <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>2026년 실제 메일 도착 시간대 데이터를 분석해 체크 주기를 피크 구간 5분, 한산한 구간 20~30분으로 튜닝</span><span data-en>Tuned polling intervals (5 min at peak, 20–30 min off-peak) from an analysis of real 2026 mail-arrival timestamps</span></div>
+          <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>수입/통관 C.I. 대사 자동화와 Oracle 화면이 겹치면 새 탭에서 독립 처리 (양방향 라이브 시뮬레이션으로 검증)</span><span data-en>Runs in an isolated tab when it overlaps with the import/customs clearance C.I. reconciliation automation — verified via live two-way simulation</span></div>
+          <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>정형 제목이 없는 챗봇("CareBot") 주문도 본문 키워드로 감지해 동일하게 처리</span><span data-en>Detects chatbot ("CareBot") orders with no fixed subject line by matching body content, and handles them the same way</span></div>
+          <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>브라우저 재시작 직후의 화면 전환 실패를 자동 재시도로 흡수해 무인 처리율 향상</span><span data-en>Self-heals post-restart navigation glitches with automatic retries, raising unattended success rate</span></div>
+        </div>
+      </div>
+
+      <div class="mod-card c1 reveal" style="position:relative;background:var(--surf2);transition-delay:0.08s">
+        <div class="mod-head">
+          <div class="mod-file">ship_confirm_watcher.py</div>
+          <div class="mod-title" data-ko>쉽컨펌 자동 처리기</div>
+          <div class="mod-title" data-en>Ship Confirm Watcher</div>
+        </div>
+        <div class="mod-desc" data-ko>장비납품이동 메일에서 주문번호를 뽑아 Oracle Fusion에서 해당 Shipment의 Ship Confirm Rule을 변경하고 Ship Confirm까지 실행한 뒤, 완료 회신 메일을 작성한다.</div>
+        <div class="mod-desc" data-en>Extracts the order number from equipment-delivery-transfer emails, changes the Ship Confirm Rule on the matching Oracle Fusion shipment, executes Ship Confirm, and drafts the completion reply.</div>
+        <div class="mod-points">
+          <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>주문번호 1건에 Shipment가 여러 개 묶여도 중복 제거 후 각각 순차 처리</span><span data-en>Dedupes and processes each shipment in turn when one order maps to multiple shipments</span></div>
+          <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>pick_release_watcher와 동일한 Oracle 로그인/세션(같은 디버그 포트 Edge 인스턴스)을 그대로 재사용</span><span data-en>Reuses the exact same Oracle login/session as pick_release_watcher (same debug-port Edge instance)</span></div>
+          <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>실제 주문(쁘띠365의원 Picoway)으로 전체 흐름을 실측 검증 — Shipment Open→Closed, Packing Slip 발급까지 확인</span><span data-en>Verified end to end against a real order (Picoway shipment) — confirmed the shipment moving Open→Closed with a packing slip issued</span></div>
+          <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>Edge 콜드 스타트 직후 검색 결과 렌더링 지연으로 생기던 오탐(0건 오판)을 고정 대기 대신 폴링 방식으로 해결</span><span data-en>Fixed a false-negative (reporting zero results) caused by slow rendering right after a cold Edge start, by polling instead of a fixed wait</span></div>
+          <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>Oracle ADF가 버튼 텍스트를 여러 자식 노드로 쪼개 놓는 경우까지 처리하도록 JS textContent 매칭으로 클릭 로직 교체</span><span data-en>Replaced brittle button-click logic with JS textContent matching to handle Oracle ADF splitting button labels across multiple child nodes</span></div>
+          <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>메일 감지부터 Oracle 트랜잭션까지는 무인 처리, 완료 회신은 아직 초안 전용 — 사람이 검토 후 직접 발송</span><span data-en>Unattended from mail detection through the Oracle transaction; the completion reply is still draft-only — a person reviews and sends it</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pipeline-section reveal">
+    <div class="section-label"><span data-ko>워크플로</span><span data-en>Workflow</span></div>
+    <h2 class="section-title"><span data-ko>메일 감지부터</span><span data-en>From mail detection</span><br><em><span data-ko>회신 발송까지</span><span data-en>to the confirmation reply</span></em></h2>
+    <div class="pipeline">
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 01</span><span data-en>STEP 01</span></div><div class="pipe-icon">📧</div><div class="pipe-title" data-ko>출고/이동 감지</div><div class="pipe-title" data-en>Mail In</div><div class="pipe-desc" data-ko>DCD/소모품·불량프로모션·챗봇 주문 또는 장비납품이동 메일 자동 감지</div><div class="pipe-desc" data-en>Detects DCD/consumables, defect/promotion, chatbot orders, or equipment-delivery-transfer mail</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 02</span><span data-en>STEP 02</span></div><div class="pipe-icon">🖱️</div><div class="pipe-title" data-ko>Oracle 화면 자동 조작</div><div class="pipe-title" data-en>Oracle UI Automation</div><div class="pipe-desc" data-ko>Selenium으로 로그인·조회 후 Pick Release 또는 Ship Confirm 실행</div><div class="pipe-desc" data-en>Selenium logs in and executes Pick Release or Ship Confirm</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 03</span><span data-en>STEP 03</span></div><div class="pipe-icon">📮</div><div class="pipe-title" data-ko>결과 알림</div><div class="pipe-title" data-en>Notify</div><div class="pipe-desc" data-ko>Pick Release 성공 건 자동 회신, Ship Confirm 완료 회신 초안 작성</div><div class="pipe-desc" data-en>Auto-sends the reply on Pick Release success; drafts the Ship Confirm completion reply</div></div>
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="section-label"><span data-ko>기술 스택</span><span data-en>Stack</span></div>
+    <h2 class="section-title"><span data-ko>사용된</span><span data-en>Tech</span> <em><span data-ko>기술</span><span data-en>Stack</span></em></h2>
+    <div class="stack-grid">
+      <div class="stack-item"><div class="stack-emoji">🐍</div><div class="stack-name">Python</div><div class="stack-role" data-ko>자동화 파이프라인 로직</div><div class="stack-role" data-en>Automation pipeline logic</div></div>
+      <div class="stack-item"><div class="stack-emoji">🖱️</div><div class="stack-name">Selenium</div><div class="stack-role" data-ko>Oracle Fusion 화면 RPA</div><div class="stack-role" data-en>Oracle Fusion UI RPA</div></div>
+      <div class="stack-item"><div class="stack-emoji">☁️</div><div class="stack-name">Oracle Fusion Cloud</div><div class="stack-role" data-ko>Pick Release 트랜잭션</div><div class="stack-role" data-en>Pick Release transactions</div></div>
+      <div class="stack-item"><div class="stack-emoji">📧</div><div class="stack-name">win32com</div><div class="stack-role" data-ko>Outlook 메일 감지·발송</div><div class="stack-role" data-en>Outlook mail detect &amp; send</div></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-brand"><span data-ko>출고</span><span data-en>OUTBOUND</span></div>
+    <div class="footer-note">PYTHON · SELENIUM · ORACLE FUSION · WIN32COM<br>PICK RELEASE · SHIP CONFIRM</div>
+  </footer>
+
+  <script>
+    function pfAuto(){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}return ((navigator.language||'').toLowerCase().indexOf('ko')===0||tz==='Asia/Seoul')?'ko':'en';}
+function setLang(l,init){document.querySelectorAll('[data-tko]').forEach(function(e){e.title=l==='en'?e.dataset.ten:e.dataset.tko;});if(!init)try{var u=new URL(location.href);if(document.querySelector('header .tabs')){u.searchParams.delete('lang');u.pathname=(l==='en')?'/en':'/ko';}else{u.searchParams.set('lang',l);}if(u.href!==location.href)history.replaceState(null,'',u);}catch(e){}
+      document.body.classList.toggle('en',l==='en');
+      document.getElementById('btn-ko').classList.toggle('active',l==='ko');
+      document.getElementById('btn-en').classList.toggle('active',l==='en');
+      try{localStorage.setItem('pf_lang',l);}catch(e){}
+    }
+    (function(){try{const s=(function(){var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ko')return q;if(/^\/en\/?$/.test(location.pathname))return 'en';if(/^\/ko\/?$/.test(location.pathname))return 'ko';if(document.querySelector('header .tabs'))return pfAuto();return '';})()||localStorage.getItem('pf_lang')||pfAuto();setLang(s,1);}catch(e){setLang('en');}})();
+    const observer=new IntersectionObserver((entries)=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*50);}})},{threshold:0.08});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  </script>
+</body>
+</html>

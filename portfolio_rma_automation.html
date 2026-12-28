@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Returns / RMA Automation · Portfolio</title>
+  <meta name="description" content="공급망 운영 × AI 자동화 · 수입 통관·출고·수출 자동화부터 데이터 분석까지 15개 프로젝트 | Supply chain operations × AI automation, 15 projects">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Returns / RMA Automation · Yoongil Chae">
+  <meta property="og:description" content="공급망 운영 × AI 자동화 · 수입 통관·출고·수출 자동화부터 데이터 분석까지 15개 프로젝트 | Supply chain operations × AI automation, 15 projects">
+  <meta property="og:url" content="https://portfolio-tau-silk-27.vercel.app/portfolio_rma_automation.html">
+  <meta property="og:image" content="https://portfolio-tau-silk-27.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0c10; --surf:#13151c; --surf2:#1a1d27; --border:#252836;
+      --accent:#2dd4bf; --accent2:#fb923c; --accent3:#60a5fa; --accent4:#f87171;
+      --text:#eef0f8; --muted:#8b90a6; --green:#0fa878;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;overflow-x:hidden;}
+    body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:999;opacity:0.35;}
+
+    .topbar{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:20px 40px;background:linear-gradient(to bottom,rgba(11,12,16,0.9),transparent);}
+    .back-link{font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;letter-spacing:2px;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+    .back-link:hover{color:var(--text);}
+    .lang-toggle{display:flex;border:1px solid var(--border);border-radius:20px;overflow:hidden;font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;}
+    .lang-toggle button{background:none;border:none;color:var(--muted);padding:6px 12px;cursor:pointer;transition:all 0.2s;letter-spacing:1px;}
+    .lang-toggle button.active{background:var(--accent);color:#0b0c10;}
+
+    .hero{min-height:90vh;display:grid;grid-template-columns:1fr 1fr;}
+    .hero-left{padding:120px 60px 60px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;}
+    .hero-bg-glow{position:absolute;width:680px;height:680px;border-radius:50%;background:radial-gradient(circle,rgba(45,212,191,0.14) 0%,transparent 70%);top:-180px;left:-160px;animation:floatGlow 9s ease-in-out infinite;}
+    @keyframes floatGlow{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(28px) scale(1.05);}}
+    .hero-tag{font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;letter-spacing:4px;color:var(--accent);text-transform:uppercase;margin-bottom:24px;display:flex;align-items:center;gap:10px;animation:fadeUp 0.8s ease both;}
+    .hero-tag::before{content:'';width:40px;height:1px;background:var(--accent);}
+    .hero-title{word-break:keep-all;font-family:'Bebas Neue','Noto Sans KR',sans-serif;font-size:clamp(54px,8.5vw,116px);line-height:0.9;letter-spacing:-1px;margin-bottom:32px;animation:fadeUp 0.8s ease 0.1s both;}
+    .hero-title .a1{color:var(--accent);}.hero-title .a2{color:var(--accent2);}
+    .hero-desc{font-size:15px;color:var(--muted);max-width:620px;line-height:1.85;animation:fadeUp 0.8s ease 0.2s both;margin-bottom:48px;}
+    .hero-stats{display:flex;gap:40px;flex-wrap:wrap;animation:fadeUp 0.8s ease 0.3s both;}
+    .stat{display:flex;flex-direction:column;gap:4px;}
+    .stat-num{font-family:'DM Serif Display','Noto Serif KR',serif;font-size:34px;line-height:1;}
+    .stat-label{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;}
+
+    .hero-right{padding:120px 60px 60px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;background:var(--surf);}
+    .hero-right-bg{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(8,1fr);gap:1px;opacity:0.08;}
+    .hero-right-bg-cell{background:white;}
+    .hero-right-bg-cell:nth-child(odd){background:transparent;}
+    .hero-flow{position:relative;display:flex;flex-direction:column;gap:0;}
+    .flow-step{display:flex;align-items:center;gap:16px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,0.1);animation:fadeRight 0.6s ease both;}
+    .flow-step:last-child{border-bottom:none;}
+    .flow-step:nth-child(1){animation-delay:.1s}.flow-step:nth-child(2){animation-delay:.16s}.flow-step:nth-child(3){animation-delay:.22s}.flow-step:nth-child(4){animation-delay:.28s}
+    .flow-num{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;color:rgba(255,255,255,0.25);width:24px;flex-shrink:0;}
+    .flow-icon{font-size:19px;width:34px;text-align:center;flex-shrink:0;}
+    .flow-info{flex:1;}
+    .flow-name{font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;color:rgba(255,255,255,0.9);margin-bottom:3px;}
+    .flow-role{font-size:11px;color:rgba(255,255,255,0.4);}
+    .flow-badge{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 10.5px;padding:3px 9px;border-radius:12px;letter-spacing:1px;flex-shrink:0;}
+    .badge-green{background:rgba(45,80,22,0.6);color:#86efac;border:1px solid rgba(134,239,172,0.3);}
+    .badge-orange{background:rgba(196,98,26,0.4);color:#fdba74;border:1px solid rgba(253,186,116,0.3);}
+    .badge-blue{background:rgba(26,74,110,0.5);color:#93c5fd;border:1px solid rgba(147,197,253,0.3);}
+    .badge-red{background:rgba(124,45,18,0.5);color:#fca5a5;border:1px solid rgba(252,165,165,0.3);}
+    .badge-gold{background:rgba(181,147,10,0.35);color:#fde68a;border:1px solid rgba(253,230,138,0.3);}
+    .badge-purple{background:rgba(91,79,207,0.4);color:#c4b5fd;border:1px solid rgba(196,181,253,0.3);}
+    @keyframes fadeRight{from{opacity:0;transform:translateX(-16px);}to{opacity:1;transform:translateX(0);}}
+
+    .section{padding:90px 60px;}
+    .section-label{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;color:var(--accent);letter-spacing:4px;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+    .section-label::after{content:'';flex:1;max-width:60px;height:1px;background:var(--accent);}
+    .section-title{font-family:'DM Serif Display','Noto Serif KR',serif;font-size:clamp(32px,5vw,52px);line-height:1.1;margin-bottom:56px;}
+    .section-title em{font-style:italic;color:var(--accent);}
+
+    /* module cards */
+    .mod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}
+    .mod-card{background:var(--surf);border:1px solid var(--border);border-radius:18px;overflow:hidden;transition:transform 0.3s,border-color 0.3s;}
+    .mod-card:hover{transform:translateY(-5px);border-color:var(--accent);}
+    .mod-head{padding:26px 28px 0;}
+    .mod-file{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;color:var(--muted);letter-spacing:1px;background:var(--surf2);padding:5px 10px;border-radius:5px;display:inline-block;margin-bottom:14px;}
+    .mod-title{font-family:'DM Serif Display','Noto Serif KR',serif;font-size:21px;margin-bottom:10px;}
+    .mod-desc{font-size:12.5px;color:var(--muted);line-height:1.75;padding:0 28px 18px;}
+    .mod-points{padding:0 28px 26px;display:flex;flex-direction:column;gap:8px;}
+    .mpoint{font-size:11.5px;color:var(--muted);display:flex;gap:9px;align-items:flex-start;}
+    .mpoint-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:6px;}
+    .mod-card.c1 .mpoint-dot{background:var(--accent);}.mod-card.c1 .mod-title{color:var(--accent);}
+    .mod-card.c2 .mpoint-dot{background:var(--accent2);}.mod-card.c2 .mod-title{color:var(--accent2);}
+    .mod-card.c3 .mpoint-dot{background:var(--accent3);}.mod-card.c3 .mod-title{color:var(--accent3);}
+    .mod-card.c4 .mpoint-dot{background:var(--accent4);}.mod-card.c4 .mod-title{color:var(--accent4);}
+
+    /* pipeline */
+    .pipeline-section{padding:90px 60px;background:var(--surf);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+    .pipeline{display:flex;align-items:stretch;border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+    .pipe-step{flex:1;padding:30px 22px;border-right:1px solid var(--border);position:relative;transition:background 0.2s;}
+    .pipe-step:last-child{border-right:none;}
+    .pipe-step:hover{background:var(--surf2);}
+    .pipe-num{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 10.5px;color:var(--muted);letter-spacing:2px;margin-bottom:12px;}
+    .pipe-icon{font-size:24px;margin-bottom:14px;}
+    .pipe-title{font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;color:var(--text);margin-bottom:6px;}
+    .pipe-desc{font-size:11px;color:var(--muted);line-height:1.6;}
+
+    .stack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:2px;}
+    .stack-item{padding:30px 26px;border:1px solid var(--border);transition:background 0.2s;display:flex;flex-direction:column;gap:8px;}
+    .stack-item:hover{background:var(--surf2);}
+    .stack-emoji{font-size:26px;}
+    .stack-name{font-family:'DM Mono','Noto Sans KR',monospace;font-size:12px;font-weight:500;}
+    .stack-role{font-size:11px;color:var(--muted);}
+
+    footer{padding:60px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+    .footer-brand{font-family:'Bebas Neue','Noto Sans KR',sans-serif;font-size:28px;color:var(--muted);letter-spacing:2px;}
+    .footer-note{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;color:var(--muted);letter-spacing:1.5px;}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:none;}}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease;}
+    .reveal.visible{opacity:1;transform:none;}
+
+    [data-en]{display:none;}
+    body.en [data-ko]{display:none;}
+    body.en [data-en]{display:inline;}
+    body.en div[data-en]{display:block;}
+
+    @media (max-width:900px){
+      .topbar{padding:16px 24px;}
+      .hero{grid-template-columns:1fr;}
+      .hero-left,.hero-right{padding:90px 24px 50px;}
+      .hero-right{min-height:60vh;}
+      .section,.pipeline-section{padding:90px 24px 50px;}
+      .pipeline{flex-direction:column;}
+      footer{padding:40px 24px;}
+    }
+      .pbr{display:block;position:relative;padding-left:76px;margin-bottom:10px;line-height:1.7;overflow-wrap:anywhere;}
+    .pbr>b{position:absolute;left:0;top:.3em;font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;font-weight:500;letter-spacing:1.5px;color:var(--accent,#c4b5fd);text-transform:uppercase;}
+    @media (max-width:600px){.pbr{padding-left:0;}.pbr>b{position:static;display:block;margin-bottom:2px;}}
+  </style>
+<style>.hero-title [data-ko]{line-height:1.06;}.pbr{word-break:keep-all;}</style>
+<style>.topbar{background:rgba(11,12,16,0.86)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}@media (max-width:600px){.hero-stats{display:grid!important;grid-template-columns:1fr 1fr;gap:22px 20px!important;}}</style>
+<style id="ko-type">
+/* Korean type: Latin fonts stay first; Hangul falls to fixed web fonts (no system fallback), no tracking on Hangul */
+[data-ko]{letter-spacing:0.01em !important;word-break:keep-all;}
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <a class="back-link" href="portfolio_customer_order_management.html">← <span data-ko>고객·주문 관리</span><span data-en>Customer &amp; Order Management</span></a>
+    <div class="lang-toggle">
+      <button id="btn-ko" class="active" onclick="setLang('ko')">KO</button>
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-bg-glow"></div>
+      <div class="hero-tag"><span data-ko>RMA 자동화 · Salesforce · 2026</span><span data-en>RMA Automation · Salesforce · 2026</span></div>
+      <h1 class="hero-title"><span class="a1" data-ko>반품</span><span class="a1" data-en>RETURNS</span><br><span class="a2" data-ko>RMA 자동화</span><span class="a2" data-en>RMA AUTO</span></h1>
+      <p class="hero-desc">
+        <span data-ko><span class="pbr"><b>문제</b>신규 RMA 메일마다 Salesforce에서 Order Number와 Disposition을 찾아 회신</span><span class="pbr"><b>해결</b>RMA 메일을 감지해 Order Number와 Unused/Defective를 자동 판정, 정상 건은 회신까지 자동, 예외만 초안으로</span><span class="pbr"><b>역할</b>자체 발의 · 단독 설계·구축·운영</span><span class="pbr"><b>성과</b>누적 154건 처리 (2026.07~)</span></span>
+        <span data-en><span class="pbr"><b>Problem</b>Each new RMA email meant finding the order number and disposition in Salesforce and replying by hand</span><span class="pbr"><b>Built</b>Detects RMA emails, classifies order number and Unused/Defective, replies on confirmed cases and leaves only exceptions as drafts</span><span class="pbr"><b>Role</b>Self-initiated · designed, built and run solo</span><span class="pbr"><b>Result</b>154 cases handled since 2026.07</span></span>
+      </p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" style="color:var(--accent);">154</span><span class="stat-label" data-ko>누적 처리 (2026.07~)</span><span class="stat-label" data-en>Cases handled since 2026.07</span></div>
+        <div class="stat"><span class="stat-num" style="color:var(--accent2);">10/10</span><span class="stat-label" data-ko>판정 규칙 전수 검증</span><span class="stat-label" data-en>Classification Rule Verified</span></div>
+        <div class="stat"><span class="stat-num" style="color:var(--accent3);">2/2</span><span class="stat-label" data-ko>라이브 검증 성공</span><span class="stat-label" data-en>Live Validations Passed</span></div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-right-bg">
+        <div class="hero-right-bg-cell"></div><div class="hero-right-bg-cell"></div><div class="hero-right-bg-cell"></div>
+        <div class="hero-right-bg-cell"></div><div class="hero-right-bg-cell"></div><div class="hero-right-bg-cell"></div>
+      </div>
+      <div class="mod-card c1 reveal" style="position:relative;background:var(--surf2);">
+        <div class="mod-head">
+          <div class="mod-file">rma_auto_reply.py</div>
+          <div class="mod-title" data-ko>RMA 자동 회신기</div>
+          <div class="mod-title" data-en>RMA Auto-Reply</div>
+        </div>
+        <div class="mod-desc" data-ko>Outlook에서 "New RMA" 메일을 감지해 본문의 "Link to Parts Order"를 열고, Salesforce Classic 화면에서 Order Number와 Parts Order Lines(Disposition 포함)를 파싱한다. Disposition에 따라 Unused RMA/Defective RMA로 자동 분류하고, 정상 판정된 건은 회신을 그 자리에서 자동 발송한다.</div>
+        <div class="mod-desc" data-en>Detects "New RMA" emails in Outlook, opens the body's "Link to Parts Order," and parses the Order Number and Parts Order Lines (including Disposition) from the Salesforce Classic screen. Auto-classifies each as Unused RMA or Defective RMA by Disposition and auto-sends the reply on confirmed cases.</div>
+        <div class="mod-points">
+          <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>Unused RMA는 Oracle Order Number가 항상 7로 시작한다는 규칙까지 교차 검증 — 10건 전수 확인, 예외 없음</span><span data-en>Cross-checks the rule that Unused RMA always has an Oracle Order Number starting with 7 — verified across all 10 test cases, no exceptions</span></div>
+          <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>빈 칸이 있는 주문표에서도 판정 항목을 정확히 읽도록 판독 방식 보강</span><span data-en>Made order-table reading robust to empty columns so the disposition is always read correctly</span></div>
+          <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>pick_release_watcher와 동일한 CC 고정 패턴(3PL 창고)을 그대로 재사용</span><span data-en>Reuses the same fixed CC pattern (the 3PL warehouse) as pick_release_watcher</span></div>
+          <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>로그인 필요·파싱 실패·판정 이상 등 애매한 케이스만 사람 확인용 초안(Save())으로 남기고, 정상 케이스는 reply.Send()로 즉시 자동발송 — 실제 라이브 2건(RMA#1 Defective, RMA#2 Unused)을 사람이 검토해 정확함을 확인한 뒤 자동발송으로 전환</span><span data-en>Ambiguous cases (login required, parse failure, classification mismatch) fall back to a draft (Save()) for human review; confirmed cases send immediately via reply.Send() — switched to auto-send after a human verified 2 real live cases were accurate (RMA#1 Defective, RMA#2 Unused)</span></div>
+          <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>Disposition 값으로 "Failed During Testing (DOA)"가 새로 관측돼 대응 추가 — Defective 계열로 판정하되, 답장 문구는 뭉뚱그리지 않고 실제 Disposition 값을 그대로 살려서 발송</span><span data-en>Added support for a newly observed Disposition value, "Failed During Testing (DOA)" — classified as a Defective variant, but the reply now quotes the exact Disposition wording instead of generalizing it to "Defective RMA"</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pipeline-section reveal">
+    <div class="section-label"><span data-ko>워크플로</span><span data-en>Workflow</span></div>
+    <h2 class="section-title"><span data-ko>메일 감지부터</span><span data-en>From mail detection</span><br><em><span data-ko>회신 발송까지</span><span data-en>to the reply</span></em></h2>
+    <div class="pipeline">
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 01</span><span data-en>STEP 01</span></div><div class="pipe-icon">📧</div><div class="pipe-title" data-ko>메일 감지</div><div class="pipe-title" data-en>Mail In</div><div class="pipe-desc" data-ko>"New RMA" 메일 자동 감지</div><div class="pipe-desc" data-en>Detects "New RMA" emails</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 02</span><span data-en>STEP 02</span></div><div class="pipe-icon">🔎</div><div class="pipe-title" data-ko>Salesforce 조회</div><div class="pipe-title" data-en>Salesforce Lookup</div><div class="pipe-desc" data-ko>Order Number · Parts Order Lines 파싱</div><div class="pipe-desc" data-en>Parses Order Number &amp; Parts Order Lines</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 03</span><span data-en>STEP 03</span></div><div class="pipe-icon">🏷️</div><div class="pipe-title" data-ko>판정</div><div class="pipe-title" data-en>Classify</div><div class="pipe-desc" data-ko>Disposition 기준 Unused/Defective 분류</div><div class="pipe-desc" data-en>Classifies by Disposition: Unused/Defective</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 04</span><span data-en>STEP 04</span></div><div class="pipe-icon">✉️</div><div class="pipe-title" data-ko>회신 발송</div><div class="pipe-title" data-en>Send Reply</div><div class="pipe-desc" data-ko>정상 건 자동 발송 + 3PL 창고 CC</div><div class="pipe-desc" data-en>Auto-sends on confirmed cases, CCs the 3PL warehouse</div></div>
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="section-label"><span data-ko>기술 스택</span><span data-en>Stack</span></div>
+    <h2 class="section-title"><span data-ko>사용된</span><span data-en>Tech</span> <em><span data-ko>기술</span><span data-en>Stack</span></em></h2>
+    <div class="stack-grid">
+      <div class="stack-item"><div class="stack-emoji">🐍</div><div class="stack-name">Python</div><div class="stack-role" data-ko>자동화 파이프라인 로직</div><div class="stack-role" data-en>Automation pipeline logic</div></div>
+      <div class="stack-item"><div class="stack-emoji">🖱️</div><div class="stack-name">Selenium</div><div class="stack-role" data-ko>Salesforce 화면 자동 조회</div><div class="stack-role" data-en>Salesforce UI automation</div></div>
+      <div class="stack-item"><div class="stack-emoji">☁️</div><div class="stack-name">Salesforce Classic</div><div class="stack-role" data-ko>Order Number · Disposition 조회</div><div class="stack-role" data-en>Order Number &amp; Disposition lookup</div></div>
+      <div class="stack-item"><div class="stack-emoji">📧</div><div class="stack-name">win32com</div><div class="stack-role" data-ko>Outlook 메일 감지·회신 발송</div><div class="stack-role" data-en>Outlook mail detect &amp; send</div></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-brand"><span data-ko>반품 / RMA</span><span data-en>RETURNS / RMA</span></div>
+    <div class="footer-note">PYTHON · SELENIUM · SALESFORCE · WIN32COM</div>
+  </footer>
+
+  <script>
+    function pfAuto(){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}return ((navigator.language||'').toLowerCase().indexOf('ko')===0||tz==='Asia/Seoul')?'ko':'en';}
+function setLang(l,init){document.querySelectorAll('[data-tko]').forEach(function(e){e.title=l==='en'?e.dataset.ten:e.dataset.tko;});if(!init)try{var u=new URL(location.href);if(document.querySelector('header .tabs')){u.searchParams.delete('lang');u.pathname=(l==='en')?'/en':'/ko';}else{u.searchParams.set('lang',l);}if(u.href!==location.href)history.replaceState(null,'',u);}catch(e){}
+      document.body.classList.toggle('en',l==='en');
+      document.getElementById('btn-ko').classList.toggle('active',l==='ko');
+      document.getElementById('btn-en').classList.toggle('active',l==='en');
+      try{localStorage.setItem('pf_lang',l);}catch(e){}
+    }
+    (function(){try{const s=(function(){var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ko')return q;if(/^\/en\/?$/.test(location.pathname))return 'en';if(/^\/ko\/?$/.test(location.pathname))return 'ko';if(document.querySelector('header .tabs'))return pfAuto();return '';})()||localStorage.getItem('pf_lang')||pfAuto();setLang(s,1);}catch(e){setLang('en');}})();
+    const observer=new IntersectionObserver((entries)=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*50);}})},{threshold:0.08});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  </script>
+</body>
+</html>

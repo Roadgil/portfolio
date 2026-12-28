@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sales Dashboard · Portfolio</title>
+  <meta name="description" content="공급망 운영 × AI 자동화 · 수입 통관·출고·수출 자동화부터 데이터 분석까지 15개 프로젝트 | Supply chain operations × AI automation, 15 projects">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sales Dashboard · Yoongil Chae">
+  <meta property="og:description" content="공급망 운영 × AI 자동화 · 수입 통관·출고·수출 자동화부터 데이터 분석까지 15개 프로젝트 | Supply chain operations × AI automation, 15 projects">
+  <meta property="og:url" content="https://portfolio-tau-silk-27.vercel.app/portfolio_sales_dashboard.html">
+  <meta property="og:image" content="https://portfolio-tau-silk-27.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0c10; --surf: #13151c; --surf2: #1a1d27; --border: #252836;
+      --accent: #5b4fcf; --accent2: #0faaa0; --accent3: #e84d6f; --accent4: #e09c10;
+      --text: #eef0f8; --muted: #8b90a6; --green: #0fa878;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--bg); color: var(--text); font-family: 'Noto Sans KR', sans-serif; overflow-x: hidden; }
+    body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events: none; z-index: 997; opacity: 0.35; }
+
+    .topbar{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:20px 40px;background:linear-gradient(to bottom,rgba(11,12,16,0.9),transparent);}
+    .back-link{font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;letter-spacing:2px;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+    .back-link:hover{color:var(--text);}
+    .lang-toggle{display:flex;border:1px solid var(--border);border-radius:20px;overflow:hidden;font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;}
+    .lang-toggle button{background:none;border:none;color:var(--muted);padding:6px 12px;cursor:pointer;transition:all 0.2s;letter-spacing:1px;}
+    .lang-toggle button.active{background:var(--accent);color:#fff;}
+
+    .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 100px 60px 60px; position: relative; overflow: hidden; }
+    .hero-bg-glow { position: absolute; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(91,79,207,0.18) 0%, transparent 70%); top: -200px; left: -200px; animation: floatGlow 8s ease-in-out infinite; }
+    .hero-bg-glow2 { position: absolute; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(15,170,160,0.12) 0%, transparent 70%); bottom: -100px; right: 100px; animation: floatGlow 10s ease-in-out infinite reverse; }
+    @keyframes floatGlow { 0%,100%{transform:translateY(0) scale(1);} 50%{transform:translateY(30px) scale(1.05);} }
+    .hero-tag { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 11px; letter-spacing: 4px; color: var(--accent2); text-transform: uppercase; margin-bottom: 24px; display: flex; align-items: center; gap: 10px; animation: fadeUp 0.8s ease both; }
+    .hero-tag::before { content: ''; width: 40px; height: 1px; background: var(--accent2); }
+    .hero-title {word-break:keep-all; font-family: 'Bebas Neue','Noto Sans KR',sans-serif; font-size: clamp(64px, 9vw, 130px); line-height: 0.9; letter-spacing: -1px; color: var(--text); margin-bottom: 32px; animation: fadeUp 0.8s ease 0.1s both; }
+    .hero-title span.accent { color: var(--accent); }
+    .hero-title span.accent2 { color: var(--accent2); }
+    .hero-desc { font-size: 15px; color: var(--muted); max-width: 560px; line-height: 1.8; animation: fadeUp 0.8s ease 0.2s both; margin-bottom: 48px; }
+    .hero-stats { display: flex; gap: 40px; animation: fadeUp 0.8s ease 0.3s both; flex-wrap: wrap; }
+    .stat { display: flex; flex-direction: column; gap: 4px; }
+    .stat-num { font-family: 'DM Serif Display','Noto Serif KR',serif; font-size: 36px; color: var(--text); line-height: 1; }
+    .stat-label { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 11px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+
+    .section { padding: 100px 60px; position: relative; }
+    .section-label { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 11px; color: var(--accent); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+    .section-label::after { content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--accent); }
+    .section-title { font-family: 'DM Serif Display','Noto Serif KR',serif; font-size: clamp(36px, 5vw, 56px); line-height: 1.1; margin-bottom: 60px; color: var(--text); }
+    .section-title em { font-style: italic; color: var(--accent2); }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; }
+    .project-card { background: var(--surf); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; cursor: pointer; text-decoration: none; color: inherit; display: block; }
+    .project-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); border-color: var(--accent); }
+    .card-preview { height: 200px; position: relative; overflow: hidden; }
+    .preview-dashboard { background: linear-gradient(135deg, #13151c 0%, #1a1d27 100%); padding: 20px; height: 100%; display: flex; flex-direction: column; gap: 10px; }
+    .mock-header { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; }
+    .mock-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .mock-title-bar { height: 10px; border-radius: 5px; background: rgba(255,255,255,0.15); flex: 1; }
+    .mock-kpi-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
+    .mock-kpi { border-radius: 8px; height: 48px; position: relative; overflow: hidden; }
+    .mock-kpi-inner { padding: 8px; }
+    .mock-line { height: 6px; border-radius: 3px; margin-bottom: 6px; }
+    .mock-line2 { height: 4px; border-radius: 2px; }
+    .mock-chart { flex: 1; border-radius: 10px; background: rgba(255,255,255,0.04); display: flex; align-items: flex-end; padding: 10px; gap: 6px; border: 1px solid rgba(255,255,255,0.06); }
+    .mock-bar { border-radius: 3px 3px 0 0; flex: 1; }
+    .preview-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 50%, rgba(19,21,28,0.9)); }
+    .preview-report { background: #f1f5f9; padding: 20px; height: 100%; }
+    .mock-table-header { background: #1e293b; height: 28px; border-radius: 4px 4px 0 0; display: flex; gap: 2px; padding: 8px 10px; align-items: center; }
+    .mock-th { height: 6px; border-radius: 3px; background: rgba(255,255,255,0.3); flex: 1; }
+    .mock-tr { display: flex; gap: 2px; padding: 7px 10px; border-bottom: 1px solid #e2e8f0; align-items: center; }
+    .mock-td { height: 5px; border-radius: 3px; flex: 1; }
+
+    .card-body { padding: 26px; }
+    .card-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tag { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 10.5px; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; border: 1px solid; }
+    .tag-purple { color: #a78bfa; border-color: rgba(167,139,250,0.3); background: rgba(167,139,250,0.08); }
+    .tag-teal { color: #2dd4bf; border-color: rgba(45,212,191,0.3); background: rgba(45,212,191,0.08); }
+    .tag-rose { color: #fb7185; border-color: rgba(251,113,133,0.3); background: rgba(251,113,133,0.08); }
+    .tag-amber { color: #fbbf24; border-color: rgba(251,191,36,0.3); background: rgba(251,191,36,0.08); }
+    .tag-green { color: #34d399; border-color: rgba(52,211,153,0.3); background: rgba(52,211,153,0.08); }
+    .card-title { font-family: 'DM Serif Display','Noto Serif KR',serif; font-size: 21px; margin-bottom: 10px; line-height: 1.2; }
+    .card-desc { font-size: 13px; color: var(--muted); line-height: 1.75; margin-bottom: 22px; }
+    .card-features { display: flex; flex-direction: column; gap: 8px; }
+    .feature { display: flex; align-items: flex-start; gap: 10px; font-size: 12px; color: var(--muted); }
+    .feature-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+    .card-footer { padding: 16px 26px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .card-footer-info { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 10px; color: var(--muted); letter-spacing: 1px; }
+    .card-arrow { width: 32px; height: 32px; border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 14px; transition: all 0.2s; }
+    .project-card:hover .card-arrow { background: var(--accent); border-color: var(--accent); color: white; transform: rotate(-45deg); }
+
+    .stack-section { background: var(--surf); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .stack-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 2px; }
+    .stack-item { padding: 32px 28px; border: 1px solid var(--border); transition: background 0.2s; display: flex; flex-direction: column; gap: 10px; }
+    .stack-item:hover { background: var(--surf2); }
+    .stack-icon { font-size: 28px; line-height: 1; }
+    .stack-name { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 12px; color: var(--text); font-weight: 500; }
+    .stack-role { font-size: 11px; color: var(--muted); }
+
+    .arch-section { padding: 100px 60px; }
+    .arch-diagram { background: var(--surf); border: 1px solid var(--border); border-radius: 20px; padding: 48px; position: relative; overflow: hidden; }
+    .arch-flow { display: flex; align-items: center; justify-content: space-between; gap: 24px; position: relative; flex-wrap: wrap; }
+    .arch-node { background: var(--surf2); border: 1px solid var(--border); border-radius: 14px; padding: 20px 24px; text-align: center; min-width: 130px; flex: 1; }
+    .arch-node-icon { font-size: 26px; margin-bottom: 10px; line-height: 1; }
+    .arch-node-name { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 11px; color: var(--text); font-weight: 500; margin-bottom: 4px; }
+    .arch-node-sub { font-size: 10px; color: var(--muted); }
+    .arch-node.highlight { border-color: var(--accent); background: rgba(91,79,207,0.1); }
+    .arch-arrow { color: var(--muted); font-size: 20px; flex-shrink: 0; opacity: 0.5; }
+
+    .highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 60px; }
+    .highlight-card { background: var(--surf); border: 1px solid var(--border); border-radius: 16px; padding: 28px; position: relative; overflow: hidden; }
+    .highlight-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; }
+    .highlight-card.c1::after { background: var(--accent); }
+    .highlight-card.c2::after { background: var(--accent2); }
+    .highlight-card.c3::after { background: var(--accent3); }
+    .highlight-card.c4::after { background: var(--accent4); }
+    .highlight-card.c5::after { background: var(--green); }
+    .highlight-card.c6::after { background: var(--accent2); }
+    .highlight-card.c7::after { background: var(--accent); }
+    .highlight-num { font-family: 'Bebas Neue','Noto Sans KR',sans-serif; font-size: 52px; line-height: 1; opacity: 0.15; position: absolute; top: 16px; right: 20px; }
+    .highlight-icon { font-size: 26px; margin-bottom: 16px; }
+    .highlight-title { font-family: 'DM Serif Display','Noto Serif KR',serif; font-size: 17px; margin-bottom: 10px; }
+    .highlight-desc { font-size: 12px; color: var(--muted); line-height: 1.7; }
+
+    footer { padding: 60px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap:16px; }
+    .footer-brand { font-family: 'Bebas Neue','Noto Sans KR',sans-serif; font-size: 28px; color: var(--muted); letter-spacing: 2px; }
+    .footer-note { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 11px; color: var(--muted); letter-spacing: 1.5px; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px);} to{opacity:1;transform:translateY(0);} }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    .ticker { overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 14px 0; background: var(--surf); }
+    .ticker-inner { display: flex; gap: 60px; animation: ticker 20s linear infinite; white-space: nowrap; }
+    .ticker-item { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; display: flex; align-items: center; gap: 20px; }
+    .ticker-item::after { content: '·'; color: var(--accent); font-size: 18px; }
+    @keyframes ticker { from { transform: translateX(0);} to{transform:translateX(-50%);} }
+
+    [data-en]{display:none;}
+    body.en [data-ko]{display:none;}
+    body.en [data-en]{display:inline;}
+    body.en div[data-en]{display:block;}
+    body.en p[data-en]{display:block;}
+    body.en h3[data-en]{display:block;}
+
+    /* ── sync mockup ── */
+    .sync-note{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 10.5px;letter-spacing:1.5px;color:var(--muted);border:1px dashed var(--border);padding:7px 12px;border-radius:4px;display:inline-block;margin-bottom:30px;}
+    .sync-wrap{border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--surf);}
+    .sync-top{display:flex;align-items:center;gap:14px;padding:13px 18px;background:var(--surf2);border-bottom:1px solid var(--border);flex-wrap:wrap;}
+    .sync-dots{display:flex;gap:6px;}
+    .sync-dot{width:9px;height:9px;border-radius:50%;}
+    .sync-url{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;color:var(--muted);background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:4px 14px;}
+    .sync-stage{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;color:var(--accent2);flex:1;min-width:200px;}
+    .sync-count{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 10.5px;color:var(--muted);letter-spacing:1px;display:flex;align-items:center;gap:8px;}
+    .sync-bar{width:88px;height:4px;background:var(--bg);border-radius:2px;overflow:hidden;}
+    .sync-fill{height:100%;background:var(--accent);border-radius:2px;display:block;width:100%;transition:width .4s ease;}
+    .sync-replay{display:none;font-family:'DM Mono','Noto Sans KR',monospace;font-size: 10.5px;letter-spacing:1px;color:var(--muted);background:none;border:1px solid var(--border);border-radius:20px;padding:5px 12px;cursor:pointer;transition:color .2s,border-color .2s;}
+    .sync-replay:hover{color:var(--text);border-color:var(--muted);}
+    .sync-wrap.on .sync-replay{display:inline-block;}
+
+    .sync-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--border);border-bottom:1px solid var(--border);}
+    .sync-step{background:var(--surf);padding:14px;opacity:.3;transition:opacity .35s ease,background .35s ease;}
+    .sync-wrap:not(.on) .sync-step{opacity:1;}
+    .sync-step.lit{opacity:1;background:var(--surf2);}
+    .sync-sn{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 10px;color:var(--accent);letter-spacing:1.5px;}
+    .sync-st{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11.5px;color:var(--text);margin:6px 0 5px;line-height:1.4;}
+    .sync-sd{font-size: 11px;color:var(--muted);line-height:1.55;}
+
+    .sync-body{display:grid;grid-template-columns:158px 1fr;}
+    .sync-side{border-right:1px solid var(--border);padding:16px 0;background:var(--bg);}
+    .sync-nav{font-size:11px;color:var(--muted);padding:9px 16px;display:flex;align-items:center;gap:8px;border-left:2px solid transparent;}
+    .sync-nav.active{color:var(--text);border-left-color:var(--accent);background:rgba(91,79,207,0.08);}
+    .sync-badge{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 10px;background:var(--accent4);color: #141414;border-radius:9px;padding:1px 7px;margin-left:auto;opacity:0;transition:opacity .35s ease;}
+    .sync-badge.show{opacity:1;}
+    .sync-main{padding:18px 20px;}
+    .sync-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px;}
+    .sync-kpi{background:var(--surf2);border:1px solid var(--border);border-radius:8px;padding:11px 12px;}
+    .sync-kl{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 9.5px;color:var(--muted);letter-spacing:1px;margin-bottom:7px;}
+    .sync-kv{font-family:'DM Mono','Noto Sans KR',monospace;font-size:12px;color:var(--text);}
+    .sync-ptitle{font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;color:var(--accent4);margin-bottom:10px;}
+    .sync-tools{display:flex;align-items:center;gap:7px;margin-bottom:12px;flex-wrap:wrap;}
+    .sync-sel,.sync-chip,.sync-search,.sync-btn{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 10px;letter-spacing:.5px;border-radius:5px;padding:5px 9px;border:1px solid var(--border);color:var(--muted);}
+    .sync-sel{color:var(--text);background:var(--surf2);}
+    .sync-search{flex:1;min-width:110px;max-width:170px;background:var(--bg);}
+    .sync-btn{margin-left:auto;background:rgba(91,79,207,.18);border-color:rgba(91,79,207,.4);color: #b4acff;}
+    table.sync-tbl{width:100%;border-collapse:collapse;font-family:'DM Mono','Noto Sans KR',monospace;}
+    table.sync-tbl th{font-size: 10px;font-weight:400;letter-spacing:1px;color:var(--muted);text-align:left;padding:7px 8px;border-bottom:1px solid var(--border);text-transform:uppercase;white-space:nowrap;}
+    table.sync-tbl td{font-size: 11px;color:rgba(238,240,248,0.72);padding:9px 8px;border-bottom:1px solid rgba(37,40,54,0.6);white-space:nowrap;}
+    table.sync-tbl tr:last-child td{border-bottom:none;}
+    .sync-wrap.on tbody tr.r{opacity:0;transform:translateY(-4px);transition:opacity .35s ease,transform .35s ease;}
+    .sync-wrap.on tbody tr.r.in{opacity:1;transform:none;}
+    .st-chip{font-family:'DM Mono','Noto Sans KR',monospace;font-size:8px;letter-spacing:.5px;padding:3px 7px;border-radius:10px;border:1px solid;}
+    .sync-wrap.on .st-chip{opacity:0;transition:opacity .3s ease;}
+    .sync-wrap.on .st-chip.in{opacity:1;}
+    .st-new{color:#86efac;border-color:rgba(134,239,172,.3);background:rgba(15,168,120,.14);}
+    .st-upd{color:#93c5fd;border-color:rgba(147,197,253,.3);background:rgba(59,130,246,.12);}
+    .st-keep{color:var(--muted);border-color:var(--border);background:var(--surf2);}
+    .st-flag{color:#fcd34d;border-color:rgba(252,211,77,.3);background:rgba(224,156,16,.14);}
+    .sync-foot{padding:11px 18px;border-top:1px solid var(--border);background:var(--surf2);font-size: 11px;color:var(--muted);}
+
+    .sync-notes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px;}
+    .sn-item{background:var(--surf);border:1px solid var(--border);border-radius:12px;padding:20px 22px;font-size:11.5px;color:var(--muted);line-height:1.8;}
+    .sn-label{font-family:'DM Mono','Noto Sans KR',monospace;font-size:9.5px;letter-spacing:1.5px;color:var(--accent2);margin-bottom:8px;text-transform:uppercase;}
+
+    /* ── detail report mockup (light screenshot) ── */
+    .dr-wrap{border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+    .dr-top{display:flex;align-items:center;gap:14px;padding:13px 18px;background:var(--surf2);border-bottom:1px solid var(--border);flex-wrap:wrap;}
+    .dr-screen{background:#f4f5f7;padding:22px 24px;}
+    .dr-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap;}
+    .dr-h1{font-family:'DM Serif Display','Noto Serif KR',serif;font-size:19px;color:#12131a;}
+    .dr-h1 span{color:#5b4fcf;}
+    .dr-pill{font-family:'DM Mono','Noto Sans KR',monospace;font-size:9.5px;background:#fff;border:1px solid #e4e6eb;border-radius:20px;padding:5px 12px;color:#6b7280;}
+    .dr-kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:22px;}
+    .dr-kpi{background:#fff;border:1px solid #e4e6eb;border-radius:12px;padding:13px 14px;}
+    .dr-kl{font-family:'DM Mono','Noto Sans KR',monospace;font-size:8px;letter-spacing:1px;color:#8a8fa8;margin-bottom:8px;text-transform:uppercase;}
+    .dr-kv{font-family:'DM Mono','Noto Sans KR',monospace;font-size:14px;color:#12131a;}
+    .dr-ks{font-size:9px;color:#a3a7b5;margin-top:5px;}
+    .dr-pbar{height:5px;background:#eef0f4;border-radius:3px;margin-top:9px;overflow:hidden;}
+    .dr-pfill{display:block;height:100%;background:#5b4fcf;border-radius:3px;width:0;transition:width 1s ease .2s;}
+    .dr-stitle{font-family:'DM Mono','Noto Sans KR',monospace;font-size:9px;letter-spacing:2px;color:#8a8fa8;text-transform:uppercase;margin-bottom:10px;}
+    .dr-grid{display:grid;gap:12px;margin-bottom:22px;}
+    .dr-grid.g21{grid-template-columns:1.7fr 1fr;}
+    .dr-grid.g12{grid-template-columns:1fr 1.4fr;}
+    .dr-card{background:#fff;border:1px solid #e4e6eb;border-radius:12px;padding:16px 18px;}
+    .dr-ct{font-size:11px;color:#4b5060;margin-bottom:14px;}
+    .dr-chart{height:148px;display:flex;align-items:flex-end;gap:9px;position:relative;}
+    .dr-bar{flex:1;background:rgba(91,79,207,.75);border-radius:5px 5px 0 0;height:0;transition:height .9s cubic-bezier(.2,.7,.3,1);}
+    .dr-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+    .dr-svg polyline{fill:none;stroke:#e09c10;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-dasharray:320;stroke-dashoffset:320;transition:stroke-dashoffset 1.5s ease .35s;}
+    .dr-wrap.in .dr-svg polyline{stroke-dashoffset:0;}
+    .dr-svg polyline.tgt{stroke:#94a3b8;stroke-dasharray:4 3;stroke-dashoffset:0;opacity:0;transition:opacity .6s ease .9s;}
+    .dr-wrap.in .dr-svg polyline.tgt{opacity:1;}
+    .dr-wrap.js .sync-replay{display:inline-block;}
+    .dr-wrap.noanim .dr-bar,.dr-wrap.noanim .dr-fill,.dr-wrap.noanim .dr-pfill,
+    .dr-wrap.noanim .dr-donut circle,.dr-wrap.noanim .dr-svg polyline{transition:none!important;}
+    .dr-xax{display:flex;gap:9px;margin-top:8px;}
+    .dr-xax span{flex:1;text-align:center;font-family:'DM Mono','Noto Sans KR',monospace;font-size:8px;color:#b0b4c0;}
+    .dr-donut{display:flex;align-items:center;gap:18px;height:148px;}
+    .dr-donut svg{width:118px;height:118px;transform:rotate(-90deg);flex-shrink:0;}
+    .dr-donut circle{fill:none;stroke-width:15;stroke-dasharray:0 264;transition:stroke-dasharray 1.1s ease .2s;}
+    .dr-leg{display:flex;flex-direction:column;gap:8px;}
+    .dr-leg div{display:flex;align-items:center;gap:8px;font-family:'DM Mono','Noto Sans KR',monospace;font-size:9.5px;color:#6b7280;}
+    .dr-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+    .dr-rows{display:flex;flex-direction:column;gap:12px;}
+    .dr-row{display:flex;align-items:center;gap:10px;}
+    .dr-name{font-family:'DM Mono','Noto Sans KR',monospace;font-size:9.5px;color:#6b7280;width:38px;flex-shrink:0;}
+    .dr-track{flex:1;height:9px;background:#eef0f4;border-radius:5px;position:relative;}
+    .dr-fill{display:block;height:100%;border-radius:5px;width:0;transition:width 1s cubic-bezier(.2,.7,.3,1);}
+    .dr-100{position:absolute;top:-3px;bottom:-3px;left:70%;width:1px;background:#c3c8d4;}
+    .dr-pct{font-family:'DM Mono','Noto Sans KR',monospace;font-size:9px;color:#8a8fa8;width:40px;text-align:right;flex-shrink:0;}
+    .dr-legend100{font-family:'DM Mono','Noto Sans KR',monospace;font-size:8.5px;color:#a3a7b5;margin-top:12px;}
+    .dr-foot{padding:11px 18px;border-top:1px solid var(--border);background:var(--surf2);font-size:10px;color:var(--muted);}
+
+    .mods-label{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 10.5px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin:56px 0 16px;display:flex;align-items:center;gap:10px;}
+    .mods-label::after{content:'';flex:1;height:1px;background:var(--border);}
+    .mods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+    .mod{background:var(--surf);border:1px solid var(--border);border-radius:12px;padding:20px 22px;}
+    .mod-n{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 10.5px;letter-spacing:1.5px;color:var(--accent);margin-bottom:9px;}
+    .mod-t{font-family:'DM Serif Display','Noto Serif KR',serif;font-size:17px;margin-bottom:9px;line-height:1.3;}
+    .mod-d{font-size:11.5px;color:var(--muted);line-height:1.8;}
+
+    @media (max-width: 768px) {
+      .sync-steps{grid-template-columns:1fr 1fr;}
+      .sync-body{grid-template-columns:1fr;}
+      .sync-side{border-right:none;border-bottom:1px solid var(--border);}
+      .sync-kpis{grid-template-columns:1fr 1fr;}
+      .sync-notes{grid-template-columns:1fr;}
+      .mods{grid-template-columns:1fr;}
+      .dr-kpis{grid-template-columns:1fr 1fr;}
+      .dr-grid.g21,.dr-grid.g12{grid-template-columns:1fr;}
+      .dr-donut{flex-direction:column;height:auto;}
+      .topbar{padding:16px 24px;}
+      .hero, .section, .arch-section { padding: 90px 24px 50px; }
+      footer { padding: 40px 24px; flex-direction: column; gap: 16px; text-align: center; }
+      .arch-flow { flex-direction: column; }
+      .arch-arrow { transform: rotate(90deg); }
+    }
+      .pbr{display:block;position:relative;padding-left:76px;margin-bottom:10px;line-height:1.7;overflow-wrap:anywhere;}
+    .pbr>b{position:absolute;left:0;top:.3em;font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;font-weight:500;letter-spacing:1.5px;color:var(--accent,#c4b5fd);text-transform:uppercase;}
+    @media (max-width:600px){.pbr{padding-left:0;}.pbr>b{position:static;display:block;margin-bottom:2px;}}
+  </style>
+<style>.hero-title [data-ko]{line-height:1.06;}.pbr{word-break:keep-all;}</style>
+<style>.topbar{background:rgba(11,12,16,0.86)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}@media (max-width:600px){.hero-stats{display:grid!important;grid-template-columns:1fr 1fr;gap:22px 20px!important;}}</style>
+<style id="ko-type">
+/* Korean type: Latin fonts stay first; Hangul falls to fixed web fonts (no system fallback), no tracking on Hangul */
+[data-ko]{letter-spacing:0.01em !important;word-break:keep-all;}
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <a class="back-link" href="index.html">← <span data-ko>프로젝트 목록</span><span data-en>All projects</span></a>
+    <div class="lang-toggle">
+      <button id="btn-ko" class="active" onclick="setLang('ko')">KO</button>
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-glow"></div>
+    <div class="hero-bg-glow2"></div>
+    <div class="hero-tag"><span data-ko>영업 대시보드 · 2025–2026</span><span data-en>Sales Dashboard · 2025–2026</span></div>
+    <h1 class="hero-title"><span data-ko>영업</span><span data-en>SALES</span><br><span class="accent2" data-ko>대시보드</span><span class="accent2" data-en>DASHBOARD</span></h1>
+    <p class="hero-desc">
+        <span data-ko><span class="pbr"><b>문제</b>Salesforce는 출하 전에도 Closed Won으로 표시해 CRM 실적과 실제 매출 인식 시점이 어긋남</span><span class="pbr"><b>해결</b>Firebase 실시간 대시보드: Salesforce 주간 자동 동기화, Ship Confirm을 매출 집계 기준으로, 팀원별 분기 목표·대표 보고 리포트</span><span class="pbr"><b>역할</b>대표 요청 · Sales Admin과 협업해 주도 · 사용: 영업팀 15명</span><span class="pbr"><b>성과</b>출하 기준 실적으로 보고 일원화, 시나리오 모드로 분기 목표 부족분을 실데이터 변경 없이 사전 계산, 영업팀장과 합의한 1년 유예기간을 두고 도입</span></span>
+        <span data-en><span class="pbr"><b>Problem</b>Salesforce marks deals Closed Won before they ship, so CRM numbers and recognized revenue drift apart</span><span class="pbr"><b>Built</b>A real-time Firebase dashboard with a weekly Salesforce sync, Ship Confirm as the revenue gate, per-member quarterly targets and an executive report</span><span class="pbr"><b>Role</b>Requested by the managing director · led together with Sales Admin · used by 15 salespeople</span><span class="pbr"><b>Result</b>One shipment-based number for reporting; a what-if mode sizes a quarter's gap without touching real data; rolled out over a one-year grace period agreed with the sales team lead</span></span>
+      </p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">15</span><span class="stat-label" data-ko>명 영업팀 사용 · 요구사항 당일 반영</span><span class="stat-label" data-en>Sales users · changes shipped same day</span></div>
+      <div class="stat"><span class="stat-num">3</span><span class="stat-label" data-ko>핵심 모듈</span><span class="stat-label" data-en>Core Modules</span></div>
+      <div class="stat"><span class="stat-num">RBAC</span><span class="stat-label" data-ko>권한 제어</span><span class="stat-label" data-en>Access Control</span></div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span class="ticker-item">React 18</span><span class="ticker-item">Firebase Firestore</span><span class="ticker-item">Firebase Auth</span><span class="ticker-item">Chart.js</span><span class="ticker-item">Tailwind CSS</span><span class="ticker-item">KO / EN</span><span class="ticker-item"><span data-ko>실시간 동기화</span><span data-en>Realtime Sync</span></span><span class="ticker-item"><span data-ko>드래그 정렬</span><span data-en>Drag Sort</span></span><span class="ticker-item"><span data-ko>Salesforce 동기화</span><span data-en>Salesforce Sync</span></span><span class="ticker-item"><span data-ko>시나리오 시뮬레이션</span><span data-en>Scenario Sim</span></span><span class="ticker-item"><span data-ko>감사 로그</span><span data-en>Audit Log</span></span>
+      <span class="ticker-item">React 18</span><span class="ticker-item">Firebase Firestore</span><span class="ticker-item">Firebase Auth</span><span class="ticker-item">Chart.js</span><span class="ticker-item">Tailwind CSS</span><span class="ticker-item">KO / EN</span><span class="ticker-item"><span data-ko>실시간 동기화</span><span data-en>Realtime Sync</span></span><span class="ticker-item"><span data-ko>드래그 정렬</span><span data-en>Drag Sort</span></span><span class="ticker-item"><span data-ko>Salesforce 동기화</span><span data-en>Salesforce Sync</span></span><span class="ticker-item"><span data-ko>시나리오 시뮬레이션</span><span data-en>Scenario Sim</span></span><span class="ticker-item"><span data-ko>감사 로그</span><span data-en>Audit Log</span></span>
+    </div>
+  </div>
+
+  <!-- SYNC AUTOMATION -->
+  <section class="section" id="sync">
+    <div class="section-label"><span data-ko>동기화 자동화</span><span data-en>Sync Automation</span></div>
+    <h2 class="section-title reveal"><span data-ko>API가 없어서</span><span data-en>No API,</span><br><em><span data-ko>사람이 하던 경로 그대로</span><span data-en>so it walks the same path a person did</span></em></h2>
+    <div class="sync-note">
+      <span data-ko>※ 아래 화면은 구조 설명용 목업 — 실제 계약 데이터가 아니며 값은 전부 가려둠</span>
+      <span data-en>※ The screen below is a schematic mockup — no real deal data; every value is masked</span>
+    </div>
+
+    <div class="sync-wrap reveal" id="syncDemo">
+      <div class="sync-top">
+        <div class="sync-dots"><span class="sync-dot" style="background:#e84d6f"></span><span class="sync-dot" style="background:#e09c10"></span><span class="sync-dot" style="background:#0fa878"></span></div>
+        <div class="sync-url">forecast-sync</div>
+        <div class="sync-stage" id="syncStage"><span data-ko>완료 — 후보 5건이 대시보드에 도착</span><span data-en>done — 5 candidates landed on the dashboard</span></div>
+        <div class="sync-count"><span data-ko>후보</span><span data-en>candidates</span> <span id="syncCount">5</span><span class="sync-bar"><span class="sync-fill" id="syncFill"></span></span></div>
+        <button class="sync-replay" id="syncReplay">↻ <span data-ko>다시 재생</span><span data-en>replay</span></button>
+      </div>
+
+      <div class="sync-steps">
+        <div class="sync-step"><div class="sync-sn">01</div><div class="sync-st" data-ko>리포트 열기</div><div class="sync-st" data-en>Open report</div><div class="sync-sd" data-ko>전용 프로필로 로그인 없이 진입</div><div class="sync-sd" data-en>Enters on a dedicated profile, no login prompt</div></div>
+        <div class="sync-step"><div class="sync-sn">02</div><div class="sync-st" data-ko>기간 설정</div><div class="sync-st" data-en>Set the window</div><div class="sync-sd" data-ko>시작일 고정, 종료일만 30일씩 확장</div><div class="sync-sd" data-en>Start date fixed, end date extends 30 days each run</div></div>
+        <div class="sync-step"><div class="sync-sn">03</div><div class="sync-st"><span data-ko>내보내기</span><span data-en>Export</span></div><div class="sync-sd" data-ko>화면의 Export 버튼을 눌러 파일 수신</div><div class="sync-sd" data-en>Clicks the on-screen Export button and waits for the file</div></div>
+        <div class="sync-step"><div class="sync-sn">04</div><div class="sync-st" data-ko>파싱</div><div class="sync-st" data-en>Parse</div><div class="sync-sd" data-ko>계약 단위로 묶어 후보 생성</div><div class="sync-sd" data-en>Groups by deal and builds candidates</div></div>
+        <div class="sync-step"><div class="sync-sn">05</div><div class="sync-st" data-ko>반영</div><div class="sync-st" data-en>Write</div><div class="sync-sd" data-ko>신규 · 갱신 · 보존을 건별로 판정</div><div class="sync-sd" data-en>Decides create, update or leave alone per record</div></div>
+      </div>
+
+      <div class="sync-body">
+        <div class="sync-side">
+          <div class="sync-nav"><span data-ko>대시보드</span><span data-en>Dashboard</span></div>
+          <div class="sync-nav"><span data-ko>팀별</span><span data-en>By team</span></div>
+          <div class="sync-nav"><span data-ko>개인별</span><span data-en>By member</span></div>
+          <div class="sync-nav"><span data-ko>통합데이터</span><span data-en>Combined</span></div>
+          <div class="sync-nav active"><span data-ko>신규 후보</span><span data-en>New candidates</span><span class="sync-badge" id="syncBadge">5</span></div>
+        </div>
+
+        <div class="sync-main">
+          <div class="sync-kpis">
+            <div class="sync-kpi"><div class="sync-kl" data-ko>분기 목표</div><div class="sync-kl" data-en>Target</div><div class="sync-kv">₩ ###,###,###</div></div>
+            <div class="sync-kpi"><div class="sync-kl">Ship Confirm</div><div class="sync-kv">₩ ###,###,###</div></div>
+            <div class="sync-kpi"><div class="sync-kl">GAP</div><div class="sync-kv">₩ ##,###,###</div></div>
+            <div class="sync-kpi"><div class="sync-kl" data-ko>달성률</div><div class="sync-kl" data-en>Attainment</div><div class="sync-kv">##.#%</div></div>
+          </div>
+
+          <div class="sync-ptitle"><span data-ko>신규 후보</span><span data-en>New candidates</span></div>
+          <div class="sync-tools">
+            <span class="sync-sel">20## Q# ▾</span>
+            <span class="sync-search"><span data-ko>담당자 검색</span><span data-en>search owner</span></span>
+            <span class="sync-chip"><span data-ko>담당자</span><span data-en>owner</span> ▾</span>
+            <span class="sync-chip"><span data-ko>제품</span><span data-en>product</span> ▾</span>
+            <span class="sync-chip"><span data-ko>분기</span><span data-en>quarter</span> ▾</span>
+            <span class="sync-btn"><span data-ko>선택 등록</span><span data-en>Register selected</span></span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="sync-tbl">
+              <thead>
+                <tr>
+                  <th>Owner</th><th>Account</th><th>Product</th><th>Acc Type</th><th>Close</th><th>Amount</th><th><span data-ko>판정</span><span data-en>Verdict</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="r"><td>●●●</td><td>●●●●●●</td><td>●●●●</td><td>2</td><td>20##-##-##</td><td>₩ ##,###,###</td><td><span class="st-chip st-new"><span data-ko>신규</span><span data-en>new</span></span></td></tr>
+                <tr class="r"><td>●●●</td><td>●●●●●●</td><td>●●●●</td><td>—</td><td>20##-##-##</td><td>₩ #,###,###</td><td><span class="st-chip st-new"><span data-ko>신규 · 분리</span><span data-en>new · split out</span></span></td></tr>
+                <tr class="r"><td>●●●</td><td>●●●●●●●</td><td>●●●●</td><td>1</td><td>20##-##-##</td><td>₩ ##,###,###</td><td><span class="st-chip st-upd"><span data-ko>금액 갱신</span><span data-en>amount updated</span></span></td></tr>
+                <tr class="r"><td>●●●</td><td>●●●●●</td><td>●●●●</td><td>3</td><td>20##-##-##</td><td>₩ ##,###,###</td><td><span class="st-chip st-keep"><span data-ko>등록됨 · 손대지 않음</span><span data-en>registered · left alone</span></span></td></tr>
+                <tr class="r"><td>●●●</td><td>●●●●●●</td><td>●●●●</td><td>1</td><td>20##-##-##</td><td>₩ ##,###,###</td><td><span class="st-chip st-flag"><span data-ko>분기 바뀜 · 확인 요청</span><span data-en>quarter changed · flagged</span></span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="sync-foot">
+        <span data-ko>매주 목요일, 작업 스케줄러가 이 다섯 단계를 사람 없이 실행한다 · 후보는 대시보드에서 담당자가 클릭 한 번으로 등록한다</span>
+        <span data-en>Every Thursday a scheduled task runs these five steps unattended; the sales owner then registers a candidate with one click on the dashboard</span>
+      </div>
+    </div>
+
+    <div class="sync-notes">
+      <div class="sn-item reveal">
+        <div class="sn-label" data-ko>API가 없다</div><div class="sn-label" data-en>No API</div>
+        <span data-ko>이 리포트는 API로 뽑을 수 없어서, 사람이 하던 것과 똑같이 리포트 화면을 열고 기간 필터를 맞춘 뒤 Export 버튼을 누르게 했다. 로그인은 회사 SSO에 맡기고 전용 브라우저 프로필을 재사용해서, 계정 정보를 코드에 두지 않는다.</span>
+        <span data-en>The report cannot be pulled through an API, so the script opens the report screen, sets the date filter and clicks Export exactly as a person would. Login rides on the company SSO through a dedicated browser profile, so no credentials live in the code.</span>
+      </div>
+      <div class="sn-item reveal" style="transition-delay:0.05s">
+        <div class="sn-label" data-ko>계약 단위로 본다</div><div class="sn-label" data-en>Grouped by deal</div>
+        <span data-ko>행 하나가 곧 계약이 아니라서, 계약 단위로 묶은 뒤 메인 제품 라인이 들어있는 건만 후보로 인정하고 금액은 그 계약에 딸린 라인 합계로 계산한다. 같은 계약에 함께 팔린 다른 시스템은 합계에서 빼고 별도 후보로 분리한다.</span>
+        <span data-en>A row is not a deal, so lines are grouped per opportunity; only groups containing a main product line become candidates, and the amount is the sum of that deal's lines. A separate system sold alongside it is pulled out of the total and split into its own candidate.</span>
+      </div>
+      <div class="sn-item reveal" style="transition-delay:0.1s">
+        <div class="sn-label" data-ko>이미 쓴 건 건드리지 않는다</div><div class="sn-label" data-en>Never touches what is in use</div>
+        <span data-ko>후보가 이미 등록에 사용됐으면 덮어쓰지 않는다. 아직 안 쓴 후보만 최신 값으로 갱신하고, 이미 매출로 올라간 건은 금액만 고치고 담당자가 손으로 넣은 값은 그대로 둔다.</span>
+        <span data-en>Once a candidate has been used to register a deal it is never overwritten. Only unused candidates get refreshed, and for deals already counted as revenue only the amount is corrected, leaving every hand-entered field intact.</span>
+      </div>
+      <div class="sn-item reveal" style="transition-delay:0.15s">
+        <div class="sn-label" data-ko>애매하면 자동으로 처리하지 않는다</div><div class="sn-label" data-en>Ambiguity stops the machine</div>
+        <span data-ko>분기가 바뀌었거나 같은 계약의 다른 건이 이미 등록돼 있으면 자동으로 반영하지 않고 표시만 남겨 사람이 판단하게 한다. 검토 없이 매출이 생기는 쪽이 훨씬 위험하다고 봤다.</span>
+        <span data-en>If the quarter shifted, or another line from the same deal is already registered, nothing is applied automatically; the case is flagged for a person to judge. Revenue appearing without review is the worse failure.</span>
+      </div>
+    </div>
+
+    <div class="mods-label"><span data-ko>후보가 도착하는 곳 · 3개 모듈</span><span data-en>Where candidates land · 3 modules</span></div>
+    <div class="mods">
+      <div class="mod reveal">
+        <div class="mod-n"><span data-ko>01 · 메인</span><span data-en>01 · MAIN</span></div>
+        <div class="mod-t" data-ko>영업 납품처 대시보드</div><div class="mod-t" data-en>Sales Account Dashboard</div>
+        <div class="mod-d" data-ko>팀원별 분기 목표 대비 실적을 실시간으로 본다. Pending · Back up · ACT · Ship Confirm 상태로 나눠 관리하고 행은 드래그로 우선순위를 바꾼다. 같은 화면에서 시나리오 모드로 전환하면, 미확정 건을 드래그로 얹어보며 무엇을 더 확보해야 목표를 채우는지 실제 데이터를 건드리지 않고 미리 계산해볼 수 있다.</div>
+        <div class="mod-d" data-en>Live per-member quarter target versus actual, split across Pending, Back up, ACT and Ship Confirm, with rows dragged into priority order. The same screen doubles as a scenario mode — drag pending deals in to test what would close the gap to target, without ever touching the real numbers.</div>
+      </div>
+      <div class="mod reveal" style="transition-delay:0.05s">
+        <div class="mod-n"><span data-ko>02 · 분석</span><span data-en>02 · ANALYTICS</span></div>
+        <div class="mod-t" data-ko>상세 분석 리포트</div><div class="mod-t" data-en>Detail Report</div>
+        <div class="mod-d" data-ko>팀 전체 실적을 차트로 편다. 팀원별 달성률은 각자의 목표 100%를 기준선으로 그려, 실적이 큰 사람에게 눌려 보이지 않게 했다. 반기 영업 회의 덱도 이 화면으로 옮겨, 발표와 인쇄를 여기서 바로 한다.</div>
+        <div class="mod-d" data-en>Charts the whole team's performance. Per-member attainment is drawn against each person's own 100% target, so a high performer no longer flattens everyone else's bar. The half-year sales meeting deck now lives here too, presented and printed straight from this screen.</div>
+      </div>
+      <div class="mod reveal" style="transition-delay:0.1s">
+        <div class="mod-n"><span data-ko>03 · 보고</span><span data-en>03 · REPORT</span></div>
+        <div class="mod-t" data-ko>경영진 보고 리포트</div><div class="mod-t" data-en>Executive Report</div>
+        <div class="mod-d" data-ko>주차별 누적 실적과 분기 목표를 익숙한 표 형태로 낸다. 주차 날짜 레이블과 진척률은 자동으로 계산된다.</div>
+        <div class="mod-d" data-en>Weekly cumulative actuals against quarter targets in the spreadsheet layout leadership already reads, with week labels and progress computed automatically.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DETAIL REPORT -->
+  <section class="section" id="detail">
+    <div class="section-label"><span data-ko>상세 리포트</span><span data-en>Detail Report</span></div>
+    <h2 class="section-title reveal"><span data-ko>등록된 숫자가</span><span data-en>Once registered,</span><br><em><span data-ko>차트로 펴지는 화면</span><span data-en>the numbers open into charts</span></em></h2>
+    <div class="sync-note">
+      <span data-ko>※ 실제 화면 구성을 그대로 옮긴 목업 — 수치·이름·비율은 전부 임의값</span>
+      <span data-en>※ A mockup mirroring the real screen layout — every figure, name and ratio is invented</span>
+    </div>
+
+    <div class="dr-wrap reveal" id="drDemo">
+      <div class="dr-top">
+        <div class="sync-dots"><span class="sync-dot" style="background:#e84d6f"></span><span class="sync-dot" style="background:#e09c10"></span><span class="sync-dot" style="background:#0fa878"></span></div>
+        <div class="sync-url">detail report</div>
+        <div class="sync-stage" style="color:var(--muted);"><span data-ko>Ship Confirm 기준으로만 집계</span><span data-en>counted on Ship Confirm only</span></div>
+        <button class="sync-replay" id="drReplay">↻ <span data-ko>다시 재생</span><span data-en>replay</span></button>
+      </div>
+
+      <div class="dr-screen">
+        <div class="dr-head">
+          <div class="dr-h1">Sales <span>Dashboard</span></div>
+          <div class="dr-pill">20## Q# ▾</div>
+        </div>
+
+        <div class="dr-kpis">
+          <div class="dr-kpi">
+            <div class="dr-kl">Total Revenue</div><div class="dr-kv">₩ ###,###,###</div>
+            <div class="dr-pbar"><span class="dr-pfill" data-w="78"></span></div>
+          </div>
+          <div class="dr-kpi"><div class="dr-kl" data-ko>건수 (SC)</div><div class="dr-kl" data-en>Count (SC)</div><div class="dr-kv">##</div><div class="dr-ks">Ship Confirmed</div></div>
+          <div class="dr-kpi"><div class="dr-kl" data-ko>1인당 생산성</div><div class="dr-kl" data-en>Per-rep output</div><div class="dr-kv">₩ ##,###,###</div><div class="dr-ks" data-ko>담당자 평균</div><div class="dr-ks" data-en>rep average</div></div>
+          <div class="dr-kpi"><div class="dr-kl">Top Performer</div><div class="dr-kv">●●●</div><div class="dr-ks">₩ ##,###,###</div></div>
+          <div class="dr-kpi"><div class="dr-kl" data-ko>달성률 vs Target</div><div class="dr-kl" data-en>Attainment</div><div class="dr-kv">##.#%</div><div class="dr-ks" data-ko>목표 ₩ ###,###,###</div><div class="dr-ks" data-en>target ₩ ###,###,###</div></div>
+        </div>
+
+        <div class="dr-stitle"><span data-ko>매출 추이 · SC 기준</span><span data-en>Monthly trend · SC basis</span></div>
+        <div class="dr-grid g21">
+          <div class="dr-card">
+            <div class="dr-ct"><span data-ko>월별 매출 추이 — 막대는 금액, 선은 건수</span><span data-en>Monthly revenue — bars are amount, the line is deal count</span></div>
+            <div class="dr-chart">
+              <span class="dr-bar" data-h="45"></span><span class="dr-bar" data-h="62"></span><span class="dr-bar" data-h="38"></span><span class="dr-bar" data-h="71"></span><span class="dr-bar" data-h="55"></span><span class="dr-bar" data-h="80"></span><span class="dr-bar" data-h="48"></span><span class="dr-bar" data-h="66"></span>
+              <svg class="dr-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="6.25,70 18.75,48 31.25,75 43.75,40 56.25,56 68.75,30 81.25,62 93.75,42"></polyline></svg>
+            </div>
+            <div class="dr-xax"><span>M1</span><span>M2</span><span>M3</span><span>M4</span><span>M5</span><span>M6</span><span>M7</span><span>M8</span></div>
+          </div>
+          <div class="dr-card">
+            <div class="dr-ct"><span data-ko>제품 구성비</span><span data-en>Product mix</span></div>
+            <div class="dr-donut">
+              <svg viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="42" stroke="#5b4fcf" data-dash="100.3 163.6" stroke-dashoffset="0"></circle>
+                <circle cx="50" cy="50" r="42" stroke="#0faaa0" data-dash="71.2 192.7" stroke-dashoffset="-100.3"></circle>
+                <circle cx="50" cy="50" r="42" stroke="#e09c10" data-dash="55.4 208.5" stroke-dashoffset="-171.5"></circle>
+                <circle cx="50" cy="50" r="42" stroke="#e84d6f" data-dash="36.9 227" stroke-dashoffset="-226.9"></circle>
+              </svg>
+              <div class="dr-leg">
+                <div><span class="dr-dot" style="background:#5b4fcf"></span>●●●● ##%</div>
+                <div><span class="dr-dot" style="background:#0faaa0"></span>●●●● ##%</div>
+                <div><span class="dr-dot" style="background:#e09c10"></span>●●●● ##%</div>
+                <div><span class="dr-dot" style="background:#e84d6f"></span>●●●● ##%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dr-stitle"><span data-ko>담당자별 달성 현황</span><span data-en>Rep achievement</span></div>
+        <div class="dr-grid g12" style="margin-bottom:0;">
+          <div class="dr-card">
+            <div class="dr-ct"><span data-ko>달성률 비교</span><span data-en>Attainment</span></div>
+            <div class="dr-rows">
+              <div class="dr-row"><span class="dr-name">●●●</span><span class="dr-track"><span class="dr-fill" data-w="88" style="background:#0fa878"></span><span class="dr-100"></span></span><span class="dr-pct">##%</span></div>
+              <div class="dr-row"><span class="dr-name">●●●</span><span class="dr-track"><span class="dr-fill" data-w="74" style="background:#0fa878"></span><span class="dr-100"></span></span><span class="dr-pct">##%</span></div>
+              <div class="dr-row"><span class="dr-name">●●●</span><span class="dr-track"><span class="dr-fill" data-w="70" style="background:#5b4fcf"></span><span class="dr-100"></span></span><span class="dr-pct">##%</span></div>
+              <div class="dr-row"><span class="dr-name">●●●</span><span class="dr-track"><span class="dr-fill" data-w="63" style="background:#5b4fcf"></span><span class="dr-100"></span></span><span class="dr-pct">##%</span></div>
+              <div class="dr-row"><span class="dr-name">●●●</span><span class="dr-track"><span class="dr-fill" data-w="55" style="background:#a5b4fc"></span><span class="dr-100"></span></span><span class="dr-pct">##%</span></div>
+              <div class="dr-row"><span class="dr-name">●●●</span><span class="dr-track"><span class="dr-fill" data-w="45" style="background:#a5b4fc"></span><span class="dr-100"></span></span><span class="dr-pct">##%</span></div>
+            </div>
+            <div class="dr-legend100"><span data-ko>세로선 = 각자의 목표 100%</span><span data-en>the vertical line is each rep's own 100%</span></div>
+          </div>
+          <div class="dr-card">
+            <div class="dr-ct"><span data-ko>담당자별 매출 — 점선은 개인 목표</span><span data-en>Revenue by rep — the dashed line is each personal target</span></div>
+            <div class="dr-chart">
+              <span class="dr-bar" data-h="86" style="background:rgba(15,168,120,.72)"></span><span class="dr-bar" data-h="72" style="background:rgba(15,170,160,.72)"></span><span class="dr-bar" data-h="64" style="background:rgba(91,79,207,.72)"></span><span class="dr-bar" data-h="51" style="background:rgba(224,156,16,.72)"></span><span class="dr-bar" data-h="43" style="background:rgba(232,77,111,.6)"></span><span class="dr-bar" data-h="34" style="background:rgba(148,163,184,.6)"></span>
+              <svg class="dr-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline class="tgt" points="8,26 25,32 41.5,40 58,48 74.5,54 91,62"></polyline></svg>
+            </div>
+            <div class="dr-xax"><span>●●●</span><span>●●●</span><span>●●●</span><span>●●●</span><span>●●●</span><span>●●●</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dr-foot">
+        <span data-ko>달성률 바는 팀 최고 실적이 아니라 각자의 목표를 100%로 잡고 그린다 — 실적 큰 사람 하나가 나머지를 다 눌러버리던 걸 고친 부분이다</span>
+        <span data-en>Attainment bars are drawn against each rep's own target rather than the team's best number, which is what stopped one strong performer from flattening everyone else's bar</span>
+      </div>
+    </div>
+
+    <div class="mods-label"><span data-ko>2026.11 업데이트 · 회의 덱을 대시보드로</span><span data-en>2026.11 update · the meeting deck, rebuilt as a dashboard</span></div>
+    <div class="sync-notes">
+      <div class="sn-item reveal">
+        <div class="sn-label" data-ko>덱 슬라이드를 실데이터로</div><div class="sn-label" data-en>Deck slides on live data</div>
+        <span data-ko>반기 영업 회의 때마다 손으로 만들던 슬라이드(팀·담당자 목표 대비 실적, 연간 대수, 분기 추이, 제품 구성비, 연도 비교, 신규/기존 · 고객군 · 체인 비중)를 Detail Report 섹션으로 옮겼다. 상반기 실적과 분기별 대수가 기존 덱 수치와 일치하는지 대조한 뒤 반영했다.</span>
+        <span data-en>The slides rebuilt by hand for every half-year sales meeting (team and rep target vs actual, annual units, quarterly trend, product mix, year-over-year, new vs existing, customer segment and chain share) now live as Detail Report sections. H1 revenue and quarterly units were reconciled against the existing deck before release.</span>
+      </div>
+      <div class="sn-item reveal" style="transition-delay:0.05s">
+        <div class="sn-label" data-ko>과거 수치는 코드 밖에</div><div class="sn-label" data-en>History kept out of the code</div>
+        <span data-ko>저장소가 공개라 2019~2025년 과거 실적을 코드에 넣지 않고 로그인 뒤에만 읽히는 DB 설정 문서에 두었다. 수치를 고칠 때도 코드 배포 없이 문서만 바꾸면 된다.</span>
+        <span data-en>The repository is public, so 2019 to 2025 history sits in a settings document readable only after login rather than in the code. Correcting a figure means editing that document, with no redeploy.</span>
+      </div>
+      <div class="sn-item reveal" style="transition-delay:0.1s">
+        <div class="sn-label" data-ko>덱과 숫자가 다를 때</div><div class="sn-label" data-en>When the deck disagrees</div>
+        <span data-ko>비어 있던 신규/기존 구분 256건은 Salesforce 거래 유형을 주문번호로 매칭해 채웠고, 상반기 신규/기존 대수가 덱과 정확히 맞았다. 고객군 비중이 어긋난 슬라이드는 원본 엑셀까지 거슬러 올라가 덱 쪽 입력 오류임을 확인했다.</span>
+        <span data-en>256 deals missing a new-vs-existing flag were filled by matching Salesforce opportunity type on order number, after which H1 new and existing units matched the deck exactly. Where a segment-share slide disagreed, tracing it back to the source workbook showed the error was in the deck.</span>
+      </div>
+      <div class="sn-item reveal" style="transition-delay:0.15s">
+        <div class="sn-label" data-ko>회의에서 바로 쓰는 화면</div><div class="sn-label" data-en>Built to present from</div>
+        <span data-ko>그래프나 표를 누르면 전체 화면으로 커지고 ← → 로 넘기는 발표 모드, 분기 추이 추세선, 수치 라벨 표시 토글을 넣었다. 작은 도넛 조각 라벨은 바깥으로 빼 지시선으로 연결해 겹치지 않게 했다.</span>
+        <span data-en>Click any chart or table for a full-screen presentation mode navigated with the arrow keys; quarterly trends carry a trend line, and value labels can be toggled on. Labels for thin donut slices move outside on leader lines so nothing overlaps.</span>
+      </div>
+      <div class="sn-item reveal" style="transition-delay:0.2s;grid-column:1/-1;">
+        <div class="sn-label" data-ko>거래 구분별 실적</div><div class="sn-label" data-en>Results by deal channel</div>
+        <span data-ko>직판 · 간접판매 · 홀딩스 거래 구분별 실적 섹션을 추가하고, 입력 폼은 영업팀 요청으로 거래 구분마다 고를 수 있는 딜러 목록을 나눴다. 구분이 비어 있는 과거 건은 딜러명 규칙으로 분류해 보여준다.</span>
+        <span data-en>A new section breaks results out by direct, indirect and holdings channels, and at the sales team's request the entry form now offers a separate dealer list per channel. Older deals with no channel are classified by dealer-name rules for display.</span>
+      </div>
+      <div class="sn-item reveal" style="transition-delay:0.25s">
+        <div class="sn-label" data-ko>그대로 인쇄되는 리포트</div><div class="sn-label" data-en>Prints the way it looks</div>
+        <span data-ko>A4 가로, 섹션마다 새 페이지, 배경색 출력, 담당자 탭 전원 인쇄로 맞췄다. 인쇄 배치를 화면에 먼저 적용하고 그래프 크기를 다시 계산하게 해서, 인쇄할 때 차트가 찌그러지던 문제를 없앴다.</span>
+        <span data-en>A4 landscape, a new page per section, background colours kept, every rep tab included. The print layout is applied on screen first and charts are resized against it, which ended the squashed charts on paper.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPLEMENTATION -->
+  <section class="section" id="implementation">
+    <div class="section-label"><span data-ko>구현 · 도입</span><span data-en>Implementation</span></div>
+    <h2 class="section-title reveal"><span data-ko>만드는 것에서 끝나지 않고</span><span data-en>Not just built,</span><br><em><span data-ko>영업팀이 쓰는 도구로</span><span data-en>adopted by the sales team</span></em></h2>
+
+    <div class="mods" style="margin-bottom:24px;">
+      <div class="mod reveal">
+        <div class="mod-n"><span data-ko>주도 · 본인</span><span data-en>LEAD · ME</span></div>
+        <div class="mod-t" data-ko>기획 · 구조 설계 · 도입 주도</div><div class="mod-t" data-en>Led design, build and rollout</div>
+        <div class="mod-d" data-ko>화면 구조와 데이터 흐름(뼈대)을 설계·구축하고, Salesforce 동기화와 Detail Report를 만들었다. 도입 일정과 방식도 직접 협의했다.</div>
+        <div class="mod-d" data-en>Designed and built the structure and data flow, the Salesforce sync and the Detail Report, and negotiated how and when it would be rolled out.</div>
+      </div>
+      <div class="mod reveal" style="transition-delay:0.05s">
+        <div class="mod-n"><span data-ko>공동 구축 · 영업 관리</span><span data-en>CO-BUILT · SALES ADMIN</span></div>
+        <div class="mod-t" data-ko>현업 규칙은 Sales Admin과 함께</div><div class="mod-t" data-en>Business rules with Sales Admin</div>
+        <div class="mod-d" data-ko>입력 항목, 상태 구분, 집계 기준 같은 세부 규칙은 Sales Admin의 실무 설명을 들으며 함께 채웠다.</div>
+        <div class="mod-d" data-en>Entry fields, status stages and counting rules were filled in together with Sales Admin, based on how the team actually works.</div>
+      </div>
+      <div class="mod reveal" style="transition-delay:0.1s">
+        <div class="mod-n"><span data-ko>합의 · 영업팀장</span><span data-en>AGREED · SALES TEAM LEAD</span></div>
+        <div class="mod-t" data-ko>1년 유예기간 도입</div><div class="mod-t" data-en>A one-year grace period</div>
+        <div class="mod-d" data-ko>한 번에 바꾸지 않고, 영업팀장과 협의해 2026년 2분기 말 오픈 후 3·4분기 내내 엑셀과 함께 쓰며 검증하고, 2027년 1월부터 대시보드로 전환한다.</div>
+        <div class="mod-d" data-en>Rather than switching overnight, it ran alongside the spreadsheets from the end-of-Q2 2026 launch through Q3 and Q4, as agreed with the sales team lead, with the dashboard taking over in January 2027.</div>
+      </div>
+    </div>
+
+    <div class="mods-label" style="margin-top:8px;"><span data-ko>프로젝트 진행</span><span data-en>How the project ran</span></div>
+    <div class="mods" style="margin-bottom:24px;">
+      <div class="mod reveal">
+        <div class="mod-n">2026.03 – 06 · <span data-ko>요구사항 · 구축</span><span data-en>SCOPE · BUILD</span></div>
+        <div class="mod-t" data-ko>필요한 것부터 정하고 6월까지 구축</div><div class="mod-t" data-en>Agreed what was needed, built by June</div>
+        <div class="mod-d" data-ko>영업팀과 Sales Admin이 실제로 필요로 하는 것을 모아 범위와 일정을 정하고, 화면·Salesforce 동기화·담당자별 목표·리포트까지 6월 안에 만들었다.</div>
+        <div class="mod-d" data-en>Gathered what the sales team and Sales Admin actually needed, set the scope and schedule, and had the screens, Salesforce sync, per-rep targets and reporting in place by June.</div>
+      </div>
+      <div class="mod reveal" style="transition-delay:0.05s">
+        <div class="mod-n">2026 Q2 – Q4 · <span data-ko>오픈 · 검증</span><span data-en>LAUNCH · CHECK</span></div>
+        <div class="mod-t" data-ko>기존 엑셀과 나란히 돌리며 검증</div><div class="mod-t" data-en>Run side by side with the spreadsheets</div>
+        <div class="mod-d" data-ko>2분기 말에 오픈한 뒤 3·4분기 내내 영업팀이 쓰던 실적 엑셀을 없애지 않고 함께 썼다. 두 숫자를 건별로 맞춰 보며 어긋나는 곳을 찾아 고쳤다.</div>
+        <div class="mod-d" data-en>After launching at the end of Q2, the team's sales spreadsheets stayed in use alongside it through Q3 and Q4. The two were matched line by line, and every mismatch found was fixed.</div>
+      </div>
+      <div class="mod reveal" style="transition-delay:0.1s">
+        <div class="mod-n">2027.01 · <span data-ko>전환</span><span data-en>SWITCH</span></div>
+        <div class="mod-t" data-ko>숫자가 맞은 뒤 엑셀 대체</div><div class="mod-t" data-en>The switch, once the numbers held</div>
+        <div class="mod-d" data-ko>전환 시점은 영업팀장과 정했다. 2027년 1월부터 실적 엑셀 대신 대시보드를 기준으로 쓰고, 월별·분기별 Top Sales Meeting 자료도 여기서 나온다.</div>
+        <div class="mod-d" data-en>The timing was set with the sales team lead. From January 2027 the dashboard, not the spreadsheet, is the reference for sales figures, and the monthly and quarterly Top Sales Meeting material comes from it.</div>
+      </div>
+    </div>
+
+    <div class="sync-notes">
+      <div class="sn-item reveal">
+        <div class="sn-label" data-ko>Salesforce와 현업 사이의 간극</div><div class="sn-label" data-en>Closing the gap between Salesforce and the business</div>
+        <span data-ko>Salesforce가 담지 못하던 실제 비즈니스의 필요를 반영해, 화면만으로는 보이지 않던 정보를 한곳에 모았다. 출하(Ship Confirm) 기준 매출, 담당자별 분기 목표와 달성률, 직판·간접판매·홀딩스 거래 구분과 딜러, 신규/기존 고객, 체인 여부, 외부 커미션 차감, 엑셀과 지난 덱에 흩어져 있던 과거 실적까지 같은 화면에서 본다.</span>
+        <span data-en>Built around what the business actually needed and Salesforce didn't capture, information the Salesforce screens never showed now sits in one place: shipment-based (Ship Confirm) revenue, per-rep quarterly targets and attainment, direct / indirect / holdings channel and dealer, new vs existing customer, chain flag, external commission deductions, and history that used to be scattered across spreadsheets and old decks.</span>
+      </div>
+      <div class="sn-item reveal" style="transition-delay:0.05s">
+        <div class="sn-label" data-ko>Top Sales Meeting 자료 대체</div><div class="sn-label" data-en>Replacing the Top Sales Meeting deck</div>
+        <span data-ko>월별·분기별 Top Sales Meeting 발표자료를 Detail Report가 대신한다. 그래프를 화면에 바로 띄우거나 인쇄해서 쓰고, 회의 때마다 엑셀을 정리해 슬라이드를 새로 그리던 작업이 없어졌다.</span>
+        <span data-en>The Detail Report now stands in for the monthly and quarterly Top Sales Meeting deck. Charts go straight on screen or to print, and rebuilding slides from spreadsheets before every meeting is gone.</span>
+      </div>
+      <div class="sn-item reveal" style="transition-delay:0.1s">
+        <div class="sn-label" data-ko>왜 유예기간을 뒀나</div><div class="sn-label" data-en>Why a grace period</div>
+        <span data-ko>실적 숫자는 영업팀 평가와 직결돼서, 새 도구를 하루아침에 기준으로 바꾸면 숫자가 다를 때 신뢰를 잃는다. 1년 동안 영업팀이 입력 방식에 익숙해지고 기존 자료와 숫자를 맞춰볼 시간을 확보했다.</span>
+        <span data-en>Sales numbers feed straight into how the team is evaluated, so making a new tool the reference overnight would cost trust the first time a number differed. The year gave the team time to learn the entry flow and to reconcile figures against existing material.</span>
+      </div>
+      <div class="sn-item reveal" style="transition-delay:0.15s">
+        <div class="sn-label" data-ko>쓰면서 고친 것</div><div class="sn-label" data-en>Fixed while in use</div>
+        <span data-ko>유예기간 동안 영업팀 요청을 받아 계속 반영했다. 요구사항 미팅에서 나온 수정은 당일 반영했고, 거래 구분별 딜러 목록 분리, 담당자·개인 목표 추가, 과거 건 거래 구분 일괄 정리 같은 요청도 처리했다.</span>
+        <span data-en>Requests from the sales team kept coming in during the grace period and were folded in: changes from the requirements meeting shipped the same day, followed by per-channel dealer lists, new reps and personal targets, and a bulk clean-up of channel tags on past deals.</span>
+      </div>
+      <div class="sn-item reveal" style="transition-delay:0.2s;grid-column:1/-1;">
+        <div class="sn-label" data-ko>DCD 매출로 정품 리스트 검증</div><div class="sn-label" data-en>Checking the genuine-user list with DCD sales</div>
+        <span data-ko>DCD 주문이 줄어든 병원을 장비 로그로 원인 구분해, 써드파티(비정품) 캔 의심 병원(감소 19곳 중 10곳)을 정품 사용 병원 리스트에서 제외했다.</span>
+        <span data-en>Used laser logs to explain falling DCD orders and removed clinics suspected of third-party (non-genuine) cans (10 of 19 flagged) from the genuine-user clinic list.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH STACK -->
+  <div class="stack-section">
+    <div class="section" style="padding-bottom:0;">
+      <div class="section-label"><span data-ko>기술 스택</span><span data-en>Stack</span></div>
+      <h2 class="section-title reveal"><span data-ko>사용된</span><span data-en>Tech</span> <em><span data-ko>기술 스택</span><span data-en>Stack</span></em></h2>
+    </div>
+    <div class="stack-grid reveal">
+      <div class="stack-item"><div class="stack-icon">⚛️</div><div class="stack-name">React 18</div><div class="stack-role" data-ko>UI 프레임워크</div><div class="stack-role" data-en>UI framework</div></div>
+      <div class="stack-item"><div class="stack-icon">🔥</div><div class="stack-name">Firebase Firestore</div><div class="stack-role" data-ko>실시간 NoSQL DB</div><div class="stack-role" data-en>Realtime NoSQL DB</div></div>
+      <div class="stack-item"><div class="stack-icon">🔐</div><div class="stack-name">Firebase Auth</div><div class="stack-role" data-ko>이메일 인증·권한</div><div class="stack-role" data-en>Email auth &amp; roles</div></div>
+      <div class="stack-item"><div class="stack-icon">📊</div><div class="stack-name">Chart.js 4.4</div><div class="stack-role" data-ko>데이터 시각화</div><div class="stack-role" data-en>Data visualization</div></div>
+      <div class="stack-item"><div class="stack-icon">🎨</div><div class="stack-name">Tailwind CSS</div><div class="stack-role" data-ko>유틸리티 CSS</div><div class="stack-role" data-en>Utility CSS</div></div>
+      <div class="stack-item"><div class="stack-icon">🌐</div><div class="stack-name">KO / EN</div><div class="stack-role" data-ko>다국어 전환</div><div class="stack-role" data-en>Language switch</div></div>
+      <div class="stack-item"><div class="stack-icon">☁️</div><div class="stack-name">Salesforce Reports</div><div class="stack-role" data-ko>CRM 딜 데이터 소스</div><div class="stack-role" data-en>CRM deal data source</div></div>
+    </div>
+  </div>
+
+  <!-- ARCHITECTURE -->
+  <section class="arch-section reveal">
+    <div class="section-label"><span data-ko>아키텍처</span><span data-en>Architecture</span></div>
+    <h2 class="section-title"><span data-ko>시스템</span><span data-en>System</span><br><em><span data-ko>아키텍처</span><span data-en>Architecture</span></em></h2>
+    <div class="arch-diagram">
+      <div class="arch-flow">
+        <div class="arch-node"><div class="arch-node-icon">🌐</div><div class="arch-node-name"><span data-ko>브라우저</span><span data-en>Browser</span></div><div class="arch-node-sub">HTML + Babel</div></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node highlight"><div class="arch-node-icon">⚛️</div><div class="arch-node-name"><span data-ko>React 앱</span><span data-en>React App</span></div><div class="arch-node-sub"><span data-ko>3개 모듈</span><span data-en>3 Modules</span></div></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node"><div class="arch-node-icon">🔐</div><div class="arch-node-name">Firebase Auth</div><div class="arch-node-sub"><span data-ko>이메일 / 비밀번호</span><span data-en>Email / Password</span></div></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node"><div class="arch-node-icon">🔥</div><div class="arch-node-name">Firestore</div><div class="arch-node-sub"><span data-ko>실시간 동기화</span><span data-en>Real-time Sync</span></div></div>
+      </div>
+      <div class="arch-flow" style="margin-top:24px; padding-top:24px; border-top:1px dashed var(--border);">
+        <div class="arch-node"><div class="arch-node-icon">☁️</div><div class="arch-node-name">Salesforce</div><div class="arch-node-sub" data-ko>Korea Opportunity 리포트</div><div class="arch-node-sub" data-en>Korea Opportunity report</div></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node highlight"><div class="arch-node-icon">🐍</div><div class="arch-node-name" data-ko>Python 동기화</div><div class="arch-node-name" data-en>Python Sync</div><div class="arch-node-sub" data-ko>매주 목요일 Export → 파싱</div><div class="arch-node-sub" data-en>Weekly (Thu) export → parse</div></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node"><div class="arch-node-icon">🔥</div><div class="arch-node-name">Firestore</div><div class="arch-node-sub" data-ko>SO번호·Dealer·계약구분 자동 반영</div><div class="arch-node-sub" data-en>Auto-fills SO #, dealer, contract type</div></div>
+      </div>
+    </div>
+
+    <div class="highlights">
+      <div class="highlight-card c1 reveal"><div class="highlight-num">01</div><div class="highlight-icon">🔄</div><div class="highlight-title" data-ko>실시간 데이터 동기화</div><div class="highlight-title" data-en>Real-time Sync</div><div class="highlight-desc" data-ko>Firestore onSnapshot으로 변경 시 모든 클라이언트에 즉시 반영. 새로고침 없이 실시간 협업.</div><div class="highlight-desc" data-en>Firestore onSnapshot reflects changes to all clients instantly — live collaboration with no refresh.</div></div>
+      <div class="highlight-card c2 reveal" style="transition-delay:0.1s"><div class="highlight-num">02</div><div class="highlight-icon">🔐</div><div class="highlight-title" data-ko>역할 기반 접근 제어</div><div class="highlight-title" data-en>Role-based Access</div><div class="highlight-desc" data-ko>Firebase Auth로 로그인한 사용자만 접근. 비밀번호 분리로 대표 리포트를 별도 보호.</div><div class="highlight-desc" data-en>Only authenticated users get in; a separate password protects the executive report.</div></div>
+      <div class="highlight-card c3 reveal" style="transition-delay:0.2s"><div class="highlight-num">03</div><div class="highlight-icon">↕️</div><div class="highlight-title" data-ko>드래그 앤 드롭 정렬</div><div class="highlight-title" data-en>Drag &amp; Drop Sort</div><div class="highlight-desc" data-ko>상태별 테이블에서 행을 드래그해 우선순위를 바꾸고 Firestore에 자동 저장.</div><div class="highlight-desc" data-en>Drag rows in status tables to reorder priority, auto-saved to Firestore.</div></div>
+      <div class="highlight-card c4 reveal" style="transition-delay:0.3s"><div class="highlight-num">04</div><div class="highlight-icon">🌏</div><div class="highlight-title" data-ko>완전한 다국어 지원</div><div class="highlight-title" data-en>Full Multilingual</div><div class="highlight-desc" data-ko>버튼 하나로 KO ↔ EN 전환. localStorage에 선호 언어를 기억.</div><div class="highlight-desc" data-en>One button toggles KO ↔ EN; preference remembered in localStorage.</div></div>
+      <div class="highlight-card c5 reveal" style="transition-delay:0.4s"><div class="highlight-num">05</div><div class="highlight-icon">📈</div><div class="highlight-title" data-ko>분기 목표 추적 자동화</div><div class="highlight-title" data-en>Auto Target Tracking</div><div class="highlight-desc" data-ko>입력 데이터로 분기 달성률·Back up 비율·미납 현황을 KPI·차트로 자동 계산.</div><div class="highlight-desc" data-en>Auto-computes quarter attainment, back-up ratio, and outstanding into KPIs and charts.</div></div>
+      <div class="highlight-card c6 reveal" style="transition-delay:0.5s"><div class="highlight-num">06</div><div class="highlight-icon">☁️</div><div class="highlight-title" data-ko>Salesforce 연동 · 수기 입력 간극 최소화</div><div class="highlight-title" data-en>Salesforce Sync · Minimizing the Manual-Entry Gap</div><div class="highlight-desc" data-ko>리포트에 API가 없어 Selenium이 리포트 화면을 열고 기간 필터를 맞춘 뒤 Export까지 눌러 파일을 받는다. 받은 파일을 계약 단위로 묶어 SO번호·계약구분·Acc Type(옵션킷 조합 자동계산)을 Firestore 후보 큐에 넣고, 영업팀이 담당자·제품·분기 필터로 검토한 뒤 클릭 한 번으로 등록한다. 같은 구조를 커미션 자동계산 등 다른 수기 업무로 확장할 수 있다.</div><div class="highlight-desc" data-en>The report has no API, so Selenium opens the report screen, sets the date filter and clicks Export to collect the file. What comes back is grouped per deal, and SO number, contract type and Acc Type (derived from the option-kit combination) land in a Firestore candidate queue, where the sales team filters by member, product or quarter and registers a candidate in one click. The same pipeline extends to other manual workflows, such as automated commission calculation.</div></div>
+      <div class="highlight-card c7 reveal" style="transition-delay:0.6s"><div class="highlight-num">07</div><div class="highlight-icon">🚢</div><div class="highlight-title" data-ko>Ship Confirm 게이트 · CRM-매출 괴리 완화</div><div class="highlight-title" data-en>Ship Confirm Gate · CRM-Revenue Reconciliation</div><div class="highlight-desc" data-ko>Salesforce는 실제 출하와 무관하게 계약을 Closed Won으로 표시한다. 이 대시보드는 상태를 Pending → Back up → ACT → Ship Confirm 4단계로 나누고, 매출 집계는 Ship Confirm 단계에서만 집계되도록 설계해 CRM 상 계약 현황과 실제 인식된 매출 사이의 괴리를 완화한다.</div><div class="highlight-desc" data-en>Salesforce marks a deal Closed Won independent of whether it has actually shipped. This dashboard splits status into four stages — Pending → Back up → ACT → Ship Confirm — and only counts revenue at the Ship Confirm stage, reconciling what the CRM reports against when revenue is actually recognized.</div></div>
+      <div class="highlight-card c1 reveal" style="transition-delay:0.7s"><div class="highlight-num">08</div><div class="highlight-icon">🧮</div><div class="highlight-title" data-ko>가상 시나리오 계산기 · 목표 역산</div><div class="highlight-title" data-en>Scenario Simulator · Working Backward From Target</div><div class="highlight-desc" data-ko>확정된 Ship Confirm 금액 위에 아직 미확정인 건들을 드래그로 얹어보며 "무엇을 더 확보하면 목표를 채우는지"를 계산한다. Firestore 원본에는 전혀 쓰지 않는 화면 전용 오버레이라 새로고침하면 완전히 원상복구되고, 실제 합계와 시나리오 합계를 나란히 표시해 확정치와 가정치가 섞이지 않게 했다.</div><div class="highlight-desc" data-en>On top of the amount already locked in at Ship Confirm, pending deals can be dragged in to test what would close the gap to target. It's a display-only overlay that never writes to Firestore, so a refresh restores the real numbers exactly — and the real and scenario totals are shown side by side so confirmed and hypothetical figures are never confused.</div></div>
+      <div class="highlight-card c2 reveal" style="transition-delay:0.8s"><div class="highlight-num">09</div><div class="highlight-icon">🔁</div><div class="highlight-title" data-ko>분기 전환 자동 이월</div><div class="highlight-title" data-en>Automatic Quarter Rollover</div><div class="highlight-desc" data-ko>새 분기가 시작되는 시점을 감지해, 직전 분기에서 Ship Confirm까지 가지 못한 건(ACT · Pending · Back up)을 현재 분기로 자동 이월한다. 이미 이월했는지는 별도 플래그로 기억해 중복 실행을 막는다.</div><div class="highlight-desc" data-en>Detects the moment a new quarter begins and automatically rolls forward any deal that never reached Ship Confirm in the prior quarter — ACT, Pending or Back up — into the current one. A flag remembers whether the rollover already ran, so it never fires twice.</div></div>
+      <div class="highlight-card c3 reveal" style="transition-delay:0.9s"><div class="highlight-num">10</div><div class="highlight-icon">🧾</div><div class="highlight-title" data-ko>감사 로그 · 커미션 이중차감 방지</div><div class="highlight-title" data-en>Audit Log · Double-Commission Guard</div><div class="highlight-desc" data-ko>매출 건 생성 · 수정 · 삭제, 담당자 변경, 분기 이동이 일어날 때마다 변경 전/후 값과 실행자를 별도 감사 로그 화면에 남긴다. 같은 계약이 여러 제품 라인으로 나뉘어도 외부 커미션은 대표 라인 하나에서만 차감해 이중 차감을 막는다.</div><div class="highlight-desc" data-en>Every create, edit, delete, owner change and quarter move is logged with a before/after snapshot and the actor's email on a separate audit page. When one deal spans multiple product lines, external commission is deducted from a single representative line only, preventing double counting.</div></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-brand"><span data-ko>영업 대시보드</span><span data-en>SALES DASHBOARD</span></div>
+    <div class="footer-note"><span data-ko>REACT · FIREBASE · CHART.JS로 구축</span><span data-en>BUILT WITH REACT · FIREBASE · CHART.JS</span></div>
+  </footer>
+
+  <script>
+    function pfAuto(){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}return ((navigator.language||'').toLowerCase().indexOf('ko')===0||tz==='Asia/Seoul')?'ko':'en';}
+function setLang(l,init){document.querySelectorAll('[data-tko]').forEach(function(e){e.title=l==='en'?e.dataset.ten:e.dataset.tko;});if(!init)try{var u=new URL(location.href);if(document.querySelector('header .tabs')){u.searchParams.delete('lang');u.pathname=(l==='en')?'/en':'/ko';}else{u.searchParams.set('lang',l);}if(u.href!==location.href)history.replaceState(null,'',u);}catch(e){}
+      document.body.classList.toggle('en',l==='en');
+      document.getElementById('btn-ko').classList.toggle('active',l==='ko');
+      document.getElementById('btn-en').classList.toggle('active',l==='en');
+      try{localStorage.setItem('pf_lang',l);}catch(e){}
+    }
+    (function(){try{const s=(function(){var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ko')return q;if(/^\/en\/?$/.test(location.pathname))return 'en';if(/^\/ko\/?$/.test(location.pathname))return 'ko';if(document.querySelector('header .tabs'))return pfAuto();return '';})()||localStorage.getItem('pf_lang')||pfAuto();setLang(s,1);}catch(e){setLang('en');}})();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 60); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Replays one weekly sync run: open report, set window, export, parse,
+    // then write. Without JS or under reduced motion it stays a finished screen.
+    (function(){
+      var wrap = document.getElementById('syncDemo');
+      if (!wrap) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      var stageEl = document.getElementById('syncStage');
+      var countEl = document.getElementById('syncCount');
+      var fillEl  = document.getElementById('syncFill');
+      var badge   = document.getElementById('syncBadge');
+      var steps   = wrap.querySelectorAll('.sync-step');
+      var rows    = wrap.querySelectorAll('tbody tr.r');
+      var chips   = wrap.querySelectorAll('.st-chip');
+      var timers  = [];
+
+      var TXT = {
+        idle: ['매주 목요일 실행 대기', 'waiting for the weekly run'],
+        s1:   ['① Salesforce 리포트 열기', '① opening the Salesforce report'],
+        s2:   ['② Close Date 구간 설정 후 Run', '② setting the Close Date window, then Run'],
+        s3:   ['③ Export 클릭 · 파일 수신 대기', '③ clicking Export, waiting on the file'],
+        s4:   ['④ 계약 단위로 묶어 후보 생성', '④ grouping by deal into candidates'],
+        s5:   ['⑤ 건별로 신규 · 갱신 · 보존 판정', '⑤ deciding create, update or leave alone'],
+        end:  ['완료 — 후보 5건이 대시보드에 도착', 'done — 5 candidates landed on the dashboard']
+      };
+
+      function stage(k){ stageEl.innerHTML = '<span data-ko>' + TXT[k][0] + '</span><span data-en>' + TXT[k][1] + '</span>'; }
+      function count(n){ countEl.textContent = n; fillEl.style.width = (n / rows.length * 100) + '%'; }
+      function at(ms, fn){ timers.push(setTimeout(fn, ms)); }
+      function lit(i){ steps.forEach(function(s, j){ s.classList.toggle('lit', j <= i); }); }
+      function reset(){
+        timers.forEach(clearTimeout); timers = [];
+        steps.forEach(function(s){ s.classList.remove('lit'); });
+        rows.forEach(function(r){ r.classList.remove('in'); });
+        chips.forEach(function(c){ c.classList.remove('in'); });
+        badge.classList.remove('show');
+        stage('idle'); count(0);
+      }
+      function play(){
+        reset();
+        at(400,  function(){ lit(0); stage('s1'); });
+        at(1200, function(){ lit(1); stage('s2'); });
+        at(2000, function(){ lit(2); stage('s3'); });
+        at(2800, function(){ lit(3); stage('s4'); });
+        rows.forEach(function(r, i){
+          at(3000 + i * 260, function(){ r.classList.add('in'); count(i + 1); });
+        });
+        at(4600, function(){ lit(4); stage('s5'); });
+        chips.forEach(function(c, i){
+          at(4800 + i * 130, function(){ c.classList.add('in'); });
+        });
+        at(5700, function(){ badge.classList.add('show'); stage('end'); });
+      }
+
+      wrap.classList.add('on');
+      stage('idle'); count(0);
+      document.getElementById('syncReplay').addEventListener('click', play);
+
+      var played = false;
+      new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (e.isIntersecting && !played){ played = true; setTimeout(play, 250); }
+        });
+      }, { threshold: 0.25 }).observe(wrap);
+    })();
+
+    // Detail Report mockup: grows the bars, sweeps the donut and fills the
+    // attainment tracks once the screen scrolls into view.
+    (function(){
+      var wrap = document.getElementById('drDemo');
+      if (!wrap) return;
+
+      var bars   = wrap.querySelectorAll('.dr-bar');
+      var fills  = wrap.querySelectorAll('.dr-fill, .dr-pfill');
+      var arcs   = wrap.querySelectorAll('.dr-donut circle');
+
+      function apply(on){
+        wrap.classList.toggle('in', on);
+        bars.forEach(function(b){ b.style.height = on ? b.dataset.h + '%' : '0'; });
+        fills.forEach(function(f){ f.style.width = on ? f.dataset.w + '%' : '0'; });
+        // must be an inline style: a CSS rule would outrank the presentation attribute
+        arcs.forEach(function(c){ c.style.strokeDasharray = on ? c.dataset.dash : '0 264'; });
+      }
+
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+        wrap.classList.add('noanim');
+        apply(true);
+        return;
+      }
+
+      wrap.classList.add('js');
+      apply(false);
+      document.getElementById('drReplay').addEventListener('click', function(){
+        apply(false);
+        setTimeout(function(){ apply(true); }, 80);
+      });
+
+      var played = false;
+      new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (e.isIntersecting && !played){ played = true; setTimeout(function(){ apply(true); }, 200); }
+        });
+      }, { threshold: 0.2 }).observe(wrap);
+    })();
+  </script>
+
+</body>
+</html>

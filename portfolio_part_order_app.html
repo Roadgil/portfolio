@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Part Order — Order-to-Ship Automation · Portfolio</title>
+  <meta name="description" content="공급망 운영 × AI 자동화 · 수입 통관·출고·수출 자동화부터 데이터 분석까지 15개 프로젝트 | Supply chain operations × AI automation, 15 projects">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Part Order — Order-to-Ship Automation · Yoongil Chae">
+  <meta property="og:description" content="공급망 운영 × AI 자동화 · 수입 통관·출고·수출 자동화부터 데이터 분석까지 15개 프로젝트 | Supply chain operations × AI automation, 15 projects">
+  <meta property="og:url" content="https://portfolio-tau-silk-27.vercel.app/portfolio_part_order_app.html">
+  <meta property="og:image" content="https://portfolio-tau-silk-27.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0c10; --surf:#13151c; --surf2:#1a1d27; --border:#252836;
+      --accent:#60a5fa; --accent2:#fbbf24; --accent3:#4ade80; --accent4:#f472b6;
+      --text:#eef0f8; --muted:#8b90a6;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;overflow-x:hidden;}
+    body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:999;opacity:0.35;}
+
+    .topbar{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:20px 40px;background:linear-gradient(to bottom,rgba(11,12,16,0.9),transparent);}
+    .back-link{font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;letter-spacing:2px;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+    .back-link:hover{color:var(--text);}
+    .lang-toggle{display:flex;border:1px solid var(--border);border-radius:20px;overflow:hidden;font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;}
+    .lang-toggle button{background:none;border:none;color:var(--muted);padding:6px 12px;cursor:pointer;transition:all 0.2s;letter-spacing:1px;}
+    .lang-toggle button.active{background:var(--accent);color:#0b0c10;}
+
+    .hero{min-height:90vh;display:grid;grid-template-columns:1fr 1fr;}
+    .hero-left{padding:120px 60px 60px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;}
+    .hero-bg-glow{position:absolute;width:680px;height:680px;border-radius:50%;background:radial-gradient(circle,rgba(96,165,250,0.14) 0%,transparent 70%);top:-180px;left:-160px;animation:floatGlow 9s ease-in-out infinite;}
+    @keyframes floatGlow{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(28px) scale(1.05);}}
+    .hero-tag{font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;letter-spacing:4px;color:var(--accent);text-transform:uppercase;margin-bottom:24px;display:flex;align-items:center;gap:10px;animation:fadeUp 0.8s ease both;}
+    .hero-tag::before{content:'';width:40px;height:1px;background:var(--accent);}
+    .hero-title{word-break:keep-all;font-family:'Bebas Neue','Noto Sans KR',sans-serif;font-size:clamp(48px,7.5vw,100px);line-height:0.9;letter-spacing:-1px;margin-bottom:32px;animation:fadeUp 0.8s ease 0.1s both;}
+    .hero-title .a1{color:var(--accent);}.hero-title .a2{color:var(--accent2);}
+    .hero-desc{font-size:14.5px;color:var(--muted);max-width:600px;line-height:1.9;animation:fadeUp 0.8s ease 0.2s both;margin-bottom:44px;}
+    .hero-stats{display:flex;gap:36px;flex-wrap:wrap;animation:fadeUp 0.8s ease 0.3s both;}
+    .stat{display:flex;flex-direction:column;gap:4px;}
+    .stat-num{font-family:'DM Serif Display','Noto Serif KR',serif;font-size:32px;line-height:1;}
+    .stat-label{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;max-width:150px;line-height:1.5;}
+
+    .hero-right{padding:120px 50px 60px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;background:var(--surf);}
+    .hero-right-bg{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(8,1fr);gap:1px;opacity:0.08;}
+    .hero-right-bg-cell{background:white;}
+    .hero-right-bg-cell:nth-child(odd){background:transparent;}
+    .hero-flow{position:relative;display:flex;flex-direction:column;gap:0;}
+    .flow-step{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,0.1);animation:fadeRight 0.6s ease both;}
+    .flow-step:last-child{border-bottom:none;}
+    .flow-step:nth-child(1){animation-delay:.1s}.flow-step:nth-child(2){animation-delay:.16s}.flow-step:nth-child(3){animation-delay:.22s}
+    .flow-step:nth-child(4){animation-delay:.28s}.flow-step:nth-child(5){animation-delay:.34s}.flow-step:nth-child(6){animation-delay:.4s}
+    .flow-step:nth-child(7){animation-delay:.46s}
+    .flow-num{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;color:rgba(255,255,255,0.25);width:22px;flex-shrink:0;}
+    .flow-icon{font-size:18px;width:30px;text-align:center;flex-shrink:0;}
+    .flow-info{flex:1;}
+    .flow-name{font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;color:rgba(255,255,255,0.9);margin-bottom:3px;}
+    .flow-role{font-size: 11.5px;color:rgba(255,255,255,0.4);}
+    .flow-badge{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 10.5px;padding:3px 9px;border-radius:12px;letter-spacing:1px;flex-shrink:0;}
+    .badge-green{background:rgba(45,80,22,0.6);color:#86efac;border:1px solid rgba(134,239,172,0.3);}
+    .badge-blue{background:rgba(26,74,110,0.5);color:#93c5fd;border:1px solid rgba(147,197,253,0.3);}
+    .badge-red{background:rgba(124,45,18,0.5);color:#fca5a5;border:1px solid rgba(252,165,165,0.3);}
+    @keyframes fadeRight{from{opacity:0;transform:translateX(-16px);}to{opacity:1;transform:translateX(0);}}
+
+    .section{padding:90px 60px;}
+    .section-label{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;color:var(--accent);letter-spacing:4px;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+    .section-label::after{content:'';flex:1;max-width:60px;height:1px;background:var(--accent);}
+    .section-title{font-family:'DM Serif Display','Noto Serif KR',serif;font-size:clamp(30px,4.6vw,48px);line-height:1.1;margin-bottom:50px;}
+    .section-title em{font-style:italic;color:var(--accent2);}
+
+    .mod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}
+    .mod-card{background:var(--surf);border:1px solid var(--border);border-radius:18px;overflow:hidden;transition:transform 0.3s,border-color 0.3s;}
+    .mod-card:hover{transform:translateY(-5px);border-color:var(--accent);}
+    .mod-head{padding:26px 28px 0;}
+    .mod-file{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;color:var(--muted);letter-spacing:1px;background:var(--surf2);padding:5px 10px;border-radius:5px;display:inline-block;margin-bottom:14px;}
+    .mod-title{font-family:'DM Serif Display','Noto Serif KR',serif;font-size:19px;margin-bottom:10px;}
+    .mod-desc{font-size:12px;color:var(--muted);line-height:1.75;padding:0 28px 18px;}
+    .mod-points{padding:0 28px 26px;display:flex;flex-direction:column;gap:8px;}
+    .mpoint{font-size:11.5px;color:var(--muted);display:flex;gap:9px;align-items:flex-start;}
+    .mpoint-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:6px;}
+    .mod-card.c1 .mpoint-dot{background:var(--accent);}.mod-card.c1 .mod-title{color:var(--accent);}
+    .mod-card.c2 .mpoint-dot{background:var(--accent2);}.mod-card.c2 .mod-title{color:var(--accent2);}
+    .mod-card.c3 .mpoint-dot{background:var(--accent3);}.mod-card.c3 .mod-title{color:var(--accent3);}
+    .mod-card.c4 .mpoint-dot{background:var(--accent4);}.mod-card.c4 .mod-title{color:var(--accent4);}
+
+    .pipeline-section{padding:90px 60px;background:var(--surf);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+    .pipeline{display:flex;align-items:stretch;border:1px solid var(--border);border-radius:16px;overflow:hidden;flex-wrap:wrap;}
+    .pipe-step{flex:1;min-width:150px;padding:28px 20px;border-right:1px solid var(--border);position:relative;transition:background 0.2s;}
+    .pipe-step:last-child{border-right:none;}
+    .pipe-step:hover{background:var(--surf2);}
+    .pipe-num{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 10.5px;color:var(--muted);letter-spacing:2px;margin-bottom:12px;}
+    .pipe-icon{font-size:22px;margin-bottom:12px;}
+    .pipe-title{font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;color:var(--text);margin-bottom:6px;}
+    .pipe-desc{font-size: 11.5px;color:var(--muted);line-height:1.6;}
+
+    .stack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:2px;}
+    .stack-item{padding:30px 26px;border:1px solid var(--border);transition:background 0.2s;display:flex;flex-direction:column;gap:8px;}
+    .stack-item:hover{background:var(--surf2);}
+    .stack-emoji{font-size:26px;}
+    .stack-name{font-family:'DM Mono','Noto Sans KR',monospace;font-size:12px;font-weight:500;}
+    .stack-role{font-size:11px;color:var(--muted);}
+
+    .note-box{margin-top:56px;padding:26px 30px;border:1px solid var(--border);border-radius:14px;background:var(--surf);border-left:3px solid var(--accent2);}
+    .note-label{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;letter-spacing:2px;color:var(--accent2);text-transform:uppercase;margin-bottom:10px;}
+    .note-text{font-size:12.5px;color:var(--muted);line-height:1.85;}
+
+    footer{padding:60px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+    .footer-brand{font-family:'Bebas Neue','Noto Sans KR',sans-serif;font-size:26px;color:var(--muted);letter-spacing:2px;}
+    .footer-note{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;color:var(--muted);letter-spacing:1.5px;}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:none;}}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease;}
+    .reveal.visible{opacity:1;transform:none;}
+
+    [data-en]{display:none;}
+    body.en [data-ko]{display:none;}
+    body.en [data-en]{display:inline;}
+    body.en div[data-en]{display:block;}
+
+    @media (max-width:900px){
+      .topbar{padding:16px 24px;}
+      .hero{grid-template-columns:1fr;}
+      .hero-left,.hero-right{padding:90px 24px 50px;}
+      .hero-right{min-height:60vh;}
+      .section,.pipeline-section{padding:90px 24px 50px;}
+      .pipeline{flex-direction:column;}
+      footer{padding:40px 24px;}
+    }
+      .ln{display:block;position:relative;padding-left:16px;margin-bottom:6px;overflow-wrap:anywhere;}
+    .ln::before{content:'';position:absolute;left:0;top:.8em;width:7px;height:1px;background:currentColor;opacity:.55;}
+    .ov-since{font-style:normal;font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;letter-spacing:.5px;opacity:.6;margin-left:6px;white-space:nowrap;}
+      .pbr{display:block;position:relative;padding-left:76px;margin-bottom:10px;line-height:1.7;overflow-wrap:anywhere;}
+    .pbr>b{position:absolute;left:0;top:.3em;font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;font-weight:500;letter-spacing:1.5px;color:var(--accent,#c4b5fd);text-transform:uppercase;}
+    @media (max-width:600px){.pbr{padding-left:0;}.pbr>b{position:static;display:block;margin-bottom:2px;}}
+
+.rp-box{background:#0a0a0c;border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.rp-bar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--border);font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;color:var(--muted);flex-wrap:wrap;}
+.rp-dot{width:9px;height:9px;border-radius:50%;background:#333;}
+.rs-title b{color:var(--text);font-weight:500;}
+.rs-speed{color:#6f6f6f;}
+.rp-btn{margin-left:auto;background:none;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:4px 10px;font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;cursor:pointer;}
+.rs-steps{list-style:none;display:flex;gap:6px;padding:12px 16px 0;margin:0;font-family:'DM Mono','Noto Sans KR',monospace;font-size:10.5px;letter-spacing:.5px;}
+.rs-steps li{flex:1;padding:6px 8px 7px;border-top:2px solid #2a2a2a;color:#5c5c5c;transition:color .3s,border-color .3s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rs-steps li.on{border-color:#a99ff0;color:var(--text);}
+.rs-steps li.done{border-color:#4ade80;color:#8a8a8a;}
+.rs-wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;}
+.rs-scr{position:relative;margin:14px 0 14px 16px;height:372px;border:1px solid #2a2a2a;border-radius:10px;background:#f4f4f2;color:#1d1d1f;overflow:hidden;font-family:'Noto Sans KR',sans-serif;font-size:12px;}
+.rs-chrome{display:flex;align-items:center;gap:10px;height:30px;padding:0 10px;background:#e6e6e3;border-bottom:1px solid #d2d2cf;font-size:11px;}
+.rs-tab{background:#fff;border:1px solid #d2d2cf;border-bottom:none;border-radius:6px 6px 0 0;padding:3px 10px;margin-top:6px;font-weight:500;white-space:nowrap;}
+.rs-url{flex:1;background:#fff;border-radius:12px;padding:3px 10px;color:#666;font-family:'DM Mono','Noto Sans KR',monospace;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rs-view{position:absolute;top:30px;left:0;right:0;bottom:0;}
+.rs-scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;}
+.rs-scene.on{opacity:1;visibility:visible;}
+/* mail */
+#sc-mail{padding:10px 12px;}
+.rs-mrow{display:grid;grid-template-columns:10px 1fr auto;gap:10px;align-items:start;padding:9px 10px;border-bottom:1px solid #e3e3e0;background:#fff;}
+.rs-old{color:#9a9a9a;background:transparent;}
+.rs-new{max-height:0;opacity:0;padding-top:0;padding-bottom:0;overflow:hidden;transition:max-height .5s,opacity .5s,padding .5s;border-left:3px solid #5b4fcf;}
+.rs-new.on{max-height:90px;opacity:1;padding-top:9px;padding-bottom:9px;}
+.rs-unread{width:8px;height:8px;border-radius:50%;background:#5b4fcf;margin-top:5px;}
+.rs-mfrom{font-weight:500;font-size:12px;}
+.rs-msub{font-size:12px;margin-top:1px;}
+.rs-new .rs-msub{font-weight:500;color:#3b31a8;}
+.rs-mbody{font-size:11px;color:#666;margin-top:3px;}
+.rs-mtime{font-family:'DM Mono','Noto Sans KR',monospace;font-size:10px;color:#888;}
+.rs-ono{font-family:'DM Mono','Noto Sans KR',monospace;padding:0 3px;border-radius:3px;transition:background .3s,box-shadow .3s;}
+.rs-ono.hl{background:#fde68a;box-shadow:0 0 0 2px #f59e0b;}
+.rs-pill,.rs-chip{display:inline-block;margin-top:14px;padding:6px 12px;border-radius:20px;background:#1d1d1f;color:#f0ede6;font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;}
+.rs-pill.on,.rs-chip.on{opacity:1;transform:none;}
+/* sso */
+.rs-sso{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:12px;background:linear-gradient(#fafaf8,#ececea);}
+.rs-logo{font-family:'Bebas Neue','Noto Sans KR',sans-serif;font-size:30px;letter-spacing:4px;color:#555;}
+.rs-ssomsg{font-size:13px;color:#555;transition:color .3s;}
+.rs-ssomsg.bad{color:#c2410c;font-weight:500;} .rs-ssomsg.ok{color:#15803d;font-weight:500;}
+.rs-chip{margin-top:0;}
+.rs-btn{font-family:inherit;font-size:12px;border:1px solid #b9b9b5;background:#fff;color:#1d1d1f;border-radius:6px;padding:7px 14px;cursor:default;transition:transform .12s,background .2s,opacity .3s;}
+.rs-btn.press{transform:scale(.94);background:#e8e6fb;}
+.rs-ssob{opacity:0;background:#2b2b2e;color:#fff;border-color:#2b2b2e;}
+.rs-ssob.on{opacity:1;}
+.rs-spin{width:22px;height:22px;border:3px solid #d4d4d0;border-top-color:#5b4fcf;border-radius:50%;opacity:0;animation:rsspin .8s linear infinite;}
+.rs-spin.on{opacity:1;}
+@keyframes rsspin{to{transform:rotate(360deg)}}
+/* erp */
+.rs-erp{display:grid;grid-template-columns:132px 1fr;height:100%;}
+.rs-side{background:#e9e9e6;border-right:1px solid #d2d2cf;padding:10px 8px;}
+.rs-sideh{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#888;margin-bottom:8px;}
+.rs-link{font-size:11.5px;color:#2f5fb3;padding:5px 6px;border-radius:4px;transition:background .2s;}
+.rs-link.press{background:#d7e3fa;} .rs-link.bad{background:#fde3cf;}
+.rs-dim{color:#8aa0c8;}
+.rs-main{position:relative;padding:14px 16px;}
+.rs-load{display:none;gap:8px;flex-direction:column;}
+.rs-load.on{display:flex;}
+.rs-load i{display:block;height:12px;border-radius:4px;background:linear-gradient(90deg,#e4e4e1,#f2f2ef,#e4e4e1);background-size:200% 100%;animation:rsshim 1.1s linear infinite;}
+.rs-load i:nth-child(1){width:45%;} .rs-load i:nth-child(2){width:80%;} .rs-load i:nth-child(3){width:65%;}
+@keyframes rsshim{to{background-position:-200% 0}}
+.rs-form{display:none;}
+.rs-form.on{display:block;}
+.rs-h{font-size:15px;font-weight:500;margin-bottom:12px;}
+.rs-form label{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:10px;font-size:11.5px;color:#555;margin-bottom:9px;}
+.rs-in{display:block;height:26px;line-height:24px;padding:0 8px;border:1px solid #b9b9b5;border-radius:4px;background:#fff;color:#1d1d1f;font-family:'DM Mono','Noto Sans KR',monospace;font-size:11.5px;white-space:nowrap;overflow:hidden;transition:border-color .2s,box-shadow .2s,background .2s;}
+.rs-in.focus{border-color:#5b4fcf;box-shadow:0 0 0 2px rgba(91,79,207,.25);}
+.rs-in.focus::after{content:'';display:inline-block;width:1px;height:13px;background:#1d1d1f;vertical-align:-2px;margin-left:1px;animation:rsblink .8s steps(1) infinite;}
+@keyframes rsblink{50%{opacity:0}}
+.rs-in.bad{border-color:#ea580c;background:#fff4ec;box-shadow:0 0 0 2px rgba(234,88,12,.2);}
+.rs-in.good{color:#15803d;}
+.rs-ro{background:#f0f0ed;}
+.rs-rel{margin:6px 0 0 106px;background:#2f5fb3;color:#fff;border-color:#2f5fb3;}
+.rs-dlg{position:absolute;left:50%;top:50%;width:min(300px,88%);transform:translate(-50%,-44%);opacity:0;visibility:hidden;background:#fff;border:1px solid #c9c9c5;border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.22);padding:14px 16px;transition:opacity .3s,transform .3s,visibility .3s;}
+.rs-dlg.on{opacity:1;visibility:visible;transform:translate(-50%,-50%);}
+.rs-dh{font-weight:500;font-size:13px;margin-bottom:10px;}
+#rs-dwave{font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;background:#eceaf9;color:#3b31a8;border-radius:4px;padding:1px 6px;margin-left:4px;}
+.rs-dlg .rs-spin{margin:6px auto;display:none;} .rs-dlg .rs-spin.on{display:block;}
+.rs-dres{display:none;font-size:11.5px;color:#444;line-height:1.9;}
+.rs-dres.on{display:block;}
+.rs-dres div{display:flex;justify-content:space-between;gap:12px;}
+.rs-dres b{font-family:'DM Mono','Noto Sans KR',monospace;font-size:13px;}
+.rs-dres b.w{color:#c2410c;background:#fde3cf;padding:0 6px;border-radius:3px;}
+.rs-dres b.g{color:#15803d;}
+.rs-decide{display:none;margin-top:10px;padding:8px 10px;border-left:3px solid #f59e0b;background:#fff8e6;font-size:11.5px;line-height:1.55;color:#7a4a05;}
+.rs-decide.on{display:block;}
+.rs-ok{display:none;margin-top:10px;float:right;padding:4px 14px;}
+.rs-ok.on{display:inline-block;}
+/* reply */
+.rs-comp{padding:12px 16px;background:#fff;height:100%;}
+.rs-cl{display:grid;grid-template-columns:60px 1fr;gap:10px;padding:6px 0;border-bottom:1px solid #ececea;font-size:12px;}
+.rs-cl b{font-weight:500;color:#888;font-size:11px;}
+.rs-cbody{min-height:70px;padding:14px 0;font-size:13px;}
+.rs-send{background:#2f5fb3;color:#fff;border-color:#2f5fb3;}
+.rs-sent{display:inline-block;margin-left:12px;color:#15803d;font-weight:500;opacity:0;transition:opacity .3s;}
+.rs-sent.on{opacity:1;}
+/* cursor, ripple, caption */
+.rs-cur{position:absolute;left:0;top:0;opacity:0;transition:transform .6s cubic-bezier(.4,.1,.2,1),opacity .3s;z-index:5;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));}
+.rs-rip{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:2px solid #5b4fcf;animation:rsrip .5s ease-out forwards;z-index:4;pointer-events:none;}
+@keyframes rsrip{to{transform:scale(3.4);opacity:0}}
+.rs-cap{position:absolute;left:10px;right:10px;bottom:10px;padding:8px 12px;border-radius:8px;background:rgba(20,20,24,.92);color:#f0ede6;font-size:12px;line-height:1.5;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;z-index:6;}
+.rs-cap.on{opacity:1;transform:none;}
+.rs-cap.warn{box-shadow:inset 3px 0 0 #f5a65b;} .rs-cap.ok{box-shadow:inset 3px 0 0 #4ade80;}
+.rp-log{padding:16px 18px;font-family:'DM Mono','Noto Sans KR',monospace;font-size:12px;line-height:1.75;align-self:start;}
+.rp-l{opacity:.18;transition:opacity .35s,color .35s;display:flex;gap:12px;margin-bottom:5px;}
+.rp-l.on{opacity:1;}
+.rp-ts{color:#6f6f6f;flex:none;min-width:58px;}
+.rp-ok{color:#4ade80;} .rp-warn{color:#f5a65b;} .rp-sum{color:#f0ede6;font-weight:500;border-top:1px dashed #2a2a2a;margin-top:8px;padding-top:8px;}
+.rp-note{padding:0 18px 14px;font-size:11.5px;color:var(--muted);}
+@media (max-width:900px){.rs-wrap{grid-template-columns:1fr;}.rs-scr{margin:12px 12px 0;}.rp-log{padding:12px 14px;}}
+@media (max-width:760px){.rp-log{font-size:11px;}.rs-speed{display:none;}.rs-steps{gap:3px;padding:10px 12px 0;font-size:9.5px;}.rs-steps li{padding:5px 2px 6px;}.rs-scr{height:360px;font-size:11px;}.rs-erp{grid-template-columns:84px 1fr;}.rs-side{padding:8px 5px;}.rs-main{padding:12px 10px;}.rs-h{font-size:13.5px;}.rs-form label{grid-template-columns:58px 1fr;gap:6px;font-size:10.5px;}.rs-in{font-size:10.5px;padding:0 5px;}.rs-rel{margin-left:64px;white-space:nowrap;padding:6px 10px;}.rs-link{font-size:10px;padding:4px 3px;}.rs-tab{padding:3px 6px;}}
+@media (prefers-reduced-motion:reduce){.rp-l{opacity:1;transition:none;}.rs-scene,.rs-cur,.rs-dlg{transition:none;}}
+  </style>
+<style>.hero-title [data-ko]{line-height:1.06;}.pbr{word-break:keep-all;}</style>
+<style>.topbar{background:rgba(11,12,16,0.86)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}@media (max-width:600px){.hero-stats{display:grid!important;grid-template-columns:1fr 1fr;gap:22px 20px!important;}}</style>
+<style id="ko-type">
+/* Korean type: Latin fonts stay first; Hangul falls to fixed web fonts (no system fallback), no tracking on Hangul */
+[data-ko]{letter-spacing:0.01em !important;word-break:keep-all;}
+#dataflow,#replay{scroll-margin-top:72px;}
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <a class="back-link" href="portfolio_customer_order_management.html">← <span data-ko>고객·주문 관리</span><span data-en>Customer &amp; Order Management</span></a>
+    <div class="lang-toggle">
+      <button id="btn-ko" class="active" onclick="setLang('ko')">KO</button>
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-bg-glow"></div>
+      <div class="hero-tag"><span data-ko>주문→출고 · Salesforce/ServiceMax + Oracle TO · 2026</span><span data-en>Order-to-Ship · Salesforce/ServiceMax + Oracle TO · 2026</span></div>
+      <h1 class="hero-title"><span class="a1" data-ko>파트오더</span><span class="a1" data-en>ORDER-TO-SHIP</span><br><span class="a2" data-ko>전 구간 자동화</span><span class="a2" data-en>PART ORDER CYCLE</span></h1>
+      <p class="hero-desc">
+        <span data-ko><span class="pbr"><b>문제</b>출고요청 → 입금 확인 → 파트오더 생성 → Oracle 전송 → 릴리즈 → 창고 통보가 서비스팀과 나뉜 수작업 (본인 담당은 릴리즈 한 단계)</span><span class="pbr"><b>해결</b>Pick Release 자동화에서 시작해 앞뒤 공정을 흡수, 7단계를 한 앱에서 처리 (소모품·엔지니어 파트오더 2트랙)</span><span class="pbr"><b>역할</b>자체 발의 · 단독 설계·구축·운영 · 협업: OM팀 · 팀원 PC로 이관해 함께 운영</span><span class="pbr"><b>성과</b>사람 개입은 Send to Approval 1회, Pick Release 누적 953건 · 오류 0</span></span>
+        <span data-en><span class="pbr"><b>Problem</b>Request, deposit check, order creation, Oracle interface, release and warehouse notice were split with the service team and done by hand; my part was release only</span><span class="pbr"><b>Built</b>Starting from Pick Release automation, absorbed the steps on either side into one app running all seven (consumables and engineer orders as two tracks)</span><span class="pbr"><b>Role</b>Self-initiated · designed, built and run solo · worked with Order Management · handed over to a teammate's PC and run together</span><span class="pbr"><b>Result</b>One human click left, Send to Approval; 953 Pick Release orders with zero errors</span></span>
+      </p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" style="color:var(--accent);"><span data-ko>20~30분</span><span data-en>20–30 min</span></span><span class="stat-label" data-ko>건당 걸리던 수작업 → 이제 사람은 승인만</span><span class="stat-label" data-en>manual minutes per order → now people only approve</span></div>
+        <div class="stat"><span class="stat-num" style="color:var(--accent2);"><span data-ko>5분</span><span data-en>5 min</span></span><span class="stat-label" data-ko>승인 → 출고·창고 통보·입금원장 기입</span><span class="stat-label" data-en>approval → release, warehouse notice &amp; ledger</span></div>
+        <div class="stat"><span class="stat-num" style="color:var(--accent3);">6/7</span><span class="stat-label" data-ko>공정 자동화 단계 - 승인만 사람</span><span class="stat-label" data-en>stages automated - approval stays human</span></div>
+        <div class="stat"><span class="stat-num" style="color:var(--accent4);">953</span><span class="stat-label" data-ko>Pick Release 누적 - 확장의 출발점</span><span class="stat-label" data-en>orders released to date - the starting point</span></div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-right-bg">
+        <div class="hero-right-bg-cell"></div><div class="hero-right-bg-cell"></div><div class="hero-right-bg-cell"></div>
+        <div class="hero-right-bg-cell"></div><div class="hero-right-bg-cell"></div><div class="hero-right-bg-cell"></div>
+      </div>
+      <div class="mod-file" style="margin:0 0 10px 2px;"><span data-ko>트랙 A</span><span data-en>TRACK A</span> · <span data-ko>소모품 파트오더</span><span data-en>Consumables Parts Order</span></div>
+      <div class="hero-flow">
+        <div class="flow-step"><div class="flow-num">01</div><div class="flow-icon">📧</div><div class="flow-info"><div class="flow-name" data-ko>주문 접수</div><div class="flow-name" data-en>Order Intake</div><div class="flow-role" data-ko>출고요청 메일 · 문자 접수분 수기 입력</div><div class="flow-role" data-en>Request email, or manual entry for phone orders</div></div><div class="flow-badge badge-blue"><span data-ko>자동</span><span data-en>AUTO</span></div></div>
+        <div class="flow-step"><div class="flow-num">02</div><div class="flow-icon">🧩</div><div class="flow-info"><div class="flow-name" data-ko>파싱 · 매핑</div><div class="flow-name" data-en>Parse &amp; Map</div><div class="flow-role" data-ko>병원·품목·단가·주문채널 추출</div><div class="flow-role" data-en>Hospital, item, price, channel</div></div><div class="flow-badge badge-blue"><span data-ko>자동</span><span data-en>AUTO</span></div></div>
+        <div class="flow-step"><div class="flow-num">03</div><div class="flow-icon">💰</div><div class="flow-info"><div class="flow-name" data-ko>입금 대조</div><div class="flow-name" data-en>Deposit Check</div><div class="flow-role" data-ko>계좌이체 건은 재무 원장과 금액·일자 대조</div><div class="flow-role" data-en>Bank-transfer orders matched to the finance ledger</div></div><div class="flow-badge badge-blue"><span data-ko>자동</span><span data-en>AUTO</span></div></div>
+        <div class="flow-step"><div class="flow-num">04</div><div class="flow-icon">🗂️</div><div class="flow-info"><div class="flow-name" data-ko>Case / PO 생성</div><div class="flow-name" data-en>Case / PO Create</div><div class="flow-role" data-ko>Playwright(CDP)로 ServiceMax 생성</div><div class="flow-role" data-en>ServiceMax via Playwright over CDP</div></div><div class="flow-badge badge-blue"><span data-ko>자동</span><span data-en>AUTO</span></div></div>
+        <div class="flow-step"><div class="flow-num">05</div><div class="flow-icon">🔏</div><div class="flow-info"><div class="flow-name" data-ko>Send to Approval</div><div class="flow-name" data-en>Send to Approval</div><div class="flow-role" data-ko>앱은 절대 누르지 않음 - 사람이 직접</div><div class="flow-role" data-en>Never auto-clicked - human only</div></div><div class="flow-badge badge-green"><span data-ko>사람</span><span data-en>HUMAN</span></div></div>
+        <div class="flow-step"><div class="flow-num">06</div><div class="flow-icon">🔁</div><div class="flow-info"><div class="flow-name" data-ko>오라클 전송 · 릴리즈</div><div class="flow-name" data-en>Oracle Interface &amp; Release</div><div class="flow-role" data-ko>승인 메일 감지 후 2건 동시 처리</div><div class="flow-role" data-en>Detects approval mail, runs 2 orders in parallel</div></div><div class="flow-badge badge-blue"><span data-ko>자동</span><span data-en>AUTO</span></div></div>
+        <div class="flow-step"><div class="flow-num">07</div><div class="flow-icon">📮</div><div class="flow-info"><div class="flow-name" data-ko>완료 통보</div><div class="flow-name" data-en>Completion Notice</div><div class="flow-role" data-ko>물류창고 앞 발송 - 보낸편지함 중복 확인</div><div class="flow-role" data-en>To the 3PL warehouse - dup-checked in Sent Items</div></div><div class="flow-badge badge-blue"><span data-ko>자동</span><span data-en>AUTO</span></div></div>
+      </div>
+    </div>
+  </section>
+
+<section class="section" id="replay">
+  <div class="section-label"><span data-ko>실행 화면 · Pick Release</span><span data-en>Live Run · Pick Release</span></div>
+  <h2 class="section-title"><span data-ko>실제 출고 지시 1건을</span><span data-en>One real Pick Release,</span><br><em><span data-ko>화면으로 다시 보기</span><span data-en>replayed on screen</span></em></h2>
+  <div class="rp-box">
+    <div class="rp-bar"><span class="rp-dot"></span><span class="rp-dot"></span><span class="rp-dot"></span><span class="rs-title">2026-12-17 · <b id="rs-clock">16:44:48</b></span><span class="rs-speed"><span data-ko>실제 2분 07초 → 약 35초로 압축</span><span data-en>2 min 07 s, compressed to ~35 s</span></span><button class="rp-btn" type="button" onclick="rpPlay()"><span data-ko>▶ 다시 재생</span><span data-en>▶ Replay</span></button></div>
+    <ol class="rs-steps" id="rs-steps">
+      <li data-s="0"><span data-ko>메일 감지</span><span data-en>Mail</span></li>
+      <li data-s="1"><span data-ko>로그인 복구</span><span data-en>Login</span></li>
+      <li data-s="2"><span data-ko>출고 지시 입력</span><span data-en>Pick Wave</span></li>
+      <li data-s="3"><span data-ko>백오더 판단</span><span data-en>Backorder call</span></li>
+      <li data-s="4"><span data-ko>완료 답장</span><span data-en>Reply</span></li>
+    </ol>
+    <div class="rs-wrap">
+      <div class="rs-scr" id="rs-scr" aria-hidden="true">
+        <div class="rs-chrome"><span class="rs-tab" id="rs-tab">Outlook</span><span class="rs-url" id="rs-url">Inbox › Operation › Order requests</span></div>
+        <div class="rs-view">
+          <!-- 1. mail -->
+          <div class="rs-scene" id="sc-mail">
+            <div class="rs-mrow rs-new" id="rs-newmail"><span class="rs-unread"></span><div><div class="rs-mfrom"><span data-ko>주문관리 담당자</span><span data-en>Order management</span></div><div class="rs-msub"><span data-ko>[소모품 출고 요청의 건] ○○의원 · 택배 발송</span><span data-en>[Consumables shipment request] ○○ Clinic · courier</span></div><div class="rs-mbody"><span data-ko>주문번호 </span><span data-en>Order no. </span><span class="rs-ono" id="rs-ono">006183••</span></div></div><span class="rs-mtime">16:44</span></div>
+            <div class="rs-mrow rs-old"><span></span><div><div class="rs-mfrom">——</div><div class="rs-msub">RE: ———— ——— ——</div></div><span class="rs-mtime">13:14</span></div>
+            <div class="rs-mrow rs-old"><span></span><div><div class="rs-mfrom">——</div><div class="rs-msub">———— ——— ———— ——</div></div><span class="rs-mtime">12:51</span></div>
+            <div class="rs-mrow rs-old"><span></span><div><div class="rs-mfrom">——</div><div class="rs-msub">——— ———— ——</div></div><span class="rs-mtime">11:02</span></div>
+            <div class="rs-pill" id="rs-extract"><span data-ko>주문번호 추출 → 출고 대상 1건</span><span data-en>Order number extracted → 1 order queued</span></div>
+          </div>
+          <!-- 2. sso -->
+          <div class="rs-scene" id="sc-sso">
+            <div class="rs-sso">
+              <div class="rs-logo">ERP</div>
+              <div class="rs-ssomsg" id="rs-ssomsg"><span data-ko>브라우저 기동 중…</span><span data-en>Starting browser…</span></div>
+              <div class="rs-chip" id="rs-cookie"><span data-ko>로그인 쿠키 30개 준비 ✓</span><span data-en>30 SSO cookies seeded ✓</span></div>
+              <button class="rs-btn rs-ssob" id="rs-ssob" tabindex="-1">Company Single Sign-On</button>
+              <div class="rs-spin" id="rs-ssospin"></div>
+            </div>
+          </div>
+          <!-- 3. erp -->
+          <div class="rs-scene" id="sc-erp">
+            <div class="rs-erp">
+              <div class="rs-side">
+                <div class="rs-sideh">Tasks</div>
+                <div class="rs-link" id="rs-cpw">Create Pick Wave</div>
+                <div class="rs-link rs-dim">Manage Shipments</div>
+                <div class="rs-link rs-dim">Manage Transfer Orders</div>
+                <div class="rs-link rs-dim">Confirm Picks</div>
+              </div>
+              <div class="rs-main">
+                <div class="rs-load" id="rs-load"><i></i><i></i><i></i></div>
+                <div class="rs-form" id="rs-form">
+                  <div class="rs-h">Create Pick Wave</div>
+                  <label>Release Rule<span class="rs-in" id="f-rule"></span></label>
+                  <label>Order<span class="rs-in" id="f-order"></span></label>
+                  <label>Customer<span class="rs-in rs-ro" id="f-cust"></span></label>
+                  <label>Ship-from Org<span class="rs-in rs-ro">KRP</span></label>
+                  <button class="rs-btn rs-rel" id="rs-rel" tabindex="-1">Release Now</button>
+                </div>
+                <div class="rs-dlg" id="rs-dlg">
+                  <div class="rs-dh">Pick Wave <span id="rs-dwave">SP</span></div>
+                  <div class="rs-spin" id="rs-dspin"></div>
+                  <div class="rs-dres" id="rs-dres">
+                    <div>Number of shipment lines released <b id="d-rel">1</b></div>
+                    <div>Number of shipment lines backordered <b id="d-bo">1</b></div>
+                  </div>
+                  <div class="rs-decide" id="rs-decide"></div>
+                  <button class="rs-btn rs-ok" id="rs-ok" tabindex="-1">OK</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- 4. reply -->
+          <div class="rs-scene" id="sc-reply">
+            <div class="rs-comp">
+              <div class="rs-cl"><b>To</b><span><span data-ko>주문관리 담당자</span><span data-en>Order management</span></span></div>
+              <div class="rs-cl"><b>Cc</b><span><span data-ko>3PL 물류 창고</span><span data-en>3PL warehouse</span></span></div>
+              <div class="rs-cl"><b>Subject</b><span><span data-ko>RE: [소모품 출고 요청의 건] ○○의원 · 택배 발송</span><span data-en>RE: [Consumables shipment request] ○○ Clinic · courier</span></span></div>
+              <div class="rs-cbody" id="rs-cbody"></div>
+              <button class="rs-btn rs-send" id="rs-send" tabindex="-1"><span data-ko>보내기</span><span data-en>Send</span></button>
+              <div class="rs-sent" id="rs-sent"><span data-ko>자동 발송됨 ✓</span><span data-en>Sent automatically ✓</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="rs-cap" id="rs-cap"></div>
+        <svg class="rs-cur" id="rs-cur" viewBox="0 0 24 24" width="22" height="22"><path d="M4 2l15 11-6.5 1 3.8 7.4-2.8 1.4-3.8-7.5L4 20z" fill="#f0ede6" stroke="#0a0a0c" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="rp-log" id="rp-log">
+        <div class="rp-l" data-k="boot"><span class="rp-ts">16:44:48</span><span><span data-ko>출고 요청 메일 감지 · 브라우저(Edge) 실행</span><span data-en>Shipment request detected · launching Edge</span></span></div>
+        <div class="rp-l" data-k="cookie"><span class="rp-ts">16:45:02</span><span><span data-ko>SSO 로그인 쿠키 준비</span><span data-en>SSO cookies seeded</span></span></div>
+        <div class="rp-l rp-warn" data-k="relogin"><span class="rp-ts">16:45:19</span><span><span data-ko>세션 끊김 감지 → 자동 재로그인 성공</span><span data-en>Session drop detected → re-logged in automatically</span></span></div>
+        <div class="rp-l rp-warn" data-k="retry"><span class="rp-ts">16:46:14</span><span><span data-ko>Pick Wave 화면 인식 실패 → 자동 재시도</span><span data-en>Pick Wave screen not confirmed → retried</span></span></div>
+        <div class="rp-l rp-warn" data-k="input"><span class="rp-ts">16:46:22</span><span><span data-ko>주문번호 입력값 미반영 → 재입력</span><span data-en>Order number didn't register → typed again</span></span></div>
+        <div class="rp-l" data-k="sp"><span class="rp-ts">16:46:34</span><span><span data-ko>SP 창고 릴리즈: 출고 1라인 · 백오더 1라인</span><span data-en>SP release: 1 line shipped · 1 backordered</span></span></div>
+        <div class="rp-l rp-warn" data-k="decide"><span class="rp-ts">16:46:34</span><span><span data-ko>백오더 감지 → FG 창고 추가 릴리즈 판단</span><span data-en>Backorder → decides to release from FG too</span></span></div>
+        <div class="rp-l rp-ok" data-k="fg"><span class="rp-ts">16:46:55</span><span><span data-ko>FG 창고 릴리즈: 출고 1라인 ✓</span><span data-en>FG release: 1 line shipped ✓</span></span></div>
+        <div class="rp-l rp-ok" data-k="reply"><span class="rp-ts">✉</span><span><span data-ko>완료 답장 자동 발송 (담당자 + 물류 창고)</span><span data-en>Completion reply sent (requester + warehouse)</span></span></div>
+        <div class="rp-l rp-sum" data-k="sum"><span class="rp-ts"><span data-ko>합계</span><span data-en>TOTAL</span></span><span><span data-ko>2분 07초 · 재로그인·재시도·백오더 판단 포함, 사람 개입 0</span><span data-en>2 min 07 s · re-login, retries and backorder call included, zero human touches</span></span></div>
+      </div>
+    </div>
+    <div class="rp-note"><span data-ko>12/17 실제 실행 로그를 화면으로 재구성: 시각·순서·재시도는 원본 그대로, 주문번호·고객명은 가림. 화면은 이해를 돕기 위한 재현.</span><span data-en>Rebuilt from the 12/17 run log: timestamps, order of steps and retries unchanged; order number and customer masked. Screens are a re-creation.</span></div>
+  </div>
+</section>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var run=0, scr=$("rs-scr");
+function sl(ms){var r=run;return new Promise(function(ok,no){setTimeout(function(){r===run?ok():no("x")},ms)})}
+function T(ko,en){return '<span data-ko>'+ko+'</span><span data-en>'+en+'</span>'}
+var cur=null;
+function sec(s){var p=s.split(":");return +p[0]*3600+ +p[1]*60+ +p[2]}
+function hms(t){t=Math.round(t);var h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return h+":"+(m<10?"0":"")+m+":"+(s<10?"0":"")+s}
+var clk=sec("16:44:48"),clkRaf=0;
+function clockTo(s,ms){var a=clk,b=sec(s),t0=performance.now();cancelAnimationFrame(clkRaf);(function f(t){var k=Math.min(1,(t-t0)/ms);clk=a+(b-a)*k;$("rs-clock").textContent=hms(clk);if(k<1)clkRaf=requestAnimationFrame(f)})(t0)}
+function scene(id,tab,url){["sc-mail","sc-sso","sc-erp","sc-reply"].forEach(function(s){$(s).classList.toggle("on",s===id)});$("rs-tab").textContent=tab;$("rs-url").textContent=url}
+function step(n){[].forEach.call(document.querySelectorAll("#rs-steps li"),function(li){var s=+li.dataset.s;li.className=s<n?"done":s===n?"on":""})}
+function log(k){var e=document.querySelector('#rp-log [data-k="'+k+'"]');if(e)e.classList.add("on")}
+function cap(ko,en,c){var e=$("rs-cap");e.className="rs-cap on"+(c?" "+c:"");e.innerHTML=T(ko,en)}
+function pos(el){var a=scr.getBoundingClientRect(),b=el.getBoundingClientRect();return [b.left-a.left+Math.min(b.width*.5,60),b.top-a.top+b.height*.55]}
+function move(el){var p=pos(el),c=$("rs-cur");c.style.opacity=1;c.style.transform="translate("+p[0]+"px,"+p[1]+"px)";return sl(650)}
+function click(el){el.classList.add("press");var r=document.createElement("span");r.className="rs-rip";var p=pos(el);r.style.left=p[0]+"px";r.style.top=p[1]+"px";scr.appendChild(r);setTimeout(function(){r.remove();el.classList.remove("press")},500);return sl(250)}
+function type(el,txt,ms){el.textContent="";el.classList.add("focus");var i=0;return new Promise(function(ok,no){var r=run;(function f(){if(r!==run)return no("x");if(i>=txt.length){el.classList.remove("focus");return ok()}el.textContent+=txt[i++];setTimeout(f,ms||45)})()})}
+function reset(){
+  run++;cancelAnimationFrame(clkRaf);clk=sec("16:44:48");$("rs-clock").textContent="16:44:48";
+  [].forEach.call(document.querySelectorAll("#rp-log .rp-l"),function(e){e.classList.remove("on")});
+  ["rs-newmail","rs-extract","rs-cookie","rs-ssob","rs-ssospin","rs-load","rs-form","rs-dlg","rs-dspin","rs-dres","rs-decide","rs-ok","rs-sent","rs-cpw","rs-ono"].forEach(function(i){$(i).classList.remove("on","hl","bad")});
+  ["f-rule","f-order","f-cust","rs-cbody","rs-decide"].forEach(function(i){$(i).textContent="";$(i).classList.remove("bad","good","focus")});
+  $("rs-ssomsg").innerHTML=T("브라우저 기동 중…","Starting browser…");$("rs-ssomsg").className="rs-ssomsg";
+  $("rs-cap").className="rs-cap";$("rs-cur").style.opacity=0;step(-1);scene("sc-mail","Outlook","Inbox › Operation › Order requests");
+}
+function finalState(){reset();scene("sc-erp","Edge · ERP","fscm › Inventory Management › Create Pick Wave");$("rs-form").classList.add("on");$("f-rule").textContent="KRP_Pick_Release_FG";$("f-order").textContent="006183••";$("f-cust").textContent="•••••••• ✓";$("f-cust").classList.add("good");$("rs-dlg").classList.add("on");$("rs-dres").classList.add("on");$("rs-dwave").textContent="FG";$("d-rel").textContent="1";$("d-bo").textContent="0";$("d-bo").className="g";$("rs-ok").classList.add("on");step(5);[].forEach.call(document.querySelectorAll("#rp-log .rp-l"),function(e){e.classList.add("on")});$("rs-clock").textContent="16:46:55"}
+async function play(){
+  reset();var c=$("rs-cur");
+  try{
+  await sl(400);step(0);$("rs-newmail").classList.add("on");cap("출고 요청 메일 도착 → 5분 주기 감시가 감지","Request mail arrives → the 5-min watcher picks it up");
+  await sl(1100);$("rs-ono").classList.add("hl");$("rs-extract").classList.add("on");cap("본문에서 8자리 주문번호 추출","8-digit order number pulled from the body");log("boot");
+  await sl(1500);
+  step(1);scene("sc-sso","Edge · automation profile","login.ERP › sign-in");cap("전용 브라우저 기동 → 로그인 쿠키 주입","Dedicated browser starts → SSO cookies injected");clockTo("16:45:02",1100);
+  await sl(1100);$("rs-cookie").classList.add("on");log("cookie");
+  await sl(700);$("rs-ssomsg").innerHTML=T("세션이 만료되었습니다","Your session has expired");$("rs-ssomsg").className="rs-ssomsg bad";$("rs-ssob").classList.add("on");cap("세션 끊김 감지 → 사람 호출 대신 스스로 재로그인","Session dropped → re-logs in by itself instead of paging a person","warn");
+  await move($("rs-ssob"));await click($("rs-ssob"));$("rs-ssob").classList.remove("on");$("rs-ssospin").classList.add("on");clockTo("16:45:19",900);
+  await sl(1000);$("rs-ssospin").classList.remove("on");$("rs-ssomsg").innerHTML=T("재로그인 완료 ✓","Signed in again ✓");$("rs-ssomsg").className="rs-ssomsg ok";log("relogin");
+  await sl(900);
+  step(2);scene("sc-erp","Edge · ERP","fscm › Inventory Management");cap("출고 지시 화면(Create Pick Wave) 열기","Open Create Pick Wave");
+  await move($("rs-cpw"));await click($("rs-cpw"));$("rs-load").classList.add("on");clockTo("16:46:14",1400);
+  await sl(1500);cap("화면이 안 열림 → 확인 후 한 번 더 클릭","Screen didn't open → checks and clicks again","warn");log("retry");$("rs-cpw").classList.add("bad");
+  await sl(700);$("rs-cpw").classList.remove("bad");await click($("rs-cpw"));
+  await sl(500);$("rs-load").classList.remove("on");$("rs-form").classList.add("on");$("rs-url").textContent="fscm › Inventory Management › Create Pick Wave";
+  cap("릴리즈 규칙: 소모품은 SP 창고부터","Release rule: consumables start from the SP warehouse");
+  await move($("f-rule"));await click($("f-rule"));await type($("f-rule"),"KRP_Pick_Release_SP");
+  cap("주문번호 입력 (Tab 대신 마우스로 칸 지정)","Order number in (field picked by mouse, not Tab)");
+  await move($("f-order"));await click($("f-order"));await type($("f-order"),"006183••",70);
+  await sl(300);$("f-order").textContent="";$("f-order").classList.add("bad");clockTo("16:46:22",500);cap("입력값이 화면에 안 들어감 → 다시 읽어 확인 후 재입력 (2/3)","Value didn't register → read back, typed again (2/3)","warn");log("input");
+  await sl(1000);$("f-order").classList.remove("bad");await type($("f-order"),"006183••",70);
+  await sl(400);$("f-cust").textContent="•••••••• ✓";$("f-cust").classList.add("good");cap("고객명 자동 표시까지 확인해야 진행","Moves on only after the customer field fills in");
+  await sl(1000);await move($("rs-rel"));await click($("rs-rel"));
+  $("rs-dwave").textContent="SP";$("d-rel").textContent="1";$("d-bo").textContent="1";$("d-bo").className="w";$("rs-dlg").classList.add("on");$("rs-dspin").classList.add("on");clockTo("16:46:34",1000);
+  await sl(1100);$("rs-dspin").classList.remove("on");$("rs-dres").classList.add("on");log("sp");cap("결과 창 읽기: 출고 1 · 백오더 1","Reads the result: 1 shipped · 1 backordered");
+  await sl(1300);step(3);$("rs-decide").innerHTML=T("판단 → 백오더 1라인. FG 창고 규칙으로 한 번 더 릴리즈","Call → 1 line backordered. Release once more with the FG rule");$("rs-decide").classList.add("on");log("decide");cap("백오더면 끝내지 않고 다른 창고 규칙으로 재시도","A backorder isn't the end: retry from the other warehouse","warn");
+  await sl(1900);$("rs-ok").classList.add("on");await move($("rs-ok"));await click($("rs-ok"));$("rs-dlg").classList.remove("on");$("rs-dres").classList.remove("on");$("rs-decide").classList.remove("on");$("rs-ok").classList.remove("on");
+  $("f-cust").textContent="";$("f-cust").classList.remove("good");$("f-order").textContent="";
+  cap("FG 창고 규칙으로 같은 주문 재실행","Same order, FG rule");
+  await move($("f-rule"));await click($("f-rule"));await type($("f-rule"),"KRP_Pick_Release_FG");
+  await move($("f-order"));await click($("f-order"));await type($("f-order"),"006183••",55);
+  await sl(250);$("f-order").textContent="";$("f-order").classList.add("bad");clockTo("16:46:43",400);await sl(500);$("f-order").classList.remove("bad");await type($("f-order"),"006183••",55);
+  await sl(300);$("f-cust").textContent="•••••••• ✓";$("f-cust").classList.add("good");
+  await sl(500);await move($("rs-rel"));await click($("rs-rel"));
+  $("rs-dwave").textContent="FG";$("d-rel").textContent="1";$("d-bo").textContent="0";$("d-bo").className="g";$("rs-dlg").classList.add("on");$("rs-dspin").classList.add("on");clockTo("16:46:55",1000);
+  await sl(1100);$("rs-dspin").classList.remove("on");$("rs-dres").classList.add("on");$("rs-ok").classList.add("on");log("fg");cap("백오더 0 → 이 주문 출고 지시 완료","Backorder 0 → order released","ok");
+  await sl(1800);c.style.opacity=0;
+  step(4);scene("sc-reply","Outlook","RE: reply");cap("성공한 건만 완료 답장 자동 발송 (실패·확인 필요 건은 사람에게)","Only clean successes get an automatic reply; anything odd goes to a person");
+  await type($("rs-cbody"),"Release 완료됐습니다.",60);
+  await sl(400);await click($("rs-send"));$("rs-sent").classList.add("on");log("reply");
+  await sl(900);log("sum");step(5);cap("2분 07초 · 사람 개입 0","2 min 07 s · zero human touches","ok");
+  }catch(e){}
+}
+window.rpPlay=function(){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){finalState();return}play()};
+var b=$("replay");
+if(!("IntersectionObserver" in window)){rpPlay();return;}
+var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){rpPlay();o.disconnect();}},{threshold:0.35});o.observe(b);
+})();
+</script>
+
+  <section class="pipeline-section reveal">
+    <div class="section-label"><span data-ko>워크플로 · 트랙 A</span><span data-en>Workflow · Track A</span></div>
+    <h2 class="section-title"><span data-ko>사람이 봐야 할 지점만</span><span data-en>Only the two points</span><br><em><span data-ko>남기고 나머지는 자동</span><span data-en>a human must see stay manual</span></em></h2>
+    <div class="pipeline">
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 01</span><span data-en>STEP 01</span></div><div class="pipe-icon">📥</div><div class="pipe-title" data-ko>메일 → 파싱</div><div class="pipe-title" data-en>Mail → Parse</div><div class="pipe-desc" data-ko>표 형태가 제각각인 출고요청 메일을 라벨/구간 기준으로 구조화</div><div class="pipe-desc" data-en>Structures inconsistently-formatted request emails by label/section boundaries</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 02</span><span data-en>STEP 02</span></div><div class="pipe-icon">🖥️</div><div class="pipe-title" data-ko>탭1 - 생성</div><div class="pipe-title" data-en>Tab 1 - Create</div><div class="pipe-desc" data-ko>병원/Location/품목 확인 후 Case+Parts Order 생성, 월마감이면 선출고 문서까지</div><div class="pipe-desc" data-en>Confirms hospital/Location/items, creates Case+PO, plus pre-shipment docs in month-end mode</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 03</span><span data-en>STEP 03</span></div><div class="pipe-icon">✋</div><div class="pipe-title" data-ko>승인 (수동)</div><div class="pipe-title" data-en>Approval (manual)</div><div class="pipe-desc" data-ko>Send to Approval은 화면 보고 사람이 직접 클릭</div><div class="pipe-desc" data-en>A human clicks Send to Approval after reviewing the screen</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 04</span><span data-en>STEP 04</span></div><div class="pipe-icon">📤</div><div class="pipe-title" data-ko>탭2 - 승인 후</div><div class="pipe-title" data-en>Tab 2 - Post-Approval</div><div class="pipe-desc" data-ko>오라클 Trigger → Release → 완료메일을 버튼 하나로, 중복 발송은 발신함 조회로 차단</div><div class="pipe-desc" data-en>Trigger → Release → completion mail in one click, dup-checked against Sent Items</div></div>
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="section-label"><span data-ko>핵심 모듈 · 트랙 A</span><span data-en>Core Modules · Track A</span></div>
+    <h2 class="section-title"><span data-ko>메일 파서부터</span><span data-en>From the mail parser</span><br><em><span data-ko>입금 대조까지 9개 모듈</span><span data-en>to deposit checks, 9 modules</span></em></h2>
+    <div class="mod-grid">
+      <div class="mod-card c1 reveal">
+        <div class="mod-head"><div class="mod-file">parser.py</div><div class="mod-title" data-ko>출고요청 메일 파서</div><div class="mod-title" data-en>Request Mail Parser</div></div>
+        <div class="mod-desc" data-ko>인사말→(비고)→라벨/값 반복 구조의 메일을 "라벨 줄 = 구간 경계"로 파싱. 품명 뒤에 PN이 더 붙거나, 입금자명이 라벨 없이 한 줄 더 오는 등 변형을 흡수한다.</div>
+        <div class="mod-desc" data-en>Parses the greeting→section→label/value pattern by treating each label line as a section boundary, absorbing variants like an extra PN line after the item name or an unlabeled depositor-name line.</div>
+        <div class="mod-points">
+          <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>병원명이 본문에 두 번 나오면 인용/전달된 이전 메일로 보고 첫 요청만 파싱 - 전달 메일 오탐 가드</span><span data-en>If "hospital name" appears twice, treats it as a quoted/forwarded prior mail and parses only the first request</span></div>
+          <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>필수 필드(병원/내역/결제수단/결제일자/입금액)가 하나라도 비면 자동 생성하지 않고 unparsed로 표시</span><span data-en>Withholds auto-creation and flags unparsed if any required field is missing</span></div>
+        </div>
+      </div>
+      <div class="mod-card c2 reveal">
+        <div class="mod-head"><div class="mod-file">map_to_servicemax.py</div><div class="mod-title" data-ko>품목·Location 매핑</div><div class="mod-title" data-en>Item &amp; Location Mapping</div></div>
+        <div class="mod-desc" data-ko>파싱된 품명을 품목코드 DB에 대조해 코드/단가를 채우고, 병원명으로 ServiceMax Location을 검색한다. 검색 결과가 정확히 1건일 때만 자동 확정한다.</div>
+        <div class="mod-desc" data-en>Matches parsed item names against a product-code DB to fill code/price, and searches ServiceMax Location by hospital name — auto-confirming only when exactly one candidate matches.</div>
+        <div class="mod-points">
+          <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>Location 0건/2건 이상은 자동 진행하지 않고 후보 목록을 화면에 띄워 사람이 고르게 함</span><span data-en>0 or 2+ Location matches stop auto-progress and surface candidates for a human to pick</span></div>
+        </div>
+      </div>
+      <div class="mod-card c3 reveal">
+        <div class="mod-head"><div class="mod-file">po_create.py · sf_actions.py</div><div class="mod-title" data-ko>Case/PO 생성 (Playwright)</div><div class="mod-title" data-en>Case/PO Creation (Playwright)</div></div>
+        <div class="mod-desc" data-ko>이미 SSO 로그인된 Edge에 CDP로 붙어 ServiceMax 화면에서 Case → Parts Order를 순서대로 생성하고, 생성 직후 화면에서 PO 번호·Case 번호·합계를 다시 읽어 검증한다.</div>
+        <div class="mod-desc" data-en>Connects over CDP to an already SSO-logged-in Edge, creates Case then Parts Order in ServiceMax, and re-reads the PO number/Case number/total from the screen right after to verify.</div>
+      </div>
+      <div class="mod-card c4 reveal">
+        <div class="mod-head"><div class="mod-file">po_finish.py</div><div class="mod-title" data-ko>오라클 전송 · Release · 완료메일</div><div class="mod-title" data-en>Oracle Trigger · Release · Mail</div></div>
+        <div class="mod-desc" data-ko>승인 후 Service Flow Wizards 프레임에서 Trigger Interface To Oracle을 눌러 Oracle Order Number가 채워지길 기다린 뒤, 릴리즈 → 완료메일 발송까지 이어간다.</div>
+        <div class="mod-desc" data-en>After approval, clicks Trigger Interface To Oracle in the Service Flow Wizards frame and waits for the Oracle Order Number to populate, then chains into release and the completion mail.</div>
+        <div class="mod-points">
+          <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>발송 전 발신함에서 같은 제목 이력을 조회해 중복 완료메일을 막는다(already_replied)</span><span data-en>Checks Sent Items for the same subject before sending, blocking duplicate completion mails (already_replied)</span></div>
+          <div class="mpoint"><div class="mpoint-dot"></div><span data-ko>운영 중 오발송 2건은 당일 원인을 찾아 수정하고 메일을 회수</span><span data-en>Two live mis-sends were root-caused, fixed and recalled the same day</span></div>
+        </div>
+      </div>
+      <div class="mod-card c1 reveal">
+        <div class="mod-head"><div class="mod-file">part_order_app.py</div><div class="mod-title" data-ko>Tkinter GUI + 인간 게이트</div><div class="mod-title" data-en>Tkinter GUI + Human Gate</div></div>
+        <div class="mod-desc" data-ko>탭1(생성)·탭2(승인 후) 구조의 데스크톱 앱. Send to Approval 버튼 자체를 앱에 두지 않아, 승인 전 최종 확인은 구조적으로 사람만 할 수 있게 만들었다.</div>
+        <div class="mod-desc" data-en>A two-tab desktop app (Create / Post-Approval). Deliberately has no Send to Approval button at all, so the final pre-approval check is structurally reserved for a human.</div>
+      </div>
+      <div class="mod-card c2 reveal">
+        <div class="mod-head"><div class="mod-file">make_preship_docs.py / draft.py</div><div class="mod-title" data-ko>월마감 선출고 모드</div><div class="mod-title" data-en>Month-End Pre-Ship Mode</div></div>
+        <div class="mod-desc" data-ko>월마감 체크박스를 켜면 거래명세서·선출고요청서 PDF 2종을 자동 생성하고, 첨부한 발송 요청 메일 초안까지 만들어 둔다.</div>
+        <div class="mod-desc" data-en>With the month-end checkbox on, auto-generates the transaction statement and pre-shipment request PDFs, and drafts the shipment-request email with them attached.</div>
+      </div>
+    </div>
+
+    <div class="note-box reveal">
+      <div class="note-label" data-ko>왜 AI 없이 다시 짰나</div>
+      <div class="note-label" data-en>Why rebuild without AI</div>
+      <div class="note-text" data-ko>Salesforce를 Playwright로 직접 구동하는 방식 자체는 본인이 Pick Release/RMA 자동화에서 이미 쓰던 기법이라 동료의 소모품 출고 업무에도 공유해뒀었다. 문제는 동료가 자리를 비운 동안 Claude Code 없이도 팀원이 이어받아 돌릴 수 있어야 한다는 점 — 그래서 대화형으로 처리하던 흐름을 규칙 기반 파서 + 고정 GUI로 재구성해, 토큰 비용도 없고 Claude Code 설치도 필요 없는 배치 파일 2개짜리 앱으로 다시 짰다. Send to Approval을 앱이 누르지 못하게 막은 것도 같은 이유 - 무인화 범위를 사람이 통제할 수 있는 만큼만 좁혔다.</div>
+      <div class="note-text" data-en>Driving Salesforce directly via Playwright wasn't new — it's the same technique already used for Pick Release/RMA automation, shared into this parts-order workflow too. The problem was coverage: a teammate had to be able to run this without Claude Code while the usual owner was on leave. So the conversational, AI-assisted flow was rebuilt as a rule-based parser plus a fixed GUI — no token cost, no Claude Code install, just two batch files. Blocking the app from ever clicking Send to Approval follows the same logic: keep the unattended scope exactly as wide as a human can still supervise.</div>
+          <div class="mod-card c3 reveal">
+        <div class="mod-head">
+          <div class="mod-file">deposit_check.py</div>
+          <div class="mod-title" data-ko>입금 대조</div>
+          <div class="mod-title" data-en>Deposit Verification</div>
+        </div>
+        <div class="mod-desc"><span data-ko>결제수단이 계좌이체인 주문에 한해, 재무 부서의 입금 원장(6,157건, 읽기 전용)과 대조한 뒤에만 생성으로 넘긴다. 금액 정확일치를 1차 키로, 결제일 앞뒤 며칠을 2차 조건으로 걸고, 적요의 입금자명은 확신을 올리는 가점으로 쓴다.</span><span data-en>For bank-transfer orders only, matches against the finance team's deposit ledger (6,157 rows, read-only) before creation proceeds. Exact amount is the primary key, a date window around the payment date the secondary, and the remitter name on the statement line raises confidence.</span></div>
+        <div class="mod-points">
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>입금자가 병원이 아니라 원장·직원 개인 이름인 경우가 흔해 이름 일치는 필수 조건이 아니라 등급 구분에 씀 - 입금확인 / 이름불일치 / 입금없음</span><span data-en>Remitters are often an individual, not the clinic, so a name match grades the result rather than gating it - verified / name-mismatch / not-found</span></div></div>
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>지점명만 겹쳐 다른 병원 입금을 잡던 오탐을 브랜드명 우선 매칭으로 교정</span><span data-en>Fixed a false positive where a shared branch token matched a different clinic, by requiring the brand token</span></div></div>
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>일괄 생성에서는 미확인 건을 자동 제외, 단건은 경고 후 사람이 판단</span><span data-en>Batch creation drops unverified orders; single creation warns and leaves the call to a human</span></div></div>
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>[2026.10] 분할 입금 인식 - 이름이 맞는 입금 2~3건의 합이 주문 금액과 같으면 확인 처리, 같은 입금을 두 병원에 중복 배정하지 않음</span><span data-en>[2026.10] Split payments: two or three name-matched deposits that sum to the order amount count as verified, and one deposit is never assigned to two clinics</span></div></div>
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>[2026.10] 오라클 오더번호가 나오면 재무 입금 원장에 기입 - 공동편집 중인 열린 엑셀에 붙어 해당 셀만 수정</span><span data-en>[2026.10] Once the Oracle order number exists it is written back to the finance deposit ledger, by attaching to the open co-authored workbook and touching only that cell</span></div></div>
+        </div>
+      </div>
+      <div class="mod-card c1 reveal">
+        <div class="mod-head">
+          <div class="mod-file">po_finish.py · classify_pending()</div>
+          <div class="mod-title" data-ko>상태 판정</div>
+          <div class="mod-title" data-en>Status Derivation</div>
+        </div>
+        <div class="mod-desc"><span data-ko>진행 상태를 앱이 적어둔 메모로 판단하지 않는다. 메모는 생성 시점 문구라 끝난 뒤에도 그대로 남아 완료된 주문이 계속 대기로 보였다. 릴리즈 상태파일, 보낸편지함의 주문번호, 승인·취소 알림 메일이라는 세 가지 외부 흔적으로만 상태를 만든다.</span><span data-en>Progress is never derived from notes the app itself wrote. Those notes are written at creation time and never change, so finished orders kept showing as pending. Status is rebuilt from three external traces: the release state file, order numbers in Sent Items, and approval/cancellation notification mails.</span></div>
+        <div class="mod-points">
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>완료 / 메일만 남음 / 승인-진행가능 / 승인 대기 / 취소됨 5단계로 분류, 완료·취소 건은 버튼 자체가 잠긴다</span><span data-en>Five states - done / mail-pending / ready / awaiting-approval / cancelled - with action buttons locked on the finished and cancelled ones</span></div></div>
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>스케줄러가 처리했든 사람이 직접 했든 흔적은 같은 자리에 남으므로 앱을 거치지 않은 처리도 그대로 인식</span><span data-en>Because the traces land in the same places regardless of who acted, work done outside the app is recognised too</span></div></div>
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>보낸편지함은 주문 1건마다 다시 훑지 않고 한 번만 읽어 번호 집합으로 만든다</span><span data-en>Sent Items is scanned once into a set of order numbers, not re-scanned per order</span></div></div>
+        </div>
+      </div>
+      <div class="mod-card c2 reveal">
+        <div class="mod-head">
+          <div class="mod-file">part_order_app.py · run_bg(lane)</div>
+          <div class="mod-title" data-ko>동시 실행 · 일괄 처리</div>
+          <div class="mod-title" data-en>Concurrency &amp; Batching</div>
+        </div>
+        <div class="mod-desc"><span data-ko>생성 탭과 승인-후 탭이 각자의 레인에서 동시에 돈다. 승인건 일괄 처리는 워커 2개가 나눠 가져가되, 오라클 릴리즈만은 잠금으로 줄을 세운다 - 창고 시스템이 한 번에 한 건만 받기 때문이다.</span><span data-en>The creation tab and the post-approval tab run concurrently in separate lanes. Approved orders are processed by two workers, but the Oracle release step alone is serialised behind a lock, because the warehouse system accepts one at a time.</span></div>
+        <div class="mod-points">
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>병렬 이득은 최대 4분 걸리는 오라클 전송 대기가 겹치는 구간 - 릴리즈를 억지로 겹치면 잠금 대기로 오히려 느려진다</span><span data-en>The gain comes from overlapping the Oracle interface poll (up to 4 min); forcing release to overlap only burns lock-wait</span></div></div>
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>워커마다 전용 브라우저 탭 - 로그인 탭을 공유하면 서로 다른 주소로 끌고 다녀 양쪽이 깨진다</span><span data-en>Each worker gets its own browser tab; sharing the logged-in tab makes both sides navigate it out from under each other</span></div></div>
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>여러 건 생성은 Location을 먼저 전부 조회해 후보가 갈리는 건만 시작 전에 사람이 고른다</span><span data-en>Multi-create resolves every Location up front, asking a human only where candidates are ambiguous</span></div></div>
+        </div>
+      </div>
+      <div class="mod-card c4 reveal">
+        <div class="mod-head">
+          <div class="mod-file">po_after_approval.py · 2026.11</div>
+          <div class="mod-title" data-ko>승인 후 원스톱 처리</div>
+          <div class="mod-title" data-en>One Pass After Approval</div>
+        </div>
+        <div class="mod-desc"><span data-ko>승인이 끝난 주문을 한 번에 넘기면 오라클 전송을 병렬로 누르고, 오라클 번호가 나오는 건부터 릴리즈 대기열에 올린다. 릴리즈는 2건씩, 끝난 건부터 창고 안내 메일과 입금 원장 기입까지 이어간다. 실전에서 승인부터 원장 기입까지 5분.</span><span data-en>Approved orders go in as one batch: the Oracle interface is triggered in parallel, each order joins the release queue as soon as its Oracle number appears, releases run two at a time, and each finished order moves straight on to the warehouse notice and the ledger write-back. Five minutes from approval to ledger on a live order.</span></div>
+        <div class="mod-points">
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>릴리즈가 3번째 건마다 멈추던 원인 - 한 브라우저 프로세스가 2건 넘게 처리하면 새 창 진입이 타임아웃 → 라운드마다 새 프로세스로 실행</span><span data-en>Releases stalled on every third order because one browser process handling more than two timed out opening new windows; each round now runs in a fresh process</span></div></div>
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>오라클 전송 결과가 'Processed'면 정상 진행 중으로 보고 대기, 비어 있을 때만 수동 처리 경로</span><span data-en>A 'Processed' interface status is treated as in progress and waited on; only a blank status takes the manual path</span></div></div>
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>백오더·출고 라인 0건은 창고 메일을 보류</span><span data-en>Backorders and zero-line releases hold the warehouse mail</span></div></div>
+        </div>
+      </div>
+      <div class="mod-card c1 reveal">
+        <div class="mod-head">
+          <div class="mod-file"><span data-ko>프로세스 · 2026.11</span><span data-en>Process · 2026.11</span></div>
+          <div class="mod-title" data-ko>승인 라인 재설계</div>
+          <div class="mod-title" data-en>Approval Flow Redesign</div>
+        </div>
+        <div class="mod-desc"><span data-ko>자동화가 아니라 절차 자체를 고친 개선. 유상(Billable) 파트오더는 재무 승인 전에 현장에 나가 있는 서비스팀 차장 → 이사 순으로 2단계 승인을 받아야 했고, 한 명이라도 자리를 비우면 당일 출고 마감을 넘겼다. 출고를 직접 처리하는 Operation 내부 승인 1단계로 바꾸자고 제안했고, 대표님과 재무팀을 설득해 적용했다.</span><span data-en>A fix to the procedure itself, not an automation. Billable parts orders needed two sequential sign-offs from the field service team, a manager and then a director, before Finance, and one absence was enough to miss the same-day shipping cutoff. I proposed a single internal approval by the Operation team that runs the shipment, and won over the managing director and Finance to put it in place.</span></div>
+        <div class="mod-points">
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>Billable 1차 승인 2단계(서비스팀 차장 → 이사) → 1단계(Operation) - 재고·출고 가능 여부를 아는 쪽이 확인</span><span data-en>Billable first approval cut from two steps (service manager, then director) to one (Operation), so the reviewer is the one who knows stock and shipping status</span></div></div>
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>승인권자 3명 중 누구든 승인 가능 - 서로 백업이 돼 한 명이 부재여도 승인이 멈추지 않음</span><span data-en>Any of three approvers can sign off, so they back each other up and one absence no longer stalls an order</span></div></div>
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>대표님께 당일 출고 시간표(13:30 접수 마감 → 약 30분 안에 승인)와 선출고 리스크로 필요성을 보고하고, 재무팀에는 입금 확인 건만 생성·재무 승인 유지라는 통제 장치로 설득</span><span data-en>Made the case to the managing director with the same-day shipping timeline (13:30 order cutoff leaves about 30 minutes for approval) and the risk of shipping ahead of approval; brought Finance on board by keeping its controls: orders only after payment is confirmed, and Finance approval unchanged</span></div></div>
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>변경 내용은 서비스팀에 공지해 적용 시점 정렬</span><span data-en>Announced the change to the service team to align the switch-over date</span></div></div>
+        </div>
+      </div>
+      <div class="mod-card c2 reveal">
+        <div class="mod-head">
+          <div class="mod-file"><span data-ko>AI 비용 · 2026.12</span><span data-en>AI Cost · 2026.12</span></div>
+          <div class="mod-title" data-ko>IT와 함께한 AI 사용량 최적화</div>
+          <div class="mod-title" data-en>AI Usage Optimization with IT</div>
+        </div>
+        <div class="mod-desc"><span data-ko>사내 AI 담당(IT)이 Claude 사용 현황을 요청해, 로컬 세션 로그로 월간 토큰 사용량을 업무별로 분류해 보고했다. 11월 고객 파트오더 수작업이 전체의 37%로 가장 컸고, Claude가 주문마다 처리 목록 작성과 병원 Location 매칭을 직접 하고 있었다. IT 감사 의견(판단이 필요 없는 단계는 스크립트로, Claude는 예외만)에 맞춰 세 단계를 스크립트로 옮기고, 12월에 같은 방법으로 다시 측정했다.</span><span data-en>The company's AI lead in IT asked how I was using Claude, so I classified a month of local session logs by type of work. In November, hands-on customer part orders were the largest share at 37%: Claude was building each order's work list and matching clinic Locations by hand. Following IT's audit advice (move steps that need no judgment into scripts and leave Claude the exceptions), I moved three steps into scripts and measured again in December with the same method.</span></div>
+        <div class="mod-points">
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>같은 파트오더 업무에 드는 AI 사용량 45% 감소(근무일 평균 토큰 35M → 19M), 전체 사용량 30% 감소(90M → 63M). 비용으로 환산하면 월 약 $450(연 약 $5,400) 절감 추정 · 11월 대비 12/10~18 실측, 변경 전인 12/1~9는 32M·89M으로 11월과 비슷</span><span data-en>AI usage for the same part-order work down 45% (tokens per working day 35M → 19M), total usage down 30% (90M → 63M); in cost, an estimated $450 a month ($5,400 a year), measured Dec 10–18 against November; Dec 1–9, before the change, stayed close to November at 32M and 89M</span></div></div>
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>승인 후 처리 목록을 Salesforce 조회(SOQL)와 입금 원장으로 자동 생성 - 2주 53건 검증에서 36건은 Claude 없이 진행, 사람 확인으로 넘긴 16건은 모두 선출고·백오더 등 실제 판단이 필요한 건</span><span data-en>The post-approval work list is now built from a Salesforce query (SOQL) and the deposit ledger; in a two-week check of 53 orders, 36 ran without Claude and the 16 held for review were all genuine judgment cases such as pre-shipments and backorders</span></div></div>
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>병원 Location 매칭은 브라우저 검색 대신 SOQL 조회 + 별칭 파일 학습, 4개월 이력 116곳을 미리 채워 반복 병원은 Claude를 거치지 않음</span><span data-en>Location matching moved from browser search to a SOQL lookup plus a learned alias file, back-filled with four months of history (116 locations) so repeat clinics skip Claude</span></div></div>
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>접수 조건(발신자·수량 한도·회당 건수)을 설정 파일로 빼고 단가는 Location별 과거 단가로 검증해 예외로 떨어지는 주문을 줄임</span><span data-en>Intake rules (senders, quantity limit, orders per run) moved to a config file, and prices are checked against each Location's price history, so fewer orders fall back to Claude</span></div></div>
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>통관·수출·출고 자동화는 실행 시 토큰 0(순수 Python) · Claude를 부르는 예약 작업은 3개, 전체의 3%</span><span data-en>The customs, export and shipping automations use zero tokens at run time (plain Python); only three scheduled jobs call Claude, 3% of usage</span></div></div>
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>남은 사용량은 판단이 필요한 예외 처리와 분석에 씀 - 12월 데이터 분석 16%는 <a href="portfolio_fse_inventory.html" style="color:inherit;text-decoration:underline;">월마감 대시보드</a>의 엔지니어별·장비별 분석에서 유의미한 지표(유상 청구 비율 17%, 미청구 레이버 533건 중 24건만 청구, 30일 재방문율 13~30%, 레이저 1,262대 샷 사용량)를 뽑는 데 사용</span><span data-en>What remains goes to judgment calls and analysis: December's 16% for data analysis went into the engineer-level and device-level analysis in the <a href="portfolio_fse_inventory.html" style="color:inherit;text-decoration:underline;">month-end dashboard</a>, surfacing figures such as a 17% billed share of field part cost, only 24 of 533 labor lines charged, 13-30% 30-day repeat visits and shot usage for 1,262 lasers</span></div></div>
+        </div>
+      </div>
+      <div class="mod-card c3 reveal">
+        <div class="mod-head">
+          <div class="mod-file"><span data-ko>무상 출고 · 2026.10</span><span data-en>Non-billable · 2026.10</span></div>
+          <div class="mod-title" data-ko>빈캔 프로모션 · 불량캔 일괄 생성</div>
+          <div class="mod-title" data-en>Promotion &amp; Defect Orders in Bulk</div>
+        </div>
+        <div class="mod-desc"><span data-ko>빈캔 반납 프로모션과 불량캔 교환은 무상(Non-billable) 파트오더다. 확정 내역 엑셀 한 장으로 46건(85캔)의 Case와 PO를 만들고, 결과 PO 번호를 같은 엑셀에 다시 적었다. 생성·승인 요청·오라클 전송은 5건씩 병렬.</span><span data-en>Empty-canister promotions and defective-canister exchanges are non-billable parts orders. From one confirmed-list spreadsheet, 46 cases and orders (85 canisters) were created and their PO numbers written back to the same file. Creation, approval requests and Oracle interface run five at a time.</span></div>
+        <div class="mod-points">
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>불량(Billable)과 프로모션(Sales Support)은 Billing Type이 달라 같은 지점이라도 Case·PO를 분리</span><span data-en>Defect and promotion carry different billing types, so the same clinic gets separate cases and orders</span></div></div>
+        <div class="mpoint"><div class="mpoint-dot"></div><div><span data-ko>생성 폼이 수량 1로만 저장되는 제약 → 생성 직후 상세 화면에서 수량 수정</span><span data-en>The creation form only saves a quantity of one, so the quantity is corrected on the detail page right after</span></div></div>
+        </div>
+      </div>
+</div>
+  </section>
+
+  <section class="pipeline-section reveal">
+    <div class="section-label"><span data-ko>워크플로 · 트랙 B</span><span data-en>Workflow · Track B</span></div>
+    <h2 class="section-title"><span data-ko>엔지니어 앞 Parts Order는</span><span data-en>Parts Orders addressed to field service engineers</span><br><em><span data-ko>Oracle에서 직접 릴리즈</span><span data-en>get released straight from Oracle</span></em></h2>
+    <div class="pipeline">
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 01</span><span data-en>STEP 01</span></div><div class="pipe-icon">📬</div><div class="pipe-title" data-ko>공유메일함 스캔</div><div class="pipe-title" data-en>Shared-Mailbox Scan</div><div class="pipe-desc" data-ko>"New Parts Order#" 알림을 최근 48시간 창으로 스캔</div><div class="pipe-desc" data-en>Scans "New Parts Order#" notifications in a rolling 48h window</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 02</span><span data-en>STEP 02</span></div><div class="pipe-icon">🧮</div><div class="pipe-title" data-ko>Order Type 필터</div><div class="pipe-title" data-en>Order Type Filter</div><div class="pipe-desc" data-ko>Shipping Only만 통과, Billable·Closed는 자동 스킵</div><div class="pipe-desc" data-en>Only Shipping Only passes through; Billable and Closed auto-skip</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 03</span><span data-en>STEP 03</span></div><div class="pipe-icon">🚚</div><div class="pipe-title" data-ko>SP → FG 릴리즈</div><div class="pipe-title" data-en>SP → FG Release</div><div class="pipe-desc" data-ko>KRP_Pick_Release_SP 먼저, backorder 남으면 FG를 1회만 추가 릴리즈</div><div class="pipe-desc" data-en>KRP_Pick_Release_SP first, then one extra FG pass only if backorder lines remain</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 04</span><span data-en>STEP 04</span></div><div class="pipe-icon">✉️</div><div class="pipe-title" data-ko>릴리즈 메일</div><div class="pipe-title" data-en>Release Mail</div><div class="pipe-desc" data-ko>3PL 창고 + 원발신자에게 발송 전 발신함 재확인</div><div class="pipe-desc" data-en>Re-checks Sent Items before mailing the 3PL warehouse + the original sender</div></div>
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="section-label"><span data-ko>핵심 모듈 · 트랙 B</span><span data-en>Core Modules · Track B</span></div>
+    <h2 class="section-title"><span data-ko>기존 Pick Release 코드를</span><span data-en>Reusing the existing</span><br><em><span data-ko>그대로 재사용한 4개 모듈</span><span data-en>Pick Release code, 4 modules</span></em></h2>
+    <div class="mod-grid">
+      <div class="mod-card c3 reveal">
+        <div class="mod-head"><div class="mod-file">fse_po_release.py</div><div class="mod-title" data-ko>스캔 · Order Type 필터</div><div class="mod-title" data-en>Scan &amp; Order Type Filter</div></div>
+        <div class="mod-desc" data-ko>팀 공유메일함의 FSE(현장 서비스 엔지니어) PO 폴더에서 신규 Parts Order 알림을 찾아, Order Type이 Shipping Only인 것만 골라낸다. Billable은 기존 pick_release_watcher(Sales Order 플로우)의 대상이라 여기서는 명시적으로 제외한다.</div>
+        <div class="mod-desc" data-en>Scans the team shared mailbox's FSE (field service engineer) PO folder for new Parts Order notifications and keeps only Order Type = Shipping Only — Billable orders are explicitly excluded since those already belong to the existing pick_release_watcher (Sales Order) flow.</div>
+      </div>
+      <div class="mod-card c4 reveal">
+        <div class="mod-head"><div class="mod-file">fse_po_oracle_release.py</div><div class="mod-title" data-ko>Oracle Transfer Order 릴리즈</div><div class="mod-title" data-en>Oracle Transfer Order Release</div></div>
+        <div class="mod-desc" data-ko>DCD Pick Release/Rebalance 자동화에서 쓰던 create_pick_wave_transfer_order·release_pick_wave_now를 그대로 import해서 호출한다 - 새로 만들지 않고 검증된 코드를 재사용.</div>
+        <div class="mod-desc" data-en>Imports and calls create_pick_wave_transfer_order / release_pick_wave_now straight from the DCD Pick Release/Rebalance automation — reusing already-verified code instead of writing new release logic.</div>
+      </div>
+      <div class="mod-card c2 reveal">
+        <div class="mod-head"><div class="mod-file">teams_po_watcher.py</div><div class="mod-title" data-ko>Teams 예외 문의 감시</div><div class="mod-title" data-en>Teams Exception Watcher</div></div>
+        <div class="mod-desc" data-ko>알림 메일이 안 와서 자동 처리에서 빠진 건은 엔지니어가 Teams 개인톡으로 문의해 온다. 출근 전 8~10시에는 볼 사람이 없어, 그 시간대(평일 07:50~10:15, 10분 간격)에만 헤드리스 Claude가 M365 커넥터로 개인톡을 읽는다. PO 번호는 정규식으로 뽑아 기존 릴리즈 상태파일과 대조하고, 이미 처리된 건은 기록만 남기고, 미처리 건은 기존 direct 모드(Billable 판별 · 발신함 중복 확인 포함)로 넘긴다. 번호 없는 문의는 확인 목록으로 모은다. 그룹 채팅과 엔지니어 명단 밖 발신자는 자동 처리 대상에서 제외하며, 현재는 기록만 남기는 shadow 모드로 며칠 검증한 뒤 자동 처리로 전환할 예정이다.</div>
+        <div class="mod-desc" data-en>Exceptions that slip past automation — typically a Salesforce notification mail that never arrived — come in as Teams DMs from engineers. Nobody is at a desk from 8 to 10 a.m., so only in that window (weekdays 07:50–10:15, every 10 minutes) a headless Claude session reads the DMs through the M365 connector. PO numbers are extracted with a regex and checked against the existing release state file; already-handled orders are only logged, unhandled ones can be handed to the existing direct mode, which keeps its Billable check and Sent Items dedup. Messages without a PO number are collected for human review. Group chats and senders outside the engineer roster are never auto-processed. It currently runs in shadow mode (log only) for a few days of verification before auto-processing is switched on.</div>
+      </div>
+      <div class="mod-card c1 reveal">
+        <div class="mod-head"><div class="mod-file"><span data-ko>part_order_app.py · 탭 3</span><span data-en>part_order_app.py · Tab 3</span></div><div class="mod-title" data-ko>통합 · 팀 이관</div><div class="mod-title" data-en>Merged &amp; Handed Over</div></div>
+        <div class="mod-desc" data-ko>따로 돌던 FSE 전용 앱을 소모품 앱의 세 번째 탭으로 흡수해 실행 파일을 하나로 줄였다. 합치는 과정에서 두 트랙이 같은 Salesforce 탭을 서로 끌고 다니던 충돌과, 종료 시 공용 브라우저를 통째로 닫아 다른 탭 작업까지 죽이던 처리를 함께 잡았다. 사용자 이름이 박혀 있던 경로는 계정 기준으로 자동 해석하게 바꾸고 설정은 계정별 파일로 분리해, 동료 PC에서도 같은 코드가 그대로 돈다.</div>
+        <div class="mod-desc" data-en>The standalone FSE app became the third tab of the consumables app, collapsing two executables into one. Merging them surfaced two defects worth fixing: both tracks were navigating the same Salesforce tab out from under each other, and one path closed the shared browser on exit, killing work running in the other tab. Hard-coded user paths now resolve per Windows account and settings split into per-account files, so the same code runs on a teammate's machine.</div>
+      </div>
+    </div>
+
+    <div class="note-box reveal" style="border-left-color:var(--accent4);">
+      <div class="note-label" data-ko>첫 실행에서 잡은 사고 - 당일 원인수정</div>
+      <div class="note-label" data-en>A production incident caught on day one - root-caused same day</div>
+      <div class="note-text" data-ko>첫 실행(2026-09-01)에서 45건 중 5건이 중복 릴리즈요청 메일로 잘못 나갔다 - 이미 다른 플로우로 처리된 Billable 4건과 Order Status가 Closed인 1건인데, 자체 상태 파일만 믿고 발신함(Sent Items)을 대조하지 않은 게 원인. Closed 건은 관계형 리스트(Parts Order Lines)가 화면에 다 렌더링되기 전에 읽어 품목 0줄로 판단하고도 그대로 보낸 두 번째 버그가 겹쳤다. 발견 즉시 5건 모두 회수하고, 발송 전 Sent Items 대조(already_sent) + Order Status가 Open/Partial이 아니면 스킵 + 빈 라인이면 재시도 후에도 비면 스킵, 3개 가드를 그날 바로 추가했다. 이후 남은 40건은 20건 Billable 스킵 · 9건 Closed 스킵 · 12건 정상 릴리즈 · 4건 backorder 재시도로 정확히 갈렸다.</div>
+      <div class="note-text" data-en>On the first run (2026-09-01), 5 of 45 candidates got a duplicate release-request email — 4 already-handled Billable orders and 1 Closed order — because the app trusted only its own state file instead of cross-checking Sent Items. The Closed case had a second bug layered on top: it read the Parts Order Lines related list before the page finished rendering, saw 0 lines, and sent anyway. All 5 were recalled immediately, and three guards went in the same day: an already-sent check against Sent Items before any send, a skip when Order Status isn't Open/Partial, and a retry-then-skip on empty line reads. The remaining 40 candidates then split cleanly: 20 skipped as Billable, 9 skipped as Closed, 12 released normally, 4 re-tried for backorder.</div>
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="section-label"><span data-ko>기술 스택</span><span data-en>Stack</span></div>
+    <h2 class="section-title"><span data-ko>사용된</span><span data-en>Tech</span> <em><span data-ko>기술</span><span data-en>Stack</span></em></h2>
+    <div class="stack-grid">
+      <div class="stack-item"><div class="stack-emoji">🐍</div><div class="stack-name">Python</div><div class="stack-role" data-ko>파서·매핑·자동화 로직</div><div class="stack-role" data-en>Parser, mapping, automation logic</div></div>
+      <div class="stack-item"><div class="stack-emoji">🎭</div><div class="stack-name">Playwright (CDP)</div><div class="stack-role" data-ko>기존 SSO 세션에 붙어 ServiceMax 조작</div><div class="stack-role" data-en>Attaches to an existing SSO session to drive ServiceMax</div></div>
+      <div class="stack-item"><div class="stack-emoji">🖼️</div><div class="stack-name">Tkinter</div><div class="stack-role" data-ko>2탭 데스크톱 GUI</div><div class="stack-role" data-en>2-tab desktop GUI</div></div>
+      <div class="stack-item"><div class="stack-emoji">📧</div><div class="stack-name">win32com</div><div class="stack-role" data-ko>Outlook 메일 스캔·완료메일 발송</div><div class="stack-role" data-en>Outlook mail scan &amp; completion mail</div></div>
+      <div class="stack-item"><div class="stack-emoji">🤖</div><div class="stack-name">Claude Code (headless) · M365</div><div class="stack-role" data-ko>Teams 개인톡 읽기, 판단은 정규식·상태파일로</div><div class="stack-role" data-en>Reads Teams DMs; decisions stay in regex &amp; state files</div></div>
+      <div class="stack-item"><div class="stack-emoji">☁️</div><div class="stack-name">Salesforce / ServiceMax</div><div class="stack-role" data-ko>Case · Parts Order 생성/승인</div><div class="stack-role" data-en>Case &amp; Parts Order creation/approval</div></div>
+      <div class="stack-item"><div class="stack-emoji">🏭</div><div class="stack-name">Oracle Fusion</div><div class="stack-role" data-ko>Interface Trigger · Pick Release · Transfer Order</div><div class="stack-role" data-en>Interface trigger, Pick Release &amp; Transfer Order</div></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-brand"><span data-ko>파트오더 앱</span><span data-en>PART ORDER APP</span></div>
+    <div class="footer-note">PYTHON · PLAYWRIGHT · TKINTER · WIN32COM · SALESFORCE · ORACLE FUSION</div>
+  </footer>
+
+  <script>
+    function pfAuto(){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}return ((navigator.language||'').toLowerCase().indexOf('ko')===0||tz==='Asia/Seoul')?'ko':'en';}
+function setLang(l,init){document.querySelectorAll('[data-tko]').forEach(function(e){e.title=l==='en'?e.dataset.ten:e.dataset.tko;});if(!init)try{var u=new URL(location.href);if(document.querySelector('header .tabs')){u.searchParams.delete('lang');u.pathname=(l==='en')?'/en':'/ko';}else{u.searchParams.set('lang',l);}if(u.href!==location.href)history.replaceState(null,'',u);}catch(e){}
+      document.body.classList.toggle('en',l==='en');
+      document.getElementById('btn-ko').classList.toggle('active',l==='ko');
+      document.getElementById('btn-en').classList.toggle('active',l==='en');
+      try{localStorage.setItem('pf_lang',l);}catch(e){}
+    }
+    (function(){try{const s=(function(){var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ko')return q;if(/^\/en\/?$/.test(location.pathname))return 'en';if(/^\/ko\/?$/.test(location.pathname))return 'ko';if(document.querySelector('header .tabs'))return pfAuto();return '';})()||localStorage.getItem('pf_lang')||pfAuto();setLang(s,1);}catch(e){setLang('en');}})();
+    const observer=new IntersectionObserver((entries)=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*50);}})},{threshold:0.08});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  </script>
+</body>
+</html>

@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Import/Customs Clearance 풀사이클 자동화 · Portfolio</title>
+  <meta name="description" content="공급망 운영 × AI 자동화 · 수입 통관·출고·수출 자동화부터 데이터 분석까지 15개 프로젝트 | Supply chain operations × AI automation, 15 projects">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Import/Customs Clearance 풀사이클 자동화 · Yoongil Chae">
+  <meta property="og:description" content="공급망 운영 × AI 자동화 · 수입 통관·출고·수출 자동화부터 데이터 분석까지 15개 프로젝트 | Supply chain operations × AI automation, 15 projects">
+  <meta property="og:url" content="https://portfolio-tau-silk-27.vercel.app/portfolio_import_automation.html">
+  <meta property="og:image" content="https://portfolio-tau-silk-27.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0c10; --surf: #13151c; --surf2: #1a1d27; --border: #252836;
+      --text: #eef0f8; --muted: #8b90a6; --accent: #4ade80; --accent2: #fb923c;
+      --accent3: #38bdf8; --accent4: #f87171; --gold: #fbbf24;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Noto Sans KR', sans-serif; overflow-x: hidden; }
+    body::after {
+      content: ''; position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 998; opacity: 0.35;
+    }
+
+    .topbar{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:18px 40px;background:linear-gradient(to bottom,rgba(11,12,16,0.9),transparent);}
+    .back-link{font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;letter-spacing:2px;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+    .back-link:hover{color:var(--text);}
+    .lang-toggle{display:flex;border:1px solid var(--border);border-radius:20px;overflow:hidden;font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;background:var(--surf);}
+    .lang-toggle button{background:none;border:none;color:var(--muted);padding:6px 12px;cursor:pointer;transition:all 0.2s;letter-spacing:1px;}
+    .lang-toggle button.active{background:var(--accent2);color:#fff;}
+
+    .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; border-bottom: 2px solid var(--text); }
+    .hero-left { padding: 100px 60px 80px; display: flex; flex-direction: column; justify-content: space-between; border-right: 2px solid var(--text); }
+    .hero-eyebrow { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 12px; }
+    .hero-eyebrow span.line { display: inline-block; width: 32px; height: 1px; background: var(--muted); }
+    .hero-title {word-break:keep-all; font-family: 'Bebas Neue','Noto Sans KR',sans-serif; font-size: clamp(60px, 7vw, 108px); line-height: 0.88; letter-spacing: -1px; color: var(--text); }
+    .hero-title .line-accent { color: var(--accent); }
+    .hero-title .line-accent2 { color: var(--accent2); }
+    .hero-desc { font-size: 14px; line-height: 1.85; color: var(--muted); max-width: 400px; border-left: 3px solid var(--accent2); padding-left: 18px; }
+    .hero-right { padding: 100px 60px 80px; display: flex; flex-direction: column; justify-content: flex-end; gap: 0; position: relative; overflow: hidden; background: var(--surf); }
+    .hero-right-bg { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(8, 1fr); gap: 1px; opacity: 0.08; }
+    .hero-right-bg-cell { background: white; }
+    .hero-right-bg-cell:nth-child(odd) { background: transparent; }
+    .hero-flow { position: relative; display: flex; flex-direction: column; gap: 0; }
+    .flow-step { display: flex; align-items: center; gap: 16px; padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.1); animation: fadeRight 0.6s ease both; }
+    .flow-step:last-child { border-bottom: none; }
+    .flow-step:nth-child(1){animation-delay:.1s}.flow-step:nth-child(2){animation-delay:.16s}.flow-step:nth-child(3){animation-delay:.22s}.flow-step:nth-child(4){animation-delay:.28s}.flow-step:nth-child(5){animation-delay:.34s}.flow-step:nth-child(6){animation-delay:.40s}.flow-step:nth-child(7){animation-delay:.46s}.flow-step:nth-child(8){animation-delay:.52s}.flow-step:nth-child(9){animation-delay:.58s}.flow-step:nth-child(10){animation-delay:.64s}.flow-step:nth-child(11){animation-delay:.70s}.flow-step:nth-child(12){animation-delay:.76s}
+    .flow-num { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 11px; color: rgba(255,255,255,0.25); width: 24px; flex-shrink: 0; }
+    .flow-icon { font-size: 19px; width: 34px; text-align: center; flex-shrink: 0; }
+    .flow-info { flex: 1; }
+    .flow-name { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 11px; color: rgba(255,255,255,0.9); margin-bottom: 3px; }
+    .flow-role { font-size: 11px; color: rgba(255,255,255,0.4); }
+    .flow-badge { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 10.5px; padding: 3px 9px; border-radius: 12px; letter-spacing: 1px; flex-shrink: 0; }
+    .badge-green { background: rgba(45,80,22,0.6); color: #86efac; border: 1px solid rgba(134,239,172,0.3); }
+    .badge-orange { background: rgba(196,98,26,0.4); color: #fdba74; border: 1px solid rgba(253,186,116,0.3); }
+    .badge-blue { background: rgba(26,74,110,0.5); color: #93c5fd; border: 1px solid rgba(147,197,253,0.3); }
+    .badge-red { background: rgba(124,45,18,0.5); color: #fca5a5; border: 1px solid rgba(252,165,165,0.3); }
+    .badge-gold { background: rgba(181,147,10,0.35); color: #fde68a; border: 1px solid rgba(253,230,138,0.3); }
+    .badge-purple { background: rgba(91,79,207,0.4); color: #c4b5fd; border: 1px solid rgba(196,181,253,0.3); }
+    @keyframes fadeRight { from { opacity: 0; transform: translateX(-16px);} to{opacity:1;transform:translateX(0);} }
+
+    .section { padding: 100px 60px; border-bottom: 1px solid var(--border); }
+    .label { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 10.5px; letter-spacing: 4px; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+    .sec-title { font-family: 'DM Serif Display','Noto Serif KR',serif; font-size: clamp(32px, 4vw, 52px); line-height: 1.1; margin-bottom: 60px; }
+    .sec-title em { font-style: italic; color: var(--accent2); }
+
+    .module-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; border: 2px solid var(--text); }
+    .module-grid.supporting-grid { grid-template-columns: repeat(2, 1fr); width: 66.66%; }
+    .module-card { background: var(--surf); padding: 32px 28px; transition: background 0.2s; position: relative; overflow: hidden; }
+    .module-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; transition: transform 0.3s ease; transform: scaleX(0); transform-origin: left; }
+    .module-card:hover::before { transform: scaleX(1); }
+    .module-card:hover { background: var(--surf2); }
+    .module-card.c1::before { background: var(--accent); }
+    .module-card.c2::before { background: var(--accent2); }
+    .module-card.c3::before { background: var(--accent3); }
+    .module-card.c4::before { background: var(--accent4); }
+    .module-card.c5::before { background: var(--gold); }
+    .module-num { font-family: 'Bebas Neue','Noto Sans KR',sans-serif; font-size: 44px; line-height: 1; color: var(--border); margin-bottom: 14px; }
+    .module-icon { font-size: 26px; margin-bottom: 14px; }
+    .module-file { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 10.5px; color: var(--muted); letter-spacing: 1px; margin-bottom: 12px; background: var(--surf2); padding: 4px 10px; border-radius: 4px; display: inline-block; }
+    .module-title { font-family: 'DM Serif Display','Noto Serif KR',serif; font-size: 18px; line-height: 1.3; margin-bottom: 12px; }
+    .module-desc { font-size: 12px; color: var(--muted); line-height: 1.75; margin-bottom: 20px; }
+    .module-points { display: flex; flex-direction: column; gap: 6px; }
+    .mpoint { font-size: 11px; color: var(--muted); display: flex; gap: 8px; align-items: flex-start; }
+    .mpoint-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+
+    .pipeline-section { padding: 100px 60px; background: var(--surf); color: white; }
+    .pipeline-section .label { color: rgba(255,255,255,0.3); }
+    .pipeline-section .sec-title { color: white; }
+    .pipeline-section .sec-title em { color: #fdba74; }
+    .pipeline { display: flex; align-items: stretch; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; overflow: hidden; }
+    .pipe-step { flex: 1; padding: 32px 24px; border-right: 1px solid rgba(255,255,255,0.08); position: relative; transition: background 0.2s; }
+    .pipe-step:last-child { border-right: none; }
+    .pipe-step:hover { background: rgba(255,255,255,0.04); }
+    .pipe-num { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 10.5px; color: rgba(255,255,255,0.2); letter-spacing: 2px; margin-bottom: 12px; }
+    .pipe-icon { font-size: 24px; margin-bottom: 14px; }
+    .pipe-title { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.85); margin-bottom: 6px; }
+    .pipe-desc { font-size: 11px; color: rgba(255,255,255,0.4); line-height: 1.6; }
+
+    .stack-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+    .stack-card { background: var(--surf); border: 1px solid var(--border); border-radius: 12px; padding: 24px 20px; display: flex; flex-direction: column; gap: 10px; transition: transform 0.2s, box-shadow 0.2s; }
+    .stack-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    .stack-emoji { font-size: 26px; }
+    .stack-name { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 12px; color: var(--text); font-weight: 500; }
+    .stack-role { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+    .stats-bar { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 2px solid var(--text); border-bottom: 2px solid var(--text); }
+    .stat-block { padding: 44px 36px; border-right: 1px solid var(--border); position: relative; overflow: hidden; }
+    .stat-block:last-child { border-right: none; }
+    .stat-big { font-family: 'Bebas Neue','Noto Sans KR',sans-serif; font-size: 60px; line-height: 1; margin-bottom: 8px; }
+    .stat-label { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 11px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+    .stat-sub { font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+    footer { padding: 60px; display: flex; justify-content: space-between; align-items: flex-end; border-top: 2px solid var(--text); flex-wrap:wrap; gap:20px; }
+    .footer-brand { font-family: 'Bebas Neue','Noto Sans KR',sans-serif; font-size: 40px; letter-spacing: 2px; color: var(--text); line-height: 1; }
+    .footer-brand span { color: var(--accent2); }
+    .footer-stack { text-align: right; font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 11px; color: var(--muted); letter-spacing: 1.5px; line-height: 2; }
+
+    /* ── Data Flow visuals ── */
+    .df-note { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 9px; letter-spacing: 1.5px; color: var(--muted); border: 1px dashed var(--border); padding: 7px 12px; border-radius: 4px; display: inline-block; margin-bottom: 34px; }
+    .lane-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .lane { background: var(--surf); padding: 26px 22px; display: flex; flex-direction: column; gap: 15px; }
+    .lane-when { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 10.5px; letter-spacing: 2px; color: var(--muted); }
+    .lane-name { font-family: 'DM Serif Display','Noto Serif KR',serif; font-size: 17px; line-height: 1.3; }
+    .lane.l1 .lane-name { color: var(--accent); } .lane.l2 .lane-name { color: var(--accent3); }
+    .lane.l3 .lane-name { color: var(--accent2); } .lane.l4 .lane-name { color: var(--gold); }
+    .lane-src { font-size: 11px; color: var(--muted); line-height: 1.7; }
+    .lane-meter { display: flex; align-items: center; gap: 9px; font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 10.5px; color: var(--muted); letter-spacing: 1px; margin-top: auto; padding-top: 10px; }
+    .meter-bar { flex: 1; height: 4px; background: var(--surf2); border-radius: 2px; overflow: hidden; }
+    .meter-fill { height: 100%; border-radius: 2px; display: block; }
+    .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .chip { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 9.5px; padding: 4px 8px; border-radius: 4px; background: var(--surf2); border: 1px solid var(--border); color: rgba(238,240,248,0.7); }
+    .lane.l1 .chip { border-color: rgba(74,222,128,0.3); color: #86efac; }
+    .lane.l3 .chip { border-color: rgba(251,146,60,0.3); color: #fdba74; }
+    .lane.l4 .chip { border-color: rgba(251,191,36,0.3); color: #fde68a; }
+    .chip.faded { opacity: 0.45; }
+    .gate { border: 1px solid rgba(56,189,248,0.3); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 9px; background: rgba(56,189,248,0.05); }
+    .gate-row { display: flex; justify-content: space-between; gap: 10px; font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 11px; color: rgba(238,240,248,0.78); }
+    .gate-row span:last-child { color: var(--muted); white-space: nowrap; }
+    .gate-op { text-align: center; font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 11px; color: var(--accent3); letter-spacing: 2px; border-top: 1px dashed rgba(56,189,248,0.25); padding-top: 9px; }
+    .gate-branch { font-size: 11.5px; color: var(--muted); line-height: 1.6; display: flex; gap: 7px; align-items: flex-start; }
+    .gate-branch b { font-family: 'DM Mono','Noto Sans KR',monospace; font-weight: 400; flex-shrink: 0; }
+    .gate-branch.ok b { color: var(--accent); } .gate-branch.no b { color: var(--accent4); }
+
+    .parse-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 22px; }
+    .parse-card { background: var(--surf); border: 1px solid var(--border); border-radius: 16px; padding: 26px 24px; display: flex; flex-direction: column; gap: 15px; }
+    .parse-title { font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 11px; letter-spacing: 1px; color: var(--text); }
+    .parse-sub { font-size: 11px; color: var(--muted); line-height: 1.7; }
+    .doc { background: #0e1016; border: 1px solid var(--border); border-radius: 8px; padding: 15px 14px; font-family: 'DM Mono','Noto Sans KR',monospace; font-size: 9.5px; line-height: 1.5; color: rgba(238,240,248,0.55); display: flex; flex-direction: column; gap: 7px; }
+    .doc-line { display: flex; gap: 8px; align-items: baseline; }
+    .doc-no { color: var(--accent3); width: 20px; flex-shrink: 0; text-align: right; }
+    .doc-key { color: rgba(238,240,248,0.85); flex: 1; }
+    .doc-val { color: var(--muted); letter-spacing: 0.5px; }
+    .doc-div { border-top: 1px dashed var(--border); margin-top: 3px; padding-top: 9px; color: var(--muted); font-size: 9px; letter-spacing: 1px; }
+    .doc-hi { background: rgba(251,146,60,0.12); border-left: 2px solid var(--accent2); padding: 4px 7px; margin-left: -7px; }
+    .flow-arrow { text-align: center; font-size: 13px; color: var(--border); line-height: 1; }
+    .parse-out { font-size: 11px; color: var(--muted); line-height: 1.75; display: flex; flex-direction: column; gap: 7px; }
+    .parse-out div { display: flex; gap: 8px; align-items: flex-start; }
+    .parse-out b { font-family: 'DM Mono','Noto Sans KR',monospace; font-weight: 400; font-size: 10px; color: var(--accent2); flex-shrink: 0; }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    [data-en]{display:none;}
+    body.en [data-ko]{display:none;}
+    body.en [data-en]{display:inline;}
+    body.en div[data-en]{display:block;}
+
+    @media (max-width: 1240px) {
+      .lane-grid { grid-template-columns: repeat(2, 1fr); }
+      .parse-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 900px) {
+      .topbar{padding:16px 24px;}
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { min-height: 60vh; }
+      .hero-left { padding: 100px 28px 50px; }
+      .hero-right { padding: 50px 28px; }
+      .section, .pipeline-section { padding: 60px 28px; }
+      .module-grid { grid-template-columns: 1fr; }
+      .module-grid.supporting-grid { width: 100%; }
+      .pipeline { flex-direction: column; }
+      .lane-grid { grid-template-columns: 1fr; }
+      .parse-grid { grid-template-columns: 1fr; }
+      .stats-bar { grid-template-columns: 1fr 1fr; }
+      footer { padding: 40px 28px; flex-direction: column; gap: 20px; }
+    }
+      .ln{display:block;position:relative;padding-left:16px;margin-bottom:6px;overflow-wrap:anywhere;}
+    .ln::before{content:'';position:absolute;left:0;top:.8em;width:7px;height:1px;background:currentColor;opacity:.55;}
+    .ov-since{font-style:normal;font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;letter-spacing:.5px;opacity:.6;margin-left:6px;white-space:nowrap;}
+      .pbr{display:block;position:relative;padding-left:76px;margin-bottom:10px;line-height:1.7;overflow-wrap:anywhere;}
+    .pbr>b{position:absolute;left:0;top:.3em;font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;font-weight:500;letter-spacing:1.5px;color:var(--accent,#c4b5fd);text-transform:uppercase;}
+    @media (max-width:600px){.pbr{padding-left:0;}.pbr>b{position:static;display:block;margin-bottom:2px;}}
+  </style>
+<style>.hero-title [data-ko]{line-height:1.06;}.pbr{word-break:keep-all;}</style>
+<style>.topbar{background:rgba(11,12,16,0.86)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}@media (max-width:600px){.hero-stats{display:grid!important;grid-template-columns:1fr 1fr;gap:22px 20px!important;}}</style>
+<style id="ko-type">
+/* Korean type: Latin fonts stay first; Hangul falls to fixed web fonts (no system fallback), no tracking on Hangul */
+[data-ko]{letter-spacing:0.01em !important;word-break:keep-all;}
+#dataflow,#replay{scroll-margin-top:72px;}
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <a class="back-link" href="portfolio_supply_chain.html">← <span data-ko>공급망</span><span data-en>Supply Chain</span></a>
+    <div class="lang-toggle">
+      <button id="btn-ko" class="active" onclick="setLang('ko')">KO</button>
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow"><span class="line"></span><span data-ko>수입·통관 풀사이클 · 2025–2026</span><span data-en>Import/Customs Clearance Full-Cycle · 2025–2026</span></div>
+      <div>
+        <h1 class="hero-title">
+          <span data-ko>수입/통관</span><span data-en>IMPORT/CUSTOMS</span><br>
+          <span class="line-accent" data-ko>풀사이클</span><span class="line-accent" data-en>FULL-CYCLE</span><br>
+          <span class="line-accent2" data-ko>자동화</span><span class="line-accent2" data-en>AUTOMATION</span>
+        </h1>
+      </div>
+      <p class="hero-desc">
+        <span data-ko><span class="pbr"><b>문제</b>Intransit 리포트, 관세사 C.I 대조, 수입신고필증 반영, 재무 월 대사가 매일 반복되는 수작업</span><span class="pbr"><b>해결</b>Outlook 수신부터 Oracle 기준 C.I 대조, 필증 파싱, 재무 월 대사까지 Python 모듈 10개 + 지원 도구 2개</span><span class="pbr"><b>역할</b>자체 발의 · 단독 설계·구축·운영 · 사용: 재무·SCM</span><span class="pbr"><b>성과</b>하루 2시간 → 2분, 수입신고 실적 기입 1시간 → 1분, 통관 정정신고 월 5~10건 → 1건 이하, C.I 자동 대조 91건. 사내 AI 과제 인테이크(IT 포트폴리오) 산정 연간 효율화 가치 $122,880 (수작업 연 840시간 + 정정신고 비용 회피 $22,080)</span></span>
+        <span data-en><span class="pbr"><b>Problem</b>Intransit reports, broker C.I. checks, declaration entry and the monthly finance reconciliation, all repeated by hand every day</span><span class="pbr"><b>Built</b>Ten Python modules plus two tools, from Outlook intake through Oracle-based C.I. reconciliation and declaration parsing to the monthly finance close</span><span class="pbr"><b>Role</b>Self-initiated · designed, built and run solo · used by Finance and SCM</span><span class="pbr"><b>Result</b>2 hours a day down to 2 minutes; declaration record entry from 1 hour to 1 minute; correction filings from 5-10 a month to under 1; 91 C.I.s checked automatically. Valued at $122,880 a year in the company's AI project intake (IT portfolio): 840 hours of manual work a year plus $22,080 in avoided correction-filing costs</span></span>
+      </p>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-right-bg">
+        <div class="hero-right-bg-cell"></div><div class="hero-right-bg-cell"></div><div class="hero-right-bg-cell"></div>
+        <div class="hero-right-bg-cell"></div><div class="hero-right-bg-cell"></div><div class="hero-right-bg-cell"></div>
+      </div>
+      <div class="hero-flow">
+        <div class="flow-step"><span class="flow-num">01</span><span class="flow-icon">📧</span><div class="flow-info"><div class="flow-name">outlook_intransit_downloader</div><div class="flow-role" data-ko>Outlook → Intransit xlsx 자동 다운로드</div><div class="flow-role" data-en>Outlook → Intransit xlsx auto-download</div></div><span class="flow-badge badge-blue">Outlook</span></div>
+        <div class="flow-step"><span class="flow-num">02</span><span class="flow-icon">📊</span><div class="flow-info"><div class="flow-name">intransit_to_ir_append_only</div><div class="flow-role" data-ko>Intransit → IR 신청목록 Append</div><div class="flow-role" data-en>Intransit → IR list append</div></div><span class="flow-badge badge-green">openpyxl</span></div>
+        <div class="flow-step"><span class="flow-num">03</span><span class="flow-icon">📮</span><div class="flow-info"><div class="flow-name">intransit_internal_share</div><div class="flow-role" data-ko>Urgent 대조 후 내부 공유 메일</div><div class="flow-role" data-en>Urgent match → internal share email</div></div><span class="flow-badge badge-orange">win32com</span></div>
+        <div class="flow-step"><span class="flow-num">04</span><span class="flow-icon">✅</span><div class="flow-info"><div class="flow-name">icbl_ci_watcher</div><div class="flow-role" data-ko>관세사 송장(C.I.) 대사(Oracle)</div><div class="flow-role" data-en>Customs-broker commercial invoice (C.I.) reconciliation (Oracle)</div></div><span class="flow-badge badge-purple">Playwright</span></div>
+        <div class="flow-step"><span class="flow-num">05</span><span class="flow-icon">📄</span><div class="flow-info"><div class="flow-name">outlook_imp_pdf_saver</div><div class="flow-role" data-ko>수입신고필증 PDF 자동 저장</div><div class="flow-role" data-en>Import declaration PDF auto-save</div></div><span class="flow-badge badge-blue">Outlook</span></div>
+        <div class="flow-step"><span class="flow-num">06</span><span class="flow-icon">🔄</span><div class="flow-info"><div class="flow-name">auto_import_complete</div><div class="flow-role" data-ko>신규행 Append + Backfill</div><div class="flow-role" data-en>New-row append + backfill</div></div><span class="flow-badge badge-green">openpyxl</span></div>
+        <div class="flow-step"><span class="flow-num">07</span><span class="flow-icon">📑</span><div class="flow-info"><div class="flow-name">pdf_auto_updater</div><div class="flow-role" data-ko>PDF → 수입신고실적 Excel + C.I. 검증</div><div class="flow-role" data-en>PDF → import-record Excel + C.I. check</div></div><span class="flow-badge badge-orange">pdfplumber</span></div>
+        <div class="flow-step"><span class="flow-num">08</span><span class="flow-icon">📦</span><div class="flow-info"><div class="flow-name">otbi_receipt_updater</div><div class="flow-role" data-ko>OTBI 실입고 트랜잭션으로 입고일 확정</div><div class="flow-role" data-en>Confirms receipt dates from OTBI transactions</div></div><span class="flow-badge badge-gold">OTBI</span></div>
+        <div class="flow-step"><span class="flow-num">09</span><span class="flow-icon">🧊</span><div class="flow-info"><div class="flow-name">urgent_item_freezer</div><div class="flow-role" data-ko>입고 확정 시 수식 고정 + 서비스팀 알림</div><div class="flow-role" data-en>Freezes formulas on arrival + notifies service team</div></div><span class="flow-badge badge-green">openpyxl</span></div>
+        <div class="flow-step"><span class="flow-num">10</span><span class="flow-icon">🤖</span><div class="flow-info"><div class="flow-name">import_declaration (MCP server)</div><div class="flow-role" data-ko>아침 브리핑·자동화 감시 AI 에이전트</div><div class="flow-role" data-en>Morning-briefing and automation-watch AI agent</div></div><span class="flow-badge badge-purple">Claude + MCP</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar reveal">
+    <div class="stat-block">
+      <div class="stat-big" style="color:var(--accent4);">100<span style="font-size:28px;">%</span></div>
+      <div class="stat-label" data-ko>수입/통관 무인 처리</div><div class="stat-label" data-en>Import/Customs Autonomy</div>
+      <div class="stat-sub" data-ko>남아있던 예외 케이스까지 자동화 완료</div><div class="stat-sub" data-en>remaining exception cases now automated too</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-big" style="color:var(--accent2);">2<span style="font-size:28px;">h→</span>2<span style="font-size:28px;">m</span></div>
+      <div class="stat-label" data-ko>일일 작업 단축</div><div class="stat-label" data-en>Daily Task Cut</div>
+      <div class="stat-sub" data-ko>통관 추적 ~60× 단축</div><div class="stat-sub" data-en>customs tracking ~60× faster</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-big" style="color:var(--accent);">10</div>
+      <div class="stat-label" data-ko>파이썬 모듈</div><div class="stat-label" data-en>Python Modules</div>
+      <div class="stat-sub" data-ko>+ 지원 도구 2개</div><div class="stat-sub" data-en>+ 2 supporting tools</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-big" style="color:var(--accent3);">C.I.</div>
+      <div class="stat-label" data-ko>가격 불일치 검증</div><div class="stat-label" data-en>Price-mismatch Check</div>
+      <div class="stat-sub" data-ko>사후심사 audit 리스크 방지</div><div class="stat-sub" data-en>cuts post-audit exposure</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-big" style="color:var(--gold);">0</div>
+      <div class="stat-label" data-ko>수동 단계</div><div class="stat-label" data-en>Manual Steps</div>
+      <div class="stat-sub" data-ko>완전 자동화 파이프라인</div><div class="stat-sub" data-en>fully automated pipeline</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-big" style="color:var(--accent2);">$123<span style="font-size:28px;">K</span></div>
+      <div class="stat-label" data-ko>연간 효율화 가치</div><div class="stat-label" data-en>Annual Value</div>
+      <div class="stat-sub" data-ko>사내 AI 과제 인테이크 산정 · 연 840시간 + 정정신고 비용 $22K</div><div class="stat-sub" data-en>company AI intake estimate · 840 hrs/yr + $22K correction costs</div>
+    </div>
+  </div>
+
+  <!-- MODULES -->
+  <section class="section reveal">
+    <div class="label"><span data-ko>모듈</span><span data-en>Modules</span></div>
+    <h2 class="sec-title"><span data-ko>10개 모듈이</span><span data-en>Ten modules,</span><br><em><span data-ko>흐름대로 잇는 파이프라인</span><span data-en>one pipeline, in flow order</span></em></h2>
+
+    <div class="module-grid">
+
+      <div class="module-card c1 reveal">
+        <div class="module-num">01</div><div class="module-icon">📧</div>
+        <div class="module-file">outlook_intransit_downloader.py</div>
+        <div class="module-title" data-ko>Intransit 다운로더</div><div class="module-title" data-en>Intransit Downloader</div>
+        <div class="module-desc" data-ko>Outlook 하위 폴더에서 최신 APAC Intransit Report.xlsx를 찾아 날짜 suffix를 붙여 저장.</div>
+        <div class="module-desc" data-en>Finds the latest APAC Intransit Report.xlsx in an Outlook subfolder and saves it with a date suffix.</div>
+        <div class="module-points">
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent);"></div><span data-ko>최신 메일 1개만 선택 (중복 방지)</span><span data-en>Picks only the latest mail (no dupes)</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent);"></div><span data-ko>폴더 계층 탐색 자동화</span><span data-en>Auto folder-tree traversal</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent);"></div><span data-ko>파일명 날짜 suffix 자동 부여</span><span data-en>Auto date-suffix naming</span></div>
+        </div>
+      </div>
+
+      <div class="module-card c2 reveal" style="transition-delay:0.05s">
+        <div class="module-num">02</div><div class="module-icon">📊</div>
+        <div class="module-file">intransit_to_ir_append_only.py</div>
+        <div class="module-title" data-ko>Intransit → IR 누적 기록</div><div class="module-title" data-en>Intransit → IR Append</div>
+        <div class="module-desc" data-ko>최신 Intransit xlsx를 선택해 신규 데이터만 Ship Date 오름차순으로 append. 기존 행 순서는 보존.</div>
+        <div class="module-desc" data-en>Selects the latest Intransit xlsx and appends only new rows by ascending Ship Date, preserving existing order.</div>
+        <div class="module-points">
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent2);"></div><span data-ko>중복 행 완전 차단 (Set 기반)</span><span data-en>Set-based dedup</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent2);"></div><span data-ko>선적일 / 창고 입고 예정 자동 계산</span><span data-en>Auto-calc: ship date &amp; warehouse ETA</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent2);"></div><span data-ko>실행 전 타임스탬프 백업</span><span data-en>Timestamped backup before run</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent2);"></div><span data-ko>누적 15,363건 (Intransit 시트 Transfer Order Number 기준)</span><span data-en>15,363 records accumulated (Intransit sheet, by Transfer Order Number)</span></div>
+        </div>
+      </div>
+
+      <div class="module-card c3 reveal" style="transition-delay:0.1s">
+        <div class="module-num">03</div><div class="module-icon">📮</div>
+        <div class="module-file">intransit_internal_share.py</div>
+        <div class="module-title" data-ko>내부 공유 메일 발송기</div><div class="module-title" data-en>Internal Share Mailer</div>
+        <div class="module-desc" data-ko>Urgent Item 시트와 대조해 요청 품목 선적 여부를 확인하고 서비스/영업팀에 현황 메일 발송. 상태 파일로 중복 방지.</div>
+        <div class="module-desc" data-en>Cross-checks the Urgent Item sheet for requested parts and emails status to sales/service. State file prevents dupes.</div>
+        <div class="module-points">
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent3);"></div><span data-ko>Urgent 매칭 없으면 섹션 자동 숨김</span><span data-en>Hides Urgent section if no match</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent3);"></div><span data-ko>복수 요청 시 최신 1건만</span><span data-en>Latest request only on dupes</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent3);"></div><span data-ko>공유 드라이브 링크 포함 HTML 메일</span><span data-en>HTML mail with shared-drive link</span></div>
+        </div>
+      </div>
+
+      <div class="module-card c4 reveal" style="transition-delay:0.15s">
+        <div class="module-num">04</div><div class="module-icon">✅</div>
+        <div class="module-file">icbl_ci_watcher.py</div>
+        <div class="module-title" data-ko>C.I. 송장 검증기</div><div class="module-title" data-en>C.I. Invoice Watcher</div>
+        <div class="module-desc" data-ko>관세사 메일의 AWB/DHL 송장을 자동 감지하고, Playwright로 Oracle Fusion에 로그인해 신고 금액과 실시간 대사한다. 5회 연속 라이브 테스트에서 100% 일치. (2026-09-30 Selenium → Playwright 전환, 재시도/JS 클릭 우회 코드 다수 제거)</div>
+        <div class="module-desc" data-en>Detects AWB/DHL invoices from the customs broker's mail and drives Oracle Fusion via Playwright to reconcile amounts against declared values in real time — a 100% match across 5 consecutive live runs. (Migrated from Selenium to Playwright on 2026-09-30, removing much of the retry/JS-click workaround code.)</div>
+        <div class="module-points">
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent4);"></div><span data-ko>본사가 계열사 간 Transfer Price(관계사 판매가) 변경을 사전에 통지하지 않는 경우가 있어, 통관 브로커의 신고 금액이 바뀐 가격과 어긋난 채로 통관되는 관세 감사 리스크가 존재 — 이를 막기 위해 건마다 Oracle Fusion의 실제 거래 금액과 자동 대사해, TP 변경으로 인한 불일치를 통관 완료 전에 잡아낸다</span><span data-en>HQ doesn't always give advance notice when it changes transfer prices between related entities, which risked the broker clearing shipments at a stale declared value — a customs-audit exposure. Built this reconciliation specifically to catch that: every invoice is checked against Oracle Fusion's actual transaction amount before clearance, so a TP change surfaces as a mismatch instead of slipping through</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent4);"></div><span data-ko>DHL 인보이스 포맷까지 지원, 두 창고 물량이 섞인 인보이스도 자동 분리해 각각 대사</span><span data-en>Also supports the DHL format and auto-splits invoices that bundle shipments from two different warehouses</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent4);"></div><span data-ko>송장에서 배송번호 자동 인식</span><span data-en>Auto-extracts shipment numbers from the invoice</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent4);"></div><span data-ko>금액 일치 시 원본 그대로, 불일치 시 Oracle 기준 인보이스로 답장 초안 자동 작성</span><span data-en>Drafts the reply automatically — original invoice on a match, Oracle-sourced invoice on a mismatch</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent4);"></div><span data-ko>출고(Outbound) 자동화와 Oracle 화면이 겹치면 새 탭에서 독립 처리</span><span data-en>Runs in an isolated tab when it overlaps with the outbound Pick Release automation</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent4);"></div><span data-ko>일본(JPP)/중국(CHP)/홍콩(ILH)발 Rebalance 건은 실적 파일에 매칭 정보가 없어 SharePoint에서 사람이 직접 조회하던 마지막 예외 케이스였는데, SharePoint 자동 조회와 Oracle 인보이스 Ship From 주소를 발송국 주소로 바꿔치기하는 PDF 패치까지 붙여 완전 자동화</span><span data-en>Rebalance shipments from Japan (JPP)/China (CHP)/Hong Kong (ILH) were the last manual exception — no match data exists yet in the record file, so someone had to look them up in SharePoint by hand. Now fully automated with an automatic SharePoint lookup plus a PDF patch that rewrites the Oracle invoice's Ship-From address to the actual origin country</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent4);"></div><span data-ko>이 SharePoint 조회를 화면 텍스트 파싱에서 REST API 직접 호출로 재작성 — 페이지 렌더링을 기다릴 필요가 없어져 즉시 응답하고, 화면 레이아웃이 바뀌어도 파싱이 깨지지 않는다</span><span data-en>Rewrote that SharePoint lookup from screen-text parsing to a direct REST API call — responds instantly with no page-render wait, and is immune to parsing breakage when the UI layout changes</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent4);"></div><span data-ko>메일을 하나씩 "제출 → 완료 대기 → 다음 건" 순서로 처리하다 보니 리포트 하나가 지연되면 뒤따르는 정상 건까지 함께 밀리던 구조를, 추출·제출을 전부 먼저 끝내고 완료 확인만 라운드로빈으로 도는 방식으로 재구성해 지연 전파 차단</span><span data-en>Restructured from strict one-mail-at-a-time processing — where a single delayed report stalled every case behind it — into extract-and-submit-everything-upfront, then round-robin completion checks, so one slow report no longer blocks the rest</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent4);"></div><span data-ko>리포트가 몇 시간(최대 8시간)까지 지연되는 경우, 기존 날짜/개수 기반 검색 필터에 걸려 자기가 제출한 건을 화면에서 놓치던 문제를 Process ID 직접 검색으로 전환해 해결</span><span data-en>When a report was delayed for hours (up to 8, in one case), the automation would lose track of its own submission under a date/count-based search filter — fixed by searching directly by Process ID instead</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent4);"></div><span data-ko>2026-08-03 실제 운영 메일 3건으로 라이브 검증 — 동시 제출 후 라운드로빈으로 완료 확인, 금액 일치 판정된 즉시 원본 그대로 자동 발송까지 전부 정상 완료</span><span data-en>Verified live on 2026-08-03 against 3 real production cases — submitted together, each confirmed via round-robin polling, and auto-sent the original invoice the moment its price matched</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent4);"></div><span data-ko>[2026.12] C.I 양식과 상관없이 Delivery 번호를 키로 뽑아 Oracle C.I를 조회하도록 통일 — Candela 양식(NUMBER / DELIVERY, 프랑스어 Livraison)뿐 아니라 미국 물류창고가 직접 만든 CEVA 양식(WMS ORDER ID / ORDER REFERENCE)도 인식하고, 발송 창고(Ship From)는 양식만으로 확정. CEVA 양식은 두 칸에 같은 번호가 찍혀 '창고 두 곳 결합 건'으로 오판·보류되던 것을 중복 제거로 해결. 운송장 금액이 외화로 찍혀 대조가 안 되거나 Candela 양식이 아니면 기다리지 않고 Oracle C.I를 첨부해 바로 회신 — Oracle 값이 가장 정확하다는 원칙</span><span data-en>[2026.12] Unified on one rule: whatever the C.I. layout, pull the Delivery number as the key and fetch the Oracle C.I. Beyond the Candela layouts (NUMBER / DELIVERY, French "Livraison") it now reads the layout the US 3PL warehouse (CEVA) produces itself (WMS ORDER ID / ORDER REFERENCE) and settles the ship-from warehouse from the layout alone. On that layout the same number sits in two fields, which had been misread as a two-warehouse combined shipment and put on hold — fixed by de-duplicating. When the waybill value is in a foreign currency and can't be compared, or the C.I. isn't a Candela layout, it no longer waits: it replies at once with the Oracle C.I. attached, on the principle that Oracle's figures are the most accurate</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent4);"></div><span data-ko>[사고 대응] 같은 감시 작업이 동시에 두 번 떠 같은 메일을 이중 처리 → 로그로 원인 추적 후 '한 번에 하나만 실행' 잠금으로 재발 차단</span><span data-en>[Incident] The same watcher occasionally started twice and processed one email twice; traced via logs and blocked with a single-instance lock</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent4);"></div><span data-ko>[2026.11] 스캔 C.I의 Delivery 번호가 한 글자 잘못 읽혀, Intransit에 이미 들어온 건이 '실적 미등재'로 계속 보류됨 → Delivery No(1차 키)가 실적에 없으면 운송장 번호(보조 키)로 같은 shipment의 Delivery를 찾아 보정. 실적 파일을 동기화 중에 못 읽은 경우는 '없음'이 아니라 다음 회차 재시도로 처리해 엉뚱한 분기(Rebalance 판정)로 새지 않게 함</span><span data-en>[2026.11] A one-digit misread of the Delivery number on a scanned C.I. kept a shipment already in Intransit on hold as "not in the record file" → when the Delivery No. (primary key) isn't found, the tracking number (fallback key) locates the same shipment's Delivery and corrects it. A record file that can't be read mid-sync is now retried next cycle rather than treated as "not found", so it no longer falls into the wrong branch (rebalance detection)</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent4);"></div><span data-ko>[2026.11] 한 포워더 건은 C.I가 PDF가 아닌 엑셀로 와서 감시 대상에서 빠져 있었음 → 엑셀에서 Delivery 번호·총액·SO를 읽어 같은 대조 흐름에 연결, PDF로 오면 PDF 판독으로 대체</span><span data-en>[2026.11] One forwarder sends the C.I. as an Excel sheet rather than a PDF, so those shipments slipped past the watcher; it now reads the Delivery number, total and SO from the sheet and joins the same reconciliation, falling back to the PDF when that is what arrives</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent4);"></div><span data-ko>[2026.10] 공급사 직구매 건은 Oracle 거래가 없어 대조 대상이 아님 → 수출업체로 판별해 "해당 invoice로 진행" 회신을 즉시 발송. 프랑스어 C.I(Livraison)의 Delivery 번호 인식 실패도 라벨 기준 재판독으로 해결</span><span data-en>[2026.10] Direct supplier purchases have no Oracle transaction to reconcile, so they are identified by exporter and answered at once with "proceed with this invoice". Delivery numbers on French-language C.I.s (Livraison) that failed to read are now re-read around the label</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent4);"></div><span data-ko>[2026.09] 시험용 의료기기 3개 품목이 C.I에 있으면 시료 확인서 PDF를 회신에 자동 첨부, 품목당 1회만</span><span data-en>[2026.09] When any of three test-use device items appears on a C.I., the sample confirmation PDF is attached to the reply automatically, once per item</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent4);"></div><span data-ko>[2026.10] Oracle SSO 재로그인 뒤 동의(consent) 화면에서 약 2분씩 멈추던 현상 → 10초 이상 머물면 Oracle 홈으로 재진입</span><span data-en>[2026.10] After an SSO re-login the flow could hang about two minutes on the consent page; it now jumps back to the Oracle home after ten seconds there</span></div>
+        </div>
+      </div>
+
+      <div class="module-card c5 reveal" style="transition-delay:0.2s">
+        <div class="module-num">05</div><div class="module-icon">📄</div>
+        <div class="module-file">outlook_imp_pdf_saver.py</div>
+        <div class="module-title" data-ko>수입신고필증 PDF 저장기</div><div class="module-title" data-en>Declaration PDF Saver</div>
+        <div class="module-desc" data-ko>관세사 메일에서 IMP_ 프리픽스 PDF 첨부를 자동 저장. State JSON으로 중복 스캔 방지, 수정신고 시 덮어쓰기.</div>
+        <div class="module-desc" data-en>Auto-saves IMP_-prefixed PDF attachments from the customs broker's mail. State JSON prevents re-scans; amended filings overwrite the existing PDF.</div>
+        <div class="module-points">
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--gold);"></div><span data-ko>State JSON 기반 마지막 실행 추적</span><span data-en>State-JSON tracks last run</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--gold);"></div><span data-ko>cutoff 이후만 스캔</span><span data-en>Scans only after cutoff</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--gold);"></div><span data-ko>동일 파일명 덮어쓰기 (수정신고)</span><span data-en>Overwrites on amended filings</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--gold);"></div><span data-ko>[2026.10] 두 번째 관세사 발송분 추가 - 파일명이 IMP_로 시작하지 않는 스캔본이 섞여 있어 발신처 + 본문 '수입신고필증' + PDF 첨부 조건으로 식별</span><span data-en>[2026.10] Added a second customs broker, whose filings include scans not named IMP_; they are identified by sender, the declaration phrase in the body and a PDF attachment</span></div>
+        </div>
+      </div>
+
+      <div class="module-card c1 reveal" style="transition-delay:0.25s">
+        <div class="module-num">06</div><div class="module-icon">🔄</div>
+        <div class="module-file">auto_import_complete.py</div>
+        <div class="module-title" data-ko>신규행 추가 + 누락분 보충</div><div class="module-title" data-en>Append + Backfill</div>
+        <div class="module-desc" data-ko>수입될 품목을 Intransit 데이터 기준으로 실적에 먼저 기입(Append)하고, 기존 행의 빈 칸(SN/Lot)을 Backfill. 유일 후보만 채워 오류 방지. 통관정보(C.I./신고필증)는 이 시점엔 아직 없고, 07번에서 통관 완료 후 채워진다.</div>
+        <div class="module-desc" data-en>First appends items pending import to the record using Intransit data, then backfills empty SN/Lot cells on existing rows — filling only unique candidates to avoid errors. Customs/declaration info isn't in these rows yet; Module 07 fills that in once clearance is complete.</div>
+        <div class="module-points">
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent);"></div><span data-ko>Delivery 번호 혼합형 통일 인식</span><span data-en>Normalizes mixed delivery IDs</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent);"></div><span data-ko>Backfill: 유일 후보만, 중복이면 스킵</span><span data-en>Backfill unique-only, skip on dupes</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent);"></div><span data-ko>동일 Intransit 내 중복 1회만 append</span><span data-en>Appends each dup once</span></div>
+        </div>
+      </div>
+
+      <div class="module-card c2 reveal" style="transition-delay:0.3s">
+        <div class="module-num">07</div><div class="module-icon">📑</div>
+        <div class="module-file">pdf_auto_updater.py</div>
+        <div class="module-title" data-ko>PDF → 실적 + C.I. 검증</div><div class="module-title" data-en>PDF → Record + C.I. Check</div>
+        <div class="module-desc" data-ko>통관 완료 후 pdfplumber로 수입신고필증을 파싱해, 06번이 먼저 만들어둔 실적 행에 통관정보를 반영한다. Hash DB로 중복 처리를 방지하고, C.I. 가격 불일치를 잡아 audit 리스크를 줄인다.</div>
+        <div class="module-desc" data-en>After clearance, parses the declaration with pdfplumber and fills customs info into the record row that Module 06 already created. A hash DB prevents re-processing and flags C.I. price mismatches to cut audit risk.</div>
+        <div class="module-points">
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent2);"></div><span data-ko>SHA 해시 기반 처리 DB</span><span data-en>SHA-hash processed DB</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent2);"></div><span data-ko>보호 컬럼 덮어쓰기 방지</span><span data-en>Protected-column guard</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent2);"></div><span data-ko>C.I. 가격 불일치 검증 + 통관 알림 메일</span><span data-en>C.I. price check + clearance alert</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent2);"></div><span data-ko>상반기(H1) 154건 신고 중 151건(98%) 자동 반영</span><span data-en>151 of 154 H1 declarations (98%) auto-reflected</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent2);"></div><span data-ko>읽혔는데 실적에 안 채워지는 건을 단계별로 추적해 원인 제거</span><span data-en>Traced cases that parsed but never reached the ledger and removed the cause</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent2);"></div><span data-ko>[2026.10] Oracle TO·Delivery가 없는 DCD 캔 수입 건은 실적에서 통째로 빠져 있었음 → 신고 란마다 행을 만들어 신고일자 순서대로 삽입, USD 금액은 필증 환율로 원화 환산. 텍스트 없는 스캔본은 OCR로 읽고 결제금액·과세가격 합계 검증을 통과할 때만 기입. 2026년 1~10월 누락분 13건(44행) 소급 반영</span><span data-en>[2026.10] DCD canister imports have no Oracle TO or Delivery, so they were missing from the record entirely. Each declaration line now becomes a row inserted in filing-date order, with USD converted at the declaration's exchange rate. Scans without text are read by OCR and written only when payment and taxable totals reconcile. 13 filings (44 rows) from Jan to Oct 2026 were backfilled</span></div>
+        </div>
+      </div>
+
+      <div class="module-card c3 reveal" style="transition-delay:0.35s">
+        <div class="module-num">08</div><div class="module-icon">📦</div>
+        <div class="module-file">otbi_receipt_updater.py</div>
+        <div class="module-title" data-ko>OTBI 실입고 리포트</div><div class="module-title" data-en>OTBI Receipt Report</div>
+        <div class="module-desc" data-ko>매시간 오는 OTBI 리포트에서 실제 입고 트랜잭션을 읽어 창고 입고일을 확정한다. 원래 이 칸은 '신고일+2영업일' 추정치였는데, 실데이터가 확보되면서 추정 기입 자체를 막고 실측만 들어가게 바꿨다. 통관정보 반영이 끝난 건만 매칭 대상이라 07번 다음에 돌아야 한다.</div>
+        <div class="module-desc" data-en>Reads actual receipt transactions from the hourly OTBI report to settle the warehouse arrival date. That cell used to hold a "declaration date + 2 business days" estimate; once real data was available, writing the estimate was blocked entirely so only measured dates land there. Only matches items whose customs info has already been reflected, so this must run after Module 07.</div>
+        <div class="module-points">
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent3);"></div><span data-ko>TO 하나에 자재가 여러 개 실려 따로 입고되는 경우가 있어, TO 단위가 아니라 (TO번호 + 자재코드) 단위로 매칭한다</span><span data-en>One TO can carry several items that arrive separately, so matching is done per (TO number + item code) rather than per TO</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent3);"></div><span data-ko>신고일보다 이른 입고일은 오매칭으로 보고 버리고, 한 번 기록된 입고일은 나중에 같은 키의 다른 이벤트가 잡혀도 덮어쓰지 않는다</span><span data-en>A receipt date earlier than the declaration date is treated as a mismatch and dropped, and once a date is recorded a later event on the same key never overwrites it</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent3);"></div><span data-ko>실제 입고가 확인되는 순간 Urgent Item 알림·통관완료 알림까지 자동 연쇄 발동</span><span data-en>The moment actual receipt is confirmed, it automatically triggers a chain of Urgent Item and clearance-complete notifications</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent3);"></div><span data-ko>[데이터 품질] 입고일이 하루씩 앞당겨 기록되던 원인(리포트 시각이 UTC)을 찾아 한국시간 보정, 과거 기록 256행도 소급 정정</span><span data-en>[Data quality] Found receipt dates logged a day early (report times in UTC), corrected to Korea time and fixed 256 past rows</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent3);"></div><span data-ko>TO 번호가 재사용되는 케이스에서 가장 오래된 입고일 하나만 남기던 매칭 로직을 고쳐, 신고일자 이후 가장 이른 실입고일을 찾도록 개선 — 전에는 영영 공란으로 남던 재사용 TO 건까지 채워짐</span><span data-en>Fixed a matching bug where TO-number reuse kept only the single oldest receipt date — now finds the earliest actual-receipt date on or after the declaration date, filling in reused-TO rows that used to stay permanently blank</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent3);"></div><span data-ko>입고가 신고보다 먼저 찍힌 건은 목록통관(200달러 미만, 신고 없이 통관)으로 판정해, Urgent Item은 신고일자가 없으면 선적일을 하한선으로 매칭한다</span><span data-en>A receipt with no prior declaration is treated as list clearance (under $200, cleared without a formal declaration), so Urgent Item matching falls back to the ship date as its lower bound</span></div>
+        </div>
+      </div>
+
+      <div class="module-card c4 reveal" style="transition-delay:0.4s">
+        <div class="module-num">09</div><div class="module-icon">🧊</div>
+        <div class="module-file">urgent_item_freezer.py</div>
+        <div class="module-title" data-ko>Urgent Item 입고 확정기</div><div class="module-title" data-en>Urgent Item Freezer</div>
+        <div class="module-desc" data-ko>Urgent Item 시트에서 입고가 확인된 행의 날짜 수식(I/J/K열)을 값으로 고정하고, 서비스팀에 입고 알림 메일을 자동 발송한다.</div>
+        <div class="module-desc" data-en>Freezes the formula-driven date columns (I/J/K) to static values once an Urgent Item row is confirmed received, and auto-emails the service team an arrival notice.</div>
+        <div class="module-points">
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent4);"></div><span data-ko>입고 확정된 행만 골라 수식 → 값 고정</span><span data-en>Freezes formulas only on rows marked received</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent4);"></div><span data-ko>같은 건 중복 알림 방지</span><span data-en>Prevents duplicate arrival notices</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent4);"></div><span data-ko>서비스팀 앞 입고 알림 메일 자동 발송</span><span data-en>Auto-sends the arrival notice to the service team</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent4);"></div><span data-ko>입고 판정 기준을 '신고일+2영업일 추정'에서 OTBI 실입고 이벤트 기반으로 전환 — 상반기 약 30건 처리</span><span data-en>Shifted arrival detection from a 'declaration date + 2 business days' estimate to actual OTBI receipt events — ~30 requests processed in H1</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent4);"></div><span data-ko>셀 서식이 '일반'이면 입고일이 엑셀 일련번호(46281.6875 등)로 고정되던 문제를 고쳐 항상 날짜 서식으로 저장</span><span data-en>Fixed arrival dates being frozen as raw Excel serial numbers (e.g. 46281.6875) in General-formatted cells; they are now always stored as dates</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent4);"></div><span data-ko>입고일이 비었거나 선적일보다 이르면(같은 품번의 예전 선적분을 끌어온 경우) 고정하지 않고 보류</span><span data-en>Holds off freezing when the arrival date is empty or earlier than the ship date, which means an older shipment of the same part was picked up</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent4);"></div><span data-ko>openpyxl 저장 시 실적 파일 외부링크 ID가 어긋나 Excel이 링크를 끊던 원인을 찾아, 통합 파일을 저장하는 세 스크립트에 저장 직후 링크 자동 복구 단계 추가</span><span data-en>Traced Excel dropping the external link to the declaration workbook to a relationship-ID mismatch left by openpyxl saves, and added an automatic link repair step right after save in all three scripts that write the combined file</span></div>
+        </div>
+      </div>
+
+      <div class="module-card c5 reveal" style="transition-delay:0.45s">
+        <div class="module-num">10</div><div class="module-icon">🤖</div>
+        <div class="module-file">import_declaration (MCP server)</div>
+        <div class="module-title" data-ko>AI 리포팅 에이전트</div><div class="module-title" data-en>AI Reporting Agent</div>
+        <div class="module-desc" data-ko>Claude 위에 직접 만든 MCP(Model Context Protocol) 서버를 붙여 구성한 운영 모니터링 에이전트. 수입/통관 파이프라인이 남기는 실적·상태 데이터를 읽는 조회 도구 16개를 에이전트에 쥐여주고, 평일 아침 브리핑 작성과 수시 자연어 질의를 맡긴다. 읽기 전용이라 파일이나 메일을 수정·발송하지 않는다.</div>
+        <div class="module-desc" data-en>A monitoring agent built by attaching a custom MCP (Model Context Protocol) server to Claude. Sixteen read-only query tools over the import/customs pipeline's volume and state data are handed to the agent, which writes the weekday morning briefing and answers ad-hoc plain-language questions. It cannot modify files or send mail.</div>
+        <div class="module-points">
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--gold);"></div><span data-ko>담당 업무 ① 평일 07:30 아침 브리핑: 작업 스케줄러가 Claude를 헤드리스로 띄워 지시서 순서대로 Urgent Item(Customer Down·입고 지연 의심 강조), DHL 청구서 대기, 재무 일정, 월별 고지서, 필증·Intransit 최신 파일, 자동화 실행 상태를 점검하고 "오늘 체크리스트"로 요약</span><span data-en>Duty 1, weekday 07:30 morning briefing: the scheduler launches Claude headless, which works through a written checklist — Urgent Items (Customer Down and suspected receipt delays flagged), pending DHL invoices, finance calendar, monthly customs notices, latest declaration/in-transit files, automation run status — and condenses it into a "today's checklist"</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--gold);"></div><span data-ko>담당 업무 ② 수시 질의: 실적·리드타임 통계, 필증·TO 검색, Urgent Item 현황을 코드 없이 자연어로 조회</span><span data-en>Duty 2, on-demand queries: volume and lead-time statistics, declaration/TO search, and Urgent Item status by plain-language question, no code</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--gold);"></div><span data-ko>담당 업무 ③ 자동화 감시: 스케줄러에 등록된 자동화 작업을 OK/FAIL/STALE로 분류해 멈춘 작업을 가장 먼저 알리고, C.I. 검증·Pick Release·RMA·Ship Confirm 처리 이력을 조회</span><span data-en>Duty 3, automation watch: classifies scheduled automation tasks as OK/FAIL/STALE so stalled jobs surface first, and looks up the processing history of C.I. verification, Pick Release, RMA, and Ship Confirm</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--gold);"></div><span data-ko>설계 원칙: 브리핑 세션에는 조회 도구만 허용해 에이전트가 운영 데이터에 쓰기를 못 하게 막았고, 서버 연결이 늦으면 해당 항목에 "확인 못함"을 표시하고 넘어가도록 지시서에 못박았다</span><span data-en>Design rule: the briefing session is granted query tools only, so the agent cannot write to operational data, and the checklist states that if the server connection lags, the item is marked "could not verify" and skipped rather than guessed</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DATA FLOW -->
+  <section class="section reveal" id="dataflow">
+    <div class="label"><span data-ko>데이터 흐름 · 레코드 한 행</span><span data-en>Data Flow · One Record Row</span></div>
+    <h2 class="sec-title"><span data-ko>실적 한 행이</span><span data-en>How a single record row</span><br><em><span data-ko>채워지는 순서</span><span data-en>fills up, stage by stage</span></em></h2>
+    <div class="df-note"><span data-ko>※ 아래 값은 구조를 설명하기 위한 예시 서식 — 실제 데이터 아님</span><span data-en>※ Values below are schematic placeholders, not live data</span></div>
+
+    <div class="ir-box" id="irDemo">
+      <div class="ir-bar"><span class="ir-dot"></span><span class="ir-dot"></span><span class="ir-dot"></span><span class="ir-title"><span data-ko>수입 1건 → 실적 한 행</span><span data-en>One shipment → one record row</span></span><span class="ir-count"><span data-ko>채워진 컬럼</span><span data-en>filled</span> <b id="ir-n">0/23</b><span class="ir-meter"><i id="ir-bar"></i></span></span><button class="ir-btn" type="button" id="ir-replay"><span data-ko>▶ 다시 재생</span><span data-en>▶ Replay</span></button></div>
+      <ol class="ir-steps" id="ir-steps">
+        <li data-s="0"><span data-ko>① 선적 리포트</span><span data-en>① Shipment report</span></li>
+        <li data-s="1"><span data-ko>② 인보이스 대조</span><span data-en>② Invoice check</span></li>
+        <li data-s="2"><span data-ko>③ 수입신고필증</span><span data-en>③ Declaration</span></li>
+        <li data-s="3"><span data-ko>④ 실제 입고</span><span data-en>④ Receipt</span></li>
+      </ol>
+      <div class="ir-wrap">
+        <div class="ir-scr" id="ir-scr" aria-hidden="true">
+          <div class="ir-chrome"><span class="ir-tab" id="ir-tab">Outlook</span><span class="ir-url" id="ir-url">Inbox</span></div>
+          <div class="ir-view">
+            <!-- mail -->
+            <div class="ir-sc" id="ic-mail">
+              <div class="ir-mrow ir-new" id="ir-mail"><span class="ir-unread"></span><div><div class="ir-mfrom" id="ir-mfrom"></div><div class="ir-msub" id="ir-msub"></div><div class="ir-att" id="ir-att"></div></div><span class="ir-mtime">09:##</span></div>
+              <div class="ir-mrow ir-old"><span></span><div><div class="ir-mfrom">——</div><div class="ir-msub">——— ———— ——</div></div><span class="ir-mtime">08:##</span></div>
+              <div class="ir-mrow ir-old"><span></span><div><div class="ir-mfrom">——</div><div class="ir-msub">RE: ———— ———</div></div><span class="ir-mtime">##:##</span></div>
+              <div class="ir-pill" id="ir-pill"></div>
+            </div>
+            <!-- sheet -->
+            <div class="ir-sc" id="ic-sheet">
+              <div class="ir-sheet">
+                <table class="ir-t" id="ir-t">
+                  <thead><tr><th></th><th class="g1">Ship From</th><th class="g1"><span data-ko>선적일</span><span data-en>Ship date</span></th><th class="g1"><span data-ko>자재코드</span><span data-en>Item</span></th><th class="g1"><span data-ko>수량</span><span data-en>Qty</span></th><th class="g1">Delivery</th><th class="g1">TO#</th><th class="g3"><span data-ko>신고번호</span><span data-en>Decl. no</span></th><th class="g3"><span data-ko>신고일</span><span data-en>Decl. date</span></th><th class="g3">B/L</th><th class="g3">HS</th><th class="g3"><span data-ko>금액</span><span data-en>Amount</span></th><th class="g3"><span data-ko>원산지</span><span data-en>Origin</span></th><th class="g4"><span data-ko>실제 입고</span><span data-en>Received</span></th><th class="gm">REMARK</th></tr></thead>
+                  <tbody>
+                    <tr class="ir-done"><td>1</td><td>###</td><td>##/##</td><td>####-##-####</td><td>2</td><td>98#####</td><td>78#####</td><td>4####-##-######A</td><td>##/##</td><td>###-########</td><td>####.##</td><td>#,###,###</td><td>##</td><td>##/##</td><td></td></tr>
+                    <tr class="ir-row" id="ir-r1"><td>2</td><td class="g1">###</td><td class="g1">##/##</td><td class="g1">####-##-####</td><td class="g1">1</td><td class="g1">98#####</td><td class="g1">78#####</td><td class="g3">4####-##-######A</td><td class="g3">##/##</td><td class="g3">###-########</td><td class="g3">####.##</td><td class="g3">#,###,###</td><td class="g3">##</td><td class="g4">##/##</td><td class="gm"></td></tr>
+                    <tr class="ir-row" id="ir-r2"><td>3</td><td class="g1">###</td><td class="g1">##/##</td><td class="g1">####-##-####</td><td class="g1">3</td><td class="g1">98#####</td><td class="g1">78#####</td><td class="g3">4####-##-######A</td><td class="g3">##/##</td><td class="g3">###-########</td><td class="g3">####.##</td><td class="g3">#,###,###</td><td class="g3">##</td><td class="g4">##/##</td><td class="gm"></td></tr>
+                    <tr class="ir-row" id="ir-r3"><td>4</td><td class="g1">###</td><td class="g1">##/##</td><td class="g1">####-##-####</td><td class="g1">1</td><td class="g1">98#####</td><td class="g1">78#####</td><td class="g3 mk">목록통관</td><td class="g3x"></td><td class="g3 mk">목록통관</td><td class="g3 mk">목록통관</td><td class="g3 mk">목록통관</td><td class="g3 mk">목록통관</td><td class="g4">##/##</td><td class="gm mk">목록통관</td></tr>
+                    <tr class="ir-dup" id="ir-dup"><td>·</td><td colspan="14"><span data-ko>같은 선적일+자재+Delivery+TO#+Line 행이 이미 있음 → 건너뜀</span><span data-en>Same ship date + item + delivery + TO# + line already there → skipped</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <!-- C.I. check -->
+            <div class="ir-sc" id="ic-ci">
+              <div class="ir-split">
+                <div class="ir-doc"><div class="ir-dh">COMMERCIAL INVOICE</div><div class="ir-dl"><span>Delivery</span><b class="ir-hl" id="ci-del">98#####</b></div><div class="ir-lines"><i></i><i></i><i></i></div><div class="ir-dl"><span>TOTAL</span><b class="ir-hl" id="ci-tot">₩##,###,###</b></div><div class="ir-dsub"><span data-ko>관세사 메일 첨부</span><span data-en>from the customs broker</span></div></div>
+                <div class="ir-eq" id="ci-eq">=</div>
+                <div class="ir-doc ir-erp"><div class="ir-dh">ERP · CI Report</div><div class="ir-dl"><span>Delivery</span><b id="or-del"></b></div><div class="ir-lines"><i></i><i></i><i></i></div><div class="ir-dl"><span>TOTAL</span><b class="ir-hl" id="or-tot"></b></div><div class="ir-dsub"><span data-ko>Oracle 실거래액</span><span data-en>Oracle actual</span></div></div>
+              </div>
+              <div class="ir-stamp" id="ci-stamp"><span data-ko>일치</span><span data-en>MATCH</span></div>
+              <div class="ir-reply" id="ci-reply"><b>RE:</b> <span data-ko>확인 결과 문제 없습니다. (원본 C.I. 첨부)</span><span data-en>Checked, no issues. (original C.I. attached)</span><em><span data-ko>즉시 회신 ✓</span><span data-en>replied ✓</span></em></div>
+            </div>
+            <!-- declaration pdf -->
+            <div class="ir-sc" id="ic-pdf">
+              <div class="ir-pdf">
+                <div class="ir-ph"><span data-ko>수입신고필증</span><span data-en>Import declaration</span> <small>_IMP_####.pdf</small></div>
+                <div class="ir-pg">
+                  <div class="ir-f" data-c="7"><span data-ko>신고번호</span><span data-en>Decl. no</span><b>4####-##-######A</b></div>
+                  <div class="ir-f" data-c="8"><span data-ko>신고일</span><span data-en>Decl. date</span><b>20##/##/##</b></div>
+                  <div class="ir-f" data-c="9"><span>B/L(AWB)</span><b>###-########</b></div>
+                  <div class="ir-f" data-c="10"><span>HS</span><b>####.##-####</b></div>
+                  <div class="ir-f" data-c="11"><span data-ko>단가·금액</span><span data-en>Price · amount</span><b>#,###,###</b></div>
+                  <div class="ir-f" data-c="12"><span data-ko>원산지</span><span data-en>Origin</span><b>##</b></div>
+                  <div class="ir-f ir-pay" id="ir-pay"><span data-ko>결제금액(54란)</span><span data-en>Payment total (box 54)</span><b>DAP-KRW-##,###,###-TT</b></div>
+                </div>
+              </div>
+              <div class="ir-chk" id="ir-chk"><span data-ko>결제금액 ↔ 실적 합계 대조 ✓ (안분 반올림 오차 허용)</span><span data-en>Payment total ↔ record sum ✓ (rounding tolerance)</span></div>
+            </div>
+            <!-- otbi -->
+            <div class="ir-sc" id="ic-otbi">
+              <div class="ir-otbi">
+                <div class="ir-dh">OTBI · Receipt transactions</div>
+                <table class="ir-ot"><thead><tr><th>TO#</th><th><span data-ko>자재</span><span data-en>Item</span></th><th>Type</th><th>Transaction Date</th></tr></thead>
+                <tbody><tr class="ir-dim"><td>78#####</td><td>####-##-####</td><td>Receipt</td><td>##/## ##:##</td></tr><tr id="ot-mk"><td>78#####</td><td>####-##-####</td><td>Receipt</td><td>##/## ##:## <small>UTC</small></td></tr><tr id="ot-row"><td>78#####</td><td>####-##-####</td><td>Receipt</td><td><b>D 23:16</b> <small>UTC</small></td></tr></tbody></table>
+                <div class="ir-conv" id="ir-conv"><span>D 23:16 UTC</span><span class="ir-arrow">+9h →</span><b>D+1 08:16 KST</b></div>
+                <div class="ir-mkn" id="ir-mkn"><span data-ko>이 행은 신고번호 없이 입고 후 2일 경과 → 목록통관(소액, 신고 없이 통관)으로 판정</span><span data-en>No declaration 2 days after receipt → judged a list clearance (low value, no declaration)</span></div>
+                <div class="ir-convn" id="ir-convn"><span data-ko>리포트 시각은 UTC · 그대로 쓰면 입고일이 하루 앞당겨짐 → 한국시간으로 보정</span><span data-en>The report is in UTC; taken as-is the receipt lands a day early, so it's shifted to KST</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="ir-cap" id="ir-cap"></div>
+        </div>
+        <div class="ir-log" id="ir-log">
+          <div class="ir-l" data-k="m1"><span class="ir-ts">①</span><span><span data-ko>본사 선적 리포트 메일 → 첨부 자동 저장</span><span data-en>HQ shipment report mail → attachment saved</span></span></div>
+          <div class="ir-l" data-k="a1"><span class="ir-ts">+9</span><span><span data-ko>신규 행 추가 · 중복 행은 건너뜀</span><span data-en>New rows appended · duplicates skipped</span></span></div>
+          <div class="ir-l ir-w" data-k="ci"><span class="ir-ts">②</span><span><span data-ko>관세사 C.I. 총액 ↔ Oracle 실거래액 대조</span><span data-en>Broker's C.I. total ↔ Oracle actual</span></span></div>
+          <div class="ir-l" data-k="ci2"><span class="ir-ts">+0</span><span><span data-ko>일치 → 즉시 회신 (불일치면 Oracle 기준 인보이스로 회신) · 실적엔 안 씀</span><span data-en>Match → instant reply (mismatch → Oracle invoice sent) · writes nothing</span></span></div>
+          <div class="ir-l" data-k="p1"><span class="ir-ts">③</span><span><span data-ko>통관 완료 · 수입신고필증 PDF 수신</span><span data-en>Cleared · declaration PDF arrives</span></span></div>
+          <div class="ir-l" data-k="p2"><span class="ir-ts">+12</span><span><span data-ko>신고번호·B/L·HS·금액 등 통관 정보 기입 + 결제금액 대조</span><span data-en>Decl. no, B/L, HS, amounts written + payment total checked</span></span></div>
+          <div class="ir-l ir-w" data-k="o1"><span class="ir-ts">④</span><span><span data-ko>OTBI 입고 기록 · UTC → 한국시간 보정</span><span data-en>OTBI receipt · UTC → KST</span></span></div>
+          <div class="ir-l" data-k="o2"><span class="ir-ts">+1</span><span><span data-ko>실제 입고일 기입</span><span data-en>Actual receipt date written</span></span></div>
+          <div class="ir-l ir-w" data-k="mk"><span class="ir-ts">+1</span><span><span data-ko>신고 없이 입고된 행 → 목록통관 자동 기입 (REMARK 포함)</span><span data-en>Row received without a declaration → marked as list clearance (REMARK too)</span></span></div>
+          <div class="ir-l ir-sum" data-k="end"><span class="ir-ts">23/23</span><span><span data-ko>REMARK도 예외 사유(목록통관·수정신고 반영·직수입 외화 원값)를 자동 기록 · 사람 메모는 드물게</span><span data-en>REMARK is written automatically too, for exceptions (list clearance, correction filed, foreign-currency originals); manual notes are rare</span></span></div>
+        </div>
+      </div>
+      <div class="ir-note"><span data-ko>실제 자동화 순서를 화면으로 재구성한 예시 — 값은 자릿수만 남긴 가림 처리, 실제 데이터 아님. 실적 파일 23개 컬럼 중 14개 표시.</span><span data-en>A re-creation of the real automation order. Values are masked placeholders, not live data. 14 of the record file's 23 columns shown.</span></div>
+    </div>
+<style>
+.ir-box{border:1px solid var(--border);border-radius:14px;background:#0a0b0f;overflow:hidden;margin-bottom:26px;}
+.ir-bar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--border);background:var(--surf2);flex-wrap:wrap;font-size:12px;color:var(--muted);}
+.ir-dot{width:9px;height:9px;border-radius:50%;background:#333;}
+.ir-title{color:var(--text);font-weight:500;}
+.ir-count{display:flex;align-items:center;gap:8px;margin-left:auto;}
+.ir-count b{font-family:'DM Mono','Noto Sans KR',monospace;font-size:13px;color:var(--accent2);font-weight:500;min-width:44px;}
+.ir-meter{display:inline-block;width:90px;height:5px;border-radius:3px;background:#252836;overflow:hidden;}
+.ir-meter i{display:block;height:100%;width:0;background:var(--accent2);transition:width .35s;}
+.ir-btn{background:none;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:4px 10px;font-size:11.5px;cursor:pointer;font-family:inherit;}
+.ir-steps{list-style:none;display:flex;gap:6px;padding:12px 16px 0;margin:0;font-size:11.5px;}
+.ir-steps li{flex:1;padding:6px 6px 7px;border-top:2px solid #252836;color:#5d6175;transition:color .3s,border-color .3s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ir-steps li.on{border-color:var(--accent2);color:var(--text);}
+.ir-steps li.done{border-color:var(--accent);color:var(--muted);}
+.ir-wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);}
+.ir-scr{position:relative;margin:14px 0 14px 16px;height:380px;border:1px solid #2a2d3a;border-radius:10px;background:#f4f4f2;color:#1d1d1f;overflow:hidden;font-size:12px;}
+.ir-chrome{display:flex;align-items:center;gap:10px;height:30px;padding:0 10px;background:#e6e6e3;border-bottom:1px solid #d2d2cf;font-size:11px;}
+.ir-tab{background:#fff;border:1px solid #d2d2cf;border-bottom:none;border-radius:6px 6px 0 0;padding:3px 10px;margin-top:6px;font-weight:500;white-space:nowrap;}
+.ir-url{flex:1;background:#fff;border-radius:12px;padding:3px 10px;color:#666;font-family:'DM Mono','Noto Sans KR',monospace;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ir-view{position:absolute;top:30px;left:0;right:0;bottom:0;}
+.ir-sc{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;padding:12px;}
+.ir-sc.on{opacity:1;visibility:visible;}
+/* mail */
+.ir-mrow{display:grid;grid-template-columns:10px 1fr auto;gap:10px;align-items:start;padding:9px 10px;border-bottom:1px solid #e3e3e0;}
+.ir-old{color:#9a9a9a;}
+.ir-new{background:#fff;border-left:3px solid #ea7a2a;max-height:0;opacity:0;padding-top:0;padding-bottom:0;overflow:hidden;transition:max-height .5s,opacity .5s,padding .5s;}
+.ir-new.on{max-height:100px;opacity:1;padding-top:9px;padding-bottom:9px;}
+.ir-unread{width:8px;height:8px;border-radius:50%;background:#ea7a2a;margin-top:5px;}
+.ir-mfrom{font-weight:500;}
+.ir-new .ir-msub{font-weight:500;color:#9a3d0a;margin-top:1px;}
+.ir-att{display:inline-block;margin-top:6px;padding:3px 9px;border:1px solid #d2d2cf;border-radius:5px;font-family:'DM Mono','Noto Sans KR',monospace;font-size:10.5px;background:#fafaf8;transition:background .3s,box-shadow .3s;}
+.ir-att.hl{background:#fde68a;box-shadow:0 0 0 2px #f59e0b;}
+.ir-mtime{font-family:'DM Mono','Noto Sans KR',monospace;font-size:10px;color:#888;}
+.ir-pill{display:inline-block;margin-top:14px;padding:6px 12px;border-radius:20px;background:#1d1d1f;color:#f0ede6;font-size:11.5px;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;}
+.ir-pill.on{opacity:1;transform:none;}
+/* sheet */
+.ir-sheet{height:100%;overflow:auto;background:#fff;border:1px solid #d2d2cf;scroll-behavior:smooth;}
+.ir-t{border-collapse:collapse;font-family:'DM Mono','Noto Sans KR',monospace;font-size:10.5px;white-space:nowrap;}
+.ir-t th{position:sticky;top:0;background:#ecece9;color:#555;font-family:'Noto Sans KR',sans-serif;font-weight:500;font-size:10.5px;padding:6px 8px;border:1px solid #d6d6d3;text-align:left;transition:background .3s,color .3s;}
+.ir-t th.lit{background:#fde3cf;color:#9a3d0a;}
+.ir-t td{padding:6px 8px;border:1px solid #e3e3e0;min-width:34px;transition:background .4s;}
+.ir-t td:first-child,.ir-t th:first-child{background:#ecece9;color:#888;text-align:center;min-width:22px;}
+.ir-done td{color:#9a9a9a;}
+.ir-row{display:none;}
+.ir-row.in{display:table-row;animation:irin .45s ease;}
+@keyframes irin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.ir-row td.g1,.ir-row td.g3,.ir-row td.g4,.ir-row td.mk{color:transparent;}
+.ir-row td.mk.f{color:#7c3aed;font-family:'Noto Sans KR',sans-serif;}
+.ir-mkn{margin-top:10px;font-size:11.5px;color:#5b21b6;line-height:1.6;opacity:0;transition:opacity .35s;}
+.ir-mkn.on{opacity:1;}
+#ot-mk.hl td{background:#f3e8ff;}
+.ir-row td.f{color:#1d1d1f;animation:irflash .7s ease;}
+@keyframes irflash{0%{background:#bbf7d0}100%{background:transparent}}
+.ir-row td.gm.ask:not(.mk){background:repeating-linear-gradient(45deg,#fff,#fff 5px,#f5f0e1 5px,#f5f0e1 10px);outline:2px dashed #b9a46a;outline-offset:-3px;}
+.ir-dup{display:none;}
+.ir-dup.in{display:table-row;}
+.ir-dup td{color:#9a3d0a;background:#fff4ec;font-family:'Noto Sans KR',sans-serif;font-size:11px;text-decoration:line-through;text-decoration-color:rgba(154,61,10,.5);transition:opacity .6s;}
+.ir-dup.out td{opacity:0;}
+/* C.I. */
+.ir-split{display:grid;grid-template-columns:1fr 34px 1fr;align-items:center;gap:6px;margin-top:4px;}
+.ir-doc{background:#fff;border:1px solid #d2d2cf;border-radius:6px;padding:12px;box-shadow:0 2px 6px rgba(0,0,0,.06);min-width:0;}
+.ir-erp{background:#f7f8fc;}
+.ir-dh{font-family:'DM Mono','Noto Sans KR',monospace;font-size:10px;letter-spacing:1px;color:#666;margin-bottom:10px;}
+.ir-dl{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#555;margin:6px 0;}
+.ir-dl b{font-family:'DM Mono','Noto Sans KR',monospace;font-weight:500;color:#1d1d1f;padding:0 3px;border-radius:3px;transition:background .3s,box-shadow .3s;min-height:15px;}
+.ir-hl.hl{background:#fde68a;box-shadow:0 0 0 2px #f59e0b;}
+.ir-lines i{display:block;height:6px;border-radius:3px;background:#e7e7e4;margin:7px 0;}
+.ir-lines i:nth-child(2){width:80%;} .ir-lines i:nth-child(3){width:60%;}
+.ir-dsub{font-size:10px;color:#999;margin-top:8px;}
+.ir-eq{font-family:'DM Mono','Noto Sans KR',monospace;font-size:22px;text-align:center;color:#bbb;transition:color .3s,transform .3s;}
+.ir-eq.on{color:#15803d;transform:scale(1.25);}
+.ir-stamp{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-8deg) scale(1.6);opacity:0;border:3px solid #15803d;color:#15803d;font-weight:700;font-size:18px;padding:4px 16px;border-radius:6px;background:rgba(255,255,255,.85);transition:opacity .25s,transform .25s;}
+.ir-stamp.on{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1);}
+.ir-reply{margin-top:14px;padding:9px 12px;background:#fff;border:1px solid #d2d2cf;border-left:3px solid #15803d;border-radius:6px;font-size:11.5px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s;}
+.ir-reply.on{opacity:1;transform:none;}
+.ir-reply em{font-style:normal;color:#15803d;font-weight:500;margin-left:8px;}
+/* pdf */
+.ir-pdf{background:#fff;border:1px solid #d2d2cf;border-radius:6px;height:calc(100% - 40px);overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.06);}
+.ir-ph{padding:8px 12px;border-bottom:1px solid #e3e3e0;font-weight:500;font-size:12px;}
+.ir-ph small{font-family:'DM Mono','Noto Sans KR',monospace;font-weight:400;color:#888;margin-left:6px;}
+.ir-pg{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:10px 12px;}
+.ir-f{border:1px solid #e3e3e0;border-radius:4px;padding:5px 8px;font-size:10.5px;color:#777;transition:background .3s,box-shadow .3s,border-color .3s;position:relative;}
+.ir-f b{display:block;font-family:'DM Mono','Noto Sans KR',monospace;font-weight:500;font-size:11px;color:#1d1d1f;margin-top:2px;}
+.ir-f.hl{background:#fff7d6;border-color:#f59e0b;box-shadow:0 0 0 2px rgba(245,158,11,.35);}
+.ir-f.ok{background:#f0fdf4;border-color:#86efac;}
+.ir-f.ok::after{content:'→';position:absolute;right:8px;top:50%;transform:translateY(-50%);color:#15803d;font-weight:700;}
+.ir-pay{grid-column:1/-1;}
+.ir-chk{display:inline-block;margin-top:8px;padding:5px 11px;border-radius:20px;background:#1d1d1f;color:#bbf7d0;font-size:11px;opacity:0;transition:opacity .35s;}
+.ir-chk.on{opacity:1;}
+/* otbi */
+.ir-otbi{background:#fff;border:1px solid #d2d2cf;border-radius:6px;padding:12px;}
+.ir-ot{width:100%;border-collapse:collapse;font-family:'DM Mono','Noto Sans KR',monospace;font-size:10.5px;}
+.ir-ot th{text-align:left;font-family:'Noto Sans KR',sans-serif;font-weight:500;color:#666;border-bottom:1px solid #d6d6d3;padding:5px 6px;}
+.ir-ot td{padding:6px;border-bottom:1px solid #efefec;transition:background .3s;}
+.ir-ot small{color:#9a3d0a;}
+.ir-dim td{color:#aaa;}
+#ot-row.hl td{background:#fff7d6;}
+.ir-conv{display:flex;align-items:center;gap:10px;margin-top:14px;font-family:'DM Mono','Noto Sans KR',monospace;font-size:12px;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;flex-wrap:wrap;}
+.ir-conv.on{opacity:1;transform:none;}
+.ir-conv span:first-child{text-decoration:line-through;color:#999;}
+.ir-arrow{color:#ea7a2a;}
+.ir-conv b{color:#15803d;background:#f0fdf4;border:1px solid #86efac;border-radius:4px;padding:2px 8px;font-weight:500;}
+.ir-convn{margin-top:10px;font-size:11.5px;color:#555;line-height:1.6;opacity:0;transition:opacity .35s;}
+.ir-convn.on{opacity:1;}
+/* caption + log */
+.ir-cap{position:absolute;left:10px;right:10px;bottom:10px;padding:8px 12px;border-radius:8px;background:rgba(20,20,24,.92);color:#f0ede6;font-size:12px;line-height:1.5;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;z-index:6;}
+.ir-cap.on{opacity:1;transform:none;}
+.ir-cap.warn{box-shadow:inset 3px 0 0 #fb923c;} .ir-cap.ok{box-shadow:inset 3px 0 0 #4ade80;}
+.ir-log{padding:16px 18px;font-size:12.5px;line-height:1.65;align-self:start;}
+.ir-l{opacity:.2;transition:opacity .35s;display:flex;gap:12px;margin-bottom:8px;}
+.ir-l.on{opacity:1;}
+.ir-ts{flex:none;min-width:40px;font-family:'DM Mono','Noto Sans KR',monospace;font-size:11.5px;color:var(--accent2);}
+.ir-w{color:#fdba74;}
+.ir-sum{border-top:1px dashed #2a2d3a;margin-top:10px;padding-top:10px;font-weight:500;}
+.ir-sum .ir-ts{color:var(--accent);}
+.ir-note{padding:0 18px 14px;font-size:11.5px;color:var(--muted);}
+@media (max-width:900px){.ir-wrap{grid-template-columns:1fr;}.ir-scr{margin:12px 12px 0;}.ir-log{padding:12px 14px;}}
+@media (max-width:600px){.ir-steps{gap:3px;padding:10px 12px 0;font-size:10px;}.ir-steps li{padding:5px 2px 6px;}.ir-scr{height:400px;font-size:11px;}.ir-pg{gap:4px 6px;padding:8px;}.ir-f{padding:3px 6px;font-size:10px;}.ir-f b{font-size:10px;}.ir-split{grid-template-columns:1fr;gap:4px;}.ir-eq{line-height:1;}.ir-doc{padding:8px 10px;}.ir-lines{display:none;}.ir-log{font-size:12px;}.ir-meter{width:60px;}}
+@media (prefers-reduced-motion:reduce){.ir-l{opacity:1;transition:none;}.ir-sc{transition:none;}}
+</style>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)}, box=$('irDemo'); if(!box) return;
+  var run=0, n=0;
+  function sl(ms){var r=run;return new Promise(function(ok,no){setTimeout(function(){r===run?ok():no('x')},ms)})}
+  function T(ko,en){return '<span data-ko>'+ko+'</span><span data-en>'+en+'</span>'}
+  function scene(id,tab,url){['ic-mail','ic-sheet','ic-ci','ic-pdf','ic-otbi'].forEach(function(s){$(s).classList.toggle('on',s===id)});$('ir-tab').textContent=tab;$('ir-url').textContent=url}
+  function step(k){[].forEach.call(box.querySelectorAll('#ir-steps li'),function(li){var s=+li.dataset.s;li.className=s<k?'done':s===k?'on':''})}
+  function log(k){var e=box.querySelector('#ir-log [data-k="'+k+'"]');if(e)e.classList.add('on')}
+  function cap(ko,en,c){var e=$('ir-cap');e.className='ir-cap on'+(c?' '+c:'');e.innerHTML=T(ko,en)}
+  function count(v){n=v;$('ir-n').textContent=v+'/23';$('ir-bar').style.width=(v/23*100)+'%'}
+  function type(el,txt,ms){el.textContent='';var i=0,r=run;return new Promise(function(ok,no){(function f(){if(r!==run)return no('x');if(i>=txt.length)return ok();el.textContent+=txt[i++];setTimeout(f,ms||45)})()})}
+  function heads(g){var ths=box.querySelectorAll('#ir-t thead th'),idx=[];[].forEach.call(ths,function(th,i){if(th.classList.contains(g))idx.push(i)});return idx}
+  async function fill(g,from,to,rs){
+    var idx=heads(g),ths=box.querySelectorAll('#ir-t thead th'),rows=(rs||['ir-r1','ir-r2','ir-r3']).map($),sh=box.querySelector('.ir-sheet');
+    idx.forEach(function(i){ths[i].classList.add('lit')});
+    for(var k=0;k<idx.length;k++){
+      var c=idx[k];sh.scrollLeft=Math.max(0,ths[c].offsetLeft-60);
+      rows.forEach(function(r){if(!r.cells[c].classList.contains('mk'))r.cells[c].classList.add('f')});
+      count(Math.round(from+(to-from)*(k+1)/idx.length));
+      await sl(260);
+    }
+    await sl(300);idx.forEach(function(i){ths[i].classList.remove('lit')});
+  }
+  function mail(fromKo,fromEn,subKo,subEn,att){var m=$('ir-mail');m.classList.remove('on');$('ir-att').classList.remove('hl');$('ir-pill').classList.remove('on');$('ir-mfrom').innerHTML=T(fromKo,fromEn);$('ir-msub').innerHTML=T(subKo,subEn);$('ir-att').textContent='📎 '+att;setTimeout(function(){m.classList.add('on')},60)}
+  function reset(){
+    run++;count(0);step(-1);
+    [].forEach.call(box.querySelectorAll('.ir-l'),function(e){e.classList.remove('on')});
+    [].forEach.call(box.querySelectorAll('#ir-t td'),function(e){e.classList.remove('f','ask')});
+    [].forEach.call(box.querySelectorAll('#ir-t th'),function(e){e.classList.remove('lit')});
+    [].forEach.call(box.querySelectorAll('.ir-f'),function(e){e.classList.remove('hl','ok')});
+    ['ir-r1','ir-r2','ir-r3','ir-dup'].forEach(function(i){$(i).classList.remove('in','out')});
+    ['ci-del','ci-tot','or-tot','ci-eq','ci-stamp','ci-reply','ir-chk','ot-row','ot-mk','ir-mkn','ir-conv','ir-convn','ir-mail','ir-pill'].forEach(function(i){$(i).classList.remove('on','hl')});
+    $('or-del').textContent='';$('or-tot').textContent='';$('ir-cap').className='ir-cap';box.querySelector('.ir-sheet').scrollLeft=0;
+    scene('ic-mail','Outlook','Inbox');
+  }
+  function finalState(){reset();scene('ic-sheet','Excel','import_record.xlsx');['ir-r1','ir-r2','ir-r3'].forEach(function(i){$(i).classList.add('in')});[].forEach.call(box.querySelectorAll('.ir-row td'),function(e){e.classList.add('f')});[].forEach.call(box.querySelectorAll('.ir-l'),function(e){e.classList.add('on')});count(23);step(4)}
+  async function play(){
+    reset();
+    try{
+    await sl(400);step(0);
+    mail('본사 SCM 리포트','HQ SCM report','Intransit Details Report · KR','Intransit Details Report · KR','Intransit_####.xlsx');
+    cap('본사 선적 리포트 메일 도착','HQ shipment report arrives');
+    await sl(1200);$('ir-att').classList.add('hl');$('ir-pill').innerHTML=T('첨부 자동 저장 → 실적 파일로','Attachment saved → into the record file');$('ir-pill').classList.add('on');log('m1');
+    await sl(1400);scene('ic-sheet','Excel','import_record.xlsx › 수입신고실적');cap('선적 시점에 행을 먼저 만든다 · 통관 칸은 아직 비어 있음','Rows exist from shipment day; customs columns still empty');
+    await sl(500);$('ir-r1').classList.add('in');await sl(250);$('ir-r2').classList.add('in');await sl(250);$('ir-r3').classList.add('in');
+    await sl(400);await fill('g1',0,9);
+    box.querySelector('.ir-sheet').scrollLeft=0;$('ir-dup').classList.add('in');cap('매일 같은 리포트가 와도 중복 키로 판정해 한 번만 들어감','The same snapshot arrives daily; a duplicate key keeps each row single','warn');log('a1');
+    await sl(1700);$('ir-dup').classList.add('out');await sl(600);$('ir-dup').classList.remove('in','out');
+    step(1);scene('ic-mail','Outlook','Inbox');
+    mail('관세사','Customs broker','수입 통관 정보 제출 안내 · AWB ###-########','Customs info request · AWB ###-########','CI_####.pdf');
+    cap('통관 전, 관세사가 인보이스(C.I.) 확인 요청','Before clearance, the broker asks to confirm the invoice');
+    await sl(1300);$('ir-att').classList.add('hl');
+    await sl(700);scene('ic-ci','Edge · ERP','Commercial Invoice Report');log('ci');
+    cap('C.I.에서 Delivery 번호를 읽어 Oracle 리포트를 직접 실행','Reads the delivery number off the C.I. and runs the Oracle report');
+    $('ci-del').classList.add('hl');await sl(700);await type($('or-del'),'98#####',60);
+    await sl(300);$('ci-tot').classList.add('hl');await type($('or-tot'),'₩##,###,###',50);$('or-tot').classList.add('hl');
+    await sl(400);$('ci-eq').classList.add('on');await sl(300);$('ci-stamp').classList.add('on');cap('총액 일치 → 원본 그대로 즉시 회신 · 틀리면 Oracle 기준 인보이스로 회신','Totals match → instant reply; a mismatch gets the Oracle invoice instead','ok');
+    await sl(900);$('ci-reply').classList.add('on');log('ci2');
+    await sl(1200);cap('이 단계는 검증만 · 실적 칸은 그대로 9/23','This stage only verifies; the record stays at 9/23');
+    await sl(1500);
+    step(2);scene('ic-mail','Outlook','Inbox');
+    mail('관세사','Customs broker','수입신고필증 송부 · AWB ###-########','Import declaration · AWB ###-########','_IMP_####.pdf');
+    cap('통관 완료 → 수입신고필증 PDF 수신','Cleared → declaration PDF arrives');
+    await sl(1200);$('ir-att').classList.add('hl');log('p1');
+    await sl(700);scene('ic-pdf','PDF','_IMP_####.pdf');cap('필증에서 통관 항목을 읽어낸다','Reads the customs fields off the declaration');
+    var fs=box.querySelectorAll('.ir-f[data-c]');
+    for(var i=0;i<fs.length;i++){fs[i].classList.add('hl');await sl(380);fs[i].classList.remove('hl');fs[i].classList.add('ok');}
+    $('ir-pay').classList.add('hl');await sl(600);$('ir-chk').classList.add('on');cap('결제금액으로 실적 합계를 대조해 틀린 행을 잡아낸다','Payment total checked against the record sum to catch bad rows','ok');
+    await sl(1500);scene('ic-sheet','Excel','import_record.xlsx › 수입신고실적');cap('통관 정보 12칸 기입 (표에는 6칸만 표시) · 4행은 아직 필증이 없음','12 customs columns written (6 shown) · row 4 has no declaration yet');
+    await sl(400);await fill('g3',9,21,['ir-r1','ir-r2']);log('p2');
+    await sl(700);
+    step(3);scene('ic-otbi','OTBI','Receipt transactions');cap('창고 실제 입고 기록을 Oracle OTBI 리포트에서 읽음','Actual warehouse receipt read from the Oracle OTBI report');
+    await sl(900);$('ot-row').classList.add('hl');log('o1');
+    await sl(900);$('ir-conv').classList.add('on');cap('UTC 그대로면 아침 입고가 전날로 찍힘 → +9시간 보정','Raw UTC would date a morning receipt to the day before → +9 h','warn');
+    await sl(900);$('ir-convn').classList.add('on');
+    await sl(1500);$('ot-mk').classList.add('hl');$('ir-mkn').classList.add('on');cap('신고 없이 입고된 건은 목록통관으로 판정','Received with no declaration → list clearance','warn');
+    await sl(1900);scene('ic-sheet','Excel','import_record.xlsx › 수입신고실적');cap('실제 입고일 기입','Actual receipt date written');
+    await sl(400);await fill('g4',21,22);log('o2');
+    await sl(400);cap('4행: 통관 칸과 REMARK에 목록통관 자동 기입','Row 4: customs columns and REMARK marked as list clearance','warn');
+    var mks=box.querySelectorAll('#ir-r3 td.mk');for(var j=0;j<mks.length;j++){mks[j].classList.add('f');box.querySelector('.ir-sheet').scrollLeft=Math.max(0,mks[j].offsetLeft-60);await sl(220);}
+    count(23);log('mk');
+    await sl(900);step(4);log('end');cap('23/23 자동 · REMARK도 예외 사유만 자동 기록, 정상 행은 비어 있음','23 of 23 automatic · REMARK only carries exception notes; normal rows stay blank','ok');
+    }catch(e){}
+  }
+  function go(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){finalState();return}play()}
+  $('ir-replay').addEventListener('click',go);
+  if(!('IntersectionObserver' in window)){finalState();return;}
+  reset();
+  var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){go();o.disconnect();}},{threshold:0.3});o.observe(box);
+})();
+</script>
+
+    <div class="lane-grid">
+
+      <div class="lane l1">
+        <div class="lane-when"><span data-ko>단계 01</span><span data-en>STAGE 01</span> · <span data-ko>선적 시점</span><span data-en>at shipment</span></div>
+        <div class="lane-name" data-ko>Intransit 파싱</div><div class="lane-name" data-en>Intransit Parse</div>
+        <div class="lane-src" data-ko>본사 Intransit 스냅샷(xlsx)을 읽어 실적에 신규 행을 먼저 만든다. 통관 정보는 아직 없는 상태.</div>
+        <div class="lane-src" data-en>Reads the HQ Intransit snapshot (xlsx) and creates the record row up front. No customs data exists yet at this point.</div>
+        <div class="chips">
+          <span class="chip">Ship From</span>
+          <span class="chip"><span data-ko>본사선적일자</span><span data-en>Ship Date</span></span>
+          <span class="chip"><span data-ko>자재코드</span><span data-en>Item Code</span></span>
+          <span class="chip"><span data-ko>자재명</span><span data-en>Item Desc</span></span>
+          <span class="chip"><span data-ko>수량</span><span data-en>Qty</span></span>
+          <span class="chip">Delivery No</span>
+          <span class="chip">SO Number</span>
+          <span class="chip">SN/Lot</span>
+          <span class="chip">From Serial</span>
+        </div>
+        <div class="lane-meter"><span data-ko>채워진 컬럼</span><span data-en>Columns filled</span> 9/23<span class="meter-bar"><span class="meter-fill" style="width:39%;background:var(--accent);"></span></span></div>
+      </div>
+
+      <div class="lane l2">
+        <div class="lane-when"><span data-ko>단계 02</span><span data-en>STAGE 02</span> · <span data-ko>통관 전</span><span data-en>before clearance</span></div>
+        <div class="lane-name" data-ko>C.I. 대사 게이트</div><div class="lane-name" data-en>C.I. Reconcile Gate</div>
+        <div class="lane-src" data-ko>이 단계는 컬럼을 채우지 않는다. 브로커가 신고하려는 금액이 Oracle 실거래액과 맞는지만 판정하는 관문.</div>
+        <div class="lane-src" data-en>This stage writes nothing to the record. It only judges whether the amount the broker is about to declare matches Oracle's actual transaction value.</div>
+        <div class="gate">
+          <div class="gate-row"><span>C.I. TOTAL</span><span>₩ ##,###,###</span></div>
+          <div class="gate-row"><span data-ko>Oracle 실거래액</span><span data-en>Oracle actual</span><span>₩ ##,###,###</span></div>
+          <div class="gate-op" data-ko>일치 여부 판정</div><div class="gate-op" data-en>MATCH ?</div>
+          <div class="gate-branch ok"><b>=</b><span data-ko>원본 C.I. 그대로 즉시 회신</span><span data-en>replies with the original C.I. right away</span></div>
+          <div class="gate-branch no"><b>≠</b><span data-ko>Oracle 기준 인보이스를 첨부해 회신 — 잘못된 금액으로 통관되는 것을 막는다</span><span data-en>replies with an Oracle-sourced invoice instead, stopping the shipment from clearing at a stale value</span></div>
+          <div class="gate-branch no"><b>?</b><span data-ko>금액을 대조할 수 없거나(외화 표기) Candela 양식이 아니면 → Oracle C.I를 첨부해 바로 회신</span><span data-en>no comparable amount (foreign-currency value) or a non-Candela layout → replies at once with the Oracle C.I. attached</span></div>
+        </div>
+        <div class="lane-meter"><span data-ko>채워진 컬럼</span><span data-en>Columns filled</span> 9/23<span class="meter-bar"><span class="meter-fill" style="width:39%;background:var(--accent3);"></span></span></div>
+      </div>
+
+      <div class="lane l3">
+        <div class="lane-when"><span data-ko>단계 03</span><span data-en>STAGE 03</span> · <span data-ko>통관 완료</span><span data-en>cleared</span></div>
+        <div class="lane-name" data-ko>신고필증 PDF 파싱</div><div class="lane-name" data-en>Declaration PDF Parse</div>
+        <div class="lane-src" data-ko>통관이 끝나 도착한 필증 PDF를 읽어, 01에서 만들어둔 바로 그 행에 통관 정보를 얹는다. 매칭 키는 Delivery No + 자재코드.</div>
+        <div class="lane-src" data-en>Parses the declaration PDF that arrives after clearance and layers customs data onto the very row stage 01 created. Match key: Delivery No + Item Code.</div>
+        <div class="chips">
+          <span class="chip"><span data-ko>신고번호</span><span data-en>Decl. No</span></span>
+          <span class="chip"><span data-ko>신고일자</span><span data-en>Decl. Date</span></span>
+          <span class="chip">B/L(AWB)</span>
+          <span class="chip">HS Code</span>
+          <span class="chip"><span data-ko>요건대상여부</span><span data-en>Req. Flag</span></span>
+          <span class="chip"><span data-ko>수량단위</span><span data-en>UoM</span></span>
+          <span class="chip"><span data-ko>단가</span><span data-en>Unit Price</span></span>
+          <span class="chip"><span data-ko>금액</span><span data-en>Amount</span></span>
+          <span class="chip"><span data-ko>무역거래처</span><span data-en>Trade Partner</span></span>
+          <span class="chip"><span data-ko>적출국</span><span data-en>Export Ctry</span></span>
+          <span class="chip"><span data-ko>관세율</span><span data-en>Duty Rate</span></span>
+          <span class="chip"><span data-ko>원산지</span><span data-en>Origin</span></span>
+        </div>
+        <div class="lane-meter"><span data-ko>채워진 컬럼</span><span data-en>Columns filled</span> 21/23<span class="meter-bar"><span class="meter-fill" style="width:91%;background:var(--accent2);"></span></span></div>
+      </div>
+
+      <div class="lane l4">
+        <div class="lane-when"><span data-ko>단계 04</span><span data-en>STAGE 04</span> · <span data-ko>입고 후</span><span data-en>after receipt</span></div>
+        <div class="lane-name" data-ko>OTBI 실입고 확정</div><div class="lane-name" data-en>OTBI Actual Receipt</div>
+        <div class="lane-src" data-ko>매시간 오는 OTBI 리포트에서 실제 입고 트랜잭션을 읽어 마지막 한 칸을 채운다. TO 하나에 자재가 여러 개 실려 부분 입고되는 경우가 있어 TO가 아니라 (TO번호 + 자재코드) 단위로 맞춘다.</div>
+        <div class="lane-src" data-en>Reads the actual receipt transaction from the hourly OTBI report to fill the last remaining cell. Since one TO can carry several items that arrive separately, matching is done per (TO number + item code), not per TO.</div>
+        <div class="chips">
+          <span class="chip"><span data-ko>3PL 창고 실제 입고</span><span data-en>Actual Receipt</span></span>
+          <span class="chip">REMARK <span data-ko>(예외 사유)</span><span data-en>(exceptions)</span></span>
+        </div>
+        <div class="lane-src" style="font-size:10.5px;" data-ko>이 칸은 원래 '신고일+2영업일' 추정치였는데, 실입고 데이터가 확보되면서 추정 기입을 아예 막고 실데이터만 들어가게 바꿨다. 한 번 기록된 입고일은 절대 덮어쓰지 않는다.</div>
+        <div class="lane-src" style="font-size:10.5px;" data-en>This cell used to hold a "declaration date + 2 business days" estimate; once real receipt data was available, the estimate was blocked from being written at all. A recorded receipt date is never overwritten.</div>
+        <div class="lane-src" style="font-size:10.5px;" data-ko>신고 없이 입고된 지 2일이 지난 행은 목록통관으로 판정해 통관 칸과 REMARK에 '목록통관'을 채운다. REMARK에는 이 밖에도 수정신고 반영, 직수입 건의 외화 원값·환율 같은 예외 사유가 자동으로 남는다.</div><div class="lane-src" style="font-size:10.5px;" data-en>A row still without a declaration two days after receipt is judged a list clearance, and its customs columns and REMARK are marked as such. REMARK also picks up other exceptions automatically, such as a filed correction or the original foreign-currency price on direct imports.</div>
+        <div class="lane-meter"><span data-ko>채워진 컬럼</span><span data-en>Columns filled</span> 23/23<span class="meter-bar"><span class="meter-fill" style="width:100%;background:var(--gold);"></span></span></div>
+      </div>
+
+    </div>
+
+    <div class="parse-grid">
+
+      <div class="parse-card reveal">
+        <div class="parse-title">01 · <span data-ko>Intransit 스냅샷 → 신규 행</span><span data-en>Intransit snapshot → new rows</span></div>
+        <div class="doc">
+          <div style="color:var(--muted);">Parameters ...<br>Parameters ...</div>
+          <div class="doc-div doc-hi"><span data-ko>▸ 헤더 행 자동 탐지</span><span data-en>▸ header row auto-detect</span></div>
+          <div class="doc-line"><span class="doc-key">Ship Date │ Item │ Qty │ Delivery │ TO# │ Line │ Lot</span></div>
+          <div class="doc-line"><span class="doc-val">20##/##/## │ ####-##-#### │ # │ 98##### │ 78##### │ 1 │ ...</span></div>
+        </div>
+        <div class="flow-arrow">▼</div>
+        <div class="parse-out">
+          <div><b><span data-ko>보정</span><span data-en>fix</span></b><span data-ko>스냅샷마다 상단 Parameters 블록 줄 수가 달라 헤더 행 위치가 움직인다 — 'From Org'와 'To Org'가 같은 행에 함께 있는 첫 행을 헤더로 잡아 위치 변동에 영향받지 않게 했다</span><span data-en>The number of Parameters lines at the top shifts between snapshots, moving the header row — so it locks onto the first row containing both 'From Org' and 'To Org' instead of a fixed row index</span></div>
+          <div><b><span data-ko>키</span><span data-en>key</span></b><span data-ko>중복 판정 키 = Ship Date + Item + Delivery + TO# + Line — 매일 쌓이는 스냅샷을 전부 다시 훑어도 같은 행이 두 번 들어가지 않는다</span><span data-en>Dedup key = Ship Date + Item + Delivery + TO# + Line, so replaying every daily snapshot never double-inserts a row</span></div>
+        </div>
+      </div>
+
+      <div class="parse-card reveal" style="transition-delay:0.05s">
+        <div class="parse-title">02 · <span data-ko>C.I. 스캔본 → 금액 대사</span><span data-en>Scanned C.I. → amount check</span></div>
+        <div class="doc">
+          <div class="doc-line"><span class="doc-key">COMMERCIAL INVOICE</span><span class="doc-val" data-ko>(스캔)</span><span class="doc-val" data-en>(scan)</span></div>
+          <div class="doc-line"><span class="doc-key">DELIVERY NO.</span><span class="doc-val">98#####</span></div>
+          <div class="doc-line doc-hi"><span class="doc-key">TOTAL</span><span class="doc-val">##,###,###</span></div>
+          <div class="doc-div"><span data-ko>↕ Oracle 실거래액과 대조</span><span data-en>↕ compared to Oracle's actual value</span></div>
+          <div class="doc-line"><span class="doc-key">Oracle</span><span class="doc-val">##,###,###</span></div>
+        </div>
+        <div class="flow-arrow">▼</div>
+        <div class="parse-out">
+          <div><b><span data-ko>OCR</span><span data-en>ocr</span></b><span data-ko>스캔 PDF라 글자를 그림에서 읽어내야 하는데, 저배율에서 앞자리가 잘리는 사례가 있어 저배율·고배율 두 번 읽고 서로 교차 검증한다</span><span data-en>These arrive as scans, so digits come from image recognition — and leading digits were being clipped at low zoom, so it reads twice at two zoom levels and cross-checks the results</span></div>
+          <div><b><span data-ko>키</span><span data-en>key</span></b><span data-ko>1차 키는 C.I에서 읽은 Delivery No.(양식 무관 — Candela는 NUMBER / DELIVERY·Livraison 칸, CEVA는 WMS ORDER ID·ORDER REFERENCE 칸) 실적에 없으면 보조 키로 같은 shipment의 Delivery를 찾는다 — FedEx·DHL·HAWB는 운송장(Tracking) 번호, 운송장이 실적과 다른 체계인 포워더 건은 SO 번호. 자릿수가 같고 글자 차이가 기준 이내(운송장 2자, SO 1자)인 후보가 하나뿐일 때만 바꾸고, 애매하면 그대로 보류한다</span><span data-en>Primary key is the Delivery No. read off the C.I., whatever the layout (NUMBER / DELIVERY or Livraison on Candela forms, WMS ORDER ID or ORDER REFERENCE on CEVA forms). If the record file doesn't have it, a fallback key finds the same shipment's Delivery — the tracking number for FedEx, DHL and HAWB, the SO number for a forwarder whose tracking IDs follow a different scheme. Swapped in only when exactly one candidate has the same length and differs within the limit (two digits by tracking, one by SO); anything ambiguous stays on hold</span></div>
+          <div><b><span data-ko>예외</span><span data-en>edge</span></b><span data-ko>TOTAL 문구 자체가 없는 인보이스는 품목별 금액을 합산해 총액을 만들고, 같은 배치로 딸려온 다른 창고 품목은 분리해 따로 대사한다</span><span data-en>Invoices with no TOTAL label get their total summed from the line items, and items from a second warehouse that rode along in the same batch are split out and reconciled separately</span></div>
+          <div><b><span data-ko>규칙</span><span data-en>rule</span></b><span data-ko>Oracle 합계가 문서 총액에 못 미치면 무조건 품목 누락으로 판정한다 — 창고 라벨(FBC/FBS)은 신뢰하지 않고, 같은 선적일에 걸린 다른 Delivery를 전부 후보로 넣어 합계가 맞을 때까지 재대사한다</span><span data-en>If the Oracle sum falls short of the document total, it's always treated as a missing item — the warehouse label (FBC/FBS) isn't trusted, so every Delivery sharing the same ship date becomes a candidate, re-checked until the sum matches</span></div>
+        </div>
+      </div>
+
+      <div class="parse-card reveal" style="transition-delay:0.1s">
+        <div class="parse-title">03 · <span data-ko>신고필증 → 실적 컬럼</span><span data-en>Declaration → record columns</span></div>
+        <div class="doc">
+          <div class="doc-line"><span class="doc-no">1</span><span class="doc-key" data-ko>신고번호</span><span class="doc-key" data-en>Declaration No</span><span class="doc-val">4####-##-######A</span></div>
+          <div class="doc-line"><span class="doc-no">2</span><span class="doc-key" data-ko>신고일</span><span class="doc-key" data-en>Declared</span><span class="doc-val">20##/##/##</span></div>
+          <div class="doc-line"><span class="doc-no">4</span><span class="doc-key">B/L(AWB)</span><span class="doc-val">###-########</span></div>
+          <div class="doc-div"><span data-ko>란번호/총란수 001/003 — 란마다 따로 읽음</span><span data-en>line 001/003 — each line read separately</span></div>
+          <div class="doc-line"><span class="doc-no">38</span><span class="doc-key" data-ko>세번부호</span><span class="doc-key" data-en>HS code</span><span class="doc-val">####.##-####</span></div>
+          <div class="doc-line"><span class="doc-no">46</span><span class="doc-key" data-ko>원산지</span><span class="doc-key" data-en>Origin</span><span class="doc-val">##</span></div>
+          <div class="doc-line doc-hi"><span class="doc-key" data-ko>세관기재란 DELIVERY NO.</span><span class="doc-key" data-en>Customs remarks · DELIVERY NO.</span><span class="doc-val">98#####, 98#####</span></div>
+        </div>
+        <div class="flow-arrow">▼</div>
+        <div class="parse-out">
+          <div><b><span data-ko>분할</span><span data-en>split</span></b><span data-ko>한 장의 필증에 품목이 여러 란으로 나뉘어 있고 란마다 HS code·관세율·원산지가 다를 수 있어, 문서를 란 단위로 쪼갠 뒤 각각 따로 읽는다</span><span data-en>One declaration can carry several line items, each with its own HS code, duty rate, and origin — so the document is split per line and each is parsed on its own</span></div>
+          <div><b><span data-ko>안전장치</span><span data-en>guard</span></b><span data-ko>Delivery No + 자재코드가 정확히 맞는 행에만 쓴다. 애매하면 채우지 않고 비워두는 쪽을 택했다 — 엉뚱한 행에 통관 정보가 들어가는 게 공란보다 훨씬 위험해서</span><span data-en>It writes only where Delivery No + Item Code match exactly; anything ambiguous is left blank on purpose, since customs data landing on the wrong row is far worse than an empty cell</span></div>
+          <div><b><span data-ko>1회만</span><span data-en>once</span></b><span data-ko>같은 필증이 다시 와도 파일 지문(해시)으로 걸러 두 번 반영되지 않고, 수기로 입력한 컬럼은 덮어쓰지 않는다</span><span data-en>A re-sent declaration is caught by its file fingerprint so it never applies twice, and manually maintained columns are never overwritten</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SUPPORTING TOOLS -->
+  <section class="section reveal">
+    <div class="label"><span data-ko>보조 도구 · 자동화 흐름 외</span><span data-en>Supporting Tools · Not part of the automated flow</span></div>
+    <h2 class="sec-title"><span data-ko>흐름 밖에서,</span><span data-en>Outside the flow,</span><br><em><span data-ko>파이프라인을 굴리는 도구들</span><span data-en>the tooling that runs it</span></em></h2>
+
+    <div class="module-grid supporting-grid">
+
+      <div class="module-card c2 reveal">
+        <div class="module-num">GUI</div><div class="module-icon">🖥️</div>
+        <div class="module-file">import_manager_app_6in1.py</div>
+        <div class="module-title" data-ko>통합 런처 GUI</div><div class="module-title" data-en>All-in-one Launcher</div>
+        <div class="module-desc" data-ko>위 10개 모듈은 작업 스케줄러로 자동 실행되지만, 필요할 때 상태를 직접 보고 수동으로 트리거하기 위해 만든 Tkinter 6-in-1 패널. 최신 파일 수정시각, 신규 건수, 마지막 메일 발송 기록을 한눈에 보고 60초마다 자동 새로고침.</div>
+        <div class="module-desc" data-en>The 10 modules above run automatically via Task Scheduler — this Tkinter 6-in-1 panel is a self-made control surface for checking status and manually triggering them on demand. Shows latest file timestamps, new-row counts, and last sent email, auto-refreshing every 60s.</div>
+        <div class="module-points">
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent2);"></div><span data-ko>주요 경로 유효성 자동 체크</span><span data-en>Auto-validates key paths</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent2);"></div><span data-ko>BAT 실행 후 5초 자동 상태 갱신</span><span data-en>Status refresh 5s after BAT run</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent2);"></div><span data-ko>상태값 색상 구분</span><span data-en>Color-coded status</span></div>
+        </div>
+      </div>
+
+      <div class="module-card c4 reveal" style="transition-delay:0.05s">
+        <div class="module-num"><span data-ko>실행</span><span data-en>RUN</span></div><div class="module-icon">🔁</div>
+        <div class="module-file">intransit_update_runner.py</div>
+        <div class="module-title" data-ko>업데이트 러너 + 상태 추적</div><div class="module-title" data-en>Update Runner + State</div>
+        <div class="module-desc" data-ko>01·02번 모듈을 subprocess로 실행하고 stdout을 파싱해 결과를 JSON으로 저장하는 오케스트레이터. CP949/UTF-8 자동 감지로 한글 로그가 깨지지 않는다. 새로운 비즈니스 액션을 하지 않고 다른 모듈을 실행·기록만 하므로 flow 번호에서 제외.</div>
+        <div class="module-desc" data-en>An orchestrator that runs modules 01 and 02 via subprocess, parses stdout, and saves results to JSON. CP949/UTF-8 auto-detect keeps Korean logs intact. Excluded from the numbered flow since it doesn't perform a business action itself — it only runs and logs other modules.</div>
+        <div class="module-points">
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent4);"></div><span data-ko>CP949 우선 + UTF-8 fallback</span><span data-en>CP949-first, UTF-8 fallback</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent4);"></div><span data-ko>added_rows / max_ship 파싱</span><span data-en>Parses added_rows / max_ship</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent4);"></div><span data-ko>state.json 자동 갱신</span><span data-en>Auto-updates state.json</span></div>
+          <div class="mpoint"><div class="mpoint-dot" style="background:var(--accent4);"></div><span data-ko>성공한 실행도 하위 프로세스의 출력(stdout)을 캡처해 로그에 남기도록 개선 — 실패 원인 추적과 일상 모니터링을 동시에 지원</span><span data-en>Now captures subprocess stdout on successful runs too, not just failures — supporting both crash diagnosis and everyday monitoring</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PIPELINE -->
+  <section class="pipeline-section reveal">
+    <div class="label"><span data-ko>워크플로</span><span data-en>Workflow</span></div>
+    <h2 class="sec-title"><span data-ko>자동화</span><span data-en>The</span><br><em><span data-ko>워크플로우</span><span data-en>workflow</span></em></h2>
+    <div class="pipeline">
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 01</span><span data-en>STEP 01</span></div><div class="pipe-icon">📧</div><div class="pipe-title" data-ko>Outlook 수신</div><div class="pipe-title" data-en>Outlook In</div><div class="pipe-desc" data-ko>Intransit 리포트 & 수입신고필증 PDF 자동 감지</div><div class="pipe-desc" data-en>Detects Intransit reports &amp; declaration PDFs</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 02</span><span data-en>STEP 02</span></div><div class="pipe-icon">💾</div><div class="pipe-title" data-ko>파일 저장</div><div class="pipe-title" data-en>Save Files</div><div class="pipe-desc" data-ko>날짜 suffix · 중복 방지 후 공유 드라이브 저장</div><div class="pipe-desc" data-en>Date-suffix, dedup, save to shared drive</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 03</span><span data-en>STEP 03</span></div><div class="pipe-icon">🔍</div><div class="pipe-title" data-ko>Urgent 대조</div><div class="pipe-title" data-en>Urgent Match</div><div class="pipe-desc" data-ko>요청 품목 선적 확인 · 내부 공유 메일 발송</div><div class="pipe-desc" data-en>Checks requested parts shipped, sends internal share mail</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 04</span><span data-en>STEP 04</span></div><div class="pipe-icon">✅</div><div class="pipe-title" data-ko>C.I. 대사</div><div class="pipe-title" data-en>C.I. Reconcile</div><div class="pipe-desc" data-ko>관세사 송장을 Oracle과 실시간 대사(통관 전)</div><div class="pipe-desc" data-en>Reconciles broker invoices against Oracle, before clearance</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 05</span><span data-en>STEP 05</span></div><div class="pipe-icon">📊</div><div class="pipe-title" data-ko>Excel 반영</div><div class="pipe-title" data-en>Excel Update</div><div class="pipe-desc" data-ko>수입면장 저장 · 실적에 Append + Backfill + C.I. 검증</div><div class="pipe-desc" data-en>Saves declaration, appends + backfills + C.I. check</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 06</span><span data-en>STEP 06</span></div><div class="pipe-icon">📦</div><div class="pipe-title" data-ko>실입고 확인</div><div class="pipe-title" data-en>Actual Receipt</div><div class="pipe-desc" data-ko>OTBI 실입고 트랜잭션으로 창고 입고일 확정</div><div class="pipe-desc" data-en>Settles the warehouse arrival date from OTBI transactions</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 07</span><span data-en>STEP 07</span></div><div class="pipe-icon">📮</div><div class="pipe-title" data-ko>Urgent 입고확정</div><div class="pipe-title" data-en>Urgent Arrival</div><div class="pipe-desc" data-ko>수식 고정 + 서비스팀 입고 알림 메일 자동 발송</div><div class="pipe-desc" data-en>Freezes formulas, auto-emails service team on arrival</div></div>
+      <div class="pipe-step"><div class="pipe-num"><span data-ko>단계 08</span><span data-en>STEP 08</span></div><div class="pipe-icon">🤖</div><div class="pipe-title" data-ko>AI 질의 응답</div><div class="pipe-title" data-en>AI Query</div><div class="pipe-desc" data-ko>필요할 때 자연어로 실적·리드타임 즉시 조회</div><div class="pipe-desc" data-en>On-demand natural-language volume &amp; lead-time lookup</div></div>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section class="section reveal">
+    <div class="label"><span data-ko>기술 스택</span><span data-en>Stack</span></div>
+    <h2 class="sec-title"><span data-ko>사용된</span><span data-en>Tech</span> <em><span data-ko>기술 스택</span><span data-en>Stack</span></em></h2>
+    <div class="stack-grid">
+      <div class="stack-card reveal"><div class="stack-emoji">🐍</div><div class="stack-name">Python 3.7+</div><div class="stack-role" data-ko>타입 힌트 · pathlib 경로 관리</div><div class="stack-role" data-en>Type hints · pathlib paths</div></div>
+      <div class="stack-card reveal" style="transition-delay:0.05s"><div class="stack-emoji">📧</div><div class="stack-name">win32com (pywin32)</div><div class="stack-role" data-ko>Outlook 메일 수신/발송·캘린더</div><div class="stack-role" data-en>Outlook mail &amp; calendar</div></div>
+      <div class="stack-card reveal" style="transition-delay:0.1s"><div class="stack-emoji">📊</div><div class="stack-name">openpyxl</div><div class="stack-role" data-ko>xlsx 행 추가 / 누락분 보충</div><div class="stack-role" data-en>xlsx append / backfill</div></div>
+      <div class="stack-card reveal" style="transition-delay:0.15s"><div class="stack-emoji">📑</div><div class="stack-name">pdfplumber</div><div class="stack-role" data-ko>수입신고필증 PDF 파싱</div><div class="stack-role" data-en>Declaration PDF parsing</div></div>
+      <div class="stack-card reveal" style="transition-delay:0.2s"><div class="stack-emoji">🖥️</div><div class="stack-name">tkinter</div><div class="stack-role" data-ko>통합 런처 GUI</div><div class="stack-role" data-en>Unified launcher GUI</div></div>
+      <div class="stack-card reveal" style="transition-delay:0.3s"><div class="stack-emoji">⚙️</div><div class="stack-name">subprocess</div><div class="stack-role" data-ko>스크립트 파이프라인 연결</div><div class="stack-role" data-en>Script pipeline glue</div></div>
+      <div class="stack-card reveal" style="transition-delay:0.35s"><div class="stack-emoji">📝</div><div class="stack-name"><span data-ko>JSON 상태 파일</span><span data-en>JSON State</span></div><div class="stack-role" data-ko>중복 방지 · 재실행 안전성</div><div class="stack-role" data-en>Dedup · safe re-runs</div></div>
+      <div class="stack-card reveal" style="transition-delay:0.4s"><div class="stack-emoji">🎭</div><div class="stack-name">Playwright</div><div class="stack-role" data-ko>Oracle Fusion 화면 C.I. 대사</div><div class="stack-role" data-en>Oracle Fusion C.I. reconciliation</div></div>
+      <div class="stack-card reveal" style="transition-delay:0.45s"><div class="stack-emoji">☁️</div><div class="stack-name">Oracle Fusion / OTBI</div><div class="stack-role" data-ko>실입고 조회 · Report_202606 대사</div><div class="stack-role" data-en>Actual-receipt lookup · Report_202606 reconciliation</div></div>
+      <div class="stack-card reveal" style="transition-delay:0.5s"><div class="stack-emoji">🤖</div><div class="stack-name">Claude + MCP</div><div class="stack-role" data-ko>브리핑·모니터링 AI 에이전트</div><div class="stack-role" data-en>Briefing and monitoring AI agent</div></div>
+    </div>
+  </section>
+
+  <footer>
+    <div><div class="footer-brand"><span data-ko>수입/통관<br><span>풀사이클</span></span><span data-en>IMPORT/CUSTOMS<br><span>FULL-CYCLE</span></span></div></div>
+    <div class="footer-stack">PYTHON · WIN32COM · OPENPYXL<br>PDFPLUMBER · TKINTER · SUBPROCESS<br>JSON STATE · PLAYWRIGHT · ORACLE FUSION · CLAUDE + MCP</div>
+  </footer>
+
+  <script>
+    function pfAuto(){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}return ((navigator.language||'').toLowerCase().indexOf('ko')===0||tz==='Asia/Seoul')?'ko':'en';}
+function setLang(l,init){document.querySelectorAll('[data-tko]').forEach(function(e){e.title=l==='en'?e.dataset.ten:e.dataset.tko;});if(!init)try{var u=new URL(location.href);if(document.querySelector('header .tabs')){u.searchParams.delete('lang');u.pathname=(l==='en')?'/en':'/ko';}else{u.searchParams.set('lang',l);}if(u.href!==location.href)history.replaceState(null,'',u);}catch(e){}
+      document.body.classList.toggle('en',l==='en');
+      document.getElementById('btn-ko').classList.toggle('active',l==='ko');
+      document.getElementById('btn-en').classList.toggle('active',l==='en');
+      try{localStorage.setItem('pf_lang',l);}catch(e){}
+    }
+    (function(){try{const s=(function(){var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ko')return q;if(/^\/en\/?$/.test(location.pathname))return 'en';if(/^\/ko\/?$/.test(location.pathname))return 'ko';if(document.querySelector('header .tabs'))return pfAuto();return '';})()||localStorage.getItem('pf_lang')||pfAuto();setLang(s,1);}catch(e){setLang('en');}})();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 50); } });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+
+  </script>
+
+</body>
+</html>

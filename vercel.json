@@ -1,0 +1,39 @@
+{
+  "redirects": [
+    {
+      "source": "/code/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/portfolio_warehouse_expansion.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/portfolio_warehouse_expansion",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/en/",
+      "destination": "/en",
+      "permanent": false
+    },
+    {
+      "source": "/ko/",
+      "destination": "/ko",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/en",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/ko",
+      "destination": "/index.html"
+    }
+  ]
+}

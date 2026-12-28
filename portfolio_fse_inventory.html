@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Inventory &amp; Service Monthly Closing Dashboard · Portfolio</title>
+  <meta name="description" content="공급망 운영 × AI 자동화 · 수입 통관·출고·수출 자동화부터 데이터 분석까지 15개 프로젝트 | Supply chain operations × AI automation, 15 projects">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Inventory &amp; Service Monthly Closing Dashboard · Yoongil Chae">
+  <meta property="og:description" content="공급망 운영 × AI 자동화 · 수입 통관·출고·수출 자동화부터 데이터 분석까지 15개 프로젝트 | Supply chain operations × AI automation, 15 projects">
+  <meta property="og:url" content="https://portfolio-tau-silk-27.vercel.app/portfolio_fse_inventory.html">
+  <meta property="og:image" content="https://portfolio-tau-silk-27.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0c10; --surf:#13151c; --surf2:#1a1d27; --border:#252836;
+      --accent:#34d399; --accent2:#60a5fa; --accent3:#f472b6; --accent4:#fbbf24;
+      --text:#eef0f8; --muted:#8b90a6;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;overflow-x:hidden;}
+    body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:999;opacity:0.35;}
+
+    .topbar{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:20px 40px;background:linear-gradient(to bottom,rgba(11,12,16,0.9),transparent);}
+    .back-link{font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;letter-spacing:2px;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+    .back-link:hover{color:var(--text);}
+    .lang-toggle{display:flex;border:1px solid var(--border);border-radius:20px;overflow:hidden;font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;}
+    .lang-toggle button{background:none;border:none;color:var(--muted);padding:6px 12px;cursor:pointer;transition:all 0.2s;letter-spacing:1px;}
+    .lang-toggle button.active{background:var(--accent);color:#0b0c10;}
+
+    .hero{min-height:90vh;display:flex;flex-direction:column;justify-content:center;padding:120px 60px 60px;position:relative;overflow:hidden;}
+    .hero-bg-glow{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(52,211,153,0.15) 0%,transparent 70%);top:-200px;right:-200px;animation:floatGlow 8s ease-in-out infinite;}
+    @keyframes floatGlow{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(30px) scale(1.05);}}
+    .hero-tag{font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;letter-spacing:4px;color:var(--accent);text-transform:uppercase;margin-bottom:24px;display:flex;align-items:center;gap:10px;animation:fadeUp 0.8s ease both;}
+    .hero-tag::before{content:'';width:40px;height:1px;background:var(--accent);}
+    .hero-title{word-break:keep-all;font-family:'Bebas Neue','Noto Sans KR',sans-serif;font-size:clamp(48px,8vw,104px);line-height:0.9;letter-spacing:-1px;margin-bottom:32px;animation:fadeUp 0.8s ease 0.1s both;}
+    .hero-title .a1{color:var(--accent);}.hero-title .a2{color:var(--accent2);}
+    .hero-desc{font-size:15px;color:var(--muted);max-width:640px;line-height:1.85;animation:fadeUp 0.8s ease 0.2s both;margin-bottom:48px;}
+    .hero-stats{display:flex;gap:40px;flex-wrap:wrap;animation:fadeUp 0.8s ease 0.3s both;}
+    .stat{display:flex;flex-direction:column;gap:4px;}
+    .stat-num{font-family:'DM Serif Display','Noto Serif KR',serif;font-size:34px;line-height:1;}
+    .stat-label{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;}
+
+    .section{padding:90px 60px;}
+    .section-label{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;color:var(--accent);letter-spacing:4px;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+    .section-label::after{content:'';flex:1;max-width:60px;height:1px;background:var(--accent);}
+    .section-title{font-family:'DM Serif Display','Noto Serif KR',serif;font-size:clamp(30px,4.6vw,48px);line-height:1.1;margin-bottom:50px;}
+    .section-title em{font-style:italic;color:var(--accent2);}
+
+    .trap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+    .trap-card{background:var(--surf);border:1px solid var(--border);border-radius:16px;padding:28px 26px;position:relative;overflow:hidden;transition:transform 0.3s,border-color 0.3s;}
+    .trap-card:hover{transform:translateY(-4px);border-color:var(--accent3);}
+    .trap-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent3);}
+    .trap-icon{font-size:22px;margin-bottom:14px;}
+    .trap-title{font-family:'DM Serif Display','Noto Serif KR',serif;font-size:18px;margin-bottom:10px;}
+    .trap-desc{font-size:12px;color:var(--muted);line-height:1.75;}
+
+    .fse-box{background:var(--surf);border:1px solid var(--border);border-radius:18px;padding:40px;position:relative;overflow:hidden;}
+    .fse-box::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 15% 0%,rgba(52,211,153,0.08) 0%,transparent 55%),radial-gradient(ellipse at 85% 100%,rgba(96,165,250,0.08) 0%,transparent 55%);}
+    .fse-head{position:relative;font-family:'DM Mono','Noto Sans KR',monospace;font-size:12px;color:var(--muted);letter-spacing:1px;margin-bottom:24px;}
+    .fse-metrics{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-bottom:28px;}
+    .fse-node{background:var(--surf2);border:1px solid var(--border);border-radius:12px;padding:18px 20px;}
+    .fse-node-label{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;color:var(--muted);letter-spacing:1px;margin-bottom:8px;text-transform:uppercase;}
+    .fse-node-val{font-family:'DM Serif Display','Noto Serif KR',serif;font-size:17px;color:var(--text);}
+    .fse-flags{position:relative;display:flex;gap:14px;flex-wrap:wrap;}
+    .flag{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:8px 14px;border-radius:10px;border:1px solid;}
+    .flag.blue{color:var(--accent2);border-color:rgba(96,165,250,0.3);background:rgba(96,165,250,0.07);}
+    .flag.green{color:var(--accent);border-color:rgba(52,211,153,0.3);background:rgba(52,211,153,0.07);}
+    .flag.red{color:#f87171;border-color:rgba(248,113,113,0.3);background:rgba(248,113,113,0.07);}
+    .flag-dot{width:8px;height:8px;border-radius:50%;}
+    .flag.blue .flag-dot{background:var(--accent2);}.flag.green .flag-dot{background:var(--accent);}.flag.red .flag-dot{background:#f87171;}
+
+    .stack-section{background:var(--surf);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+    .stack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:2px;}
+    .stack-item{padding:30px 26px;border:1px solid var(--border);transition:background 0.2s;display:flex;flex-direction:column;gap:8px;}
+    .stack-item:hover{background:var(--surf2);}
+    .stack-emoji{font-size:26px;}
+    .stack-name{font-family:'DM Mono','Noto Sans KR',monospace;font-size:12px;font-weight:500;}
+    .stack-role{font-size:11px;color:var(--muted);}
+
+    .note-box{margin-top:36px;padding:26px 30px;border:1px solid var(--border);border-radius:14px;background:var(--surf);border-left:3px solid var(--accent4);}
+    .note-label{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;letter-spacing:2px;color:var(--accent4);text-transform:uppercase;margin-bottom:10px;}
+    .note-text{font-size:12.5px;color:var(--muted);line-height:1.85;}
+
+    footer{padding:60px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+    .footer-brand{font-family:'Bebas Neue','Noto Sans KR',sans-serif;font-size:26px;color:var(--muted);letter-spacing:2px;}
+    .footer-note{font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;color:var(--muted);letter-spacing:1.5px;}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:none;}}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease;}
+    .reveal.visible{opacity:1;transform:none;}
+
+    [data-en]{display:none;}
+    body.en [data-ko]{display:none;}
+    body.en [data-en]{display:inline;}
+    body.en div[data-en]{display:block;}
+
+    @media (max-width:768px){
+      .topbar{padding:16px 24px;}
+      .hero,.section{padding:90px 24px 50px;}
+      footer{padding:40px 24px;}
+    }
+      .ln{display:block;position:relative;padding-left:16px;margin-bottom:6px;overflow-wrap:anywhere;}
+    .ln::before{content:'';position:absolute;left:0;top:.8em;width:7px;height:1px;background:currentColor;opacity:.55;}
+    .ov-since{font-style:normal;font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;letter-spacing:.5px;opacity:.6;margin-left:6px;white-space:nowrap;}
+      .pbr{display:block;position:relative;padding-left:76px;margin-bottom:10px;line-height:1.7;overflow-wrap:anywhere;}
+    .pbr>b{position:absolute;left:0;top:.3em;font-family:'DM Mono','Noto Sans KR',monospace;font-size: 11px;font-weight:500;letter-spacing:1.5px;color:var(--accent,#c4b5fd);text-transform:uppercase;}
+    @media (max-width:600px){.pbr{padding-left:0;}.pbr>b{position:static;display:block;margin-bottom:2px;}}
+  </style>
+<style>.hero-title [data-ko]{line-height:1.06;}.pbr{word-break:keep-all;}</style>
+<style>.topbar{background:rgba(11,12,16,0.86)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}@media (max-width:600px){.hero-stats{display:grid!important;grid-template-columns:1fr 1fr;gap:22px 20px!important;}}</style>
+<style id="ko-type">
+/* Korean type: Latin fonts stay first; Hangul falls to fixed web fonts (no system fallback), no tracking on Hangul */
+[data-ko]{letter-spacing:0.01em !important;word-break:keep-all;}
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <a class="back-link" href="index.html">← <span data-ko>프로젝트 목록</span><span data-en>All projects</span></a>
+    <div class="lang-toggle">
+      <button id="btn-ko" class="active" onclick="setLang('ko')">KO</button>
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-bg-glow"></div>
+    <div class="hero-tag"><span data-ko>월마감 · 재고·서비스 분석 · 단일 파일 앱</span><span data-en>Monthly Closing · Inventory &amp; Service Analytics · Single-file App</span></div>
+    <h1 class="hero-title"><span class="a1" data-ko>재고·서비스</span><span class="a1" data-en>INVENTORY &amp; SERVICE</span><br><span class="a2" data-ko>월마감 대시보드</span><span class="a2" data-en>MONTHLY CLOSING DASHBOARD</span></h1>
+    <p class="hero-desc">
+        <span data-ko><span class="pbr"><b>문제</b>필드 엔지니어(FSE) 재고가 다른 재고에 섞여 엔지니어별 소비·회전율을 볼 수 없었고, 부품 출고가 늘어도 서비스 매출로 이어지는지, 엔지니어별 업무량·성과는 어떤지 볼 수 있는 숫자가 없었음</span><span class="pbr"><b>해결</b>11개 재고 카테고리 월마감 대시보드 + 엔지니어별 재고 모듈에 Salesforce WO 2,990건·서비스 오더 라인 9,102건 기반 서비스 분석(매출 구조·업무량·재방문율)과 장비 1,262대 샷 사용량 탭, 장비 로그 기반 DCD 주문 감소 원인 분석을 더함</span><span class="pbr"><b>역할</b>단독 설계·구축·운영 · 사용: 물류·서비스·운영</span><span class="pbr"><b>성과</b>FSE 출고 부품원가 중 유상 청구분이 약 17%뿐임을 수치로 확인, 레이버 표준요율 부재로 유상 WO 레이버 533건 중 24건만 청구되던 구조 발견, 월마감 수집 4분 → 2분 21초(병렬)</span></span>
+        <span data-en><span class="pbr"><b>Problem</b>Field engineer (FSE) stock was mixed into everything else, and there was no number showing whether rising part issues turned into service revenue, or how workload and quality differed by engineer</span><span class="pbr"><b>Built</b>A month-end dashboard across 11 inventory categories and a per-engineer stock module, extended with service analytics on 2,990 Salesforce work orders and 9,102 service-order lines (revenue mix, workload, repeat-visit rate) a shot-usage tab for 1,262 installed lasers, and a log-based check on why clinics order less DCD</span><span class="pbr"><b>Role</b>Designed, built and run solo · used by Logistics, Service and Operations</span><span class="pbr"><b>Result</b>Showed only ~17% of FSE part cost is billed; found that with no standard labor rate only 24 of 533 billable-WO labor lines were charged; month-end collection cut from 4 min to 2 min 21 s</span></span>
+      </p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num" style="color:var(--accent);">17%</span><span class="stat-label" data-ko>현장 부품원가 중 유상 청구 비율</span><span class="stat-label" data-en>of field part cost ever billed</span></div>
+      <div class="stat"><span class="stat-num" style="color:var(--accent2);">2,990</span><span class="stat-label" data-ko>WO · 9,102 라인 엔지니어별 서비스 분석</span><span class="stat-label" data-en>WOs · 9,102 lines analyzed per engineer</span></div>
+      <div class="stat"><span class="stat-num" style="color:var(--accent3);">1,262</span><span class="stat-label" data-ko>장비 샷 사용량 추적(WO 첨부 로그)</span><span class="stat-label" data-en>lasers with shot usage tracked (WO log files)</span></div>
+      <div class="stat"><span class="stat-num" style="color:var(--accent4);">11</span><span class="stat-label" data-ko>재고 카테고리 · 11개월 데이터</span><span class="stat-label" data-en>inventory categories · 11 months</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span data-ko>데이터 함정</span><span data-en>Data Traps</span></div>
+    <h2 class="section-title reveal"><span data-ko>원본 export가 숨긴</span><span data-en>Three traps hiding</span><br><em><span data-ko>세 가지 함정</span><span data-en>in the raw export</span></em></h2>
+    <div class="trap-grid">
+      <div class="trap-card reveal">
+        <div class="trap-icon">✂️</div>
+        <div class="trap-title" data-ko>말없이 잘리는 5000행</div>
+        <div class="trap-title" data-en>Silent 5,000-row cutoff</div>
+        <div class="trap-desc" data-ko>Oracle Material Transactions export가 5000행을 넘으면 마지막 줄에 "Reached export limit" 트레일러만 남고 나머지는 조용히 잘린다. 기간을 나눠 여러 번(export(4)~(8)) 재추출한 뒤 고유 Transaction ID로 dedup해 합쳤다.</div>
+        <div class="trap-desc" data-en>Past 5,000 rows, the export just stops and leaves a "Reached export limit" trailer on the last line — no error. Re-exported by date range across multiple files and merged them with a dedup pass on the unique Transaction ID.</div>
+      </div>
+      <div class="trap-card reveal">
+        <div class="trap-icon">🧊</div>
+        <div class="trap-title" data-ko>재고실사 주간의 공백</div>
+        <div class="trap-title" data-en>Physical-count blackout weeks</div>
+        <div class="trap-desc" data-ko>1/1~1/8, 4/1~4/5, 7/1~7/5 구간엔 트랜잭션이 통째로 없다. 데이터가 빠진 게 아니라 재고실사 기간엔 시스템 트랜잭션 자체가 멈추고 실적이 인근 날짜로 흡수되는, 매 분기 초 반복되는 정상 패턴이다.</div>
+        <div class="trap-desc" data-en>Jan 1–8, Apr 1–5, and Jul 1–5 show zero transactions — not missing data. Transactions themselves pause during physical inventory counts and get absorbed into adjacent dates, a pattern that repeats every quarter-start.</div>
+      </div>
+      <div class="trap-card reveal">
+        <div class="trap-icon">💲</div>
+        <div class="trap-title" data-ko>단가 없는 리포트</div>
+        <div class="trap-title" data-en>No price column</div>
+        <div class="trap-desc" data-ko>FSE 소비/입고 리포트엔 금액이 없다. 마감 자료에서 뽑은 261개 품목의 ITEM_COST_LOOKUP(USD 단가)으로 수량×단가를 추정하고, 새 품목이 늘면 수량엔 영향 없이 금액 추정에서만 제외한다.</div>
+        <div class="trap-desc" data-en>The FSE consumption/receipt reports carry no dollar value. A 261-item ITEM_COST_LOOKUP built from closing files estimates qty × USD price — new items simply drop out of the dollar estimate without affecting quantity.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="section-label"><span data-ko>FSE 추적 모듈</span><span data-en>FSE Tracking Module</span></div>
+    <h2 class="section-title reveal"><span data-ko>11개 카테고리 중 하나를 떼어내</span><span data-en>One category, pulled out</span><br><em><span data-ko>담당자 단위로 다시 본다</span><span data-en>and re-viewed per engineer</span></em></h2>
+    <div class="fse-box reveal">
+      <div class="fse-head" data-ko>// 엔지니어 10명 각각의 온핸드·소비·입고를 대조해 회전율을 계산한다</div>
+      <div class="fse-head" data-en>// cross-checks on-hand, consumption, and receipts per engineer to compute turnover</div>
+      <div class="fse-metrics">
+        <div class="fse-node"><div class="fse-node-label"><span data-ko>온핸드</span><span data-en>On-Hand</span></div><div class="fse-node-val" data-ko>수량·금액·비중</div><div class="fse-node-val" data-en>Qty · Value · Share</div></div>
+        <div class="fse-node"><div class="fse-node-label"><span data-ko>평균 소비</span><span data-en>Avg. Consumption</span></div><div class="fse-node-val" data-ko>월평균 소비</div><div class="fse-node-val" data-en>Monthly avg. issue</div></div>
+        <div class="fse-node"><div class="fse-node-label"><span data-ko>평균 입고</span><span data-en>Avg. Receipt</span></div><div class="fse-node-val" data-ko>월평균 입고</div><div class="fse-node-val" data-en>Monthly avg. receipt</div></div>
+        <div class="fse-node"><div class="fse-node-label"><span data-ko>회전율</span><span data-en>Turnover</span></div><div class="fse-node-val" data-ko>소비 ÷ 온핸드</div><div class="fse-node-val" data-en>consumption ÷ on-hand</div></div>
+      </div>
+      <div class="fse-flags">
+        <div class="flag blue"><div class="flag-dot"></div><span data-ko>회전율 &lt;50% — 🔵 과다재고 의심</span><span data-en>Turnover &lt;50% — 🔵 possible excess stock</span></div>
+        <div class="flag green"><div class="flag-dot"></div><span data-ko>회전율 50~150% — 🟢 적정</span><span data-en>Turnover 50–150% — 🟢 healthy</span></div>
+        <div class="flag red"><div class="flag-dot"></div><span data-ko>회전율 &gt;150% — 🔴 부족 위험</span><span data-en>Turnover &gt;150% — 🔴 risk of shortage</span></div>
+      </div>
+    </div>
+    <div class="note-box reveal">
+      <div class="note-label" data-ko>잠정치라고 명시한 이유</div>
+      <div class="note-label" data-en>Why the thresholds are marked provisional</div>
+      <div class="note-text" data-ko>50%/150% 회전율 구간은 코드에도 "잠정치"라고 그대로 적어뒀다 - 아직 한두 달치 실측으로만 잡은 초안 기준이라 확정 정책으로 내세우지 않는다. 또 "SP에서 이동"이라는 구두 설명과 달리 실제 FSE 입고 트랜잭션의 소스 서브인벤토리는 STG였다 - 사람의 설명보다 실제 데이터를 항상 우선했다.</div>
+      <div class="note-text" data-en>The code itself labels the 50%/150% bands "provisional" — they're a first-pass draft from just one or two months of real data, not a finalized policy. Separately, FSE receipt transactions were verbally described as moving "from SP," but the actual source subinventory in the data was STG — real data was trusted over the verbal description.</div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="section-label"><span data-ko>서비스 분석</span><span data-en>Service Analytics</span></div>
+    <h2 class="section-title reveal"><span data-ko>재고에서 멈추지 않고</span><span data-en>Beyond inventory:</span><br><em><span data-ko>엔지니어의 매출·업무량·성과까지</span><span data-en>revenue, workload and quality per engineer</span></em></h2>
+    <div class="trap-grid">
+      <div class="trap-card reveal">
+        <div class="trap-icon">💰</div>
+        <div class="trap-title" data-ko>엔지니어별 서비스 매출 구조</div>
+        <div class="trap-title" data-en>Service revenue mix per engineer</div>
+        <div class="trap-desc" data-ko>2026년 1~11월 Salesforce 서비스 오더 라인 9,102건을 라인 단위로 받아 유상 파트 매출·원가·마진, 무상 부품원가(계약·보증·영업지원 등), 계약 매출을 엔지니어별로 나눴다. 수량은 SOQL로 묶어 합칠 수 없어 PC에서 직접 계산했다. 결과는 FSE 출고 부품원가 중 유상 청구분이 약 17%라는 것. 출고가 늘어도 서비스 매출이 같이 늘지 않는다는 걸 숫자로 보여줬다.</div>
+        <div class="trap-desc" data-en>All 9,102 Salesforce service-order lines for Jan–Nov 2026 were pulled line by line and split per engineer into billed-parts revenue, cost and margin, free-of-charge part cost (contract, warranty, sales support) and contract revenue. Quantities can't be summed in a SOQL group-by, so the math runs locally. Finding: only about 17% of FSE part cost is ever billed, so more part issues do not mean more service revenue.</div>
+      </div>
+      <div class="trap-card reveal">
+        <div class="trap-icon">🧭</div>
+        <div class="trap-title" data-ko>계약 매출을 누구 몫으로 볼까</div>
+        <div class="trap-title" data-en>Whose contract revenue is it?</div>
+        <div class="trap-desc" data-ko>계약의 담당 엔지니어 칸은 70%만 채워져 있었다. 대신 그 병원 WO를 가장 많이 처리한 엔지니어에게 배분하고, 없을 때만 담당 엔지니어 칸을 썼다. 두 기준이 82% 일치하는 것을 확인하고 정했다.</div>
+        <div class="trap-desc" data-en>The contract's primary-technician field was only 70% filled. Revenue goes instead to the engineer with the most WOs at that clinic, falling back to the field only when there are none. The two rules agree 82% of the time, which was checked before adopting it.</div>
+      </div>
+      <div class="trap-card reveal">
+        <div class="trap-icon">🔁</div>
+        <div class="trap-title" data-ko>성과 지표: 30일 재방문율 (One-time fix)</div>
+        <div class="trap-title" data-en>Quality metric: 30-day repeat visits (one-time fix)</div>
+        <div class="trap-desc" data-ko>같은 장비를 30일 안에 다시 찾은 비율을 엔지니어별로 계산한다. 처음엔 긴급수리(Emergency) WO만 봤는데, WO의 90%를 Emergency로 여는 엔지니어가 있어 순위가 왜곡됐다. 유형과 상관없이 계산하도록 바꾸자 13~30% 분포로 정리됐다. 계획된 후속방문이 섞여 있어 참고치로 표시한다.</div>
+        <div class="trap-desc" data-en>Share of visits that return to the same unit within 30 days, per engineer. Counting only Emergency WOs skewed the ranking, because one engineer opens 90% of WOs as Emergency; counting all WO types gives a cleaner 13–30% spread. Planned follow-ups are mixed in, so it is labeled as a reference figure.</div>
+      </div>
+      <div class="trap-card reveal">
+        <div class="trap-icon">⏳</div>
+        <div class="trap-title" data-ko>업무량: 늦게 몰아 입력되는 WO</div>
+        <div class="trap-title" data-en>Workload: WOs entered late in batches</div>
+        <div class="trap-desc" data-ko>엔지니어별 WO 건수·유형을 보다가 입력 시점을 실측했다. 한 엔지니어는 92%를 사후 입력하고 있었다. 월말 당일엔 88~96%, 7일 뒤 95~99%, 14일 뒤 97~100%가 입력된다는 걸 확인해, 월말+7일이 안 지난 달은 '⏳ 입력 진행 중'으로 표시하고 다음 갱신 때 보정되게 했다.</div>
+        <div class="trap-desc" data-en>While building per-engineer WO counts by type, entry lag was measured: one engineer logged 92% of WOs after the fact. 88–96% of a month's WOs are in by month-end, 95–99% after 7 days and 97–100% after 14, so any month less than 7 days past close is flagged "⏳ still being entered" and self-corrects on the next refresh.</div>
+      </div>
+      <div class="trap-card reveal">
+        <div class="trap-icon">🕒</div>
+        <div class="trap-title" data-ko>레이버(T&amp;M) 미청구 추정</div>
+        <div class="trap-title" data-en>Unbilled labor (T&amp;M) estimate</div>
+        <div class="trap-desc" data-ko>레이버는 작업시간 구간 품목(1시간 미만 / 1~3시간 / 3시간 초과)과 실제 시간으로 남는데, 가격표에 표준요율이 없어 청구 금액을 엔지니어가 직접 입력하고 있었다. 유상 WO 레이버 533건·825시간 중 청구는 24건. 이를 미청구 추정 KPI로 대시보드에 올렸다.</div>
+        <div class="trap-desc" data-en>Labor is logged as duration-band items (&lt;1h / 1–3h / &gt;3h) plus actual hours, but no standard rate exists in any price book, so engineers type the charge by hand. Of 533 labor lines (825 h) on billable WOs, 24 were charged; the gap is now an unbilled-labor KPI on the dashboard.</div>
+      </div>
+      <div class="trap-card reveal">
+        <div class="trap-icon">🧳</div>
+        <div class="trap-title" data-ko>원가 빈 608라인의 정체</div>
+        <div class="trap-title" data-en>608 lines with no cost</div>
+        <div class="trap-desc" data-ko>원가가 빈 라인을 Oracle 재고 원가로 채우려다 보니, 607건은 부품이 아니라 부품 라인으로 입력된 출장 항목이었다. 실물이 아니라서 무상 부품원가와 17% 비율이 그대로 맞다는 걸 확인하고 넘어갔다.</div>
+        <div class="trap-desc" data-en>Trying to back-fill blank costs from Oracle on-hand cost showed 607 of them were travel charges entered as part lines, not physical parts, confirming the free-part cost and the 17% ratio stand as computed.</div>
+      </div>
+    </div>
+    <div class="note-box reveal">
+      <div class="note-label" data-ko>매달 자동 재계산</div>
+      <div class="note-label" data-en>Recomputed every month</div>
+      <div class="note-text" data-ko>서비스 분석은 월마감 러너가 재고 수집 다음에 호출해 Salesforce에서 1월부터 전 기간을 다시 계산하고 대시보드 데이터 블록을 교체한다. 늦게 입력된 WO가 지난달 숫자에 자동 반영되는 이유다. 실패하면 완료로 기록하지 않아 다음 날 다시 돈다.</div>
+      <div class="note-text" data-en>The month-end runner calls the service build right after inventory collection; it recomputes the whole period from January out of Salesforce and swaps the dashboard's data block, which is how late-entered WOs flow back into prior months. A failed run is not marked complete, so it retries the next day.</div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="section-label"><span data-ko>장비 샷 사용량</span><span data-en>Equipment Shot Usage</span></div>
+    <h2 class="section-title reveal"><span data-ko>WO에 붙은 장비 로그에서</span><span data-en>From the log files on each WO</span><br><em><span data-ko>장비별 연간 샷 사용량을</span><span data-en>to annual shots per laser</span></em></h2>
+    <div class="trap-grid">
+      <div class="trap-card reveal">
+        <div class="trap-icon">🔦</div>
+        <div class="trap-title" data-ko>필드에 없는 숫자는 첨부파일에서</div>
+        <div class="trap-title" data-en>When the field doesn't exist, read the attachment</div>
+        <div class="trap-desc" data-ko>Salesforce 장비 필드엔 레이저별 시스템 펄스 카운터가 없었다. 대신 엔지니어가 WO에 붙이는 장비 로그(LVM) 파일의 PULSE COUNTERS를 읽어 GentleMax·PicoWay·Vbeam 1,262대의 카운터 이력을 만들었다. 파일명 끝 숫자로 바로 읽히는 모델은 다운로드하지 않고, 나머지는 앞부분만 받아 끊는다. 구형·신형 로그 포맷을 둘 다 처리한다.</div>
+        <div class="trap-desc" data-en>Salesforce equipment fields carry no per-laser system pulse counter, so the history comes from the PULSE COUNTERS block in the LVM log files engineers attach to WOs — 1,262 GentleMax, PicoWay and Vbeam units. Where the counter is in the file name nothing is downloaded; otherwise only the head of the file is streamed. Both old and new log formats are parsed.</div>
+      </div>
+      <div class="trap-card reveal">
+        <div class="trap-icon">📐</div>
+        <div class="trap-title" data-ko>카운터를 연간 사용량으로</div>
+        <div class="trap-title" data-en>Turning counters into annual usage</div>
+        <div class="trap-desc" data-ko>설치일을 0으로 두고, 두 로그 사이 증가분을 날짜 비율로 연도에 나눈다. 줄었다 회복하면 이상치로 빼고, 계속 낮으면 카운터 리셋으로 본다. 설치부터 첫 로그까지의 속도가 이후보다 3배 이상 빠르면 중고·이전 장비로 경고하고 중앙값에서 제외한다. 화면 필터 그대로 엑셀로 내보낼 수 있다.</div>
+        <div class="trap-desc" data-en>Install date is the zero point and each increase between two logs is split across years by day share. A dip that recovers is dropped as an outlier; a dip that stays is treated as a counter reset. If install-to-first-log pace runs 3× faster than later, the unit is flagged as used or relocated and left out of the median. The filtered view exports to Excel as is.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="section-label"><span data-ko>DCD 주문 감소 원인</span><span data-en>Why DCD Orders Drop</span></div>
+    <h2 class="section-title reveal"><span data-ko>주문이 줄어든 병원을</span><span data-en>For clinics ordering less,</span><br><em><span data-ko>환자 감소인지 캔 대체인지 가른다</span><span data-en>fewer patients or a different can</span></em></h2>
+    <div class="trap-grid">
+      <div class="trap-card reveal">
+        <div class="trap-icon">📉</div>
+        <div class="trap-title" data-ko>주문 감소 3단계 판정</div>
+        <div class="trap-title" data-en>Three tiers of order drop</div>
+        <div class="trap-desc" data-ko>Salesforce 파트오더로 병원별 월 DCD 주문량을 쌓고, 직전 6개월 평소량과 최근 2개월을 비교한다. 꾸준히 사다 2개월 0이면 '주문 끊김', 평소 월 3박스 이상에서 50% 이상 줄면 '급감', 40~50%면 '감소 주의'. 30%까지 내리면 소량 병원 노이즈만 늘어 40%를 유지했다. 걸린 병원은 사용량 표 아래 별도 목록으로 모은다.</div>
+        <div class="trap-desc" data-en>Monthly DCD orders per clinic come from Salesforce part orders; the last two months are compared with the six before. Steady buyers at zero for two months are 'stopped', a 50%+ fall from 3+ boxes a month is a 'sharp drop', 40–50% is 'watch'. A 30% cut-off only added small-clinic noise, so 40% stayed. Flagged clinics are listed in a separate table under the usage table.</div>
+      </div>
+      <div class="trap-card reveal">
+        <div class="trap-icon">❄️</div>
+        <div class="trap-title" data-ko>장비 로그로 원인 추정</div>
+        <div class="trap-title" data-en>Reading the cause from laser logs</div>
+        <div class="trap-desc" data-ko><b>감소 19곳 → 환자 감소 1 · 에어쿨링 전환 3 · DCD 끔 1 · 써드파티 캔 의심 10</b><br>장비 로그에서 시술별 쿨링 방식과 샷 수를 읽어 같은 장비의 주문 전후를 비교한다(DCD를 안 쓰는 토닝은 제외). 샷이 줄면 환자 감소, 쿨링이 바뀌면 전환, 둘 다 그대로인데 주문만 줄면 캔 대체로 본다. 의심 병원은 FSE 현장 라벨 확인으로 넘기고, 매달 월마감 때 자동으로 다시 돈다.</div>
+        <div class="trap-desc" data-en><b>19 flagged → 1 patient decline · 3 switched to air cooling · 1 DCD off · 10 suspected third-party cans</b><br>Laser logs give the cooling mode and shot count of each treatment, compared on the same unit before and after the drop (toning, which never uses DCD, is left out). Fewer shots means fewer patients, a cooling change means a switch, and unchanged use with fewer orders means another can. Suspected clinics go to field engineers for a label check; the month-end run repeats it automatically.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="section-label"><span data-ko>월간 자동화</span><span data-en>Monthly Automation</span></div>
+    <h2 class="section-title reveal"><span data-ko>수기 업로드에서</span><span data-en>From manual paste</span><br><em><span data-ko>Playwright 자동 수집으로</span><span data-en>to Playwright-driven collection</span></em></h2>
+    <div class="trap-grid">
+      <div class="trap-card reveal">
+        <div class="trap-icon">🕹️</div>
+        <div class="trap-title" data-ko>3소스 병렬 수집 + 월마감일 스케줄</div>
+        <div class="trap-title" data-en>3-source parallel pull, month-end scheduled</div>
+        <div class="trap-desc" data-ko>소비(Salesforce), 입고·온핸드(Oracle Fusion BI Publisher) 3개를 각각 별도 브라우저 프로필로 병렬 실행 - 순차 대비 소요시간이 4분에서 2분 21초로 줄었다. Windows 작업 스케줄러가 매달 마지막 영업일 11시에만 실제로 돌게 날짜 가드를 걸었고, 실패한 달은 "완료"로 기록하지 않아 다음날 자동 재시도된다.</div>
+        <div class="trap-desc" data-en>Consumption (Salesforce) and receipt/on-hand (Oracle Fusion BI Publisher) run in parallel across separate browser profiles - cutting the run from 4 minutes to 2m21s versus sequential. A Windows Scheduled Task fires daily but only actually runs on the last business day of the month; a failed month is never marked complete, so it retries automatically the next day.</div>
+      </div>
+      <div class="trap-card reveal">
+        <div class="trap-icon">🗂️</div>
+        <div class="trap-title" data-ko>브라우저 프로필의 탭 기억이 부른 가짜 타임아웃</div>
+        <div class="trap-title" data-en>A remembered browser tab masquerading as a timeout</div>
+        <div class="trap-desc" data-ko>병렬 전환 후 입고 수집이 "Inventory Management" 화면을 못 찾고 타임아웃났다. 처음엔 부하로 오판해 대기시간만 늘렸지만, 실패 스크린샷을 보고서야 원인을 확인했다 - Oracle Fusion 홈이 브라우저 프로필별 마지막 방문 탭을 기억해뒀다가 그대로 띄우는데, 온핸드와 프로필을 공유하던 시절 기록이 남아있었다. 프로필 분리 + 원하는 탭 명시적 클릭으로 해결.</div>
+        <div class="trap-desc" data-en>After switching to parallel runs, receipt collection kept timing out looking for the "Inventory Management" tile. Bumping the wait first — wrongly blaming load — did nothing; only the failure screenshot revealed that Oracle Fusion Home remembers each browser profile's last-visited tab, and a stale tab from when the profile was shared with on-hand collection was still there. Fixed by separating profiles and explicitly clicking the target tab every run.</div>
+      </div>
+      <div class="trap-card reveal">
+        <div class="trap-icon">🤫</div>
+        <div class="trap-title" data-ko>조용히 성공으로 둔갑한 실패</div>
+        <div class="trap-title" data-en>A failure that quietly reported itself as success</div>
+        <div class="trap-desc" data-ko>자식 스크립트가 예외를 잡고 그냥 return하면 프로세스 종료코드가 0(성공)으로 남는다 - 실제로 입고 수집이 화면 진입도 못했는데 오케스트레이터엔 "완료"로 기록된 사고가 있었다. 모든 실패 경로를 sys.exit(1)로 바꿔 종료코드가 실제 결과를 반영하게 고쳤다.</div>
+        <div class="trap-desc" data-en>When a child script caught its own exception and just returned, the process still exited 0 (success) - receipt collection once failed to even reach the target screen yet got logged as complete by the orchestrator. Every failure path now calls sys.exit(1) so the exit code reflects what actually happened.</div>
+      </div>
+      <div class="trap-card reveal">
+        <div class="trap-icon">🧩</div>
+        <div class="trap-title" data-ko>특이사항 편집이 온핸드 상세를 지우던 버그</div>
+        <div class="trap-title" data-en>Editing a remark silently wiped on-hand detail</div>
+        <div class="trap-desc" data-ko>대시보드 자체에서 나온 버그: 어떤 달에 "특이사항"이 하나라도 있으면 그 달 데이터를 카테고리별로 재조립하는데, 이 재조립 로직이 온핸드 담당자별 상세(fseDetail)와 FG/DEMO 시스템 대수(keyEquip)를 챙기지 않고 버렸다. 재고관리 지표 표가 전부 0/판단불가로 보이는 증상으로 발견해 원본 필드를 그대로 펼친 뒤 특이사항만 덮어쓰도록 고쳤다.</div>
+        <div class="trap-desc" data-en>A bug in the dashboard itself: any month with even one remark note triggered a per-category rebuild that dropped the per-engineer on-hand breakdown (fseDetail) and FG/DEMO system counts (keyEquip) entirely. Surfaced as every row in the inventory-metrics table reading zero/undetermined; fixed by spreading the original fields through and overlaying only the remark text.</div>
+      </div>
+      <div class="trap-card reveal">
+        <div class="trap-icon">📮</div>
+        <div class="trap-title" data-ko>월말 Unused Return 확인 요청 자동화 (2026.10~)</div>
+        <div class="trap-title" data-en>Month-end Unused Return chase, automated (since 2026.10)</div>
+        <div class="trap-desc" data-ko>엔지니어가 반납한 미사용 재고가 실물은 돌아왔는데 전산 처리가 안 되면 In-transit(FSE_UNUSED)으로 남아 월마감에 걸린다. 매달 수기로 보내던 확인 요청을, 월 마지막 영업일 5영업일 전에 최신 Intransit 리포트에서 해당 건을 추려 엔지니어별 표 메일 초안으로 만들도록 바꿨다(회신 기한 = 마감 전날 12시). 첫 회 21건 · 6명. 발송은 사람이 확인 후.</div>
+        <div class="trap-desc" data-en>When an engineer returns unused stock physically but not in the system, it sits in transit (FSE_UNUSED) and blocks the month-end close. The monthly chase that used to be written by hand is now drafted five business days before the last business day: the latest Intransit report is filtered and one table mail per engineer is prepared, due noon the day before close. First run: 21 lines across 6 engineers, sent after a human check.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stack-section">
+    <div class="section" style="padding-bottom:0;">
+      <div class="section-label"><span data-ko>기술 스택</span><span data-en>Stack</span></div>
+      <h2 class="section-title reveal"><span data-ko>사용된</span><span data-en>Tech</span> <em><span data-ko>기술</span><span data-en>Stack</span></em></h2>
+    </div>
+    <div class="stack-grid reveal">
+      <div class="stack-item"><div class="stack-emoji">📄</div><div class="stack-name"><span data-ko>단일 파일 HTML</span><span data-en>Single-file HTML</span></div><div class="stack-role" data-ko>설치 불필요·오프라인</div><div class="stack-role" data-en>No install · offline</div></div>
+      <div class="stack-item"><div class="stack-emoji">🗂️</div><div class="stack-name">localStorage / window.storage</div><div class="stack-role" data-ko>월별 데이터·조정값 저장</div><div class="stack-role" data-en>Persists monthly data &amp; overrides</div></div>
+      <div class="stack-item"><div class="stack-emoji">💾</div><div class="stack-name"><span data-ko>JSON 백업/복원</span><span data-en>JSON Backup/Restore</span></div><div class="stack-role" data-ko>기간별 데이터 내보내기/불러오기</div><div class="stack-role" data-en>Export/import saved periods</div></div>
+      <div class="stack-item"><div class="stack-emoji">🏭</div><div class="stack-name">Oracle Material Transactions</div><div class="stack-role" data-ko>소스 데이터(다중 export 병합)</div><div class="stack-role" data-en>Source data (multi-export merge)</div></div>
+      <div class="stack-item"><div class="stack-emoji">💲</div><div class="stack-name">ITEM_COST_LOOKUP</div><div class="stack-role" data-ko>261개 품목 USD 단가표</div><div class="stack-role" data-en>261-item USD price table</div></div>
+      <div class="stack-item"><div class="stack-emoji">🎭</div><div class="stack-name">Playwright</div><div class="stack-role" data-ko>Salesforce·Oracle 자동 수집 + 대시보드 업로드</div><div class="stack-role" data-en>Salesforce/Oracle collection + dashboard upload</div></div>
+      <div class="stack-item"><div class="stack-emoji">☁️</div><div class="stack-name">Salesforce SOQL / REST</div><div class="stack-role" data-ko>WO·서비스 오더 라인·계약·장비 로그</div><div class="stack-role" data-en>WOs, service-order lines, contracts, equipment logs</div></div>
+      <div class="stack-item"><div class="stack-emoji">⏰</div><div class="stack-name">Windows Task Scheduler</div><div class="stack-role" data-ko>월마감일 11시 자동 실행 + 캐치업</div><div class="stack-role" data-en>Month-end 11:00 run + catch-up</div></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-brand"><span data-ko>재고·서비스 월마감</span><span data-en>INVENTORY &amp; SERVICE CLOSING</span></div>
+    <div class="footer-note">HTML/JS · ORACLE MATERIAL TRANSACTIONS · SALESFORCE · JSON BACKUP</div>
+  </footer>
+
+  <script>
+    function pfAuto(){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}return ((navigator.language||'').toLowerCase().indexOf('ko')===0||tz==='Asia/Seoul')?'ko':'en';}
+function setLang(l,init){document.querySelectorAll('[data-tko]').forEach(function(e){e.title=l==='en'?e.dataset.ten:e.dataset.tko;});if(!init)try{var u=new URL(location.href);if(document.querySelector('header .tabs')){u.searchParams.delete('lang');u.pathname=(l==='en')?'/en':'/ko';}else{u.searchParams.set('lang',l);}if(u.href!==location.href)history.replaceState(null,'',u);}catch(e){}
+      document.body.classList.toggle('en',l==='en');
+      document.getElementById('btn-ko').classList.toggle('active',l==='ko');
+      document.getElementById('btn-en').classList.toggle('active',l==='en');
+      try{localStorage.setItem('pf_lang',l);}catch(e){}
+    }
+    (function(){try{const s=(function(){var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ko')return q;if(/^\/en\/?$/.test(location.pathname))return 'en';if(/^\/ko\/?$/.test(location.pathname))return 'ko';if(document.querySelector('header .tabs'))return pfAuto();return '';})()||localStorage.getItem('pf_lang')||pfAuto();setLang(s,1);}catch(e){setLang('en');}})();
+    const observer=new IntersectionObserver((entries)=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*50);}})},{threshold:0.08});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  </script>
+</body>
+</html>
