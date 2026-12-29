@@ -23,6 +23,7 @@ Candela Korea 수입/통관/재무/수출/파트오더/대시보드 업무를 �
 | `portfolio_monthly_visit_pm.html` | [`code/equipment-pm-webapp/`](code/equipment-pm-webapp/) |
 | `portfolio_customer_order_management.html` | part-order-app + [`code/dcd-can-recovery/`](code/dcd-can-recovery/) |
 | `portfolio_supply_chain.html` | export-rebalance + rma-automation (허브 페이지, 자체 코드 없음) |
+| `portfolio_automation_control.html` | 코드 미포함 (소개 페이지만) |
 | `portfolio_sales_dashboard.html` | 별도 저장소 [Roadgil/sales-dashboard](https://github.com/Roadgil/sales-dashboard) |
 
 ## 안내
